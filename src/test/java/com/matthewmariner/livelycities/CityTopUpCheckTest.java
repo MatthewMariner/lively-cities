@@ -40,10 +40,10 @@ import static org.junit.Assert.assertTrue;
  *
  * <p>Everything a walker acts on: which figures exist, where each one stands, which
  * way it faces, what its box is, what its Examine line says, what it says out loud,
- * which shipped kit it is wearing, and every one of the 57 Ground Markers. Not checked: the prose. Judgements like
- * "the likeliest of the six to be inside a wall" are exactly the human reasoning the
- * file exists to record, and a test that tried to verify them would be inventing a
- * rule rather than enforcing one.
+ * which shipped kit it is wearing, and every one of the 57 Ground Markers. Not checked:
+ * the prose. Judgements like "the likeliest of the six to be inside a wall" are exactly
+ * the human reasoning the file exists to record, and a test that tried to verify them
+ * would be inventing a rule rather than enforcing one.
  *
  * <p><b>This is a check on the file's shape as well as its content</b>, and that is
  * intended. If a future edit reformats an entry so the patterns below stop matching,

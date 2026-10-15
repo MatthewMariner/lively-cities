@@ -573,9 +573,10 @@ They are no longer byte-identical to upstream, in fourteen ways.
      the one hundred and twenty-seven wears a "modelIds" array copied whole out of a
      record already in this dataset, with that record's own "modelRecolorFind" kept
      as-is. Twenty-four distinct donor kits are used (twenty-six until the re-bases
-     at item 14) and no city reuses one more than twice. No new cache id enters the data: the dataset still held exactly 324
-     distinct model ids and 72 distinct animation names at this pass, the same two
-     figures items 8 and 9 record (328 and 79 since item 14).
+     at item 14) and no city reuses one more than twice. No new cache id enters the
+     data: the dataset still held exactly 324 distinct model ids and 72 distinct
+     animation names at this pass, the same two figures items 8 and 9 record (328 and
+     79 since item 14).
 
      Where this pass differs from item 8, and it is the whole of the difference:
      item 8's records wear the donor's "modelRecolorReplace" rotated, and these wear
@@ -862,8 +863,9 @@ They are no longer byte-identical to upstream, in fourteen ways.
      rotation needs no lift.
 
      Every colour in the follow-up is again one the dataset already carried, and no
-     model id was added: the distinct-model-id figure was still 324 (328 since item 14). Because a palette
-     whose face is now a complexion crosses the skin boundary under fewer rotations,
+     model id was added: the distinct-model-id figure was still 324 (328 since item
+     14). Because a palette whose face is now a complexion crosses the skin boundary
+     under fewer rotations,
      the "Crowded" density moved from 318 to 319 (50 derived figures): "Tarik" stopped
      seeding two, "Nadir" started two and "Alwin" one.
 
@@ -875,9 +877,10 @@ They are no longer byte-identical to upstream, in fourteen ways.
 
      None of the thirty-three has been verified in game.
 
- 14. Records were added on 2026-10-14 and 2026-10-15 for the set pieces, and two optional
-     keys are written into the region files. They are ours, not theirs. The owner asked for
-     "little things that make the city feel alive", and the answer is four small scenes
+ 14. Records were added on 2026-10-14 and 2026-10-15 for the set pieces, and two
+     optional keys are written into the region files. They are ours, not theirs. The
+     owner asked for "little things that make the city feel alive", and the answer is
+     four small scenes
      rather than more individual townsfolk: water queues at a city's water source, an
      "eternal protest" in Falador's square, couples strolling a fixed route through
      Falador and Varrock, and a handful of Draynor figures who stand beside that
@@ -941,8 +944,9 @@ They are no longer byte-identical to upstream, in fourteen ways.
      stakes, on the lane up to Morgan's house ("dra-garlic-lane"), one woman queueing
      at Aggie's door for a dye, a woman with wool for a wig and a sailor after a boat to
      Crandor queueing at Ned's ("dra-ned-door"), a retired bank guard outside the bank
-     and a gossip at the market. At the manor gate, a ghost-tour guide with two customers and a farmer
-     asking after a chicken that used to be a man ("dra-manor-gate"). All twelve are
+     and a gossip at the market. At the manor gate, a ghost-tour guide with two
+     customers and a farmer asking after a chicken that used to be a man
+     ("dra-manor-gate"). All twelve are
      kit-built, whole copies of shipped one-headed kits with a palette of their own; the
      stake whittler's knife comes with the kit he copies. They bring no model id the
      dataset did not hold, and one animation name, WaveLoop (one of the six constants
@@ -1069,17 +1073,18 @@ They are no longer byte-identical to upstream, in fourteen ways.
      carry a leg model and aim no slot at it are now 56 of 344, because the child models
      "Liam" wears also dress "Emmot" (Falador), "Tamsin" (Varrock), "Samir" (Al
      Kharid) and "Perkin" (Ardougne), each with a palette of his own that also repaints
-     the colour 22426, which Liam's record leaves as authored. By city that is Varrock 26, Lumbridge 8, Al Kharid
-     5, Ardougne 5, Catherby 4, Falador 4, Draynor 2, Edgeville 1 and Grand Exchange 1.
+     the colour 22426, which Liam's record leaves as authored. By city that is Varrock
+     26, Lumbridge 8, Al Kharid 5, Ardougne 5, Catherby 4, Falador 4, Draynor 2,
+     Edgeville 1 and Grand Exchange 1.
      None of the four has a leg painted a complexion.
 
      What is ours on these records is the writing and the placement: names,
      examine text, remarks and conversation lines, tiles, orientations and routes. The
      tiles have been checked offline against Skretzo's collision map through the cache
-     toolkit on 2026-10-14 (Draynor's and the four other water queues' on 2026-10-15), which says whether a tile can be
-     stood on and nothing about whether a figure looks right there.
-     docs/SET-PIECE-CHECK.md says how, and is the
-     list of what still has to be walked in game. None of them has been.
+     toolkit on 2026-10-14 (Draynor's and the four other water queues' on
+     2026-10-15), which says whether a tile can be stood on and nothing about whether
+     a figure looks right there. docs/SET-PIECE-CHECK.md says how, and is the list of
+     what still has to be walked in game. None of them has been.
 
 BSD-2 permits all fourteen modifications, the subsetting at item 1 included — this
 note exists so nobody assumes the vendored data still matches the source it came
