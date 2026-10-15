@@ -357,6 +357,23 @@ final class LivelyEntity
 	}
 
 	/**
+	 * @return what {@link CrowdDensity} decides this wrapper's fate by: the
+	 * {@link Conversation#thinningHash()} of the first conversation it speaks in, in
+	 * file order, or its own {@link EntityDefinition#stableHash()} if it speaks in none.
+	 *
+	 * <p>"First" is the order {@link Conversation#wire} walks the file's list, which is
+	 * the order {@link #joinConversation} sees them. A figure with lines in two scripts
+	 * goes with the first, and the second can then lose that one voice: the price of a
+	 * single verdict per figure. Strollers that share a route and phase are one couple
+	 * and are cast in one conversation, so this keeps a couple together without a rule
+	 * of its own.
+	 */
+	long thinningHash()
+	{
+		return conversations.isEmpty() ? definition.stableHash() : conversations.get(0).thinningHash();
+	}
+
+	/**
 	 * Gives this citizen a part in a conversation. Called by
 	 * {@link Conversation#wire} while the region is built, and from nowhere else.
 	 *

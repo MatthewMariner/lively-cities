@@ -26,6 +26,10 @@ package com.matthewmariner.livelycities;
  *
  * <p>The hash is {@link EntityDefinition#stableHash()}, derived from the record's
  * uuid, so it survives restarts, evictions and reorderings of the region files.
+ * The one exception is a citizen with a line in a scripted conversation, which is
+ * thinned by its conversation's key instead ({@link LivelyEntity#thinningHash()}), so
+ * that a queue, a protest or a couple is kept or dropped whole rather than left
+ * answering questions nobody asked.
  *
  * <p>The levels nest: everything {@link #SPARSE} keeps, {@link #NORMAL} keeps
  * too. That falls out of comparing one bucket against a rising threshold rather
@@ -108,7 +112,8 @@ public enum CrowdDensity
 	}
 
 	/**
-	 * @param stableHash the entity's {@link EntityDefinition#stableHash()}
+	 * @param stableHash the entity's {@link LivelyEntity#thinningHash()}: its
+	 *                   {@link EntityDefinition#stableHash()}, or its conversation's key
 	 * @return whether this level keeps that entity
 	 */
 	public boolean keeps(long stableHash)

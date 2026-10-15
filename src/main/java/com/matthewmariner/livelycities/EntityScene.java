@@ -576,7 +576,7 @@ class EntityScene
 			{
 				continue;
 			}
-			if (!allowedByConfig(entity.getDefinition(), density, hiddenUuids, cameosAllowed))
+			if (!allowedByConfig(entity, density, hiddenUuids, cameosAllowed))
 			{
 				// Not a candidate, so the deactivate pass below despawns it. That
 				// is the whole mechanism behind "unticking a city takes effect
@@ -1183,13 +1183,19 @@ class EntityScene
 	 * the tile — and for an echo is the region governing the citizen it was derived
 	 * from. Those differ for four shipped echoes, and asking the echo's own tile is
 	 * how they used to escape every checkbox: see {@code getCityRegionId()}.
+	 *
+	 * <p>The density dial is the one question asked of the wrapper rather than the
+	 * definition: a speaker is thinned with the rest of its conversation's cast, and
+	 * only the wrapper knows which conversations it is in. See {@link #keptByDensity}.
 	 */
 	private boolean allowedByConfig(
-		EntityDefinition definition,
+		LivelyEntity entity,
 		CrowdDensity density,
 		Set<UUID> hiddenUuids,
 		boolean cameosAllowed)
 	{
+		EntityDefinition definition = entity.getDefinition();
+
 		// Hidden first, and cheapest: it is a hash lookup, and it is the only one of
 		// the three the user chose for this specific citizen. Upstream issue #40.
 		//
@@ -1233,7 +1239,18 @@ class EntityScene
 				+ "showing it anyway", regionId);
 		}
 
-		return City.isEnabled(regionId, config) && density.keeps(definition.stableHash());
+		return City.isEnabled(regionId, config) && keptByDensity(entity, density);
+	}
+
+	/**
+	 * Whether the crowd-density dial keeps this wrapper: by its conversation's key if it
+	 * has a line in one, by its own uuid otherwise. Static and package-visible so
+	 * {@code ConversationThinningTest} can put every shipped record through the same
+	 * call the visibility pass makes.
+	 */
+	static boolean keptByDensity(LivelyEntity entity, CrowdDensity density)
+	{
+		return density.keeps(entity.thinningHash());
 	}
 
 	/**
@@ -1449,7 +1466,7 @@ class EntityScene
 		// citizens, never derived ones. Each speaker keeps the reference, which is
 		// how the chatter finds it — so a conversation is evicted and rebuilt with
 		// its region and needs no list of its own here.
-		Conversation.wire(region.getConversations(), entities);
+		Conversation.wire(regionId, region.getConversations(), entities);
 
 		// Echoes are built whatever the density dial says, and gated in
 		// allowedByConfig instead. That is not laziness: it means an echo enters
