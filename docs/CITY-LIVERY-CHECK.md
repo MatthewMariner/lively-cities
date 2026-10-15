@@ -1103,8 +1103,8 @@ edit.
       Examine: "Down from the north end, and glad of it."
       Kit: "Craftsman Jim" (11571) · `Think` / `HumanWalk`
       Livery: Draynor cut 1 — torso `23363`, legs `23346`
-      **Re-based 2026-10-15.** He wore Wilhelm's kit, which stacks three torso
-      models and one of them, `4123`, is a woman's. Now Craftsman Jim's, one torso,
+      **Re-based 2026-10-15.** He wore Wilhelm's kit, which stacks two torso
+      models, `4123` and `11115`, and `4123` is a woman's. Now Craftsman Jim's, one torso,
       the same head `214`, with the same torso and legs colours and his near-black
       hair kept. **What to look for:** one tunic, worn the way a man wears it.
       Placed near: Sailor, 9 tiles

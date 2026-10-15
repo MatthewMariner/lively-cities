@@ -135,8 +135,11 @@ public class CitizenLabelTest
 
 	/**
 	 * Authored examine text that is already a sentence must not gain a second full
-	 * stop, and text that is not one must gain its first. All 142 shipped records
-	 * end in a full stop; a hand-written contribution will not.
+	 * stop, and text that is not one must gain its first. Of the 388 shipped records,
+	 * 346 carry examine text: 333 end in a full stop, ten in "!" or "?", and three end
+	 * in no punctuation at all ("He's learning to make potions" and two "A Citizen of
+	 * Gielinor"), so the shipped data takes both branches, as a hand-written
+	 * contribution may.
 	 */
 	@Test
 	public void theExamineLinePunctuatesTheAuthoredTextExactlyOnce()

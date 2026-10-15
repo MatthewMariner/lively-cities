@@ -607,7 +607,8 @@ are not in the cache) and every tile was checked with `ct walk` and looked at wi
 
 Two of the places the brief suggested are not used, and why. Morgan's door (`3098, 3271`)
 is in region 12339, which ships no file and which no city claims, so a figure there
-would be one the Draynor checkbox could not switch off; the garlic sellers stand instead
+would be one the Draynor checkbox could not switch off; Wymar selling garlic, Agnes
+buying it and Ralf whittling stakes stand instead
 at the north edge of 12338 (`y 3263`), on the lane up to his house, on its last row, one
 tile short of the region line (`y 3264` is 12339). Draynor has no water source with room for a seven-tile line (FACTS
 section A), so there is no queue here. The jail is not used either: the market gossip

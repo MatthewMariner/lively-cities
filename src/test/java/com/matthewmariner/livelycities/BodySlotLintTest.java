@@ -417,7 +417,8 @@ public class BodySlotLintTest
 	 * model ids of the shipped child "Liam" (already one of the 52) with a palette of his
 	 * own. It is not Liam's palette re-dealt, and the difference is worth saying: Emmot adds
 	 * a pair on {@code 22426} (to {@code 1704}) that Liam lacks, a colour on 34 faces of
-	 * {@code 56138} and 36 of {@code 56164}, which Liam leaves as authored. Neither is a
+	 * {@code 56138} and 36 of {@code 56164} (counted with {@code CT_FACES=1 ct model}
+	 * against OpenRS2 cache #2740 on 2026-10-15), which Liam leaves as authored. Neither is a
 	 * legs model ({@code 56164} is the hands), so the decode below is unaffected. His legs
 	 * model {@code 56179} was decoded with {@code ct model} against OpenRS2 cache #2740
 	 * on 2026-10-14: 148 faces in {@code 11162} (68), {@code 22424} (62), {@code 908}

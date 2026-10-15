@@ -40,6 +40,11 @@ import static org.junit.Assert.assertTrue;
  * which measures 0 frames over the head on both NervousIdle and Think, and the list
  * was emptied and removed, so the rule now holds with no exceptions.
  *
+ * <p><b>What is read.</b> Only a record's {@code modelIds} are inspected for a
+ * right-hand prop: a figure dressed through {@code npcAppearanceId}, or an item welded
+ * into a model through {@code mergedObjects}, is not looked at, so a prop carried
+ * either of those ways would pass.
+ *
  * <p>Mutations, each red here:
  * <ul>
  *   <li>Cecily in 11828 (NervousIdle) given the right-hand 543 back (2026-10-15):
@@ -53,6 +58,10 @@ import static org.junit.Assert.assertTrue;
  *       catch this too, through the four Think figures it was carrying; with nobody
  *       left on Think holding a right-hand prop it stays green, which is why the
  *       measured set is pinned on its own.</li>
+ *   <li>NervousIdle dropped from {@link #RIGHT_HAND_AT_HEAD} (2026-10-15):
+ *       {@link #thePosesAreTheSequencesThatWereMeasured}, and nothing else, for the
+ *       same reason as Think: since Cecily and Ketil moved to the left-hand bucket,
+ *       nobody on NervousIdle holds a right-hand prop.</li>
  *   <li>543 dropped from {@code BodySlots.RIGHT_HAND_PROP}:
  *       {@link #everyHeldPropIsOnOneSideOrTheOther}.</li>
  * </ul>

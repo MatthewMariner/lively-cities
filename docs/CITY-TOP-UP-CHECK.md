@@ -556,8 +556,11 @@ two proven tiles named above.
       two rotations, and Dunstan in Falador and Odell here had taken them both: he was
       Dunstan's exact twin and a rotation of Odell three tiles away. Now a whole copy of
       Eugene's kit (one head, `12137`), Eugene's palette rotated by one: a dark olive
-      tunic with blue sleeves, khaki trousers and brown hair. **What to look for:** that
-      he reads as nobody else in the lane.
+      tunic and sleeves with a dark red-brown trim on the sleeves, blue cuffs (`39574`,
+      on the hands model `179`), khaki trousers and brown hair. **What to look for:**
+      that he reads as nobody else in the lane, and in particular not as Lark, two
+      tiles east at `3108, 3258`, who wears the same Eugene kit in Draynor's green
+      livery (`docs/CITY-LIVERY-CHECK.md`). Look at the two of them in one frame.
       Placed near: the scenery prop at 3101,3259, 5 tiles
       **Note:** the furthest east of the six, and **the second-weakest placement in
       the group** — five tiles from the nearest proven tile, with no box under him.
@@ -627,9 +630,11 @@ Both stand inside the Ghost's authored box or one tile off it.
       **What to look for:** a face that is not the hedge.
       **Re-based 2026-10-15.** The gardener kit stacks three torso models (`28515`,
       `4391` and `11812`) on one body. Now a whole copy of Charlie's, one torso and no
-      skin slot, so the face is the game's own; Charlie's palette rotated by four: a light
-      grey shirt and brown trousers. He no longer carries the watering can, which came
-      with the gardener kit. **What to look for:** one shirt, and a face.
+      skin slot, so the face is the game's own; Charlie's palette rotated by four: a
+      brown shirt whose sleeves alone are grey (`35908`, on the two arm models), with
+      near-black cuffs and dark brown trousers. He no longer carries the watering can,
+      which came with the gardener kit. **What to look for:** one shirt, brown in the
+      body and grey only in the sleeves, and a face.
 
 - [ ] **Cuthbert** — `3118, 3376, 0`, stationary, facing east
       Examine: "He came to value the manor, and now cannot get the smell of it out

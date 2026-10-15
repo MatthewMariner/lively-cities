@@ -291,6 +291,12 @@ public class RenderPolicyTest
 	 *
 	 * <p>The density is computed from the shipped files rather than written down
 	 * here, so it keeps guarding the invariant as the data grows.
+	 *
+	 * <p>Mutations (2026-10-15), with the busiest neighbourhood at 90: the cap set to 89
+	 * turned this red, and {@link #everyDensityFigureInTheSourceIsTheOneItsSentenceNames}
+	 * with it; the cap put back to 97, still above 90, left this green and turned only
+	 * that test red, on the "eight short of this" headroom sentence. This one guards
+	 * the floor and nothing else; the margin is the other test's job.
 	 */
 	@Test
 	public void capLeavesRoomForTheBusiestPlaceInTheDataset()

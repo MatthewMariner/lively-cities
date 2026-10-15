@@ -987,10 +987,11 @@ They are no longer byte-identical to upstream, in fourteen ways.
      "Andre"'s kit now wear "Charlie"'s, which is the same body under a man's head, with
      every colour kept; those on "Sefton"'s wear "Nicholson"'s, the same body under a
      man's head and a hat, with the torso and legs colours kept and a cuff and hair
-     colour added. "Rushen" and "Sowerby" (item 12) and "Marlow" (item 8) wore three
-     torso models stacked, and Rushen's and Sowerby's included 4123, a woman's; they now
-     wear Craftsman Jim's, Butler Jarvis's and Charlie's kits, the first two in their
-     Draynor livery and Marlow with Charlie's palette rotated by four. "Maud" (item 8)
+     colour added. "Sowerby" (item 12) and "Marlow" (item 8) wore three torso models
+     stacked and "Rushen" (item 12) two, 4123 and 11115; Rushen's and Sowerby's
+     included 4123, a woman's. Rushen, Sowerby and Marlow now wear Craftsman Jim's,
+     Butler Jarvis's and Charlie's kits, the first two in their Draynor livery and
+     Marlow with Charlie's palette rotated by four. "Maud" (item 8)
      had been re-based at item 13 onto "Eugene"'s kit, which is a man's head, jaw and
      torso; she now wears a whole copy of "Jofridr"'s, a woman's kit with one head,
      rotated by five, and "Corliss", who wore the same palette as "Dunstan" in Falador,
@@ -1004,10 +1005,10 @@ They are no longer byte-identical to upstream, in fourteen ways.
      They keep its body and their palettes under a bare head and jaw that shipped kits
      already wear together (217 with 246 or 249, 214 with 247), which makes theirs the
      seller's kit with the head changed rather than a whole copy: the one exception to
-     the whole-copy rule below, made so that the torso, legs and colours a reviewer had
-     already looked at did not move. Names, uuids, tiles, examine text and remarks are
-     untouched, and the distinct model id and animation name figures given below do
-     not move.
+     the whole-copy convention below, made so that the torso, legs and colours a
+     reviewer had already looked at did not move. Names, uuids, tiles, examine text and
+     remarks are untouched, and the distinct model id and animation name figures given
+     below do not move.
 
      A third pass the same day walked every tile items 8 and 12 placed against the
      collision map. Thirty stood on ground it calls blocked, two of item 8's ("Aldous"
@@ -1032,9 +1033,12 @@ They are no longer byte-identical to upstream, in fourteen ways.
      (4280, 5864), Leela (4274), Joe (11642, 11577), Lady Keli (11643, 11578), Prince Ali
      (11644, 11645), the Wise Old Man (2108), Spria (10434) and Dr Harlow (3480, 16277).
      That list is AuthoredRecordsTest.QUEST_NPC_IDS, and the test that uses it is proved
-     against a fixture rather than only against data that has nothing to catch. Kit-built
-     figures are held to the same rules as at item 8: a whole copy of a shipped kit, so
-     BodySlotLintTest's one-head, legs, hands and feet rules apply to them unchanged. A
+     against a fixture rather than only against data that has nothing to catch.
+     Kit-built figures were made the way item 8's were, as a whole copy of a shipped
+     kit, but that is how they were built and not a rule the build holds them to:
+     AuthoredRecordsTest's whole-copy test reads only item 8's "add1" records. What
+     the build does hold them to is BodySlotLintTest's one-head, legs, hands and feet
+     rules, which read every kit-built human in the dataset, these included. A
      water carrier's bucket (543 in the right hand, 17371 in the left) is added to a
      whole kit the way the dataset's watering can is, and is a held prop, not a body
      part, to those rules.

@@ -183,13 +183,12 @@ final class CitizenChatter
 	 * Remarks on screen at once: 3.
 	 *
 	 * <p>This is the number that stops "ambience" being "a wall of text", and it is
-	 * the guard that holds whatever the cadence dials are set to. Varrock square
-	 * holds 49 citizens inside a 25-tile square (40 when this was written, and the nine
-	 * bubbles and the 40 below are that arithmetic); at the tightest cadence the dials
-	 * allow — a 10-tick roll and the 9-tick dwell {@link #effectiveDwellTicks} leaves
-	 * of it — a {@link #REMARK_CHANCE_PERCENT} chance puts about nine bubbles on
-	 * screen at once without a cap, and the saturating combination this class used to
-	 * default to put every one of those 40 up and left them there. Three is the
+	 * the guard that holds whatever the cadence dials are set to. Take 40 talking
+	 * citizens in view: at the tightest cadence the dials allow — a 10-tick roll and
+	 * the 9-tick dwell {@link #effectiveDwellTicks} leaves of it — a
+	 * {@link #REMARK_CHANCE_PERCENT} chance puts about nine bubbles on screen at once
+	 * without a cap (40 x 25% x 9/10), and the saturating combination this class used
+	 * to default to put every one of those 40 up and left them there. Three is the
 	 * number that makes both of those the same, bounded thing.
 	 */
 	static final int DEFAULT_MAX_CONCURRENT = 3;
