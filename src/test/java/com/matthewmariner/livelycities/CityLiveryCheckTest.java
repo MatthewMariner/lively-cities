@@ -1541,10 +1541,17 @@ public class CityLiveryCheckTest
 	private static TreeMap<String, Integer> orientations()
 	{
 		TreeMap<String, Integer> out = new TreeMap<>();
-		out.put("north", 0);
-		out.put("east", 512);
-		out.put("south", 1024);
-		out.put("west", 1536);
+		// JAU, the game's own: 0 faces south and the angle runs on through west (512) and
+		// north (1024) to east (1536). This table used to read north 0, east 512, south
+		// 1024, west 1536, which is every word 180 degrees off, and CityTopUpCheckTest and
+		// SetPieceCheckTest already had it the right way round. Mutation (2026-10-15):
+		// putting any one of the four back on the wrong number, say "west" on 1024, turns
+		// everyFigureStandsWhereItsEntrySaysAndFacesTheWayItSays red on the first entry
+		// that says west; so does reverting the map alone, on every entry in the file.
+		out.put("south", 0);
+		out.put("west", 512);
+		out.put("north", 1024);
+		out.put("east", 1536);
 		return out;
 	}
 

@@ -293,25 +293,25 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
 
 ### Region 12342 — the bank, the road east and the ditch approach
 
-- [ ] **Gorm** — `3092, 3494, 0`, stationary, facing east
+- [ ] **Gorm** — `3092, 3494, 0`, stationary, facing west
       Examine: "Waiting on somebody who is late, and getting later."
       Kit: "Sergeant Damien" (12853) · `ArmsCrossedReady` / `HumanWalk`
       Livery: none — donor's own colours, darkened
       Placed near: Andre, 2 tiles
 
-- [ ] **Sable** — `3094, 3497, 0`, stationary, facing south
+- [ ] **Sable** — `3094, 3497, 0`, stationary, facing north
       Examine: "She has counted her supplies twice and is starting again."
       Kit: "Marta" (11829) · `Think` / `HumanWalk`
       Livery: none — donor's own colours, darkened
       Placed near: Andre, 4 tiles
 
-- [ ] **Hesk** — `3093, 3500, 0`, stationary, facing west
+- [ ] **Hesk** — `3093, 3500, 0`, stationary, facing east
       Examine: "Fully equipped, entirely unhurried."
       Kit: "Perrin" (12338) · `HumanLeanReady` / `HumanWalk`
       Livery: none — donor's own colours, darkened
       Placed near: Andre, 4 tiles
 
-- [ ] **Rand** — `3088, 3493, 0`, stationary, facing north
+- [ ] **Rand** — `3088, 3493, 0`, stationary, facing south
       Examine: "He says he is only going as far as the ditch."
       Kit: "Idris" (10804) · `HumanIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
@@ -321,19 +321,19 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
       face and hands rendered that colour. Now `4541`, a warm tan. **What to look
       for:** a face and hands that are not grey.
 
-- [ ] **Vorn** — `3087, 3500, 0`, stationary, facing east
+- [ ] **Vorn** — `3087, 3500, 0`, stationary, facing west
       Examine: "Reading the same notice board he read on the way out."
       Kit: "Emme" (12853) · `Think` / `HumanWalk`
       Livery: none — donor's own colours, darkened
       Placed near: Damien, 3 tiles
 
-- [ ] **Dagg** — `3095, 3492, 0`, stationary, facing west
+- [ ] **Dagg** — `3095, 3492, 0`, stationary, facing east
       Examine: "Somebody told him the north was quiet today."
       Kit: "Wilhelm" (10804) · `HumanSmugIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
       Placed near: Andre, 5 tiles
 
-- [ ] **Mirek** — `3091, 3503, 0`, stationary, facing south
+- [ ] **Mirek** — `3091, 3503, 0`, stationary, facing north
       Examine: "He has not decided, and the deciding is the whole afternoon."
       Kit: "Nicholson" (12342) · `NervousIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
@@ -343,7 +343,7 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
       **What to look for:** a man's face under the hat.
       Placed near: Damien, 5 tiles
 
-- [ ] **Ysolde** — `3096, 3501, 0`, **wanders** `3094,3500 .. 3098,3503`, facing west
+- [ ] **Ysolde** — `3096, 3501, 0`, **wanders** `3094,3500 .. 3098,3503`, facing east
       Examine: "Back already, and not saying why."
       Kit: "Ilsa" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
@@ -352,13 +352,13 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
       face and hands rendered that colour. Now `5572`, a golden complexion. **What
       to look for:** a face and hands that are not crimson.
 
-- [ ] **Brack** — `3103, 3495, 0`, stationary, facing north
+- [ ] **Brack** — `3103, 3495, 0`, stationary, facing south
       Examine: "Between the bank and the gate, as usual."
       Kit: "Bram" (12338) · `ArmsCrossedReady` / `HumanWalk`
       Livery: none — donor's own colours, darkened
       Placed near: Eugene, 3 tiles
 
-- [ ] **Krell** — `3108, 3499, 0`, stationary, facing west
+- [ ] **Krell** — `3108, 3499, 0`, stationary, facing east
       Examine: "Warming his hands and putting off the walk."
       Kit: "Charlie" (12852) · `HumanIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
@@ -367,32 +367,32 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
       (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Eugene, 2 tiles
 
-- [ ] **Torvig** — `3110, 3495, 0`, stationary, facing south
+- [ ] **Torvig** — `3110, 3495, 0`, stationary, facing north
       Examine: "He came south with less than he went north with."
       Kit: "Brother Edwy" (10290) · `HumanLeanReady` / `HumanWalk`
       Livery: none — donor's own colours, darkened
       Placed near: Eugene, 4 tiles
 
-- [ ] **Sefa** — `3104, 3501, 0`, **wanders** `3102,3499 .. 3107,3503`, facing east
+- [ ] **Sefa** — `3104, 3501, 0`, **wanders** `3102,3499 .. 3107,3503`, facing west
       Examine: "Doing a slow circuit and watching the road."
       Kit: "Wynn" (11317) · `HumanIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
       Placed near: Eugene, 4 tiles
       Says: "Nothing on the road."
 
-- [ ] **Ulf** — `3112, 3500, 0`, stationary, facing west
+- [ ] **Ulf** — `3112, 3500, 0`, stationary, facing east
       Examine: "He has been talked out of it once already."
       Kit: "Eugene" (12342) · `Think` / `HumanWalk`
       Livery: none — donor's own colours, darkened
       Placed near: Eugene, 6 tiles
 
-- [ ] **Rask** — `3100, 3494, 0`, stationary, facing north
+- [ ] **Rask** — `3100, 3494, 0`, stationary, facing south
       Examine: "Checking a strap that does not need checking."
       Kit: "Perrin" (12338) · `HumanIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
       Placed near: Eugene, 6 tiles
 
-- [ ] **Nimm** — `3127, 3515, 0`, stationary, facing west
+- [ ] **Nimm** — `3127, 3515, 0`, stationary, facing east
       Examine: "She is here for the walk back, not the walk out."
       Kit: "Hesper" (10548) · `HumanIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
@@ -401,19 +401,19 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
       (`43420`). **What to look for:** a face, and the hat being a hat.
       Placed near: Nicholson, 3 tiles
 
-- [ ] **Bregg** — `3132, 3513, 0`, stationary, facing south
+- [ ] **Bregg** — `3132, 3513, 0`, stationary, facing north
       Examine: "Standing where he can see both ways at once."
       Kit: "Butler Jarvis" (12853) · `ArmsCrossedReady` / `HumanWalk`
       Livery: none — donor's own colours, darkened; boots `33030`
       Placed near: Nicholson, 4 tiles
 
-- [ ] **Halla** — `3124, 3512, 0`, **wanders** `3122,3510 .. 3127,3514`, facing north
+- [ ] **Halla** — `3124, 3512, 0`, **wanders** `3122,3510 .. 3127,3514`, facing south
       Examine: "Pacing the last dry ground before the ditch."
       Kit: "Nessa" (11828) · `HumanIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
       Placed near: Nicholson, 6 tiles
 
-- [ ] **Sten** — `3133, 3515, 0`, stationary, facing west
+- [ ] **Sten** — `3133, 3515, 0`, stationary, facing east
       Examine: "He has done this often enough not to hurry."
       Kit: "Mysterious Old Man" (12853) · `HumanLeanReady` / `HumanWalk`
       Livery: none — donor's own colours, darkened; boots `43910`
@@ -432,19 +432,19 @@ three figures in the busiest place in the game.
 
 ### Region 12598 — the Grand Exchange
 
-- [ ] **Havelock** — `3166, 3487, 0`, stationary, facing north
+- [ ] **Havelock** — `3166, 3487, 0`, stationary, facing south
       Examine: "A clerk, off the desk and no happier for it."
       Kit: "Butler Jarvis" (12853) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`, boots `1945`
       Placed near: Richard, 3 tiles
 
-- [ ] **Prudence** — `3172, 3491, 0`, stationary, facing west
+- [ ] **Prudence** — `3172, 3491, 0`, stationary, facing east
       Examine: "She has been quoted a price and is thinking about it."
       Kit: "Joanne" (11317) · `Think` / `HumanWalk`
       Livery: Grand Exchange cut 1 — torso `48707`, legs `48690`
       Placed near: Richard, 3 tiles
 
-- [ ] **Merribold** — `3167, 3492, 0`, stationary, facing south
+- [ ] **Merribold** — `3167, 3492, 0`, stationary, facing north
       Examine: "Holding a place in a queue that has stopped existing."
       Kit: "Nicholson" (12342) · `HumanIdle` / `HumanWalk`
       Livery: Grand Exchange cut 2 — torso `48685`, legs `48668`
@@ -454,19 +454,19 @@ three figures in the busiest place in the game.
       **What to look for:** a man's face under the hat.
       Placed near: Richard, 3 tiles
 
-- [ ] **Quill** — `3173, 3486, 0`, stationary, facing west
+- [ ] **Quill** — `3173, 3486, 0`, stationary, facing east
       Examine: "Every figure agrees except one, and he has found it."
       Kit: "Brother Edwy" (10290) · `Think` / `HumanWalk`
       Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
       Placed near: Richard, 4 tiles
 
-- [ ] **Tallow** — `3165, 3484, 0`, stationary, facing east
+- [ ] **Tallow** — `3165, 3484, 0`, stationary, facing west
       Examine: "He buys nothing and knows every price."
       Kit: "Emme" (12853) · `HumanSmugIdle` / `HumanWalk`
       Livery: Grand Exchange cut 3 — torso `48695`, legs `1945`
       Placed near: Richard, 5 tiles
 
-- [ ] **Winnifred** — `3161, 3490, 0`, stationary, facing north
+- [ ] **Winnifred** — `3161, 3490, 0`, stationary, facing south
       Examine: "Waiting on an offer that will not fill today."
       Kit: "Ilsa" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: Grand Exchange cut 1 — torso `48707`, legs `48690`
@@ -475,7 +475,7 @@ three figures in the busiest place in the game.
       face and hands rendered that colour. Now `4558`, a fair complexion. **What to
       look for:** a face and hands that are not crimson.
 
-- [ ] **Bosley** — `3157, 3491, 0`, stationary, facing east
+- [ ] **Bosley** — `3157, 3491, 0`, stationary, facing west
       Examine: "He came for one thing and is leaving with four."
       Kit: "Charlie" (12852) · `HumanIdle` / `HumanWalk`
       Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
@@ -484,20 +484,20 @@ three figures in the busiest place in the game.
       (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Rob, 3 tiles
 
-- [ ] **Crispin** — `3156, 3497, 0`, stationary, facing south
+- [ ] **Crispin** — `3156, 3497, 0`, stationary, facing north
       Examine: "Counting the same coins for the third time."
       Kit: "Bram" (12338) · `Think` / `HumanWalk`
       Livery: Grand Exchange cut 2 — torso `48685`, legs `48668`
       Placed near: Rob, 3 tiles
       Says: "It was more than this yesterday."
 
-- [ ] **Deverell** — `3160, 3499, 0`, **wanders** `3158,3497 .. 3163,3501`, facing east
+- [ ] **Deverell** — `3160, 3499, 0`, **wanders** `3158,3497 .. 3163,3501`, facing west
       Examine: "Walking the arches because standing still is worse."
       Kit: "H.A.M. Member" (12853) · `HumanIdle` / `HumanWalk`
       Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
       Placed near: Cazh, 4 tiles
 
-- [ ] **Marchant** — `3164, 3499, 0`, stationary, facing west
+- [ ] **Marchant** — `3164, 3499, 0`, stationary, facing east
       Examine: "He is explaining the market to somebody who left."
       Kit: "Idris" (10804) · `HumanLeanReady` / `HumanWalk`
       Livery: Grand Exchange cut 1 — torso `48707`, legs `48690`
@@ -506,32 +506,32 @@ three figures in the busiest place in the game.
       face and hands rendered that colour. Now `3507`, a ruddy tan. **What to look
       for:** a face and hands that are not grey.
 
-- [ ] **Ottoline** — `3170, 3496, 0`, stationary, facing south
+- [ ] **Ottoline** — `3170, 3496, 0`, stationary, facing north
       Examine: "She has the look of somebody who bought at the top."
       Kit: "Nessa" (11828) · `SuzieIdle` / `HumanWalk`
       Livery: Grand Exchange cut 3 — torso `48695`, legs `1945`
       Placed near: Richard, 7 tiles
 
-- [ ] **Fitch** — `3175, 3494, 0`, stationary, facing west
+- [ ] **Fitch** — `3175, 3494, 0`, stationary, facing east
       Examine: "Runner for somebody who does not come here himself."
       Kit: "Wilhelm" (10804) · `NervousIdle` / `HumanWalk`
       Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
       Placed near: Richard, 6 tiles
 
-- [ ] **Thackeray** — `3178, 3503, 0`, stationary, facing north
+- [ ] **Thackeray** — `3178, 3503, 0`, stationary, facing south
       Examine: "He has read the whole board and is starting over."
       Kit: "Demon Butler" (12853) · `Think` / `HumanWalk`
       Livery: Grand Exchange cut 2 — torso `48685`, legs `48668`
       Placed near: Child, 9 tiles
       **Reach note:** 9 tiles from the nearest proven tile, with nothing else under it. Walk this one early.
 
-- [ ] **Rowe** — `3183, 3509, 0`, stationary, facing west
+- [ ] **Rowe** — `3183, 3509, 0`, stationary, facing east
       Examine: "Minding the north arch, or standing near it."
       Kit: "Sergeant Damien" (12853) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Grand Exchange cut 1 — torso `48707`, legs `48690`
       Placed near: Child, 3 tiles
 
-- [ ] **Pettigrew** — `3175, 3463, 0`, stationary, facing east
+- [ ] **Pettigrew** — `3175, 3463, 0`, stationary, facing west
       Examine: "Out of the crowd on purpose."
       Kit: "Mysterious Old Man" (12853) · `HumanLeanReady` / `HumanWalk`
       Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`, boots `1945`
@@ -577,19 +577,19 @@ Exchange figure in one frame, this is the pair to report.
 
 ### Region 13105 — the goat pen, south of the city
 
-- [ ] **Farid** — `3308, 3145, 0`, stationary, facing south
+- [ ] **Farid** — `3308, 3145, 0`, stationary, facing north
       Examine: "He is paid by the goat and counts carefully."
       Kit: "Ali" (12853) · `HumanIdle` / `HumanWalk`
       Livery: Al Kharid cut 0 — torso `55085`, legs `55072`
       Placed near: Tarik (unwalked), 2 tiles
 
-- [ ] **Layla** — `3313, 3145, 0`, stationary, facing west
+- [ ] **Layla** — `3313, 3145, 0`, stationary, facing east
       Examine: "Out of the sun for as long as it lasts."
       Kit: "Afrah" (12853) · `SuzieIdle` / `HumanWalk`
       Livery: Al Kharid cut 1 — torso `55097`, legs `55084`
       Placed near: Halima (unwalked), 3 tiles
 
-- [ ] **Zaid** — `3304, 3141, 0`, stationary, facing east
+- [ ] **Zaid** — `3304, 3141, 0`, stationary, facing west
       Examine: "Minding the gap in the fence, which is his whole job."
       Kit: "Charlie" (12852) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Al Kharid cut 2 — torso `55075`, legs `55062`
@@ -598,7 +598,7 @@ Exchange figure in one frame, this is the pair to report.
       (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Nadir (unwalked), 5 tiles
 
-- [ ] **Amina** — `3311, 3147, 0`, stationary, facing south
+- [ ] **Amina** — `3311, 3147, 0`, stationary, facing north
       Examine: "She has the water and everybody knows it."
       Kit: "Ilsa" (11317) · `HumanIdle` / `HumanWalk`
       Livery: Al Kharid cut 0 — torso `55085`, legs `55072`
@@ -608,13 +608,13 @@ Exchange figure in one frame, this is the pair to report.
       face and hands rendered that colour. Now `4645`, a dark brown. **What to look
       for:** a face and hands that are not crimson.
 
-- [ ] **Karim** — `3318, 3140, 0`, stationary, facing west
+- [ ] **Karim** — `3318, 3140, 0`, stationary, facing east
       Examine: "Waiting for the herd to come back to him."
       Kit: "Bram" (12338) · `HumanLeanReady` / `HumanWalk`
       Livery: Al Kharid cut 3 — torso `55085`, legs `99`
       Placed near: Abex, 2 tiles
 
-- [ ] **Nour** — `3305, 3138, 0`, stationary, facing north
+- [ ] **Nour** — `3305, 3138, 0`, stationary, facing south
       Examine: "She has walked in from the pass and is not walking back yet."
       Kit: "Wynn" (11317) · `Think` / `HumanWalk`
       Livery: Al Kharid cut 1 — torso `55097`, legs `55084`
@@ -622,7 +622,7 @@ Exchange figure in one frame, this is the pair to report.
 
 ### Region 13106 — the road north of the toll gate
 
-- [ ] **Hakim** — `3285, 3248, 0`, stationary, facing west
+- [ ] **Hakim** — `3285, 3248, 0`, stationary, facing east
       Examine: "Toll paid, patience nearly spent."
       Kit: "Idris" (10804) · `NervousIdle` / `HumanWalk`
       Livery: Al Kharid cut 0 — torso `55085`, legs `55072`
@@ -631,25 +631,25 @@ Exchange figure in one frame, this is the pair to report.
       face and hands rendered that colour. Now `6705`, a deep bronze. **What to look
       for:** a face and hands that are not grey.
 
-- [ ] **Samira** — `3289, 3245, 0`, stationary, facing south
+- [ ] **Samira** — `3289, 3245, 0`, stationary, facing north
       Examine: "She has done this road often enough to know the shade."
       Kit: "Afrah" (12853) · `HumanIdle` / `HumanWalk`
       Livery: Al Kharid cut 2 — torso `55075`, legs `55062`
       Placed near: Ali the wanderer, 3 tiles
 
-- [ ] **Rashid** — `3282, 3244, 0`, stationary, facing east
+- [ ] **Rashid** — `3282, 3244, 0`, stationary, facing west
       Examine: "Second in the queue, and certain the first is stalling."
       Kit: "Ali" (12853) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Al Kharid cut 1 — torso `55097`, legs `55084`
       Placed near: Fahd (unwalked), 2 tiles
 
-- [ ] **Basma** — `3288, 3238, 0`, stationary, facing north
+- [ ] **Basma** — `3288, 3238, 0`, stationary, facing south
       Examine: "Carrying somebody else's news north."
       Kit: "Nessa" (11828) · `SuzieIdle` / `HumanWalk`
       Livery: Al Kharid cut 0 — torso `55085`, legs `55072`
       Placed near: Reza (unwalked), 3 tiles
 
-- [ ] **Tahir** — `3291, 3243, 0`, stationary, facing west
+- [ ] **Tahir** — `3291, 3243, 0`, stationary, facing east
       Examine: "He would rather pay the toll than walk around."
       Kit: "Nicholson" (12342) · `HumanSmugIdle` / `HumanWalk`
       Livery: Al Kharid cut 3 — torso `55085`, legs `99`
@@ -661,20 +661,20 @@ Exchange figure in one frame, this is the pair to report.
 
 ### Region 13361 — the desert east of the city
 
-- [ ] **Jamila** — `3340, 3148, 0`, stationary, facing south
+- [ ] **Jamila** — `3340, 3148, 0`, stationary, facing north
       Examine: "Watching the desert for something that is not there."
       Kit: "Marta" (11829) · `Think` / `HumanWalk`
       Livery: Al Kharid cut 0 — torso `55085`, legs `55072`
       Placed near: Yusra (unwalked), 3 tiles
 
-- [ ] **Salim** — `3336, 3153, 0`, stationary, facing east
+- [ ] **Salim** — `3336, 3153, 0`, stationary, facing west
       Examine: "He says the caravan is a day out. He said that yesterday."
       Kit: "Wilhelm" (10804) · `HumanIdle` / `HumanWalk`
       Livery: Al Kharid cut 2 — torso `55075`, legs `55062`
       Placed near: Yusra (unwalked), 3 tiles
       Says: "A day out. No more."
 
-- [ ] **Rania** — `3343, 3153, 0`, stationary, facing west
+- [ ] **Rania** — `3343, 3153, 0`, stationary, facing east
       Examine: "Well out of the wind, and staying there."
       Kit: "Ava" (12595) · `HumanLeanReady` / `HumanWalk`
       Livery: Al Kharid cut 1 — torso `55097`, legs `55084`
@@ -693,37 +693,37 @@ exactly as empty as it was.
 
 ### Region 10290 — the monastery
 
-- [ ] **Aurele** — `2600, 3215, 0`, stationary, facing west
+- [ ] **Aurele** — `2600, 3215, 0`, stationary, facing east
       Examine: "Here about the bell, and has been all week."
       Kit: "Brother Keptic" (10290) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Ardougne cut 0 — torso `1965`, legs `1950`
       Placed near: Brother Keptic, 3 tiles
 
-- [ ] **Gisele** — `2592, 3213, 0`, stationary, facing east
+- [ ] **Gisele** — `2592, 3213, 0`, stationary, facing west
       Examine: "She brought the bread and is waiting to be thanked."
       Kit: "Joanne" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: Ardougne cut 1 — torso `1977`, legs `1962`
       Placed near: Anselm (unwalked), 3 tiles
 
-- [ ] **Rennard** — `2597, 3210, 0`, stationary, facing north
+- [ ] **Rennard** — `2597, 3210, 0`, stationary, facing south
       Examine: "Copying badly, and slowly, and in the wrong ink."
       Kit: "Brother Edwy" (10290) · `Think` / `HumanWalk`
       Livery: Ardougne cut 2 — torso `1955`, legs `1940`
       Placed near: Brother Edwy (unwalked), 3 tiles
 
-- [ ] **Blaise** — `2601, 3212, 0`, stationary, facing west
+- [ ] **Blaise** — `2601, 3212, 0`, stationary, facing east
       Examine: "He has been shown the door twice and found his way back."
       Kit: "Zethrus" (12853) · `MageReady` / `HumanWalk`
       Livery: Ardougne cut 0 — torso `1965`, legs `1950`
       Placed near: Brother Keptic, 4 tiles
 
-- [ ] **Odile** — `2593, 3219, 0`, stationary, facing south
+- [ ] **Odile** — `2593, 3219, 0`, stationary, facing north
       Examine: "Reading the notice on the gate, which has not changed."
       Kit: "Nessa" (11828) · `Think` / `HumanWalk`
       Livery: Ardougne cut 3 — torso `1965`, legs `99`
       Placed near: Anselm (unwalked), 3 tiles
 
-- [ ] **Thibault** — `2604, 3216, 0`, **wanders** `2602,3214 .. 2606,3218`, facing south
+- [ ] **Thibault** — `2604, 3216, 0`, **wanders** `2602,3214 .. 2606,3218`, facing north
       Examine: "Walking the cloister because he was told to sit still."
       Kit: "Craftsman Jim" (11571) · `HumanIdle` / `HumanWalk`
       Livery: Ardougne cut 1 — torso `1977`, legs `1962`
@@ -731,7 +731,7 @@ exactly as empty as it was.
 
 ### Region 10548 — the farm
 
-- [ ] **Cerise** — `2660, 3376, 0`, stationary, facing east
+- [ ] **Cerise** — `2660, 3376, 0`, stationary, facing west
       Examine: "Pigs, mud, and a fixed opinion about both."
       Kit: "Hesper" (10548) · `HumanIdle` / `HumanWalk`
       Livery: Ardougne cut 0 — torso `1965`, legs `1950`
@@ -740,7 +740,7 @@ exactly as empty as it was.
       headscarf (`99`). **What to look for:** a face, and the scarf reading as a scarf.
       Placed near: Hesper (unwalked), 3 tiles
 
-- [ ] **Alard** — `2666, 3372, 0`, stationary, facing north
+- [ ] **Alard** — `2666, 3372, 0`, stationary, facing south
       Examine: "The gate is shut and he is fairly sure he shut it."
       Kit: "Nicholson" (12342) · `NervousIdle` / `HumanWalk`
       Livery: Ardougne cut 2 — torso `1955`, legs `1940`
@@ -751,7 +751,7 @@ exactly as empty as it was.
       with a man's head: Ferrand already wears that in this cut and this pose.
       **What to look for:** a man's face under a hat. His tile did not move.
 
-- [ ] **Perrine** — `2659, 3371, 0`, **wanders** `2657,3369 .. 2661,3374`, facing north
+- [ ] **Perrine** — `2659, 3371, 0`, **wanders** `2657,3369 .. 2661,3374`, facing south
       Examine: "She has the barley counted and nobody has asked."
       Kit: "Marta" (11829) · `HumanIdle` / `HumanWalk`
       Livery: Ardougne cut 1 — torso `1977`, legs `1962`
@@ -760,13 +760,13 @@ exactly as empty as it was.
 
 ### Region 10804 — the Legends' Guild path
 
-- [ ] **Gaultier** — `2726, 3360, 0`, stationary, facing east
+- [ ] **Gaultier** — `2726, 3360, 0`, stationary, facing west
       Examine: "The other other guard. He has the afternoon."
       Kit: "Sergeant Damien" (12853) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Ardougne cut 0 — torso `1965`, legs `1950`
       Placed near: Coren (unwalked), 2 tiles
 
-- [ ] **Sancie** — `2731, 3356, 0`, stationary, facing west
+- [ ] **Sancie** — `2731, 3356, 0`, stationary, facing east
       Examine: "Third in the queue and the calmest of the three."
       Kit: "Ilsa" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: Ardougne cut 1 — torso `1977`, legs `1962`
@@ -775,19 +775,19 @@ exactly as empty as it was.
       face and hands rendered that colour. Now `4564`, a pale complexion. **What to
       look for:** a face and hands that are not crimson.
 
-- [ ] **Ferrand** — `2727, 3350, 0`, stationary, facing north
+- [ ] **Ferrand** — `2727, 3350, 0`, stationary, facing south
       Examine: "He has the letter. He is less sure about the seal."
       Kit: "Bram" (12338) · `NervousIdle` / `HumanWalk`
       Livery: Ardougne cut 2 — torso `1955`, legs `1940`
       Placed near: Sela (unwalked), 2 tiles
 
-- [ ] **Amaury** — `2731, 3364, 0`, stationary, facing south
+- [ ] **Amaury** — `2731, 3364, 0`, stationary, facing north
       Examine: "Sent up with a message and no instructions about waiting."
       Kit: "Wilhelm" (10804) · `HumanIdle` / `HumanWalk`
       Livery: Ardougne cut 3 — torso `1965`, legs `99`
       Placed near: Legends' Guard, 2 tiles
 
-- [ ] **Isabeau** — `2726, 3355, 0`, stationary, facing east
+- [ ] **Isabeau** — `2726, 3355, 0`, stationary, facing west
       Examine: "She has been up this hill before and paced herself."
       Kit: "Ava" (12595) · `HumanLeanReady` / `HumanWalk`
       Livery: Ardougne cut 0 — torso `1965`, legs `1950`
@@ -807,7 +807,7 @@ Catherby and is flagged below.
 
 ### Region 11061 — the woods west of the town
 
-- [ ] **Selby** — `2761, 3433, 0`, stationary, facing west
+- [ ] **Selby** — `2761, 3433, 0`, stationary, facing east
       Examine: "Further in for the good wood, he says. He is not going further in."
       Kit: "Nicholson" (12342) · `HumanIdle` / `HumanWalk`
       Livery: Catherby cut 0 — torso `34490`, legs `34472`
@@ -817,13 +817,13 @@ Catherby and is flagged below.
       **What to look for:** a man's face under the hat.
       Placed near: Forester, 3 tiles
 
-- [ ] **Ingrid** — `2754, 3434, 0`, stationary, facing east
+- [ ] **Ingrid** — `2754, 3434, 0`, stationary, facing west
       Examine: "She has an axe and a strong view about lending it."
       Kit: "Marta" (11829) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Catherby cut 1 — torso `34502`, legs `34484`
       Placed near: Aldous (unwalked), 3 tiles
 
-- [ ] **Halvor** — `2760, 3440, 0`, stationary, facing south
+- [ ] **Halvor** — `2760, 3440, 0`, stationary, facing north
       Examine: "Keeping the long way round between himself and the bees."
       Kit: "Idris" (10804) · `NervousIdle` / `HumanWalk`
       Livery: Catherby cut 2 — torso `34480`, legs `34462`
@@ -832,7 +832,7 @@ Catherby and is flagged below.
       face and hands rendered that colour. Now `4541`, a warm tan. **What to look
       for:** a face and hands that are not grey.
 
-- [ ] **Netta** — `2754, 3438, 0`, **wanders** `2754,3436 .. 2757,3440`, facing north
+- [ ] **Netta** — `2754, 3438, 0`, **wanders** `2754,3436 .. 2757,3440`, facing south
       Examine: "Gathering, mostly. Some of it on purpose."
       Kit: "Joanne" (11317) · `HumanIdle` / `HumanWalk`
       Livery: Catherby cut 0 — torso `34490`, legs `34472`
@@ -840,19 +840,19 @@ Catherby and is flagged below.
 
 ### Region 11317 — the town and the eastern shore
 
-- [ ] **Corwin** — `2831, 3444, 0`, stationary, facing west
+- [ ] **Corwin** — `2831, 3444, 0`, stationary, facing east
       Examine: "He has been promised a berth and is holding out for a better one."
       Kit: "Bram" (12338) · `HumanLeanReady` / `HumanWalk`
       Livery: Catherby cut 1 — torso `34502`, legs `34484`
       Placed near: Merryn (unwalked), 4 tiles
 
-- [ ] **Brenna** — `2824, 3445, 0`, stationary, facing east
+- [ ] **Brenna** — `2824, 3445, 0`, stationary, facing west
       Examine: "Down for the tide and early by two hours."
       Kit: "Wynn" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: Catherby cut 0 — torso `34490`, legs `34472`
       Placed near: Merryn (unwalked), 3 tiles
 
-- [ ] **Tarrant** — `2830, 3439, 0`, stationary, facing north
+- [ ] **Tarrant** — `2830, 3439, 0`, stationary, facing south
       Examine: "Mending nothing, watching everything."
       Kit: "Charlie" (12852) · `Think` / `HumanWalk`
       Livery: Catherby cut 2 — torso `34480`, legs `34462`
@@ -861,14 +861,14 @@ Catherby and is flagged below.
       (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Osric (unwalked), 4 tiles
 
-- [ ] **Maren** — `2823, 3439, 0`, **wanders** `2821,3437 .. 2825,3442`, facing south
+- [ ] **Maren** — `2823, 3439, 0`, **wanders** `2821,3437 .. 2825,3442`, facing north
       Examine: "Doing the round of the town, twice a day, whatever the weather."
       Kit: "Nessa" (11828) · `HumanIdle` / `HumanWalk`
       Livery: Catherby cut 3 — torso `34490`, legs `12845`
       Placed near: Osric (unwalked), 3 tiles
       Says: "The wind will turn."
 
-- [ ] **Rowena** — `2851, 3439, 0`, stationary, facing north
+- [ ] **Rowena** — `2851, 3439, 0`, stationary, facing south
       Examine: "Out on the shore because the town is full of people."
       Kit: "Ilsa" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: Catherby cut 0 — torso `34490`, legs `34472`
@@ -877,32 +877,32 @@ Catherby and is flagged below.
       face and hands rendered that colour. Now `2524`, a rosy, fair complexion.
       **What to look for:** a face and hands that are not crimson.
 
-- [ ] **Alric** — `2856, 3433, 0`, stationary, facing west
+- [ ] **Alric** — `2856, 3433, 0`, stationary, facing east
       Examine: "He has seen the boat and is not impressed by it."
       Kit: "Wilhelm" (10804) · `HumanSmugIdle` / `HumanWalk`
       Livery: Catherby cut 1 — torso `34502`, legs `34484`
       Placed near: Joanne, 2 tiles
 
-- [ ] **Sigrun** — `2847, 3431, 0`, stationary, facing east
+- [ ] **Sigrun** — `2847, 3431, 0`, stationary, facing west
       Examine: "Counting sails, and getting a different answer each time."
       Kit: "Ava" (12595) · `Think` / `HumanWalk`
       Livery: Catherby cut 2 — torso `34480`, legs `34462`
       Placed near: Ilsa (unwalked), 4 tiles
 
-- [ ] **Edrick** — `2857, 3438, 0`, **wanders** `2855,3436 .. 2859,3440`, facing south
+- [ ] **Edrick** — `2857, 3438, 0`, **wanders** `2855,3436 .. 2859,3440`, facing north
       Examine: "Walking the headland for the view and telling everybody so."
       Kit: "Perrin" (12338) · `HumanIdle` / `HumanWalk`
       Livery: Catherby cut 0 — torso `34490`, legs `34472`
       Placed near: Joanne, 3 tiles
 
-- [ ] **Thomasin** — `2839, 3441, 0`, stationary, facing west
+- [ ] **Thomasin** — `2839, 3441, 0`, stationary, facing east
       Examine: "Between the beach and the bank, and in no hurry about either."
       Kit: "Emme" (12853) · `HumanLeanReady` / `HumanWalk`
       Livery: Catherby cut 1 — torso `34502`, legs `34484`
       Placed near: Charlie, 10 tiles
       **Reach note:** 10 tiles from the nearest proven tile, with nothing else under it. Walk this one early.
 
-- [ ] **Gorden** — `2843, 3436, 0`, stationary, facing north
+- [ ] **Gorden** — `2843, 3436, 0`, stationary, facing south
       Examine: "He has the nets in and the afternoon to himself."
       Kit: "Butler Jarvis" (12853) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Catherby cut 3 — torso `34490`, legs `12845`, boots `34472`
@@ -941,7 +941,7 @@ edit.
 
 ### Region 12338 — the village
 
-- [ ] **Nettie** — `3097, 3256, 0`, stationary, facing east
+- [ ] **Nettie** — `3097, 3256, 0`, stationary, facing west
       Examine: "She has willows of her own and opinions about everyone else's."
       Kit: "Ilsa" (11317) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Draynor cut 0 — torso `23351`, legs `23334`
@@ -950,13 +950,13 @@ edit.
       colour.
       Placed near: Hollis (unwalked), 6 tiles
 
-- [ ] **Corbin** — `3095, 3253, 0`, stationary, facing north
+- [ ] **Corbin** — `3095, 3253, 0`, stationary, facing south
       Examine: "He is the third person today to ask where the bank is."
       Kit: "Bram" (12338) · `NervousIdle` / `HumanWalk`
       Livery: Draynor cut 1 — torso `23363`, legs `23346`
       Placed near: Hollis (unwalked), 8 tiles
 
-- [ ] **Wilda** — `3092, 3256, 0`, stationary, facing south
+- [ ] **Wilda** — `3092, 3256, 0`, stationary, facing north
       Examine: "Out where she can see who is coming up the road."
       Kit: "Marta" (11829) · `HumanIdle` / `HumanWalk`
       Livery: Draynor cut 2 — torso `23341`, legs `23324`
@@ -966,7 +966,7 @@ edit.
       Aggie's and Ned's, looking up it. Checked offline with the collision map:
       `ct walk 3092,3256,0` STANDABLE open=NE-W walls=--S-.
 
-- [ ] **Bertram** — `3089, 3259, 0`, stationary, facing east
+- [ ] **Bertram** — `3089, 3259, 0`, stationary, facing west
       Examine: "He came for the market and is a day early."
       Kit: "Nicholson" (12342) · `Think` / `HumanWalk`
       Livery: Draynor cut 0 — torso `23351`, legs `23334`
@@ -977,7 +977,7 @@ edit.
       **What to look for:** a man's face under a hat. Checked offline with the
       collision map: `ct walk 3089,3259,0` STANDABLE open=NES- walls=---W.
 
-- [ ] **Hessa** — `3101, 3254, 0`, stationary, facing west
+- [ ] **Hessa** — `3101, 3254, 0`, stationary, facing east
       Examine: "She has been told about the manor and went anyway."
       Kit: "Wynn" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: Draynor cut 3 — torso `23351`, legs `54049`
@@ -987,7 +987,7 @@ edit.
       it. Checked offline with the collision map: `ct walk 3101,3254,0` STANDABLE
       open=NE-W walls=----.
 
-- [ ] **Orrick** — `3105, 3254, 0`, stationary, facing north
+- [ ] **Orrick** — `3105, 3254, 0`, stationary, facing south
       Examine: "Waiting on a cart that is coming from Lumbridge, apparently."
       Kit: "Charlie" (12852) · `HumanLeanReady` / `HumanWalk`
       Livery: Draynor cut 1 — torso `23363`, legs `23346`
@@ -1001,19 +1001,19 @@ edit.
       fence behind it. Checked offline with the collision map: `ct walk 3105,3254,0`
       STANDABLE open=--SW walls=NE--.
 
-- [ ] **Lark** — `3108, 3258, 0`, stationary, facing west
+- [ ] **Lark** — `3108, 3258, 0`, stationary, facing east
       Examine: "He has the road east to himself and prefers it that way."
       Kit: "Eugene" (12342) · `HumanIdle` / `HumanWalk`
       Livery: Draynor cut 2 — torso `23341`, legs `23324`
       Placed near: Odell (unwalked), 5 tiles
 
-- [ ] **Mabb** — `3094, 3260, 0`, stationary, facing south
+- [ ] **Mabb** — `3094, 3260, 0`, stationary, facing north
       Examine: "Minding a barrow with nothing in it."
       Kit: "Nessa" (11828) · `HumanIdle` / `HumanWalk`
       Livery: Draynor cut 0 — torso `23351`, legs `23334`
       Placed near: Bram (unwalked), 1 tile
 
-- [ ] **Rushen** — `3099, 3251, 0`, stationary, facing north
+- [ ] **Rushen** — `3099, 3251, 0`, stationary, facing south
       Examine: "Down from the north end, and glad of it."
       Kit: "Craftsman Jim" (11571) · `Think` / `HumanWalk`
       Livery: Draynor cut 1 — torso `23363`, legs `23346`
@@ -1025,13 +1025,13 @@ edit.
       Says: "It is quieter down here."
       **Reach note:** 9 tiles from the nearest proven tile, with nothing else under it. Walk this one early.
 
-- [ ] **Gorse** — `3086, 3256, 0`, stationary, facing east
+- [ ] **Gorse** — `3086, 3256, 0`, stationary, facing west
       Examine: "She has walked the whole village and found nobody in."
       Kit: "Ava" (12595) · `SuzieIdle` / `HumanWalk`
       Livery: Draynor cut 2 — torso `23341`, legs `23324`
       Placed near: Maud (unwalked), 7 tiles
 
-- [ ] **Thistle** — `3103, 3249, 0`, **wanders** `3102,3248 .. 3105,3250`, facing south
+- [ ] **Thistle** — `3103, 3249, 0`, **wanders** `3102,3248 .. 3105,3250`, facing north
       Examine: "Doing the rounds, slowly, and stopping for everyone."
       Kit: "Hesper" (10548) · `HumanIdle` / `HumanWalk`
       Livery: Draynor cut 3 — torso `23351`, legs `54049`
@@ -1047,7 +1047,7 @@ edit.
 
 ### Region 12340 — Draynor Manor grounds
 
-- [ ] **Pell** — `3117, 3379, 0`, stationary, facing east
+- [ ] **Pell** — `3117, 3379, 0`, stationary, facing west
       Examine: "He keeps the hedge and will tell you about it."
       Kit: "Idris" (10804) · `HumanIdle` / `HumanWalk`
       Livery: Draynor cut 0 — torso `23351`, legs `23334`
@@ -1055,7 +1055,7 @@ edit.
       `5565`, a golden tan. **What to look for:** a face and hands that are not grey.
       Placed near: Cuthbert (unwalked), 3 tiles
 
-- [ ] **Sowerby** — `3122, 3375, 0`, stationary, facing west
+- [ ] **Sowerby** — `3122, 3375, 0`, stationary, facing east
       Examine: "Here to value something, and putting it off."
       Kit: "Butler Jarvis" (12853) · `Think` / `HumanWalk`
       Livery: Draynor cut 1 — torso `23363`, legs `23346`, boots `54049`
@@ -1065,7 +1065,7 @@ edit.
       hair. **What to look for:** one coat, and boots in the Draynor trim.
       Placed near: Ghost, 2 tiles
 
-- [ ] **Bryn** — `3116, 3374, 0`, stationary, facing north
+- [ ] **Bryn** — `3116, 3374, 0`, stationary, facing south
       Examine: "She will go up to the door and no further."
       Kit: "Joanne" (11317) · `NervousIdle` / `HumanWalk`
       Livery: Draynor cut 2 — torso `23341`, legs `23324`
@@ -1089,13 +1089,13 @@ walk first.
 
 ### Region 11828 — the park, and the church
 
-- [ ] **Aymer** — `2964, 3388, 0`, stationary, facing south
+- [ ] **Aymer** — `2964, 3388, 0`, stationary, facing north
       Examine: "In white, off duty, and standing as though he were not."
       Kit: "Sergeant Damien" (12853) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Falador cut 0 — torso `107`, legs `90`
       Placed near: Alwin (unwalked), 2 tiles
 
-- [ ] **Godric** — `2968, 3385, 0`, stationary, facing west
+- [ ] **Godric** — `2968, 3385, 0`, stationary, facing east
       Examine: "He has walked the park twice and will walk it again."
       Kit: "Idris" (10804) · `HumanIdle` / `HumanWalk`
       Livery: Falador cut 1 — torso `119`, legs `102`
@@ -1104,19 +1104,19 @@ walk first.
       face and hands rendered that colour. Now `3507`, a ruddy tan. **What to look
       for:** a face and hands that are not grey.
 
-- [ ] **Isolde** — `2961, 3387, 0`, stationary, facing east
+- [ ] **Isolde** — `2961, 3387, 0`, stationary, facing west
       Examine: "She is waiting for the bell and pretending not to be."
       Kit: "Nessa" (11828) · `SuzieIdle` / `HumanWalk`
       Livery: Falador cut 2 — torso `97`, legs `80`
       Placed near: Alwin (unwalked), 4 tiles
 
-- [ ] **Ranulf** — `2966, 3389, 0`, stationary, facing north
+- [ ] **Ranulf** — `2966, 3389, 0`, stationary, facing south
       Examine: "The park is his beat and he takes it seriously."
       Kit: "Wilhelm" (10804) · `HumanLeanReady` / `HumanWalk`
       Livery: Falador cut 0 — torso `107`, legs `90`
       Placed near: Alwin (unwalked), 3 tiles
 
-- [ ] **Editha** — `2959, 3384, 0`, stationary, facing south
+- [ ] **Editha** — `2959, 3384, 0`, stationary, facing north
       Examine: "She has the afternoon and no plans for it."
       Kit: "Ilsa" (11317) · `Think` / `HumanWalk`
       Livery: Falador cut 3 — torso `107`, legs `43818`
@@ -1125,7 +1125,7 @@ walk first.
       face and hands rendered that colour. Now `4558`, a fair complexion. **What to
       look for:** a face and hands that are not crimson.
 
-- [ ] **Osbert** — `2972, 3387, 0`, stationary, facing west
+- [ ] **Osbert** — `2972, 3387, 0`, stationary, facing east
       Examine: "Explaining the rules of the park to nobody in particular."
       Kit: "Nicholson" (12342) · `HumanSmugIdle` / `HumanWalk`
       Livery: Falador cut 1 — torso `119`, legs `102`
@@ -1135,34 +1135,34 @@ walk first.
       **What to look for:** a man's face under the hat.
       Placed near: Nessa (unwalked), 4 tiles
 
-- [ ] **Amice** — `2965, 3381, 0`, **wanders** `2963,3379 .. 2967,3383`, facing east
+- [ ] **Amice** — `2965, 3381, 0`, **wanders** `2963,3379 .. 2967,3383`, facing west
       Examine: "Pacing out the flowerbed and losing count, like everyone here."
       Kit: "Marta" (11829) · `HumanIdle` / `HumanWalk`
       Livery: Falador cut 2 — torso `97`, legs `80`
       Placed near: Alwin (unwalked), 5 tiles
 
-- [ ] **Thurstan** — `2995, 3383, 0`, stationary, facing north
+- [ ] **Thurstan** — `2995, 3383, 0`, stationary, facing south
       Examine: "He has knelt, stood, and is now simply standing."
       Kit: "Brother Keptic" (10290) · `MageReady` / `HumanWalk`
       Livery: Falador cut 0 — torso `107`, legs `90`
       Placed near: Nessa (unwalked), 27 tiles
       **Reach note:** 27 tiles from the nearest proven tile, with nothing else under it. Walk this one early.
 
-- [ ] **Sybilla** — `2996, 3385, 0`, stationary, facing west
+- [ ] **Sybilla** — `2996, 3385, 0`, stationary, facing east
       Examine: "She came in out of the rain and stayed for the rest of it."
       Kit: "Joanne" (11317) · `Think` / `HumanWalk`
       Livery: Falador cut 1 — torso `119`, legs `102`
       Placed near: Nessa (unwalked), 28 tiles
       **Reach note:** 28 tiles from the nearest proven tile, with nothing else under it. Walk this one early.
 
-- [ ] **Gervase** — `2994, 3381, 0`, stationary, facing east
+- [ ] **Gervase** — `2994, 3381, 0`, stationary, facing west
       Examine: "Here for the bell, the sermon, or the quiet. He has not said which."
       Kit: "Zethrus" (12853) · `MageReady` / `HumanWalk`
       Livery: Falador cut 2 — torso `97`, legs `80`
       Placed near: Nessa (unwalked), 26 tiles
       **Reach note:** 26 tiles from the nearest proven tile, with nothing else under it. Walk this one early.
 
-- [ ] **Adela** — `2997, 3382, 0`, stationary, facing south
+- [ ] **Adela** — `2997, 3382, 0`, stationary, facing north
       Examine: "She has read the plaque and is working out who is under it."
       Kit: "Ava" (12595) · `SuzieIdle` / `HumanWalk`
       Livery: Falador cut 0 — torso `107`, legs `90`
@@ -1171,13 +1171,13 @@ walk first.
 
 ### Region 11829 — north of the wall
 
-- [ ] **Hamon** — `2957, 3434, 0`, stationary, facing east
+- [ ] **Hamon** — `2957, 3434, 0`, stationary, facing west
       Examine: "Outside the wall because inside it is full of knights."
       Kit: "Bram" (12338) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Falador cut 1 — torso `119`, legs `102`
       Placed near: Marta (unwalked), 3 tiles
 
-- [ ] **Eudo** — `2964, 3438, 0`, stationary, facing south
+- [ ] **Eudo** — `2964, 3438, 0`, stationary, facing north
       Examine: "He has followed the squirrel this far and is committed now."
       Kit: "Charlie" (12852) · `NervousIdle` / `HumanWalk`
       Livery: Falador cut 2 — torso `97`, legs `80`
@@ -1188,14 +1188,14 @@ walk first.
 
 ### Region 12083 — the cabbage field
 
-- [ ] **Rowan** — `3056, 3294, 0`, stationary, facing west
+- [ ] **Rowan** — `3056, 3294, 0`, stationary, facing east
       Examine: "Two hundred and eleven, and she has not finished the row."
       Kit: "Wynn" (11317) · `HumanIdle` / `HumanWalk`
       Livery: Falador cut 0 — torso `107`, legs `90`
       Placed near: Tobias (unwalked), 3 tiles
       Says: "Two hundred and eleven."
 
-- [ ] **Berengar** — `3061, 3289, 0`, stationary, facing north
+- [ ] **Berengar** — `3061, 3289, 0`, stationary, facing south
       Examine: "He disputes the count and has not offered a better one."
       Kit: "H.A.M. Member" (12853) · `HumanSmugIdle` / `HumanWalk`
       Livery: Falador cut 3 — torso `107`, legs `43818`
@@ -1203,7 +1203,7 @@ walk first.
 
 ### Region 11571 — the Crafting Guild
 
-- [ ] **Constance** — `2933, 3285, 0`, stationary, facing east
+- [ ] **Constance** — `2933, 3285, 0`, stationary, facing west
       Examine: "Waiting on the guild to open, which it already has."
       Kit: "Butler Jarvis" (12853) · `Think` / `HumanWalk`
       Livery: Falador cut 1 — torso `119`, legs `102`, boots `43818`
@@ -1221,7 +1221,7 @@ is within seven tiles of a shipped one.*
 
 ### Region 12850 — the town and the castle
 
-- [ ] **Tam** — `3222, 3230, 0`, stationary, facing east
+- [ ] **Tam** — `3222, 3230, 0`, stationary, facing west
       Examine: "New here, and it shows."
       Kit: "Charlie" (12852) · `NervousIdle` / `HumanWalk`
       Livery: Lumbridge cut 0 — torso `40500`, legs `40484`
@@ -1230,7 +1230,7 @@ is within seven tiles of a shipped one.*
       (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Mike, 3 tiles
 
-- [ ] **Nell** — `3229, 3230, 0`, stationary, facing west
+- [ ] **Nell** — `3229, 3230, 0`, stationary, facing east
       Examine: "She has given the same directions four times this morning."
       Kit: "Ilsa" (11317) · `HumanIdle` / `HumanWalk`
       Livery: Lumbridge cut 1 — torso `40512`, legs `40496`
@@ -1240,13 +1240,13 @@ is within seven tiles of a shipped one.*
       face and hands rendered that colour. Now `4562`, a fair complexion. **What to
       look for:** a face and hands that are not crimson.
 
-- [ ] **Roderick** — `3232, 3234, 0`, stationary, facing north
+- [ ] **Roderick** — `3232, 3234, 0`, stationary, facing south
       Examine: "Between the shop and the castle, and stuck there."
       Kit: "Bram" (12338) · `Think` / `HumanWalk`
       Livery: Lumbridge cut 2 — torso `40490`, legs `40474`
       Placed near: Limping Locke, 3 tiles
 
-- [ ] **Bramwell** — `3225, 3239, 0`, stationary, facing east
+- [ ] **Bramwell** — `3225, 3239, 0`, stationary, facing west
       Examine: "He has been warned about the wizard and is looking anyway."
       Kit: "Nicholson" (12342) · `HumanLeanReady` / `HumanWalk`
       Livery: Lumbridge cut 0 — torso `40500`, legs `40484`
@@ -1256,13 +1256,13 @@ is within seven tiles of a shipped one.*
       **What to look for:** a man's face under the hat.
       Placed near: Dark wizard, 3 tiles
 
-- [ ] **Lisbeth** — `3231, 3244, 0`, stationary, facing west
+- [ ] **Lisbeth** — `3231, 3244, 0`, stationary, facing east
       Examine: "She is not with the dwarf, and would like that understood."
       Kit: "Nessa" (11828) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Lumbridge cut 3 — torso `40500`, legs `99`
       Placed near: Drunken dwarf, 2 tiles
 
-- [ ] **Ordric** — `3234, 3255, 0`, stationary, facing south
+- [ ] **Ordric** — `3234, 3255, 0`, stationary, facing north
       Examine: "Waiting on the ferry, or on somebody who knows about the ferry."
       Kit: "Idris" (10804) · `HumanIdle` / `HumanWalk`
       Livery: Lumbridge cut 1 — torso `40512`, legs `40496`
@@ -1271,19 +1271,19 @@ is within seven tiles of a shipped one.*
       face and hands rendered that colour. Now `5555`, a weathered tan. **What to
       look for:** a face and hands that are not grey.
 
-- [ ] **Fenna** — `3218, 3253, 0`, stationary, facing north
+- [ ] **Fenna** — `3218, 3253, 0`, stationary, facing south
       Examine: "She has crossed the bridge twice and is thinking about a third."
       Kit: "Marta" (11829) · `SuzieIdle` / `HumanWalk`
       Livery: Lumbridge cut 2 — torso `40490`, legs `40474`
       Placed near: Scruffy, 4 tiles
 
-- [ ] **Wat** — `3209, 3250, 0`, **wanders** `3207,3248 .. 3212,3252`, facing east
+- [ ] **Wat** — `3209, 3250, 0`, **wanders** `3207,3248 .. 3212,3252`, facing west
       Examine: "Walking the north bank because the south bank is busy."
       Kit: "Craftsman Jim" (11571) · `HumanIdle` / `HumanWalk`
       Livery: Lumbridge cut 0 — torso `40500`, legs `40484`
       Placed near: Scruffy, 5 tiles
 
-- [ ] **Gilda** — `3241, 3228, 0`, stationary, facing west
+- [ ] **Gilda** — `3241, 3228, 0`, stationary, facing east
       Examine: "She has the good spot on the bank and is not moving."
       Kit: "Wynn" (11317) · `Think` / `HumanWalk`
       Livery: Lumbridge cut 1 — torso `40512`, legs `40496`
@@ -1291,19 +1291,19 @@ is within seven tiles of a shipped one.*
 
 ### Region 12594 — west of the road
 
-- [ ] **Symon** — `3185, 3222, 0`, stationary, facing south
+- [ ] **Symon** — `3185, 3222, 0`, stationary, facing north
       Examine: "He has been to see the prisoner and wishes he had not."
       Kit: "Demon Butler" (12853) · `NervousIdle` / `HumanWalk`
       Livery: Lumbridge cut 2 — torso `40490`, legs `40474`
       Placed near: Sue, 3 tiles
 
-- [ ] **Alys** — `3179, 3217, 0`, stationary, facing east
+- [ ] **Alys** — `3179, 3217, 0`, stationary, facing west
       Examine: "She brings the bread down on a Tuesday."
       Kit: "Joanne" (11317) · `HumanIdle` / `HumanWalk`
       Livery: Lumbridge cut 0 — torso `40500`, legs `40484`
       Placed near: Prisoner, 3 tiles
 
-- [ ] **Peveril** — `3187, 3252, 0`, stationary, facing west
+- [ ] **Peveril** — `3187, 3252, 0`, stationary, facing east
       Examine: "Well clear of the goblins, and checking."
       Kit: "Wilhelm" (10804) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Lumbridge cut 3 — torso `40500`, legs `99`
@@ -1311,13 +1311,13 @@ is within seven tiles of a shipped one.*
 
 ### Region 12595 — the swamp road
 
-- [ ] **Hulda** — `3171, 3267, 0`, stationary, facing north
+- [ ] **Hulda** — `3171, 3267, 0`, stationary, facing south
       Examine: "She has come down from the swamp and would rather not discuss it."
       Kit: "Ava" (12595) · `Think` / `HumanWalk`
       Livery: Lumbridge cut 1 — torso `40512`, legs `40496`
       Placed near: Rick, 3 tiles
 
-- [ ] **Doggett** — `3174, 3266, 0`, stationary, facing south
+- [ ] **Doggett** — `3174, 3266, 0`, stationary, facing north
       Examine: "He is going as far as the fence and no further."
       Kit: "Butler Jarvis" (12853) · `HumanLeanReady` / `HumanWalk`
       Livery: Lumbridge cut 0 — torso `40500`, legs `40484`, boots `99`
@@ -1331,37 +1331,38 @@ is within seven tiles of a shipped one.*
 
 **Only eight, and the reason is arithmetic rather than taste.** The densest
 thirty-tile window in the dataset sits on Varrock square and already holds 76
-authored entities against an object cap of 80. Adding to regions 12852, 12853 or
-12597 would spend a budget the city has already spent, so all eight are north of
-the city or outside its east gate, where the window is empty.
+authored entities against an object cap of 80 (when this pass was written; it is 90
+against 98 since the set pieces, and the README holds the current figure). Adding to
+regions 12852, 12853 or 12597 would spend a budget the city has already spent, so all
+eight are north of the city or outside its east gate, where the window is empty.
 
 ### Region 12854 — north Varrock and the church
 
-- [ ] **Aldric** — `3253, 3477, 0`, stationary, facing east
+- [ ] **Aldric** — `3253, 3477, 0`, stationary, facing west
       Examine: "Early for the service, and early on purpose."
       Kit: "Brother Keptic" (10290) · `MageReady` / `HumanWalk`
       Livery: Varrock cut 0 — torso `10034`, legs `39`
       Placed near: Saradomin priest, 5 tiles
 
-- [ ] **Bettany** — `3257, 3477, 0`, stationary, facing west
+- [ ] **Bettany** — `3257, 3477, 0`, stationary, facing east
       Examine: "She has swept this floor and would like it noticed."
       Kit: "Nessa" (11828) · `Think` / `HumanWalk`
       Livery: Varrock cut 1 — torso `10046`, legs `51`
       Placed near: Saradomin wizard, 2 tiles
 
-- [ ] **Cordell** — `3254, 3486, 0`, stationary, facing south
+- [ ] **Cordell** — `3254, 3486, 0`, stationary, facing north
       Examine: "He has been given a candle and no further instructions."
       Kit: "Zethrus" (12853) · `HumanIdle` / `HumanWalk`
       Livery: Varrock cut 2 — torso `10024`, legs `29`
       Placed near: Saradomin priest, 4 tiles
 
-- [ ] **Rosalind** — `3252, 3480, 0`, stationary, facing north
+- [ ] **Rosalind** — `3252, 3480, 0`, stationary, facing south
       Examine: "Sitting would be easier. She is not going to."
       Kit: "Joanne" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: Varrock cut 0 — torso `10034`, legs `39`
       Placed near: Saradomin priest, 3 tiles
 
-- [ ] **Halvard** — `3229, 3462, 0`, stationary, facing west
+- [ ] **Halvard** — `3229, 3462, 0`, stationary, facing east
       Examine: "In from the north field, and still in his boots."
       Kit: "Charlie" (12852) · `HumanIdle` / `HumanWalk`
       Livery: Varrock cut 1 — torso `10046`, legs `51`
@@ -1370,13 +1371,13 @@ the city or outside its east gate, where the window is empty.
       (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Lily, 3 tiles
 
-- [ ] **Wenna** — `3224, 3458, 0`, stationary, facing east
+- [ ] **Wenna** — `3224, 3458, 0`, stationary, facing west
       Examine: "She has the north gate in view and likes it that way."
       Kit: "Marta" (11829) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Varrock cut 2 — torso `10024`, legs `29`
       Placed near: Lily, 3 tiles
 
-- [ ] **Garrick** — `3216, 3501, 0`, stationary, facing south
+- [ ] **Garrick** — `3216, 3501, 0`, stationary, facing north
       Examine: "Here on business, like everybody on this street."
       Kit: "Nicholson" (12342) · `HumanLeanReady` / `HumanWalk`
       Livery: Varrock cut 0 — torso `10034`, legs `39`
@@ -1388,7 +1389,7 @@ the city or outside its east gate, where the window is empty.
 
 ### Region 13109 — east of the east gate
 
-- [ ] **Tobin** — `3270, 3428, 0`, stationary, facing west
+- [ ] **Tobin** — `3270, 3428, 0`, stationary, facing east
       Examine: "Working hard, or standing near somebody who is."
       Kit: "Bram" (12338) · `HumanSmugIdle` / `HumanWalk`
       Livery: Varrock cut 1 — torso `10046`, legs `51`
@@ -1406,8 +1407,10 @@ the city or outside its east gate, where the window is empty.
   since the Falador set pieces of 2026-10-14 brought four of their own, NOTICE item 14.)
 - **No new animations.** The dataset still uses exactly **72** distinct animation
   names. Every pose here is one the dataset already carried, on the human framemap,
-  and every figure walks on `HumanWalk`. (78 since the Falador set pieces.)
-- **No new scenery.** Scenery is still 42 records, untouched.
+  and every figure walks on `HumanWalk`. (78 since the Falador set pieces, 79 since
+  Draynor's; NOTICE item 14 holds the current figure.)
+- **No new scenery.** Scenery was still 42 records after this pass, untouched (44
+  since the Falador set pieces' two props).
 - **No new region files, and no changes to the `City` enum.** Ardougne's market
   square, Al Kharid's market and Falador's streets are still unpopulated because
   this plugin ships no proven ground in them.
@@ -1419,11 +1422,13 @@ the city or outside its east gate, where the window is empty.
   no figure here is holding an invisible axe.
 - **Nothing was added to Varrock's centre.** Regions 12852, 12853 and 12597 gained
   nothing: the densest thirty-tile window in the dataset is on Varrock square and
-  already holds 76 authored entities against a cap of 80. That window still holds
-  76 after this pass, which is why every density sentence in the source still reads
-  the way it did.
-- **No existing record was touched.** The diff against the region files is
-  insertions only.
+  already holds 76 authored entities against a cap of 80. That window still held
+  76 after this pass, which is why every density sentence in the source still read
+  the way it did. (It is 90 against 98 since the set pieces; the README, RenderPolicy and
+  RenderPolicyTest hold the current figures.)
+- **No existing record was touched.** The diff against the region files was
+  insertions only. (Draynor's entries in this file were moved or re-based later, on
+  2026-10-15, as their own entries and the Draynor section say.)
 
 ## Ground markers
 
