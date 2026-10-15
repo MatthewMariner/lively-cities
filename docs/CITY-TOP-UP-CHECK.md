@@ -362,6 +362,11 @@ top-up pass.
       so her chest rendered as bare skin. Now `43420`, a dark slate blue — the one
       accent on an otherwise near-black figure. **What to look for:** whether she
       still reads as a farmhand rather than as a silhouette.
+      **Head repainted 2026-10-14.** Her head (model `405`, which is the whole head
+      and is authored in one colour, `27548`) had been answered with `10508`, a
+      near-black brown, so from the front she had a black blob where a face goes.
+      Now `4529`, a tanned complexion. **What to look for:** a face under the dark
+      headscarf, and the same on Cerise (fair), Thistle (golden) and Nimm (brown).
 
 ### Region 10804 — the Legends' Guild path
 
@@ -444,9 +449,14 @@ two proven tiles named above.
 
 - [ ] **Odell** — `3103, 3261, 0`, **wanders** `3101,3260 .. 3105,3262`, facing south
       Examine: "He starts up the manor path and thinks better of it."
-      Kit: "Krazok" (12852), palette re-dealt · `HumanIdle` / `HumanWalk`
+      Kit: "Craftsman Jim" (11571), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: the scenery prop at 3101,3259, 2 tiles
       Says: "Not today."
+      **Re-based 2026-10-14.** He used to wear the Krazok dark-wizard kit, which
+      carries two heads (a hooded one and the Elder Chaos hood, which is a head with a
+      hood on it), under a palette dealt for somebody else. Now a plain villager kit
+      with one head: grey hair, an olive tunic and pale trousers. **What to look for:**
+      one face, and whether he reads as a Draynor local who is wandering the lane.
 
 - [ ] **Corliss** — `3106, 3259, 0`, stationary, facing west
       Examine: "Somebody gave him directions and he is still working through them."
@@ -460,7 +470,7 @@ two proven tiles named above.
 
 - [ ] **Maud** — `3093, 3258, 0`, stationary, facing east
       Examine: "Out at the west end, where it is quiet."
-      Kit: "Jo" (12852), palette re-dealt · `HumanIdle` / `HumanWalk`
+      Kit: "Eugene" (12342), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Sailor, 6 tiles
       **Note:** the furthest west of the six, the closest to Aggie's house, and
       **the weakest placement in the group** — six tiles from the Sailor and eight
@@ -470,6 +480,11 @@ two proven tiles named above.
       distance", which was fiction invented to justify a tile chosen for lack of
       vouched-for ground. She is at the west end because that is where the evidence
       ran out, and the note above is where that belongs.)
+      **Re-based 2026-10-14.** She used to wear the Jo kit, which carries the Elder
+      Chaos hood beside two heads of its own (three faces in one space). Now a plain
+      one-headed villager kit: a yellow-tan tunic, olive sleeves and trousers, dark
+      brown hair. **What to look for:** one face, and that she is not standing in a
+      wall (the placement note above still stands).
 
 - [ ] **Perrin** — `3103, 3256, 0`, stationary, facing south
       Examine: "Counting windows. He says he likes the architecture."

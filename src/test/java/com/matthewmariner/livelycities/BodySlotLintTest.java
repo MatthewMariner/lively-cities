@@ -194,7 +194,10 @@ public class BodySlotLintTest
 
 		// The sample guard: the rule is inside a loop over slots, so a dataset whose
 		// records had stopped using the kit bases would pass this having asked nothing.
-		assertEquals("kit-base recolour slots the rule was asked about", 533, slotsAsked);
+		// 533 until "Maud" was re-based on the "Eugene" kit, which aims three kit-base
+		// slots where her old one aimed two (the hood-wearing "Jo" kit had only legs and
+		// torso); "Odell"'s new kit aims the same three his old one did.
+		assertEquals("kit-base recolour slots the rule was asked about", 534, slotsAsked);
 	}
 
 	/**
@@ -510,8 +513,10 @@ public class BodySlotLintTest
 
 		assertEquals("torso slots painted a flesh-gamut colour — tan and leather jerkins, "
 			+ "left alone deliberately", 14, torso);
+		// 27 until "Maud" was re-based: her old kit had no hair slot, her new one paints
+		// the hair 5904, a dark brown, which is what hair is. Nobody was repainted.
 		assertEquals("hair slots — blond, auburn and brown, which is what the gamut is "
-			+ "made of and why the rule cannot reach here", 27, hair);
+			+ "made of and why the rule cannot reach here", 28, hair);
 		assertEquals("footwear slots — the boots base is itself inside the gamut", 1, footwear);
 
 		// And the legs column of the same table, which is the rule.
@@ -546,9 +551,15 @@ public class BodySlotLintTest
 	 *       base extends the skin up the wrist, which is a rolled sleeve, not a fault.
 	 *       Five of the six do this: "Forester" and "Nicholson", "Assistant Apothecary",
 	 *       "Mary" and "Silver merchant".</li>
-	 *   <li>{@code 27548} is the only colour on model {@code 405}, a close-fitting head
-	 *       covering. "Thalindra" paints it the skin base, which reads as a bald head.
-	 *       It is a look rather than a mistake, and it is not ours to restyle.</li>
+	 *   <li>{@code 27548} is the only colour on model {@code 405}, and {@code 405} is the
+	 *       <b>head itself</b> ({@link BodySlots#SINGLE_COLOUR_HEAD}), not a covering for
+	 *       one. "Thalindra" paints the face colour onto the face colour, which is the
+	 *       one correct way to dress that model. This javadoc used to call it "a
+	 *       close-fitting head covering" that "reads as a bald head", and that
+	 *       misreading is what let four records ship with a black head: nothing in this
+	 *       class knew {@code 405} was a face, so nothing asked what colour it was.
+	 *       {@link #everyKitBuiltHumanCitizenWearsExactlyOneHead} and
+	 *       {@link #noHeadIsPaintedAComplexionOutOfTheFleshGamut} ask it now.</li>
 	 * </ul>
 	 *
 	 * <p>The point of the count is that it cannot grow in silence. A seventh, or one of
@@ -765,16 +776,19 @@ public class BodySlotLintTest
 	 * <b>The one rule that did most of the repair, and the evidence for it.</b>
 	 *
 	 * <p>Model {@code 54275} is not a leg and never was. What this pins is that it is
-	 * no longer <i>doing a leg's job</i> anywhere: the six citizens that still carry it
-	 * all have real legs, hands and boots of their own, so it is a spare hood on a head
-	 * rather than the only thing between a citizen and a missing slot.
+	 * no longer <i>doing a leg's job</i> anywhere: the four citizens that still carry it
+	 * all have real legs, hands and boots of their own, so it is not the only thing
+	 * between a citizen and a missing slot.
 	 *
-	 * <p>It is deliberately <b>not</b> removed from those six. Every occurrence in the
-	 * dataset is the same paste, so deleting them all would be the tidier change — and
-	 * it would take {@code 54275} out of the dataset altogether and drop the
-	 * distinct-model-id figure from 324 to 323, which is pinned twice and is not this
-	 * pass's to move. A cosmetic hood is a smaller problem than a moved invariant, and
-	 * it is written down here rather than left for somebody to rediscover.
+	 * <p>It is deliberately <b>not</b> removed from those four, and they are all
+	 * upstream's. Every occurrence in the dataset is the same paste, so deleting them
+	 * all would be the tidier change — and it would take {@code 54275} out of the
+	 * dataset altogether and drop the distinct-model-id figure from 324 to 323, which is
+	 * pinned twice and is not this pass's to move. <b>It was six until the head rules
+	 * landed</b>: "Odell" and "Maud" were the two this project authored, and wearing the
+	 * hood beside a head of their own put two faces in the same space — see
+	 * {@link #everyKitBuiltHumanCitizenWearsExactlyOneHead}, which still names the four
+	 * that remain rather than letting them pass in silence.
 	 */
 	@Test
 	public void theElderChaosHoodIsNoLongerStandingInForALegOrABoot()
@@ -798,8 +812,8 @@ public class BodySlotLintTest
 				missingSlots(entity).isEmpty());
 		}
 
-		assertEquals("records still carrying the hood, down from 26: " + carriers,
-			6, carriers.size());
+		assertEquals("records still carrying the hood, down from 26 and then 6: " + carriers,
+			4, carriers.size());
 	}
 
 	/**
@@ -882,6 +896,361 @@ public class BodySlotLintTest
 			contains(mike.getModelIds(), BodySlots.KIT_LEGS));
 		assertFalse("the hood is gone from his kit",
 			contains(mike.getModelIds(), BodySlots.ELDER_CHAOS_HOOD));
+	}
+
+	// --- heads ----------------------------------------------------------------
+
+	/**
+	 * <b>Nobody wears two faces.</b> Every kit-built human has exactly one head model,
+	 * and the one exception is a full helm, which stands in for the head and has none.
+	 *
+	 * <h2>What went wrong</h2>
+	 *
+	 * <p>The owner looked at Draynor and said "Odell doesn't look good". Odell wore
+	 * model {@code 208}, a hooded head, <i>and</i> model {@code 54275}, a head with a
+	 * brown-red hood on it ({@link BodySlots#HEAD} says how both were measured): two
+	 * sets of 38 skin faces and two hoods in one space, in the palette of a different
+	 * figure, so the result was a white torso under a red-brown hood on a doubled
+	 * head. "Maud" wore the same hood over {@code 391}, and over {@code 228} as well,
+	 * which is a head of its own: three faces.
+	 *
+	 * <p>Nothing was looking. {@link BodySlots} had a row for every shipped model and
+	 * no row that said which of them is a head, and
+	 * {@link #everyKitBuiltHumanCitizenHasLegsHandsAndFeet} is about the other end of
+	 * the body. Both were re-based on whole kits that wear one head
+	 * ({@code AuthoredRecordsTest} still requires an authored kit to be a whole copy of
+	 * a shipped one, so the spare hood could not simply be deleted).
+	 *
+	 * <h2>The records this does not fix, and why they are named instead</h2>
+	 *
+	 * <p>Six shipped kits still wear two or more heads: "Lily" in Falador, upstream's, and
+	 * "Berta", this project's whole copy of her; and four that wear {@code 54275}
+	 * beside a head of their own: "Jo", "Krazok", "Alexander" and the Varrock "Dark
+	 * wizard". All are copies of the NPC definitions the dataset was built from, so they
+	 * may well render the same in the game's own client; what is measured here is that
+	 * two models carrying a full face share one space. They are <b>named and counted
+	 * rather than excused</b>, and the comparison is exact: a seventh fails here, and
+	 * so does one that has been fixed and is still on the list, so the list can only get
+	 * shorter.
+	 *
+	 * <h2>Mutation, and what it caught</h2>
+	 *
+	 * <ul>
+	 *   <li>Putting "Odell"'s old kit back ({@code 208} with {@code 54275}) turns this red:
+	 *       the label is not on the list.</li>
+	 *   <li>Putting "Maud"'s old kit back ({@code 391}, {@code 228} and {@code 54275})
+	 *       turns it red the same way.</li>
+	 *   <li>Deleting the {@code 229} exemption turns it red on the eight helmed citizens,
+	 *       which is what proves the exemption is exercised rather than decorative.</li>
+	 * </ul>
+	 */
+	@Test
+	public void everyKitBuiltHumanCitizenWearsExactlyOneHead()
+	{
+		List<String> offenders = new ArrayList<>();
+		TreeSet<String> multiHeaded = new TreeSet<>();
+		TreeSet<String> helmed = new TreeSet<>();
+		int checked = 0;
+
+		for (EntityDefinition entity : shipped())
+		{
+			if (!isKitBuiltHuman(entity))
+			{
+				continue;
+			}
+
+			checked++;
+			List<Integer> heads = headsOf(entity);
+			boolean helm = contains(entity.getModelIds(), BodySlots.FULL_HELM);
+			if (helm)
+			{
+				helmed.add(entity.getName());
+			}
+
+			int expected = helm ? 0 : 1;
+			if (heads.size() == expected)
+			{
+				continue;
+			}
+
+			String label = entity.getName() + " in " + entity.getRegionId();
+			if (heads.size() > 1)
+			{
+				multiHeaded.add(label);
+				if (KNOWN_MULTI_HEADED.contains(label))
+				{
+					continue;
+				}
+			}
+
+			offenders.add(label + ".json wears " + heads.size() + " head model(s) " + heads
+				+ " where a " + (helm ? "helmed" : "bareheaded") + " kit wears " + expected
+				+ " — " + Arrays.toString(entity.getModelIds()));
+		}
+
+		assertTrue("citizen(s) wearing the wrong number of heads: " + offenders,
+			offenders.isEmpty());
+		assertEquals("kits that wear more than one head, which are all named above and "
+			+ "can only be removed from that list", KNOWN_MULTI_HEADED, multiHeaded);
+		assertEquals("citizens in a full helm, which has no face", new TreeSet<>(Arrays.asList(
+			"Aymer", "Demon Butler", "Gaultier", "Gorm", "Rowe", "Sergeant Damien", "Symon",
+			"Thackeray")), helmed);
+
+		// The sample guard: the rule is inside a loop, so a predicate that stopped matching
+		// would pass this having asked nothing.
+		assertEquals("kit-built human citizens the rule was asked about", 225, checked);
+	}
+
+	/**
+	 * The kits that wear two or more heads, label by label.
+	 *
+	 * @see #everyKitBuiltHumanCitizenWearsExactlyOneHead
+	 */
+	private static final TreeSet<String> KNOWN_MULTI_HEADED = new TreeSet<>(Arrays.asList(
+		"Alexander in 12853", "Berta in 11828", "Dark wizard in 12853", "Jo in 12852",
+		"Krazok in 12852", "Lily in 12854"));
+
+	/**
+	 * <b>Nobody's face is painted a colour that is not skin.</b> Where a record aims a
+	 * {@code find} slot at the colour its head is authored in, it has to answer with a
+	 * colour inside {@link CitizenEcho#isFlesh}'s gamut.
+	 *
+	 * <h2>What went wrong</h2>
+	 *
+	 * <p>The owner looked at the farm outside Ardougne and said the people had no heads.
+	 * They had them. "Hesper" and "Cerise" wear model {@code 405}, which is a head
+	 * authored in one colour, {@code 27548}, a dark green; both repainted it
+	 * {@code 10508}, a near-black brown (hue 10, saturation 2, lightness 12), and so did
+	 * "Thistle" in Draynor and "Nimm" in Edgeville, so the whole head rendered as a black
+	 * blob under a black hat. The donor, "Thalindra", paints the same slot {@code 4550}
+	 * and looks right. The clones had been re-dealt <i>away</i> from {@code 4550}, because
+	 * a rule in this class refuses the face colour on a slot aimed at anything but skin,
+	 * and nobody here knew {@code 27548} on {@code 405} <i>was</i> skin, so the rule was
+	 * satisfied and the face went black. {@link BodySlots#SINGLE_COLOUR_HEAD} says why.
+	 * "Pell" was the same fault by another route: his face slot was {@code 43030}, a
+	 * flat grey (hue 42, saturation 0), and "Nettie"'s was {@code 916}, a dark crimson.
+	 *
+	 * <p>The new tones are {@code 4529}, {@code 4558}, {@code 5572} and {@code 4645} for
+	 * "Hesper", "Cerise", "Thistle" and "Nimm", {@code 5565} for "Pell" and {@code 4541}
+	 * for "Nettie": hues 4 and 5, saturation 3 or 4, so a tanned, a fair, a golden and a
+	 * brown complexion. {@code 4645} is the one "Gisele" already wears.
+	 *
+	 * <h2>What the rule is, and is not</h2>
+	 *
+	 * <p>For each head model a kit carries, the slot aimed at its face colour
+	 * ({@link BodySlots#faceColourOf}) is either not there, so the face is as the game
+	 * draws it, or painted a flesh-gamut colour. It reuses {@link CitizenEcho#isFlesh}
+	 * on purpose, for the reason {@link #noLegsSlotIsPaintedAColourFromTheFleshGamut}
+	 * gives, and so it inherits the gamut's own blindness: it does not look at lightness,
+	 * so a hue-4 colour at lightness 5 would pass. That is the gamut's stated choice (it
+	 * will not be a threshold on how dark a complexion may be) and this rule does not
+	 * quietly take a different one.
+	 *
+	 * <h2>The records this does not fix</h2>
+	 *
+	 * <p>The same fault is in the records named in {@link #KNOWN_OFF_GAMUT_FACES}, which
+	 * this pass did not touch, in a set that can only shrink. One is "Marlow" in Draynor
+	 * Manor, a rotation of the Varrock "Gardener"'s palette that puts a dark green on his
+	 * face; repainting it needs a face lift of a shape {@code AuthoredRecordsTest} does
+	 * not yet allow, which is a decision about that test rather than a data repair, so he
+	 * is named here and left. Most of the rest are the
+	 * livery pass's: dark crimson ({@code 916}, {@code 918}) or flat grey ({@code 43030})
+	 * in the face slot, copied from one palette. The Al Kharid ones are rotations of the
+	 * Ali palette that put a shroud colour on the face. Whether a given dark or grey
+	 * complexion is a defect or a look is the owner's call as much as a lint's, and they
+	 * are named here rather than silently restyled by a pass that was about something
+	 * else.
+	 *
+	 * <h2>Mutation, and what it caught</h2>
+	 *
+	 * <ul>
+	 *   <li>Putting {@code 10508} back on "Hesper"'s {@code 27548} slot turns this red,
+	 *       and so does the same edit to "Cerise", "Thistle" and "Nimm".</li>
+	 *   <li>Putting {@code 43030} back on "Pell"'s {@code 4550} slot turns it red, and
+	 *       {@code 916} on "Nettie"'s the same.</li>
+	 *   <li>Replacing the {@code isFlesh} test with {@code true} turns it red on the
+	 *       other side: every name on {@link #KNOWN_OFF_GAMUT_FACES} stops being an
+	 *       offender, which is the check that the list can only shrink.</li>
+	 * </ul>
+	 *
+	 * <h2>The neighbouring guards, re-broken after this one went in</h2>
+	 *
+	 * <p>This project has had four cases where a new check made an older test vacuous,
+	 * so these were each run on 2026-10-14 and each went red:
+	 *
+	 * <ul>
+	 *   <li><b>The skin-base ban.</b> {@code 4550} on "Hesper"'s head slot, the one value
+	 *       this rule would accept: {@link #theSkinBaseOnANonGarmentSlotIsUpstreamsAloneAndIsNamed}
+	 *       goes red, and so does {@code AuthoredRecordsTest}. {@code 4550} on "Odell"'s
+	 *       torso: {@link #noKitGarmentSlotIsPaintedTheColourTheGamePaintsFaces} goes
+	 *       red. That is why the four farm women wear a tone near the skin base and
+	 *       not the skin base: the ban is intact, and the head rules sit beside it.</li>
+	 *   <li><b>The legs and flesh rule.</b> A complexion on "Odell"'s trousers turns
+	 *       {@link #noLegsSlotIsPaintedAColourFromTheFleshGamut} red.</li>
+	 *   <li><b>Body slots.</b> Taking "Odell"'s trousers or "Maud"'s boots out of their
+	 *       new kits turns {@link #everyKitBuiltHumanCitizenHasLegsHandsAndFeet} red.</li>
+	 *   <li><b>The kit-donor rule in {@code AuthoredRecordsTest}.</b> Reversing "Odell"'s
+	 *       {@code modelIds}, giving him his donor's palette unchanged, and giving "Maud"
+	 *       a palette that is not a rotation each turn
+	 *       {@code everyAuthoredKitIsAWholeCopyOfAShippedKitWithThePaletteReDealt} red.</li>
+	 * </ul>
+	 */
+	@Test
+	public void noHeadIsPaintedAComplexionOutOfTheFleshGamut()
+	{
+		List<String> offenders = new ArrayList<>();
+		TreeSet<String> offGamut = new TreeSet<>();
+		int slotsAsked = 0;
+
+		for (EntityDefinition entity : shipped())
+		{
+			if (!isKitBuiltHuman(entity))
+			{
+				continue;
+			}
+
+			short[] find = entity.getRecolorFind();
+			short[] replace = entity.getRecolorReplace();
+			TreeSet<Integer> faceColours = new TreeSet<>();
+			for (int head : headsOf(entity))
+			{
+				faceColours.add(BodySlots.faceColourOf(head));
+			}
+
+			for (int i = 0; i < find.length; i++)
+			{
+				if (!faceColours.contains(find[i] & 0xFFFF))
+				{
+					continue;
+				}
+
+				slotsAsked++;
+				if (CitizenEcho.isFlesh(replace[i]))
+				{
+					continue;
+				}
+
+				int packed = replace[i] & 0xFFFF;
+				String label = entity.getName() + " in " + entity.getRegionId();
+				offGamut.add(label);
+				if (!KNOWN_OFF_GAMUT_FACES.contains(label))
+				{
+					offenders.add(label + ".json paints its face " + packed + " — hue "
+						+ (packed >>> 10) + ", saturation " + ((packed >>> 7) & 0x07)
+						+ ", lightness " + (packed & 0x7F));
+				}
+			}
+		}
+
+		assertTrue("citizen(s) whose face is painted a colour that is not skin: " + offenders,
+			offenders.isEmpty());
+		assertEquals("every name on KNOWN_OFF_GAMUT_FACES must still be an offender, so "
+			+ "that the list can only shrink", KNOWN_OFF_GAMUT_FACES, offGamut);
+
+		// The sample guard: the rule is inside a loop over slots.
+		assertEquals("face slots the rule was asked about", 75, slotsAsked);
+	}
+
+	/**
+	 * Records that paint a head's face colour outside the flesh gamut and are not part of
+	 * this pass. @see #noHeadIsPaintedAComplexionOutOfTheFleshGamut
+	 */
+	private static final TreeSet<String> KNOWN_OFF_GAMUT_FACES = new TreeSet<>(Arrays.asList(
+		"Idris in 10804", "Sancie in 10804", "Halvor in 11061", "Osric in 11317",
+		"Ilsa in 11317", "Rowena in 11317", "Alwin in 11828", "Godric in 11828",
+		"Editha in 11828", "Tobias in 12083", "Marlow in 12340", "Rand in 12342",
+		"Ysolde in 12342", "Winnifred in 12598", "Marchant in 12598", "Nell in 12850",
+		"Ordric in 12850", "Tarik in 13105", "Nadir in 13105", "Halima in 13105",
+		"Amina in 13105", "Fahd in 13106", "Hakim in 13106", "Yusra in 13361"));
+
+	/**
+	 * <b>A head and the hat on it are never the same colour.</b> On {@code 405} the
+	 * face is slot {@code 27548} and the hat is slot {@code 38814}; a record that
+	 * answers both with one value has a hat that cannot be told from the head under it.
+	 *
+	 * <p>That is what the four farm records did, in {@code 10508}. This rule is narrower
+	 * than {@link #noHeadIsPaintedAComplexionOutOfTheFleshGamut} on purpose, and it is
+	 * the one that would have caught the hat even if the face had been right: the hat is
+	 * a garment and may be any colour, so the only thing worth asserting about it is that
+	 * it is not the face.
+	 *
+	 * <p>Mutation: setting "Hesper"'s hat slot back to her head's colour turns this red.
+	 */
+	@Test
+	public void theSingleColourHeadAndItsHatAreNeverOneColour()
+	{
+		int asked = 0;
+		for (EntityDefinition entity : shipped())
+		{
+			if (!contains(entity.getModelIds(), BodySlots.SINGLE_COLOUR_HEAD))
+			{
+				continue;
+			}
+
+			short[] find = entity.getRecolorFind();
+			short[] replace = entity.getRecolorReplace();
+			int head = -1;
+			int hat = -1;
+			for (int i = 0; i < find.length; i++)
+			{
+				if ((find[i] & 0xFFFF) == BodySlots.SINGLE_COLOUR_HEAD_BASE && head < 0)
+				{
+					head = replace[i] & 0xFFFF;
+				}
+				else if ((find[i] & 0xFFFF) == BodySlots.SINGLE_COLOUR_HEAD_HAT_BASE && hat < 0)
+				{
+					hat = replace[i] & 0xFFFF;
+				}
+			}
+
+			asked++;
+			assertTrue(entity.label() + " in " + entity.getRegionId() + ".json aims a slot "
+				+ "at both the head and its hat", head >= 0 && hat >= 0);
+			assertTrue(entity.label() + " in " + entity.getRegionId() + ".json paints the "
+				+ "hat the colour of the head under it (" + head + ")", head != hat);
+		}
+
+		assertEquals("citizens that wear the single-colour head", 5, asked);
+	}
+
+	/**
+	 * The head table is a measured subset of the rows already in {@link BodySlots}, and
+	 * its size is pinned.
+	 *
+	 * <p>A head that was in {@link BodySlots#NO_SLOT} but not in {@link BodySlots#HEAD}
+	 * would be invisible to the head rules above, which is the failure that let four
+	 * black heads ship, so a new one fails here.
+	 */
+	@Test
+	public void theHeadTableIsASubsetOfNoSlotAndItsCountIsPinned()
+	{
+		assertTrue("a head fills none of the three body slots",
+			BodySlots.NO_SLOT.containsAll(BodySlots.HEAD));
+		assertEquals("measured heads in the shipped dataset", 29, BodySlots.HEAD.size());
+		assertTrue("the single-colour head is a head",
+			BodySlots.HEAD.contains(BodySlots.SINGLE_COLOUR_HEAD));
+		assertEquals("and its face colour is not the skin base",
+			BodySlots.SINGLE_COLOUR_HEAD_BASE, BodySlots.faceColourOf(BodySlots.SINGLE_COLOUR_HEAD));
+		assertEquals("every other head's is",
+			BodySlots.SKIN_BASE, BodySlots.faceColourOf(391));
+		assertFalse("a helm is not a head: it has no face to find",
+			BodySlots.HEAD.contains(BodySlots.FULL_HELM));
+		assertTrue("the hood carries a face, so it counts as a head beside another",
+			BodySlots.HEAD.contains(BodySlots.ELDER_CHAOS_HOOD));
+	}
+
+	/** @return the {@link BodySlots#HEAD} models this record wears, in kit order */
+	private static List<Integer> headsOf(EntityDefinition entity)
+	{
+		List<Integer> heads = new ArrayList<>();
+		for (int modelId : entity.getModelIds())
+		{
+			if (BodySlots.HEAD.contains(modelId))
+			{
+				heads.add(modelId);
+			}
+		}
+		return heads;
 	}
 
 	// --- the rule, in one place -----------------------------------------------

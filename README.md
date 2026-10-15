@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.12.37-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-580-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-585-brightgreen)](#development)
 
 </div>
 
@@ -44,7 +44,7 @@ load, and **nothing another player can see**.
 | **63 wander**, 206 stand still | 5 of the 206 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
 | **9 places** | Varrock (105), Lumbridge (35), Falador (26), Al Kharid (24), Ardougne (24), Catherby (24), Draynor (25), the Grand Exchange (25), Edgeville (23) |
 | **A colour per city** | Varrock's gold, Falador's white, Lumbridge's blue, Ardougne's red — measured off the game's own banners and armour. The other four liveried cities have no heraldry of their own, so their colours are named choices instead, and Edgeville has no livery at all |
-| **320 at Crowded** | an optional density that adds 51 derived extras on top |
+| **318 at Crowded** | an optional density that adds 49 derived extras on top |
 
 <!-- SCREENSHOT: a close-up of two or three citizens with distinct appearances, ideally one
      mid-walk. Save as docs/img/citizens.png and replace with:
@@ -188,7 +188,7 @@ revived. The demand outlived the maintenance by well over a year.
 retained — that data is hundreds of hours of walking around Gielinor deciding where a person
 should stand, and throwing it away would have been vandalism. See [NOTICE](NOTICE) for exactly
 what is derived: the dataset, the animation-name table, the model lighting constants, and the
-twelve modifications we have made to their data.
+thirteen modifications we have made to their data.
 
 What is new is everything that stops it dying the same way:
 
@@ -210,7 +210,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **580 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **585 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -326,6 +326,14 @@ Stated plainly, because you will find them anyway.
   not what a player reads as nakedness. Fourteen torso slots still carry a tan, pinned by a
   test so the number cannot grow unnoticed. Six upstream records paint the face colour onto
   arm, hand and head geometry, which is where skin belongs, and were left alone.
+- **A black head and a doubled head were the same blind spot, and now have a test.**
+  The Ardougne farm people were not missing heads: their
+  head model is authored in one colour, four records painted it near-black, and no test
+  knew that model was a face. `BodySlots` now carries a measured table of the 29 head
+  models, and `BodySlotLintTest` asks that every kit-built human wears one head and that
+  its face slot is either untouched or a complexion. Six kits that wear two or more heads
+  and 24 faces painted outside the gamut remain (Marlow, in Draynor Manor, among them), and
+  are named in the test so the lists can only shrink.
 - **Distant figures pop in** past ~16 tiles. See Render distance above.
 - **Smoothing needs RuneLite's own Animation Smoothing plugin** turned on. With it off,
   nothing in the game interpolates — real NPCs included — so our figures look equally steppy.
@@ -380,7 +388,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 580 tests
+./gradlew build            # compile and run the 585 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)

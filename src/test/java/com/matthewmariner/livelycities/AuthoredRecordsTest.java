@@ -285,6 +285,7 @@ public class AuthoredRecordsTest
 		List<String> donorIsNotACitizen = new ArrayList<>();
 		TreeSet<String> repaletted = new TreeSet<>();
 		TreeSet<String> legsLifted = new TreeSet<>();
+		TreeSet<String> headLifted = new TreeSet<>();
 		int checked = 0;
 
 		for (Record ours : all)
@@ -348,6 +349,10 @@ public class AuthoredRecordsTest
 			{
 				legsLifted.add(ours.name);
 			}
+			if (lifted != null && lifted.head > 0)
+			{
+				headLifted.add(ours.name);
+			}
 
 			if (reDealtFrom == null)
 			{
@@ -400,6 +405,14 @@ public class AuthoredRecordsTest
 			new TreeSet<>(Arrays.asList(
 				"Berta", "Brother Edwy", "Marlow", "Nessa", "Osric", "Tarik", "Tobias")),
 			legsLifted);
+
+		// The third exception, added 2026-10-14 and bounded the same way: one slot, the
+		// single-colour head's, moved onto a complexion from the near-black the rotation
+		// dealt it. See noRotationOfTheFarmDonorCouldHaveGivenTheHeadASkinTone.
+		assertEquals("authored records whose head slot had to be lifted onto a skin tone "
+				+ "because the rotation dealt it a garment colour: " + headLifted,
+			new TreeSet<>(Arrays.asList("Hesper")),
+			headLifted);
 
 		// The sample guard this file's siblings all carry: the three rules above are
 		// inside the loop, so a scan that found no marked records would pass having
@@ -478,6 +491,99 @@ public class AuthoredRecordsTest
 		}
 
 		assertEquals("repaletted records the impossibility was proved for", 6, checked);
+	}
+
+	/**
+	 * <b>The one head lift, and why no rotation could have avoided it.</b>
+	 *
+	 * <p>"Hesper" wears model {@code 405}, a head authored in the single colour
+	 * {@link BodySlots#SINGLE_COLOUR_HEAD_BASE} ({@link BodySlots#SINGLE_COLOUR_HEAD}), so
+	 * the only way to give her a complexion is to answer that one {@code find} slot with
+	 * a flesh-gamut colour. Her donor "Thalindra" does exactly that and has exactly one
+	 * such colour in her whole palette — {@code 4550}, on the head slot — and four
+	 * copies of a near-black, {@code 10508}, everywhere else. Every distinct rotation
+	 * therefore moves the complexion off the head and a garment colour onto it: that is
+	 * what a black head <i>is</i>, and it is how "Hesper", "Cerise", "Thistle" and "Nimm"
+	 * shipped with one. The only rotation that keeps the head a complexion is the
+	 * identity, which {@link #isADistinctReDealOf} excludes because it is the donor
+	 * standing somewhere else.
+	 *
+	 * <p>So the exception is not a licence: this asserts, for every authored record that
+	 * took a head lift, that <b>every</b> distinct rotation of its donor's palette deals a
+	 * colour outside the flesh gamut onto the head slot.
+	 *
+	 * <h2>Mutation, and what it caught (2026-10-14)</h2>
+	 *
+	 * <ul>
+	 *   <li>Giving "Hesper"'s head slot back {@code 10508} makes her a plain rotation with
+	 *       no head lift: this fails on its count, and so does the head-lift set in
+	 *       {@link #everyAuthoredKitIsAWholeCopyOfAShippedKitWithThePaletteReDealt}.</li>
+	 *   <li>Painting her head {@code 4550} instead, which the donor does and the lint in
+	 *       {@link BodySlotLintTest} forbids on an authored slot, fails here too: a head
+	 *       lift may not be the skin base.</li>
+	 *   <li>Painting her <i>hat</i> slot a complexion, which is a different slot with a
+	 *       different job, fails the re-deal rule. With the {@code find = 27548} test
+	 *       deleted from the lift branch of {@code reDealOf} the same edit passes, which
+	 *       is what shows that test, and nothing else, is what keeps the exception to
+	 *       one slot.</li>
+	 * </ul>
+	 */
+	@Test
+	public void noRotationOfTheFarmDonorCouldHaveGivenTheHeadASkinTone()
+	{
+		List<Record> all = shippedRecords();
+		int checked = 0;
+
+		for (Record ours : all)
+		{
+			if (!ours.isOurs())
+			{
+				continue;
+			}
+
+			for (Record donor : all)
+			{
+				if (donor.isOurs()
+					|| !Arrays.equals(donor.modelIds, ours.modelIds)
+					|| !Arrays.equals(donor.recolorFind, ours.recolorFind))
+				{
+					continue;
+				}
+
+				Lift lift = reDealOf(ours.recolorReplace, donor.recolorReplace,
+					ours.recolorFind);
+				if (lift == null || lift.head == 0)
+				{
+					continue;
+				}
+
+				checked++;
+				short[] theirs = shorts(donor.recolorReplace);
+				for (int slot = 0; slot < theirs.length; slot++)
+				{
+					if ((ours.recolorFind[slot] & 0xFFFF) != BodySlots.SINGLE_COLOUR_HEAD_BASE)
+					{
+						continue;
+					}
+
+					for (int deal = 1; deal < theirs.length; deal++)
+					{
+						short[] dealt = CitizenEcho.redeal(theirs, deal);
+						if (Arrays.equals(dealt, theirs))
+						{
+							continue;
+						}
+
+						assertFalse(ours.describe() + " could have kept a complexion on its "
+								+ "head with rotation " + deal + " of " + donor.describe()
+								+ ", so the head lift was not forced: " + Arrays.toString(dealt),
+							CitizenEcho.isFlesh(dealt[slot]));
+					}
+				}
+			}
+		}
+
+		assertEquals("authored records the head impossibility was proved for", 1, checked);
 	}
 
 	/**
@@ -969,9 +1075,9 @@ public class AuthoredRecordsTest
 	 *
 	 * @return {@code null} if {@code candidate} is not a distinct rotation of
 	 * {@code donor} at all; otherwise the rotation with the fewest lifted slots, counted
-	 * by <i>which</i> of the two permitted exceptions each one is
+	 * by <i>which</i> of the three permitted exceptions each one is
 	 *
-	 * <p><b>Two exceptions, both deliberately narrow, and counted apart.</b> A slot may
+	 * <p><b>Three exceptions, all deliberately narrow, and counted apart.</b> A slot may
 	 * not differ from the rotation for any reason a reader has to take on trust — only
 	 * for one of these, and only ever <i>away</i> from the thing that is refused:
 	 *
@@ -987,12 +1093,24 @@ public class AuthoredRecordsTest
 	 *       and the candidate paints something outside it. Seven records, 2026-08-31, and
 	 *       {@link #everyLegsLiftIsOneSlotMovedOffTheFleshGamutAndNothingElse} pins its
 	 *       shape.</li>
+	 *   <li><b>A head lift.</b> The rotation would land a colour outside the flesh gamut
+	 *       on the {@link BodySlots#SINGLE_COLOUR_HEAD_BASE} slot — the face of model
+	 *       {@code 405}, which is authored in a single colour and so can only be given a
+	 *       complexion through that one slot — and the candidate paints a colour inside
+	 *       it. That colour may not be {@link CitizenEcho#PLAYER_SKIN_BASE} itself, because
+	 *       {@link BodySlotLintTest#theSkinBaseOnANonGarmentSlotIsUpstreamsAloneAndIsNamed}
+	 *       refuses it on any authored slot not aimed at skin, and this keeps the two
+	 *       from disagreeing. One record, 2026-10-14, and
+	 *       {@link #noRotationOfTheFarmDonorCouldHaveGivenTheHeadASkinTone} proves it was
+	 *       forced.</li>
 	 * </ul>
 	 *
-	 * <p>Counted apart because the two claims are not the same strength. A face lift is
+	 * <p>Counted apart because the claims are not the same strength. A face lift is
 	 * <i>forced</i> — no rotation of those donors could have avoided it. A legs lift is
 	 * forced only once in its seven cases, and saying so is the whole point of keeping
-	 * the two numbers separate rather than adding them up.
+	 * the numbers separate rather than adding them up. A head lift is forced in its one
+	 * case, for the same reason a face lift is: the donor's only skin tone is on the
+	 * head slot, and any rotation moves it off.
 	 */
 	private static Lift reDealOf(int[] candidate, int[] donor, int[] find)
 	{
@@ -1016,6 +1134,7 @@ public class AuthoredRecordsTest
 
 			int face = 0;
 			int legs = 0;
+			int head = 0;
 			boolean usable = true;
 			for (int i = 0; i < dealt.length; i++)
 			{
@@ -1036,6 +1155,13 @@ public class AuthoredRecordsTest
 				{
 					legs++;
 				}
+				else if ((find[i] & 0xFFFF) == BodySlots.SINGLE_COLOUR_HEAD_BASE
+					&& !CitizenEcho.isFlesh(dealt[i])
+					&& CitizenEcho.isFlesh(mine[i])
+					&& (mine[i] & 0xFFFF) != CitizenEcho.PLAYER_SKIN_BASE)
+				{
+					head++;
+				}
 				else
 				{
 					usable = false;
@@ -1043,9 +1169,9 @@ public class AuthoredRecordsTest
 				}
 			}
 
-			if (usable && (best == null || face + legs < best.total()))
+			if (usable && (best == null || face + legs + head < best.total()))
 			{
-				best = new Lift(face, legs);
+				best = new Lift(face, legs, head);
 			}
 		}
 
@@ -1092,21 +1218,23 @@ public class AuthoredRecordsTest
 		return clean;
 	}
 
-	/** The two kinds of lifted slot a re-deal may carry, counted apart. @see #reDealOf */
+	/** The three kinds of lifted slot a re-deal may carry, counted apart. @see #reDealOf */
 	private static final class Lift
 	{
 		private final int face;
 		private final int legs;
+		private final int head;
 
-		Lift(int face, int legs)
+		Lift(int face, int legs, int head)
 		{
 			this.face = face;
 			this.legs = legs;
+			this.head = head;
 		}
 
 		int total()
 		{
-			return face + legs;
+			return face + legs + head;
 		}
 	}
 

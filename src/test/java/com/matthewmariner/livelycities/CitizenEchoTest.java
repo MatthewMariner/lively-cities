@@ -194,7 +194,7 @@ public class CitizenEchoTest
 
 		assertTrue("echo(es) with a body an anonymous passer-by cannot have: " + violations,
 			violations.isEmpty());
-		assertEquals("the whole shipped echo roster has to have been asked", 51, checked);
+		assertEquals("the whole shipped echo roster has to have been asked", 49, checked);
 	}
 
 	/**
@@ -275,7 +275,7 @@ public class CitizenEchoTest
 	 * colour across the boundary or it does not.
 	 *
 	 * <p>Asserted twice over: once about every deal {@code distinctDeals} would issue
-	 * for every shipped palette, and once about the 51 echoes actually derived, which
+	 * for every shipped palette, and once about the 49 echoes actually derived, which
 	 * is the population that ships. The second is not implied by the first — it also
 	 * covers {@code echoesOfSource} handing {@code redeal} the deal it said it would.
 	 */
@@ -343,7 +343,7 @@ public class CitizenEchoTest
 		assertTrue("the shipped palettes have to offer some deals to check: " + dealsChecked,
 			dealsChecked > 50);
 		assertEquals("and the whole shipped echo roster has to have been asked",
-			51, echoesChecked);
+			49, echoesChecked);
 	}
 
 	/**
@@ -420,11 +420,19 @@ public class CitizenEchoTest
 			}
 		}
 
+		// Moved by the 2026-10-14 head repair, 448 of 847 and 105 before it: "Hesper",
+		// "Cerise", "Thistle" and "Nimm" went from a head painted a near-black cloth
+		// colour to a head painted a complexion, so each now has exactly one flesh colour
+		// in its palette and every rotation of it would move that off the face — four
+		// wardrobes newly refused. "Nettie" went the other way: her face and her trim are
+		// now both flesh tones, and a rotation by three keeps both where they are. "Maud"
+		// was re-based on a six-colour kit (two rotations became five), which is the 847
+		// to 851.
 		assertEquals("distinct re-deals the palette rule refuses across the dataset — "
-				+ "448 of the 847 the shipped citizen palettes admit",
-			448, refused);
+				+ "467 of the 851 the shipped citizen palettes admit",
+			467, refused);
 		assertEquals("citizens whose whole wardrobe is refused by it",
-			105, citizensLeftWithNothing);
+			108, citizensLeftWithNothing);
 
 		assertNotNull("the worked example has to still be in the dataset", mary);
 		assertArray("Mary's authored find slots",
@@ -534,9 +542,9 @@ public class CitizenEchoTest
 		// The sample guards. Both loops look for a counterexample, so a dataset with no
 		// legs slots left in it would satisfy them having asked nothing.
 		assertTrue("deals to check: " + dealsChecked, dealsChecked > 50);
-		assertEquals("legs slots across every surviving deal", 350, legsSlotsChecked);
+		assertEquals("legs slots across every surviving deal", 335, legsSlotsChecked);
 		assertEquals("and the whole shipped echo roster has to have been asked",
-			51, echoesChecked);
+			49, echoesChecked);
 	}
 
 	/**
@@ -1327,9 +1335,9 @@ public class CitizenEchoTest
 		}
 
 		assertEquals("the authored citizen roster", 269, citizens);
-		assertEquals("citizens that seeded at least one echo", 28, seeds.size());
-		assertEquals("echoes derived from them", 51, echoes);
-		assertEquals("of which this many stand inside an authored wander box", 29, fromBoxes);
+		assertEquals("citizens that seeded at least one echo", 27, seeds.size());
+		assertEquals("echoes derived from them", 49, echoes);
+		assertEquals("of which this many stand inside an authored wander box", 27, fromBoxes);
 		assertEquals("the rest stand on a derived offset the collision map has to vouch for",
 			22, echoes - fromBoxes);
 
@@ -1513,8 +1521,8 @@ public class CitizenEchoTest
 		assertEquals("and the ones whose every re-deal is the deal it started with",
 			1, everyRedealIsTheSame);
 		assertEquals("and the ones whose every re-deal would move a colour across the "
-				+ "flesh boundary", 36, everyRedealCrossesTheSkin);
-		assertEquals("leaving the seeds", 28, seeds);
+				+ "flesh boundary", 37, everyRedealCrossesTheSkin);
+		assertEquals("leaving the seeds", 27, seeds);
 
 		assertEquals("the palette check sees everything the three gates above it let through",
 			reachThePaletteCheck,
@@ -1524,7 +1532,7 @@ public class CitizenEchoTest
 				+ "test exists to catch",
 			269, cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
 				+ reachThePaletteCheck);
-		assertEquals("citizens that seed nothing", 22 + 1 + 36 + 48 + 6 + 1 + 127, 269 - seeds);
+		assertEquals("citizens that seed nothing", 22 + 1 + 37 + 48 + 6 + 1 + 127, 269 - seeds);
 	}
 
 	/**
@@ -1631,7 +1639,7 @@ public class CitizenEchoTest
 	}
 
 	/**
-	 * Every uuid in play — 142 authored citizens, 42 scenery records and 51 echoes —
+	 * Every uuid in play — 142 authored citizens, 42 scenery records and 49 echoes —
 	 * has to be distinct.
 	 *
 	 * <p>A collision would mean two entities the user cannot tell apart in the
@@ -1662,7 +1670,7 @@ public class CitizenEchoTest
 		}
 
 		assertTrue("uuid collision(s): " + clashes, clashes.isEmpty());
-		assertEquals("311 authored entities plus 51 echoes", 362, seen.size());
+		assertEquals("311 authored entities plus 49 echoes", 360, seen.size());
 	}
 
 	/**
@@ -1833,7 +1841,7 @@ public class CitizenEchoTest
 	 * their echoes cannot reach a border.
 	 *
 	 * <p>What is still asserted over the real files, and is the claim that actually
-	 * matters, is the rule itself: <b>every one of the 51 echoes takes its governing
+	 * matters, is the rule itself: <b>every one of the 49 echoes takes its governing
 	 * region from its source's tile, not from its own.</b> That is checked echo by
 	 * echo below and cannot go green by there being nothing to check. The two
 	 * behavioural halves the strays used to demonstrate are checked directly instead —
@@ -1875,7 +1883,7 @@ public class CitizenEchoTest
 
 		// The sample guard, in the same spirit as the rest of this file: the rule above
 		// is inside the loop, so an empty roster would pass it having asked nothing.
-		assertEquals("the whole shipped echo roster has to have been asked", 51, checked);
+		assertEquals("the whole shipped echo roster has to have been asked", 49, checked);
 
 		assertEquals("echoes standing in a region their source's city does not claim — the "
 				+ "shipped data no longer contains this case at all: " + strayRegions,
@@ -1920,7 +1928,7 @@ public class CitizenEchoTest
 			checked++;
 		}
 
-		assertEquals("the shipped echo roster", 51, checked);
+		assertEquals("the shipped echo roster", 49, checked);
 	}
 
 	private static String describe(EntityDefinition entity)

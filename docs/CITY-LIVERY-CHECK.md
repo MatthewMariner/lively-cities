@@ -380,6 +380,9 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
       Examine: "She is here for the walk back, not the walk out."
       Kit: "Hesper" (10548) · `HumanIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
+      **Head repainted 2026-10-14.** Her head was `10508`, a near-black brown, under a
+      hat of the same colour. Now a brown complexion (`4645`) and a slate-blue hat
+      (`43420`). **What to look for:** a face, and the hat being a hat.
       Placed near: Nicholson, 3 tiles
 
 - [ ] **Bregg** — `3132, 3513, 0`, stationary, facing south
@@ -690,6 +693,9 @@ exactly as empty as it was.
       Examine: "Pigs, mud, and a fixed opinion about both."
       Kit: "Hesper" (10548) · `HumanIdle` / `HumanWalk`
       Livery: Ardougne cut 0 — torso `1965`, legs `1950`
+      **Head repainted 2026-10-14.** Her head was `10508`, a near-black brown, under a
+      hat of the same colour. Now a fair complexion (`4558`) and an off-white
+      headscarf (`99`). **What to look for:** a face, and the scarf reading as a scarf.
       Placed near: Hesper (unwalked), 3 tiles
 
 - [ ] **Alard** — `2666, 3372, 0`, stationary, facing north
@@ -868,6 +874,9 @@ edit.
       Examine: "She has willows of her own and opinions about everyone else's."
       Kit: "Ilsa" (11317) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Draynor cut 0 — torso `23351`, legs `23334`
+      **Face repainted 2026-10-14.** Her skin slot was `916`, a dark crimson. Now
+      `4541`, a warm tan. **What to look for:** arms and face the same believable
+      colour.
       Placed near: Hollis (unwalked), 2 tiles
 
 - [ ] **Corbin** — `3095, 3253, 0`, stationary, facing north
@@ -930,6 +939,9 @@ edit.
       Examine: "Doing the rounds, slowly, and stopping for everyone."
       Kit: "Hesper" (10548) · `HumanIdle` / `HumanWalk`
       Livery: Draynor cut 3 — torso `23351`, legs `54049`
+      **Head repainted 2026-10-14.** Her head was `10508`, a near-black brown, under a
+      hat of the same colour. Now a golden complexion (`5572`) and a straw-coloured
+      hat (`8613`). **What to look for:** a face, and the hat being a hat.
       Placed near: Perrin (unwalked), 7 tiles
 
 ### Region 12340 — Draynor Manor grounds
@@ -938,6 +950,8 @@ edit.
       Examine: "He keeps the hedge and will tell you about it."
       Kit: "Idris" (10804) · `HumanIdle` / `HumanWalk`
       Livery: Draynor cut 0 — torso `23351`, legs `23334`
+      **Face repainted 2026-10-14.** His skin slot was `43030`, a flat grey. Now
+      `5565`, a golden tan. **What to look for:** a face and hands that are not grey.
       Placed near: Cuthbert (unwalked), 3 tiles
 
 - [ ] **Sowerby** — `3122, 3375, 0`, stationary, facing west
