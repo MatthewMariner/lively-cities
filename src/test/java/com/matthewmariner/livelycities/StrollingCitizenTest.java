@@ -101,9 +101,12 @@ public class StrollingCitizenTest
 	 * kept and the pause clamped.
 	 *
 	 * <p>Mutations: keeping the first of two routes with one id instead of dropping both
-	 * — red; deleting the one-plane check — red; deleting the pause clamp — red; letting
-	 * an unparseable entry through ({@code 42}, or a waypoint that is a string) — red,
-	 * because it throws out of the loader.
+	 * — red; deleting the one-plane check — red; deleting the pause clamp — red; deleting
+	 * the {@code JsonParseException} catch around an entry ({@code 42}, or a waypoint
+	 * that is a string) — red. That last one used to be red because the entry threw out
+	 * of the loader; since the per-entry {@code RuntimeException} containment it is red
+	 * because the entry is reported as having thrown rather than as unparseable, which
+	 * is the less useful thing to tell an author.
 	 */
 	@Test
 	public void anUnusableRouteIsDroppedWithAWarningAndItsWalkersStandStill()
@@ -193,13 +196,78 @@ public class StrollingCitizenTest
 	}
 
 	/**
+	 * <b>A coordinate that would overflow the loop costs that route and nothing
+	 * else.</b> A waypoint at {@code x = 2000000000} — {@code 2000} with six zeros too
+	 * many — is a legal tile as far as the per-waypoint check is concerned, and a lap
+	 * out to it and back is about four billion ticks. Before the loop bound, that sum
+	 * wrapped negative in {@code int} and the expansion threw
+	 * {@code NegativeArraySizeException} out of {@code RegionDataLoader.parse}, so the
+	 * one typo took every citizen in the file with it. Now the route is dropped with the
+	 * loop-length warning, the walker naming it stands still, and the usable route and
+	 * the bystander beside it load as if nothing happened.
+	 *
+	 * <p>Mutations: deleting the {@code MAX_LOOP_TICKS} check in
+	 * {@code CitizenRoute.fromRecord} — red on the loop-length warning (the
+	 * {@code RuntimeException} containment in {@code RegionDataLoader.readRoutes} then
+	 * catches the overflow, so the file still loads, which is that backstop doing its
+	 * job); deleting that check <i>and</i> the containment — red, the parse throws
+	 * {@code NegativeArraySizeException}. The containment cannot be broken on its own
+	 * and watched to fail here, because with the bound in place nothing in route
+	 * validation is known to throw; it is a backstop for the next way nobody has
+	 * thought of.
+	 */
+	@Test
+	public void aCoordinateThatWouldOverflowTheLoopCostsOnlyItsRoute()
+	{
+		RegionDataLoader loader = new RegionDataLoader(TestGson.injected(), "TestRegionData/");
+		String json = "{\"version\": 0.8, \"routes\": ["
+			+ "{\"id\": \"typo\", \"waypoints\": [{\"x\": 3000, \"y\": 3000, \"plane\": 0},"
+			+ " {\"x\": 2000000000, \"y\": 3000, \"plane\": 0}]},"
+			+ "{\"id\": \"fine\", \"waypoints\": [{\"x\": 3000, \"y\": 3000, \"plane\": 0},"
+			+ " {\"x\": 3004, \"y\": 3000, \"plane\": 0}]}],"
+			+ " \"citizenRoster\": ["
+			+ "{\"name\": \"Bystander\", \"entityType\": \"StationaryCitizen\","
+			+ " \"uuid\": \"aaaaaaaa-0000-4000-8000-000000013061\","
+			+ " \"worldLocation\": {\"x\": 3001, \"y\": 3001, \"plane\": 0}, \"modelIds\": [100]},"
+			+ "{\"name\": \"Typo walker\", \"entityType\": \"StrollingCitizen\", \"route\": \"typo\","
+			+ " \"uuid\": \"aaaaaaaa-0000-4000-8000-000000014061\","
+			+ " \"worldLocation\": {\"x\": 3000, \"y\": 3000, \"plane\": 0}, \"modelIds\": [100],"
+			+ " \"idleAnimation\": \"HumanIdle\", \"moveAnimation\": \"HumanWalk\"},"
+			+ "{\"name\": \"Fine walker\", \"entityType\": \"StrollingCitizen\", \"route\": \"fine\","
+			+ " \"uuid\": \"aaaaaaaa-0000-4000-8000-000000015061\","
+			+ " \"worldLocation\": {\"x\": 3000, \"y\": 3000, \"plane\": 0}, \"modelIds\": [100],"
+			+ " \"idleAnimation\": \"HumanIdle\", \"moveAnimation\": \"HumanWalk\"}]}";
+
+		try (CapturedLog log = CapturedLog.of(RegionDataLoader.class, CitizenRoute.class, EntityDefinition.class))
+		{
+			RegionDefinition region = loader.parse(new StringReader(json), FIXTURE);
+			assertNotNull("the file loads", region);
+			assertTrue(log.warnings().toString(),
+				log.warned("route 'typo': one lap of the loop is 3999994000 ticks, over the 600"));
+
+			assertEquals("only the usable route survives",
+				new ArrayList<>(Arrays.asList("fine")), new ArrayList<>(region.getRoutes().keySet()));
+			assertEquals("every citizen in the file loads", 3, region.getEntityCount());
+			assertEquals(0, region.getSkippedRecords());
+
+			Map<String, EntityDefinition> entities = byName(region);
+			assertNull("the walker whose route was dropped stands still", entities.get("Typo walker").getRoute());
+			assertSame(region.getRoutes().get("fine"), entities.get("Fine walker").getRoute());
+		}
+	}
+
+	/**
 	 * <b>A {@code routes} value of the wrong shape costs the routes, never the file.</b>
 	 * The loader's per-record promise, extended to the new array: not an array, a null
 	 * entry, a waypoint list that is an object and a coordinate that is a word each warn
 	 * and are dropped, and the roster beside them still loads.
 	 *
-	 * <p>Mutation: removing the {@code JsonParseException} catch around a route entry —
-	 * red (the parse throws).
+	 * <p>Mutations: removing the {@code JsonParseException} catch around a route entry —
+	 * red on the two shapes Gson cannot bind, which are then reported as having thrown
+	 * rather than as unparseable (this used to be red because the parse threw; the
+	 * {@code RuntimeException} containment added beside it catches that now, which is
+	 * why the warning itself is pinned below); removing that catch and the containment
+	 * both — red, the parse throws.
 	 */
 	@Test
 	public void routesOfTheWrongShapeNeverCostTheFile()
@@ -224,6 +292,11 @@ public class StrollingCitizenTest
 				assertEquals(routes + ": the roster beside it still loads", 1, region.getEntityCount());
 				assertEquals(routes, 0, region.getSkippedRecords());
 				assertTrue(routes + " was dropped without a word", !log.warnings().isEmpty());
+				if (routes.contains("wrong") || routes.contains("wordy"))
+				{
+					assertTrue(routes + " is a shape Gson cannot bind: " + log.warnings(),
+						log.warned("unparseable routes entry dropped"));
+				}
 			}
 		}
 	}

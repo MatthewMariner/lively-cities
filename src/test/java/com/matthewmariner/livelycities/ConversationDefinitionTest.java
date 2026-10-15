@@ -100,6 +100,58 @@ public class ConversationDefinitionTest
 	}
 
 	/**
+	 * An {@code everyTicks} that is not a whole number is rounded to the nearest tick
+	 * and said so; a whole number, written either way, passes without a word.
+	 *
+	 * <p>{@code 6.5} used to become 6 silently — {@code getAsInt} truncates a JSON
+	 * fraction — so an author who typed it got a script a sixth faster than the half
+	 * tick they asked for and nothing in the log to say why.
+	 *
+	 * <p>Mutations: deleting the warning — red; going back to {@code getAsInt}'s
+	 * truncation — red (6.5 reads as 6 and 2.9 as 2, which the clamp then raises to 3
+	 * with a different warning); warning on every value instead of only on fractions —
+	 * red ({@code 6} and {@code 6.0} warn).
+	 */
+	@Test
+	public void aFractionalEveryTicksIsRoundedWithAWarning()
+	{
+		String citizen = "{\"name\":\"Cy\",\"uuid\":\"a0000000-0000-4000-8000-000000000009\","
+			+ "\"entityType\":\"StationaryCitizen\",\"worldLocation\":{\"x\":3210,\"y\":3430,\"plane\":0},"
+			+ "\"modelIds\":[235]}";
+		String line = "\"lines\":[{\"speaker\":\"a0000000-0000-4000-8000-000000000009\",\"text\":\"Fine.\"}]";
+
+		String[][] cases = {
+			{"6.5", "7", "warns"},
+			{"2.9", "3", "warns"},
+			{"6.4", "6", "warns"},
+			{"6", "6", ""},
+			{"6.0", "6", ""},
+		};
+		for (String[] c : cases)
+		{
+			String json = "{\"version\":0.8,\"regionId\":1009,\"citizenRoster\":[" + citizen + "],"
+				+ "\"conversations\":[{\"id\":\"pace\",\"everyTicks\":" + c[0] + "," + line + "}]}";
+			try (CapturedLog log = CapturedLog.of(ConversationDefinition.class))
+			{
+				RegionDefinition region = loader.parse(new StringReader(json), 1009);
+				assertNotNull(c[0], region);
+				assertEquals(c[0], Integer.parseInt(c[1]), region.getConversations().get(0).getEveryTicks());
+				if (c[2].isEmpty())
+				{
+					assertTrue(c[0] + " is a whole number: " + log.warnings(), log.warnings().isEmpty());
+				}
+				else
+				{
+					assertTrue(c[0] + ": " + log.warnings(), log.warned(
+						"conversation 'pace' everyTicks " + c[0] + " is not a whole number of ticks, rounded to "
+							+ c[1]));
+					assertEquals(c[0] + ": one warning, and no clamp", 1, log.warnings().size());
+				}
+			}
+		}
+	}
+
+	/**
 	 * Nothing a {@code conversations} value can be makes the region fail to load:
 	 * not an array, an array of junk, wrong types in every field.
 	 *

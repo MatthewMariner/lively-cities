@@ -251,6 +251,38 @@ public class CitizenRouteTest
 	}
 
 	/**
+	 * <b>A lap of exactly 600 ticks is kept; 601 is dropped, with a warning.</b> Two
+	 * waypoints 300 tiles apart are 300 ticks out and 300 back; one tick of pause on
+	 * top is one too many.
+	 *
+	 * <p>The bound is decided before the loop is expanded, so the absurd case — a
+	 * coordinate that overflows the length — cannot reach the allocation either; that
+	 * half is {@code StrollingCitizenTest.aCoordinateThatWouldOverflowTheLoopCostsOnlyItsRoute}.
+	 *
+	 * <p>Mutations: deleting the {@code MAX_LOOP_TICKS} check in {@code fromRecord} —
+	 * red (601 is kept); writing it as {@code >=} — red (600 is dropped); summing the
+	 * legs without the pauses — red (601 counts as 600 and is kept).
+	 */
+	@Test
+	public void aLapOfSixHundredTicksIsKeptAndSixHundredAndOneIsDropped()
+	{
+		try (CapturedLog log = CapturedLog.of(CitizenRoute.class))
+		{
+			CitizenRoute longest = CitizenRoute.fromRecord(routeRecord("longest",
+				waypoint(3200, 3200, 0), waypoint(3500, 3200, 0)), 1);
+			assertNotNull("exactly the cap is a legal loop", longest);
+			assertEquals(CitizenRoute.MAX_LOOP_TICKS, longest.length());
+			assertEquals(600, CitizenRoute.MAX_LOOP_TICKS);
+			assertTrue("and nothing about it: " + log.warnings(), log.warnings().isEmpty());
+
+			assertNull("one tick over", CitizenRoute.fromRecord(routeRecord("one-over",
+				waypoint(3200, 3200, 0, 1), waypoint(3500, 3200, 0)), 1));
+			assertTrue(log.warnings().toString(),
+				log.warned("route 'one-over': one lap of the loop is 601 ticks, over the 600"));
+		}
+	}
+
+	/**
 	 * <b>A pause outside 0..50 is clamped, with a warning, and the route survives.</b>
 	 * A long or negative pause is a typo, not a reason to stand two walkers still.
 	 *

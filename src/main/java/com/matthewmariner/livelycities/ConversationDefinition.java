@@ -34,7 +34,10 @@ import lombok.extern.slf4j.Slf4j;
  *
  * <p><b>Validation degrades, never throws</b>, in the same spirit as
  * {@link EntityDefinition#fromRecord}: a line whose speaker is not a citizen of the
- * same file, or whose text is blank, is dropped with a warn; {@code everyTicks} is
+ * same file, or whose text is blank, is dropped with a warn; an {@code everyTicks}
+ * that is not a whole number ({@code 6.5}) is <b>rounded</b> to the nearest tick,
+ * halves up as {@link Math#round(double)} does, with a warn — it used to be
+ * truncated without one, so {@code 6.9} quietly ran at 6 — and the result is then
  * clamped into {@link #MIN_EVERY_TICKS}..{@link #MAX_EVERY_TICKS}; a conversation
  * left with no usable line is dropped with a warn. Nothing a conversation does wrong
  * costs a citizen its place in the scene — the citizens are read first and do not
@@ -244,14 +247,14 @@ public final class ConversationDefinition
 			return DEFAULT_EVERY_TICKS;
 		}
 
-		int requested;
+		double raw;
 		try
 		{
 			if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isNumber())
 			{
 				throw new NumberFormatException(element.toString());
 			}
-			requested = element.getAsInt();
+			raw = element.getAsDouble();
 		}
 		catch (NumberFormatException | UnsupportedOperationException e)
 		{
@@ -259,6 +262,16 @@ public final class ConversationDefinition
 				regionId, id, element, DEFAULT_EVERY_TICKS);
 			return DEFAULT_EVERY_TICKS;
 		}
+
+		// Math.round saturates at the long range and the clamp below takes it from
+		// there, so neither a fraction nor an absurd magnitude can wrap.
+		long rounded = Math.round(raw);
+		if (raw != Math.rint(raw))
+		{
+			log.warn("region {}: conversation '{}' everyTicks {} is not a whole number of ticks, "
+				+ "rounded to {}", regionId, id, element, rounded);
+		}
+		int requested = (int) Math.max(Integer.MIN_VALUE, Math.min(Integer.MAX_VALUE, rounded));
 
 		int clamped = Math.max(MIN_EVERY_TICKS, Math.min(MAX_EVERY_TICKS, requested));
 		if (clamped != requested)

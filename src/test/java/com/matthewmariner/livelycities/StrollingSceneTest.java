@@ -132,6 +132,52 @@ public class StrollingSceneTest
 	}
 
 	/**
+	 * <b>At the active-object cap, a stroller is ranked by where it is.</b> A crowd of
+	 * one fewer than the cap stands twelve to seventeen tiles from the player, so
+	 * exactly one slot is left for two contenders: a stroller whose route has it two
+	 * tiles from the player, and a citizen standing still twenty tiles away. The
+	 * stroller's anchor is thirty tiles away, further than either. Measured from where
+	 * it is, the stroller is the nearest thing in the scene and takes the slot; measured
+	 * from its anchor it would come last and the static citizen would take it instead.
+	 *
+	 * <p>Mutation: sorting the candidates in {@code EntityScene.updateVisibility} by
+	 * {@code getDefinition().getWorldLocation()} again instead of {@code currentTile()} —
+	 * red (the stroller is deferred and the far citizen is drawn).
+	 */
+	@Test
+	public void atTheCapAStrollerIsRankedByItsLiveTileAndNotItsAnchor()
+	{
+		config.setCullRadius(RenderPolicy.DEFAULT_CULL_RADIUS);
+		WorldPoint player = new WorldPoint(3227, 3360, 0);
+
+		List<EntityDefinition> everyone = new ArrayList<>(
+			regions.crowd(VARROCK_SOUTH, 3210, 3350, RenderPolicy.MAX_ACTIVE_OBJECTS - 1));
+		for (EntityDefinition filler : everyone)
+		{
+			int distance = RenderPolicy.tileDistance(player, filler.getWorldLocation());
+			assertTrue("the crowd has to sit between the two contenders: " + distance,
+				distance > 2 && distance < 20);
+		}
+
+		EntityDefinition walker = stroller(VARROCK_SOUTH, line(), 3225, 3330, 30, 0);
+		EntityDefinition standing = regions.citizen(VARROCK_SOUTH, 3227, 3340, 0);
+		everyone.add(walker);
+		everyone.add(standing);
+		regions.file(VARROCK_SOUTH, everyone);
+		scene.syncRegions(view);
+		VisibilityPasses.settle(scene, player, view);
+
+		assertEquals("live tile two away", 2, RenderPolicy.tileDistance(player, strollOf(walker).currentTile()));
+		assertEquals("anchor thirty away", 30, RenderPolicy.tileDistance(player, walker.getWorldLocation()));
+		assertEquals(20, RenderPolicy.tileDistance(player, standing.getWorldLocation()));
+
+		assertEquals("the cap has to bind, or this proves nothing",
+			RenderPolicy.MAX_ACTIVE_OBJECTS, client.registeredCount());
+		assertTrue("the stroller beside the player takes the last slot", wrapper(walker).isActive());
+		assertFalse("so the citizen twenty tiles away waits", wrapper(standing).isActive());
+	}
+
+	/**
 	 * <b>A stroller spawns on its live route tile, in its lane</b> — not on its anchor,
 	 * which is thirty tiles away down the route.
 	 *

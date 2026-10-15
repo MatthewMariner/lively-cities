@@ -30,7 +30,9 @@ import net.runelite.api.coords.WorldPoint;
  *       {@link LivelyCitiesConfig#remarkDwellTicks()} — the cadence.</li>
  *   <li>{@link LivelyCitiesConfig#chatterRadius()} — the distance limit.</li>
  *   <li>{@link LivelyCitiesConfig#maxConcurrentRemarks()} — the cap that stops a
- *       crowd becoming a wall of text.</li>
+ *       crowd becoming a wall of text. It limits the random remarks; a scripted
+ *       line is never refused by it, though it counts against it (see
+ *       <b>Conversations</b> below).</li>
  * </ul>
  *
  * <p><b>The defaults are the predecessor's timings converted into this plugin's
@@ -46,9 +48,9 @@ import net.runelite.api.coords.WorldPoint;
  * <p><b>The pass order is deliberate.</b> Expire, then count, then place any
  * conversation lines due this tick, then roll, then admit nearest-first up to the
  * cap. Expiring first means a citizen whose remark ends on the same tick another
- * wants to start does not block it; placing scripted lines before the roll means a
- * set piece's dialogue is not starved by random chatter, while still counting
- * against the same cap; admitting nearest-first means the cap sheds the far edge
+ * wants to start does not block it; placing scripted lines before the roll means
+ * the random remarks are admitted against a count that already includes them;
+ * admitting nearest-first means the cap sheds the far edge
  * of a crowd rather than whichever citizen the region file happened to list last —
  * the same rule {@link EntityScene#updateVisibility} uses for the object cap, for
  * the same reason.
@@ -56,9 +58,19 @@ import net.runelite.api.coords.WorldPoint;
  * <p><b>Conversations</b> ({@link ConversationDefinition}) are the scripted half:
  * which line is up is a pure function of this class's tick ({@link #lineIndexAt}),
  * paced by the same interval dial as the random remarks
- * ({@link #conversationStepTicks}), and every switch above applies to them — the
- * hard off switch, the per-citizen mute, the radius and the cap. A line whose
- * speaker may not speak is skipped and the script keeps time.
+ * ({@link #conversationStepTicks}), and the hard off switch, the per-citizen mute
+ * and the radius all apply to them. A line whose speaker may not speak is skipped
+ * and the script keeps time.
+ *
+ * <p><b>The concurrent cap is the one switch a script is exempt from</b>, and only
+ * half exempt. A line is said whether or not the cap is full, because a dialogue
+ * that drops lines whenever the street is busy reads as broken rather than as
+ * quiet: the reply arrives to a question nobody asked. But a line on screen still
+ * counts as somebody talking, so a random remark only starts while the total,
+ * scripted lines included, is under the cap. However busy a set piece is, random
+ * chatter cannot pile up on top of it; what can exceed the cap is the script
+ * itself, and {@link #conversationDwellTicks} keeps that to two bubbles per
+ * conversation.
  *
  * <p><b>The clock is the game tick and nothing else.</b> {@link #onGameTick} is
  * called from {@link EntityScene#onGameTick} and from nowhere else;
@@ -300,13 +312,13 @@ final class CitizenChatter
 			}
 		}
 
-		// Scripted lines go first, so a dialogue is not starved by random chatter,
-		// and they count toward the same cap, so a set piece cannot turn the street
-		// into the wall of text the cap exists to prevent.
+		// Scripted lines go first and the cap does not refuse them (see the class
+		// javadoc), but each one counts as talking, so the random pass below is
+		// admitted against a total that already includes them.
 		int lines = 0;
 		for (int i = 0; i < scheduled.size(); i++)
 		{
-			if (placeLine(scheduled.get(i), playerLocation, muted, radius, dwell, talking < cap))
+			if (placeLine(scheduled.get(i), playerLocation, muted, radius, dwell))
 			{
 				talking++;
 				lines++;
@@ -398,21 +410,19 @@ final class CitizenChatter
 	 *
 	 * <p>The line is a pure function of the tick ({@link #lineIndexAt}); nothing here
 	 * remembers what was said last. So a line that is skipped — the speaker muted,
-	 * off screen, too far away, or the cap full — is simply not shown, and the next
-	 * slot still goes to the next line. The script keeps time whoever is listening.
+	 * off screen or too far away — is simply not shown, and the next slot still goes
+	 * to the next line. The script keeps time whoever is listening. A full cap is not
+	 * a reason to skip one: see the class javadoc.
 	 *
-	 * @param roomForOneMore whether the cap has a slot free; a speaker already
-	 *                       talking takes none, because replacing its bubble does
-	 *                       not add one
-	 * @return true if this put a new bubble on screen
+	 * @return true if this put a new bubble on screen; a speaker already talking has
+	 * its bubble replaced, which adds none
 	 */
 	private boolean placeLine(
 		Conversation conversation,
 		WorldPoint playerLocation,
 		Set<UUID> muted,
 		int radius,
-		int dwell,
-		boolean roomForOneMore)
+		int dwell)
 	{
 		int step = conversationStepTicks(
 			conversation.getDefinition().getEveryTicks(), config.remarkIntervalTicks());
@@ -445,11 +455,6 @@ final class CitizenChatter
 		}
 
 		boolean already = remarks.isTalking();
-		if (!already && !roomForOneMore)
-		{
-			return false;
-		}
-
 		remarks.sayLine(conversation.textOf(line), tick, conversationDwellTicks(dwell, step));
 		return !already;
 	}

@@ -302,7 +302,8 @@ final class LivelyEntity
 	/**
 	 * The tile this entity is at now, as far as the distance checks are concerned —
 	 * the one helper the cull check, the chatter radius and the menu's click distance
-	 * all measure from.
+	 * all measure from, and so do the two nearest-first orders that decide who a cap
+	 * sheds: the scene's active-object cap and the chatter's remark cap.
 	 *
 	 * <p>For a {@code StrollingCitizen} it is the tile on its route the scene's clock
 	 * has put it on: a stroller's loop can reach {@link CitizenRoute#ROUTE_REACH} tiles

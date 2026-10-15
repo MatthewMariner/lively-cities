@@ -621,10 +621,16 @@ class EntityScene
 		// can never take away somebody a human placed. A single distance comparator
 		// would let an echo two tiles away displace an authored citizen ten tiles
 		// away, which is exactly the trade nobody asked for.
+		//
+		// The distance is from currentTile(), the tile the candidacy check above was
+		// asked of, so "nearest" means the same thing in both. For everything but a
+		// stroller that is the authored tile, as it always was. A stroller's anchor can
+		// be ROUTE_REACH tiles from where its route has it, and sorting it by the anchor
+		// would let the cap shed a walker at the player's elbow in favour of a citizen
+		// across the square.
 		candidates.sort(Comparator
 			.comparingInt((LivelyEntity e) -> e.getDefinition().isEcho() ? 1 : 0)
-			.thenComparingInt(
-				e -> RenderPolicy.tileDistance(playerLocation, e.getDefinition().getWorldLocation())));
+			.thenComparingInt(e -> RenderPolicy.tileDistance(playerLocation, e.currentTile())));
 
 		int deferred = 0;
 		int planned = 0;

@@ -18,9 +18,10 @@ import static org.junit.Assert.assertTrue;
  * <p><b>The script is a pure function of the chatter tick</b>, so most of these
  * tests record a transcript — which line started on which tick — and compare it
  * with {@code floorMod(tick / step, n)} worked out by hand. That is the property
- * the set pieces lean on: a mute, a despawn, the off switch or a full cap can cost a
- * line, but none of them can put the script out of step, because there is nothing
- * stored that could drift.
+ * the set pieces lean on: a mute, a despawn or the off switch can cost a line, but
+ * none of them can put the script out of step, because there is nothing stored that
+ * could drift. A full concurrent cap cannot cost one at all — scripted lines are exempt
+ * from it, though they count towards it.
  *
  * <p>The speakers here carry no {@code remarks} of their own unless a test says
  * otherwise. That is the shape a queue or a protest is authored in, and it means
@@ -253,22 +254,24 @@ public class ConversationChatterTest
 	}
 
 	/**
-	 * When a slot comes round with room for exactly one more bubble, the script gets
-	 * it and a random remark does not — which is what "placed before the random
-	 * remarks" is for.
+	 * A full cap never costs the script a line, and a scripted line still counts as
+	 * somebody talking, so a random remark only starts into a total under the cap.
 	 *
-	 * <p>A cap of one and a street of twelve talkers on the chattiest cadence, so
-	 * there is a random roll competing for nearly every free tick. On a slot tick
-	 * the two outcomes that are allowed are "the line started" and "nothing could,
-	 * because a bubble was already up"; a random remark starting on a slot tick while
-	 * the line did not is the starvation this ordering exists to prevent.
+	 * <p>A cap of one and a street of twelve talkers on the chattiest cadence, so a
+	 * random remark takes the two quiet ticks between lines whenever it can and is still
+	 * up when the next slot comes round. Every slot tick must start its line regardless. And every random remark
+	 * that starts must start onto an otherwise empty screen: with a cap of one, a random
+	 * remark that leaves two bubbles up was admitted against a count that left a
+	 * scripted line out.
 	 *
-	 * <p>Mutation: moving the conversation pass in {@code CitizenChatter.onGameTick}
-	 * to after the random admission loop produced exactly that, and this went red. So
-	 * did ignoring the cap for conversation lines, which put two bubbles up at once.
+	 * <p>Mutations: putting the cap check back on conversation lines in
+	 * {@code CitizenChatter.placeLine} (refusing a line when {@code talking >= cap}) —
+	 * red, slot ticks with a random bubble up said nothing. Dropping the
+	 * {@code talking++} that follows a placed line — red, a random remark started beside
+	 * the line on its own slot tick.
 	 */
 	@Test
-	public void aSlotWithRoomForOneMoreGoesToTheScriptBeforeARandomRemark()
+	public void aFullCapNeverCostsTheScriptALineButTheLineStillCountsAsTalking()
 	{
 		List<EntityDefinition> crowd = regions.talkingCrowd(VARROCK_NORTH, 3218, 3418, 12);
 		List<EntityDefinition> everyone = new ArrayList<>(crowd);
@@ -276,8 +279,12 @@ public class ConversationChatterTest
 		everyone.add(second);
 		everyone.add(third);
 		spawn(everyone, queue(70));
+		// The shortest dwell, so each line comes down two ticks before the next slot.
+		// Those two ticks are the street's only way in: a line counts as talking, and
+		// with a longer dwell than a slot the script would hold the one place forever
+		// and there would be no contest to watch.
 		config.setRemarkIntervalTicks(CitizenChatter.MIN_ROLL_INTERVAL_TICKS)
-			.setRemarkDwellTicks(CitizenChatter.MAX_DWELL_TICKS)
+			.setRemarkDwellTicks(CitizenChatter.MIN_DWELL_TICKS)
 			.setMaxConcurrentRemarks(1);
 
 		// 7, not 10: the random rolls fall on fixed residues of the 10-tick interval,
@@ -286,11 +293,15 @@ public class ConversationChatterTest
 		// with the ordering reversed.
 		int step = CitizenChatter.conversationStepTicks(70, CitizenChatter.MIN_ROLL_INTERVAL_TICKS);
 		assertEquals(7, step);
+		assertEquals("a line is up for five of the slot's seven ticks", 5, CitizenChatter.conversationDwellTicks(
+			CitizenChatter.effectiveDwellTicks(CitizenChatter.MIN_DWELL_TICKS, CitizenChatter.MIN_ROLL_INTERVAL_TICKS),
+			step));
 
 		boolean[] crowdWasTalking = new boolean[crowd.size()];
 		String[] speakerWas = new String[3];
 		int linesStarted = 0;
 		int randomStarted = 0;
+		int slotsWithTheCapFull = 0;
 		for (int t = 0; t < 4000; t++)
 		{
 			scene.onGameTick(PLAYER, view);
@@ -309,18 +320,27 @@ public class ConversationChatterTest
 			}
 
 			boolean remarkStarted = false;
+			int streetTalking = 0;
 			for (int c = 0; c < crowd.size(); c++)
 			{
 				boolean now = scene.wrapperFor(crowd.get(c)).getRemarks().isTalking();
 				remarkStarted |= now && !crowdWasTalking[c];
 				crowdWasTalking[c] = now;
+				streetTalking += now ? 1 : 0;
 			}
 
-			assertTrue("at most one bubble with a cap of one", scene.countTalking() <= 1);
+			assertTrue("tick " + tick + ": the street never has more than the cap of one up",
+				streetTalking <= 1);
+			if (remarkStarted)
+			{
+				assertEquals("tick " + tick + ": a random remark started beside another bubble",
+					1, scene.countTalking());
+			}
 			if (tick % step == 0)
 			{
-				assertFalse("tick " + tick + ": a random remark took the slot the script was due",
-					remarkStarted && !lineStarted);
+				assertTrue("tick " + tick + ": the slot's line was not said"
+					+ (streetTalking > 0 ? " while the street held the cap" : ""), lineStarted);
+				slotsWithTheCapFull += streetTalking > 0 && !remarkStarted ? 1 : 0;
 			}
 			linesStarted += lineStarted ? 1 : 0;
 			randomStarted += remarkStarted ? 1 : 0;
@@ -328,22 +348,34 @@ public class ConversationChatterTest
 
 		assertTrue("the script has to get on screen, or this proves nothing: " + linesStarted, linesStarted > 50);
 		assertTrue("and so does the street, or there was no contest: " + randomStarted, randomStarted > 50);
+		assertTrue("slots have to come round with the cap already full, or the exemption was never needed: "
+			+ slotsWithTheCapFull, slotsWithTheCapFull > 50);
 	}
 
 	/**
 	 * Conversation lines count toward the concurrent cap, so the random remarks
-	 * still stop at it when a set piece is talking.
+	 * still stop at it when a set piece is talking — while the script itself, exempt
+	 * from the cap, can take the total past it.
+	 *
+	 * <p>A cap of three, a street of twenty-four talkers and a three-tick script, so a
+	 * line is up on most ticks. On every tick a random remark starts, the total it was
+	 * admitted into, script included, has to end at or under the cap; the street alone
+	 * never holds more than the cap; and the cap has to be seen binding with a scripted
+	 * line in the total.
 	 *
 	 * <p>Mutation: dropping the {@code talking++} that follows a placed line in
 	 * {@code CitizenChatter.onGameTick} let the street fill all three slots on top of
-	 * the script's bubbles, and this went red. Deleting the {@code remarks.size() == 0}
-	 * skip from the random pass rolled for speakers with nothing of their own to say,
-	 * and the pass threw on the empty array; this and two other tests here went red.
+	 * the script's bubbles, and this went red. Putting the cap check back on
+	 * conversation lines — red, the script never takes the total past three. Deleting
+	 * the {@code remarks.size() == 0} skip from the random pass rolled for speakers
+	 * with nothing of their own to say, and the pass threw on the empty array; this and
+	 * three other tests here went red.
 	 */
 	@Test
 	public void theCapStillBindsRandomRemarksAfterConversationLines()
 	{
-		List<EntityDefinition> everyone = new ArrayList<>(regions.talkingCrowd(VARROCK_NORTH, 3218, 3418, 24));
+		List<EntityDefinition> crowd = regions.talkingCrowd(VARROCK_NORTH, 3218, 3418, 24);
+		List<EntityDefinition> everyone = new ArrayList<>(crowd);
 		everyone.add(first);
 		everyone.add(second);
 		everyone.add(third);
@@ -352,23 +384,50 @@ public class ConversationChatterTest
 			.setRemarkDwellTicks(CitizenChatter.MAX_DWELL_TICKS)
 			.setMaxConcurrentRemarks(3);
 
-		int peak = 0;
+		boolean[] crowdWasTalking = new boolean[crowd.size()];
+		int boundWithTheScriptUp = 0;
+		int scriptPastTheCap = 0;
 		int scriptOnScreen = 0;
 		for (int t = 0; t < 1000; t++)
 		{
 			scene.onGameTick(PLAYER, view);
-			int talking = scene.countTalking();
-			assertTrue("the cap is 3 and " + talking + " were up on tick " + scene.getChatterTick(),
-				talking <= 3);
-			peak = Math.max(peak, talking);
+			int tick = scene.getChatterTick();
+
+			boolean remarkStarted = false;
+			int streetTalking = 0;
+			for (int c = 0; c < crowd.size(); c++)
+			{
+				boolean now = scene.wrapperFor(crowd.get(c)).getRemarks().isTalking();
+				remarkStarted |= now && !crowdWasTalking[c];
+				crowdWasTalking[c] = now;
+				streetTalking += now ? 1 : 0;
+			}
+
+			int scriptTalking = 0;
 			for (EntityDefinition speaker : new EntityDefinition[]{first, second, third})
 			{
-				scriptOnScreen += scene.wrapperFor(speaker).getRemarks().isTalking() ? 1 : 0;
+				scriptTalking += scene.wrapperFor(speaker).getRemarks().isTalking() ? 1 : 0;
 			}
+			scriptOnScreen += scriptTalking;
+
+			int talking = scene.countTalking();
+			assertEquals(streetTalking + scriptTalking, talking);
+			assertTrue("tick " + tick + ": the street alone had " + streetTalking + " up against a cap of 3",
+				streetTalking <= 3);
+			if (remarkStarted)
+			{
+				assertTrue("tick " + tick + ": a random remark started into a total of " + talking
+					+ ", script included, against a cap of 3", talking <= 3);
+				boundWithTheScriptUp += talking == 3 && scriptTalking > 0 ? 1 : 0;
+			}
+			scriptPastTheCap += talking > 3 ? 1 : 0;
 		}
 
-		assertEquals("the cap has to bind, or this proves nothing", 3, peak);
-		assertTrue("and the script has to have been on screen while it did", scriptOnScreen > 500);
+		assertTrue("the cap has to bind with a scripted line in the total, or this proves nothing: "
+			+ boundWithTheScriptUp, boundWithTheScriptUp > 10);
+		assertTrue("and the script, which the cap does not refuse, has to have taken the total past it: "
+			+ scriptPastTheCap, scriptPastTheCap > 0);
+		assertTrue("and the script has to have been on screen throughout", scriptOnScreen > 500);
 	}
 
 	/**

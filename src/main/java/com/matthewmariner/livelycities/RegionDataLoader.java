@@ -210,7 +210,9 @@ public class RegionDataLoader
 	 * every route sharing an id with another — which of two loops a walker meant is not
 	 * a question this can answer, and a walker standing still is a better outcome than
 	 * one walking the wrong loop. Either way the walkers that name it stand on their
-	 * authored tiles. Neither is counted as a skipped record: no citizen is lost.
+	 * authored tiles. Neither is counted as a skipped record: no citizen is lost. An
+	 * entry whose parsing or validation throws anything at all is dropped the same way,
+	 * with a warning, and the rest of the file still loads.
 	 *
 	 * @return the usable routes by id, in file order; empty for a file with none
 	 */
@@ -232,18 +234,28 @@ public class RegionDataLoader
 		Set<String> declaredTwice = new HashSet<>();
 		for (JsonElement element : el.getAsJsonArray())
 		{
-			RouteRecord record;
+			CitizenRoute route;
 			try
 			{
-				record = gson.fromJson(element, RouteRecord.class);
+				RouteRecord record = gson.fromJson(element, RouteRecord.class);
+				route = CitizenRoute.fromRecord(record, regionId);
 			}
 			catch (JsonParseException e)
 			{
 				log.warn("region {}: unparseable routes entry dropped ({})", regionId, e.getMessage());
 				continue;
 			}
+			catch (RuntimeException e)
+			{
+				// fromRecord promises not to throw, and has broken that promise once: a
+				// coordinate typed with six zeros too many overflowed the loop's length and
+				// the expansion threw out of parse, taking every citizen in the file with
+				// it. This is the backstop for the next way nobody has thought of yet. It
+				// costs the one route, and its walkers stand still.
+				log.warn("region {}: routes entry dropped — validating it threw {}", regionId, e.toString());
+				continue;
+			}
 
-			CitizenRoute route = CitizenRoute.fromRecord(record, regionId);
 			if (route == null)
 			{
 				continue;

@@ -1,0 +1,119 @@
+{
+  "version": 0.8,
+  "regionId": 1062,
+  "routes": [
+    {
+      "id": "fine",
+      "waypoints": [
+        {"x": 3000, "y": 3000, "plane": 0, "pauseTicks": 3},
+        {"x": 3032, "y": 3000, "plane": 0},
+        {"x": 3032, "y": 3010, "plane": 0}
+      ]
+    },
+    {
+      "id": "exactly-600",
+      "waypoints": [
+        {"x": 3000, "y": 3100, "plane": 0},
+        {"x": 3300, "y": 3100, "plane": 0}
+      ]
+    },
+    {
+      "id": "601",
+      "waypoints": [
+        {"x": 3000, "y": 3200, "plane": 0, "pauseTicks": 1},
+        {"x": 3300, "y": 3200, "plane": 0}
+      ]
+    },
+    {
+      "id": "lonely",
+      "waypoints": [
+        {"x": 3000, "y": 3300, "plane": 0}
+      ]
+    },
+    {
+      "id": "stairs",
+      "waypoints": [
+        {"x": 3000, "y": 3400, "plane": 0},
+        {"x": 3005, "y": 3400, "plane": 1}
+      ]
+    },
+    {
+      "id": "stutter",
+      "waypoints": [
+        {"x": 3000, "y": 3500, "plane": 0},
+        {"x": 3005, "y": 3500, "plane": 0},
+        {"x": 3005, "y": 3500, "plane": 0},
+        {"x": 3005, "y": 3505, "plane": 0}
+      ]
+    },
+    {
+      "id": "doubled-back",
+      "waypoints": [
+        {"x": 3000, "y": 3600, "plane": 0},
+        {"x": 3005, "y": 3600, "plane": 0},
+        {"x": 3000, "y": 3600, "plane": 0}
+      ]
+    },
+    {
+      "id": "twice",
+      "waypoints": [
+        {"x": 3000, "y": 3700, "plane": 0},
+        {"x": 3001, "y": 3700, "plane": 0}
+      ]
+    },
+    {
+      "id": "twice",
+      "waypoints": [
+        {"x": 3002, "y": 3700, "plane": 0},
+        {"x": 3003, "y": 3700, "plane": 0}
+      ]
+    },
+    {
+      "id": "far",
+      "waypoints": [
+        {"x": 3000, "y": 3800, "plane": 0},
+        {"x": 3033, "y": 3800, "plane": 0}
+      ]
+    }
+  ],
+  "citizenRoster": [
+    {
+      "name": "Fine walker",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000001062",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3000, "y": 3000, "plane": 0},
+      "modelIds": [100],
+      "idleAnimation": "HumanIdle",
+      "moveAnimation": "HumanWalk",
+      "route": "fine"
+    },
+    {
+      "name": "Lost walker",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000002062",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3000, "y": 3000, "plane": 0},
+      "modelIds": [100],
+      "idleAnimation": "HumanIdle",
+      "moveAnimation": "HumanWalk",
+      "route": "nowhere"
+    },
+    {
+      "name": "Far walker",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000003062",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3000, "y": 3800, "plane": 0},
+      "modelIds": [100],
+      "idleAnimation": "HumanIdle",
+      "moveAnimation": "HumanWalk",
+      "route": "far"
+    },
+    {
+      "name": "Bystander",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000004062",
+      "entityType": "StationaryCitizen",
+      "worldLocation": {"x": 3001, "y": 3001, "plane": 0},
+      "modelIds": [100],
+      "route": "nowhere-either"
+    }
+  ]
+}

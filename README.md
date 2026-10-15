@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.12.37-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-623-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-629-brightgreen)](#development)
 
 </div>
 
@@ -123,7 +123,10 @@ will say anything, and it is deliberately tighter than the render distance, beca
 twenty tiles away is scenery.
 **At most on screen** (1 to 12, default 3) is what stops a crowd becoming a wall of text:
 Varrock square holds forty citizens, and at the tightest cadence the other dials allow, about
-nine of them would be talking at any moment without it.
+nine of them would be talking at any moment without it. It limits the random remarks only:
+a scripted exchange between citizens is never cut off by it, because a dialogue that drops
+lines reads as broken. Its lines still count towards the limit, so a random remark only starts
+while the total, script included, is under it.
 You can also mute one individual by right-clicking them, and
 **Unmute all citizens** gives everybody their voice back — the same shape as Hide and
 "Unhide all" below, and it unticks itself once it has been acted on. To give one person their
@@ -210,7 +213,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **623 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **629 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -380,7 +383,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 623 tests
+./gradlew build            # compile and run the 629 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)
