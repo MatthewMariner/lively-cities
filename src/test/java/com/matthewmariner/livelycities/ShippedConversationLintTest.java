@@ -38,6 +38,9 @@ import static org.junit.Assert.assertTrue;
  * <p>Read from the raw JSON rather than through the loader, because the loader is
  * exactly the thing that forgives these mistakes.
  *
+ * <p>A fourth rule, {@link #noTwoCouplesInOneFileSpeakOnOneCadence}, is about when the
+ * strolling couples speak rather than what they say, and is documented there.
+ *
  * <p>It was written ahead of the content, and passed vacuously until the Falador set
  * pieces (NOTICE item 14) shipped the first {@code conversations} array; the first
  * test now pins how many it checks, so it cannot quietly go back to checking nothing.
@@ -100,6 +103,131 @@ public class ShippedConversationLintTest
 			5, countContaining(violations, "is not a citizen"));
 		assertEquals("'queue' twice: " + violations, 1, countContaining(violations, "used twice"));
 		assertEquals("and nothing else: " + violations, 7, violations.size());
+	}
+
+	/**
+	 * <b>No two couples in one region file speak on one cadence.</b> A conversation's slot
+	 * is {@code tick % everyTicks} off one shared chatter tick, so two couples on the same
+	 * {@code everyTicks} raise and drop their bubbles on the very same ticks: two pairs on
+	 * one stretch of street look like one cue rather than two conversations (Falador's
+	 * three couples and Varrock's three all shipped on 14). A couple here is a
+	 * conversation whose every speaker is a {@code StrollingCitizen} of the same file.
+	 *
+	 * <p>Mutations (2026-10-15), each red: putting {@code fal-stroll-bank} back on 13 so
+	 * that it shares a step with {@code fal-stroll-park} fails the shipped case on
+	 * {@code 11828.json}; and returning the three Varrock couples to 14 fails it on
+	 * {@code 12853.json}. Deleting the strollers-only test (every conversation is then a
+	 * couple) fails the shipped case on Draynor's two standing conversations, which both
+	 * run every 12 ticks and are not couples, and the fixture keeps a queue on a couple's
+	 * step to prove the rule leaves it alone.
+	 */
+	@Test
+	public void noTwoCouplesInOneFileSpeakOnOneCadence() throws IOException
+	{
+		List<String> violations = new ArrayList<>();
+		int couples = 0;
+		for (int regionId : ShippedRegions.ids())
+		{
+			JsonObject root = read(RegionDataLoader.DEFAULT_RESOURCE_PREFIX + regionId + ".json");
+			couples += coupleCadenceClashes(root, regionId + ".json", violations);
+		}
+		assertTrue("couples sharing a cadence: " + violations, violations.isEmpty());
+		assertEquals("couple conversations checked: Falador's three and Varrock's three", 6, couples);
+
+		// The rule fires, and only on couples.
+		List<String> fixture = new ArrayList<>();
+		JsonObject root = TestGson.injected().fromJson(
+			"{\"citizenRoster\":["
+				+ "{\"entityType\":\"StrollingCitizen\",\"uuid\":\"add30000-0000-4000-8000-000000000001\"},"
+				+ "{\"entityType\":\"StrollingCitizen\",\"uuid\":\"add30000-0000-4000-8000-000000000002\"},"
+				+ "{\"entityType\":\"StationaryCitizen\",\"uuid\":\"add30000-0000-4000-8000-000000000003\"}],"
+				+ "\"conversations\":["
+				+ "{\"id\":\"couple-a\",\"everyTicks\":14,\"lines\":[{\"speaker\":\"add30000-0000-4000-8000-000000000001\",\"text\":\"a\"}]},"
+				+ "{\"id\":\"couple-b\",\"everyTicks\":14,\"lines\":[{\"speaker\":\"add30000-0000-4000-8000-000000000002\",\"text\":\"b\"}]},"
+				+ "{\"id\":\"couple-c\",\"everyTicks\":15,\"lines\":[{\"speaker\":\"add30000-0000-4000-8000-000000000002\",\"text\":\"c\"}]},"
+				+ "{\"id\":\"queue\",\"everyTicks\":14,\"lines\":[{\"speaker\":\"add30000-0000-4000-8000-000000000003\",\"text\":\"d\"}]}]}",
+			JsonObject.class);
+		assertEquals("three couples", 3, coupleCadenceClashes(root, "fixture.json", fixture));
+		assertEquals("couple-a and couple-b share 14 and the queue on 14 is not a couple: " + fixture,
+			1, fixture.size());
+		assertTrue(fixture.toString(), fixture.get(0).contains("couple-a")
+			&& fixture.get(0).contains("couple-b"));
+	}
+
+	/**
+	 * Reports each pair of couple conversations in one file that share an
+	 * {@code everyTicks}.
+	 *
+	 * @return how many couple conversations the file has
+	 */
+	private static int coupleCadenceClashes(JsonObject root, String file, List<String> violations)
+	{
+		JsonElement conversations = root.get("conversations");
+		if (conversations == null || !conversations.isJsonArray())
+		{
+			return 0;
+		}
+
+		Set<UUID> strollers = new HashSet<>();
+		JsonElement roster = root.get("citizenRoster");
+		if (roster != null && roster.isJsonArray())
+		{
+			for (JsonElement record : roster.getAsJsonArray())
+			{
+				if (!record.isJsonObject())
+				{
+					continue;
+				}
+				String type = string(record.getAsJsonObject().get("entityType"));
+				UUID uuid = uuidOrNull(string(record.getAsJsonObject().get("uuid")));
+				if (type != null && EntityType.StrollingCitizen.name().equals(type.trim()) && uuid != null)
+				{
+					strollers.add(uuid);
+				}
+			}
+		}
+
+		List<String> ids = new ArrayList<>();
+		List<Integer> steps = new ArrayList<>();
+		for (JsonElement element : conversations.getAsJsonArray())
+		{
+			if (!element.isJsonObject())
+			{
+				continue;
+			}
+			JsonObject conversation = element.getAsJsonObject();
+			JsonElement lines = conversation.get("lines");
+			if (lines == null || !lines.isJsonArray() || lines.getAsJsonArray().size() == 0)
+			{
+				continue;
+			}
+			boolean couple = true;
+			for (JsonElement line : lines.getAsJsonArray())
+			{
+				UUID speaker = line.isJsonObject()
+					? uuidOrNull(string(line.getAsJsonObject().get("speaker"))) : null;
+				couple &= strollers.contains(speaker);
+			}
+			JsonElement every = conversation.get("everyTicks");
+			if (couple && every != null && every.isJsonPrimitive() && every.getAsJsonPrimitive().isNumber())
+			{
+				ids.add(string(conversation.get("id")));
+				steps.add(every.getAsInt());
+			}
+		}
+
+		for (int i = 0; i < ids.size(); i++)
+		{
+			for (int j = i + 1; j < ids.size(); j++)
+			{
+				if (steps.get(i).equals(steps.get(j)))
+				{
+					violations.add(file + ": couples '" + ids.get(i) + "' and '" + ids.get(j)
+						+ "' both speak every " + steps.get(i) + " ticks, so they speak on the same ticks");
+				}
+			}
+		}
+		return ids.size();
 	}
 
 	/**

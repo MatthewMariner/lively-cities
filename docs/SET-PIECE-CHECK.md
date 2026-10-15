@@ -313,12 +313,22 @@ Two `routes` in `11828.json`, each a closed loop that a pair walks side by side,
 on lane -1 and one on lane +1. Both were stepped as authored, exactly as the plugin
 steps them, with `ct walk --path --loop` on 2026-10-14:
 
-- `fal-square-park`: `2985,3371 2973,3378 2981,3378 2993,3371 2995,3374 3003,3377
-  3006,3380 (pause 5) 2998,3377 2995,3368 3010,3362 2999,3363`, from the square's east
-  edge into the park, out through its south-west gap and round past the east bank's
-  north door. `PASS total steps=103 maxChebyshevFromStart(path)=25 tightSteps=6`; the
-  tight steps are the park gap (`2994,3372`, `2995,3373`, `2995,3374`, `2996,3367`) and
-  the turn at `3006,3380`. Two couples walk it half a lap apart (phases 0 and 53).
+- `fal-square-park`: `2985,3371 2973,3378 2981,3378 2993,3371 2995,3374 3004,3376
+  3004,3379 (pause 5) 3000,3379 2998,3377 2995,3368 3010,3362 2999,3363`, from the
+  square's east edge into the park, along its south side to clear ground at the east end of
+  the lawn, where the couples stand for five ticks, and back out through the park's gap
+  and round the south side. `PASS total steps=102 maxChebyshevFromStart(path)=25
+  tightSteps=5`; the tight steps are the park gap (`2994,3372`, `2995,3373` and
+  `2995,3374` going in, `2995,3374` and `2995,3373` coming out) and the corner at
+  `2996,3367`. Two couples walk it half a lap apart (phases 0 and 53 of a 107-tick lap).
+  **Re-routed 2026-10-15.** It crossed the park's flowerbeds (`3000,3377`, `3001,3377`,
+  `3005,3379`, `3006,3380`) on both legs and stopped for five ticks standing in one
+  (`3006,3380`). Now out along `y = 3376`, which carries only ground decoration, up
+  `x = 3004` to a stop on clear ground at `3004,3379`, and back along `y = 3379` and the
+  diagonal through `2999,3378`; every tile of the lap was checked against `ct locs` for
+  walkable named scenery (flowerbeds, flowers, mole hills, ferns) and none is on it.
+  (The old text called the stop "round past the east bank's north door"; there is no
+  door or bank within ten tiles of it.)
 - `fal-square-west`: `2955,3379 2953,3379 2942,3375 2939,3386 2939,3360 2949,3357
   2951,3358 2960,3364 2963,3374 2956,3380`, from the square up and down the west street,
   east along the south wall and back up the alley to the square's south arm. `PASS
@@ -326,9 +336,10 @@ steps them, with `ct walk --path --loop` on 2026-10-14:
   `2951,3358` to `2960,3364` is one tile wide at `2955,3362`, so the pair close up there.
   One couple walks it.
 
-Each couple talks in its own conversation, one line every 14 ticks: `fal-stroll-park`
-(Gilbert and Hawise), `fal-stroll-bank` (Reynold and Matilda) and `fal-stroll-west`
-(Elias and Sabine). Look for: the two walking abreast rather than through each other,
+Each couple talks in its own conversation, one line every 13, 17 or 15 ticks, so that
+no two of them speak on the same ticks: `fal-stroll-park` (Gilbert and Hawise, every 13),
+`fal-stroll-bank` (Reynold and Matilda, every 17) and `fal-stroll-west` (Elias and
+Sabine, every 15). Look for: the two walking abreast rather than through each other,
 nobody cutting a wall corner in the park gap or the alley, and the lines arriving while
 they are still in earshot.
 
@@ -418,7 +429,7 @@ fighting the pigeon or Emme for the same square of ground, and the children clea
 - [ ] **Odo** — `3210, 3425, 0` facing north
       uuid `add30028-54fa-4bab-9d9e-d871eaca8d62`
       Examine: "He reached the front an hour ago and is in no hurry to use it."
-      Part: conversation `var-fountain-queue`, lines 2 and 10 of 14
+      Part: conversation `var-fountain-queue`, line 2 of 14
       Walk: `ct walk 3210,3425,0` STANDABLE open=-ESW walls=---- (2026-10-14)
       Look: kit-built, a bucket in the right hand, idle `HumanIdle`
       **Re-dressed 2026-10-15.** He wore Sefton's kit, a man's body under the female
@@ -430,7 +441,7 @@ fighting the pigeon or Emme for the same square of ground, and the children clea
 - [ ] **Edith** — `3210, 3424, 0` facing north
       uuid `add30029-a63c-4301-a8c3-dc2448b1b416`
       Examine: "She asked three people which queue this was and was given three answers."
-      Part: conversation `var-fountain-queue`, lines 1 and 14 of 14
+      Part: conversation `var-fountain-queue`, line 1 of 14
       Walk: `ct walk 3210,3424,0` STANDABLE open=NESW walls=---- (2026-10-14)
       Look: kit-built, a bucket in the left hand, idle `SuzieIdle`
 
@@ -449,7 +460,7 @@ fighting the pigeon or Emme for the same square of ground, and the children clea
 - [ ] **Hilda** — `3210, 3422, 0` facing north
       uuid `add30031-9064-4367-86b8-46400effe0fe`
       Examine: "Her bucket is the only thing in the queue that has been told to wait quietly."
-      Part: conversation `var-fountain-queue`, lines 4 and 12 of 14
+      Part: conversation `var-fountain-queue`, lines 4, 10 and 12 of 14
       Walk: `ct walk 3210,3422,0` STANDABLE open=NESW walls=---- (2026-10-14)
       Look: kit-built, a bucket in the left hand, idle `NervousIdle`
       **Hair recoloured 2026-10-15.** It was `12876`, which decodes to a pale lime
@@ -459,7 +470,7 @@ fighting the pigeon or Emme for the same square of ground, and the children clea
 - [ ] **Colm** — `3210, 3421, 0` facing north
       uuid `add30032-9879-42cf-ab4d-df9ffc7cd9bc`
       Examine: "He suspects the cat on the crates of keeping a tally."
-      Part: conversation `var-fountain-queue`, lines 6 and 8 of 14
+      Part: conversation `var-fountain-queue`, lines 6, 8 and 14 of 14
       Walk: `ct walk 3210,3421,0` STANDABLE open=NESW walls=---- (2026-10-14)
       Look: kit-built, a bucket in the right hand, idle `HumanSmugIdle`
 
@@ -495,28 +506,39 @@ fighting the pigeon or Emme for the same square of ground, and the children clea
 Two `routes` in `12853.json`, each a closed loop that a pair walks side by side, one on lane
 -1 and one on lane +1, stepped as authored with `ct walk --path --loop` on 2026-10-14:
 
-- `var-palace-road`: `3205,3440 3205,3439 3211,3437 3212,3456 (pause 5) 3213,3438 3200,3429
+- `var-palace-road`: `3205,3439 3211,3437 3212,3456 (pause 5) 3213,3438 3200,3429
   3183,3431 3194,3431 3200,3438 3204,3439`, from the corner west of the square's north end up the palace
   approach and back, then west along the main road to the west bank's door and home. The approach
   between the two garden fences is two tiles wide, so the loop walks up `x = 3212` and back down
-  `x = 3213`, one lane each way, and the couple takes the pause at the gate. `PASS total steps=97
-  maxChebyshevFromStart(path)=22 tightSteps=35`; 24 of those 35 are the approach itself
+  `x = 3213`, one lane each way, and the couple takes the pause at the gate. `PASS total steps=96
+  maxChebyshevFromStart(path)=22 tightSteps=34`; 24 of those 34 are the approach itself
   (geometry, not a routing flaw) and the rest are corners at the square's north-west and the west road. One couple walks it.
-- `var-square-bank`: `3233,3429 3220,3429 3216,3433 3218,3423 3218,3426 3250,3429 3253,3422
-  (pause 4) 3253,3426`, from the road east of the square through it, past the fountain's east side, east along `y = 3426..3429` to the east bank's door and back. `PASS total steps=93
-  maxChebyshevFromStart(path)=20 tightSteps=6`, all at the bank's doorway (`3253, 3423 .. 3426`)
-  and the pinch at `3219, 3427`. Two couples walk it half a lap apart (phases 0 and 48 of a
+  **Straightened 2026-10-15.** It used to open with a waypoint at `3205,3440`, so the leg
+  closing the loop stepped north-east into that tile (walls on its north and east edges, no
+  free side tile) and straight back south: a 135 degree turn into a dead corner at the
+  seam, which is where both figures start. It now runs straight along `y = 3439`.
+- `var-square-bank`: `3233,3430 3220,3430 3216,3433 3218,3423 3218,3426 3250,3429 3253,3422
+  (pause 4) 3253,3426 3249,3430`, from the road east of the square through it, past the fountain's east side, east along `y = 3426..3429` to the east bank's door and back along `y = 3430`. `PASS total steps=93
+  maxChebyshevFromStart(path)=20 tightSteps=13`: five at the bank's doorway (`3253, 3423 .. 3426`),
+  the pinch at `3219, 3427`, and seven on the return row where `y = 3431` is blocked (`3221`,
+  `3222`, `3226`, `3227`, `3243`, `3244` and `3249`). Two couples walk it half a lap apart (phases 0 and 48 of a
   97-tick lap).
+  **Return leg moved a row 2026-10-15.** It ran back west along `y = 3429`, the row the
+  outward leg runs east along, so the two couples passed through each other twice a lap
+  (Hamo on Cicely, Beatrix on Rafe) on the busiest street in the square. The street is
+  three rows wide; the way back is now `y = 3430`, and
+  `SetPiecePlacementTest.twoCouplesOnOneRouteNeverShareATileOrTradeTiles` holds it so.
 
 Anchors: a stroller's `worldLocation` has to be within 32 tiles of every waypoint of its
 route. The palace road's are waypoints; the bank loop spans `3216..3253`, so only a tile in
 `3221..3248` is in reach of both ends, and its four figures are anchored on its own straight along
-`y = 3429` (`3233` is a waypoint, the other three are tiles of the same leg). The anchor is only where the
+`y = 3429` (all four are tiles of its outward leg, none a waypoint any more). The anchor is only where the
 record starts being counted; the figure is drawn wherever its phase puts it.
 
-The three couples talk in their own conversations, one line every 14 ticks: `var-stroll-palace`
-(Ansel and Linnet), `var-stroll-bank` (Hamo and Beatrix) and `var-stroll-fountain` (Rafe and
-Cicely, who talk about the queue they are passing). Look for: the palace couple climbing and descending the approach
+The three couples talk in their own conversations, one line every 15, 13 or 17 ticks so that
+no two speak on the same ticks: `var-stroll-palace` (Ansel and Linnet, every 15),
+`var-stroll-bank` (Hamo and Beatrix, every 13) and `var-stroll-fountain` (Rafe and
+Cicely, every 17, who talk about the queue they are passing). Look for: the palace couple climbing and descending the approach
 on separate lanes and pausing at the gate, the bank couples half a lap apart, nobody cutting a corner
 at the bank door, and the wanderers (Ambatu, Elara, Rufus) who share these streets crossing the
 couples without a fuss.
@@ -914,7 +936,7 @@ it. The child, Perkin, stands south of the line at `2609, 3253`. They talk in
 - [ ] **Joyce** — `2611, 3254, 0` facing east
       uuid `add30072-7f10-4aa7-b21e-feaba9019582`
       Examine: "She walked out from the market because the well there is always spoken for."
-      Part: conversation `ard-well-queue`, lines 1, 5 and 10 of 10
+      Part: conversation `ard-well-queue`, lines 1, 4 and 10 of 10
       Walk: `ct walk 2611,3254,0` STANDABLE open=N-SW walls=---- (2026-10-15)
       Look: kit-built, a bucket in the right hand, idle `SuzieIdle`
 
@@ -928,7 +950,7 @@ it. The child, Perkin, stands south of the line at `2609, 3253`. They talk in
 - [ ] **Petra** — `2609, 3254, 0` facing east
       uuid `add30074-0984-4215-8894-16c630c77ba8`
       Examine: "She mucks out at the zoo and has walked here for water no animal has been near."
-      Part: conversation `ard-well-queue`, lines 4 and 7 of 10
+      Part: conversation `ard-well-queue`, lines 5 and 7 of 10
       Walk: `ct walk 2609,3254,0` STANDABLE open=NESW walls=---- (2026-10-15)
       Look: kit-built, a bucket in the left hand, idle `Think`
       **Bucket moved 2026-10-15.** It was the right-hand bucket `543`, and `Think`

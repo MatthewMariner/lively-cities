@@ -7,11 +7,6 @@
             "waypoints": [
                 {
                     "x": 3205,
-                    "y": 3440,
-                    "plane": 0
-                },
-                {
-                    "x": 3205,
                     "y": 3439,
                     "plane": 0
                 },
@@ -63,12 +58,12 @@
             "waypoints": [
                 {
                     "x": 3233,
-                    "y": 3429,
+                    "y": 3430,
                     "plane": 0
                 },
                 {
                     "x": 3220,
-                    "y": 3429,
+                    "y": 3430,
                     "plane": 0
                 },
                 {
@@ -100,6 +95,11 @@
                 {
                     "x": 3253,
                     "y": 3426,
+                    "plane": 0
+                },
+                {
+                    "x": 3249,
+                    "y": 3430,
                     "plane": 0
                 }
             ]
@@ -2674,7 +2674,7 @@
                     "text": "Can I put my hand in the fountain?"
                 },
                 {
-                    "speaker": "add30028-54fa-4bab-9d9e-d871eaca8d62",
+                    "speaker": "add30031-9064-4367-86b8-46400effe0fe",
                     "text": "When we get to the front. Not before."
                 },
                 {
@@ -2690,14 +2690,14 @@
                     "text": "That cat has been watching us since breakfast."
                 },
                 {
-                    "speaker": "add30029-a63c-4301-a8c3-dc2448b1b416",
+                    "speaker": "add30032-9879-42cf-ab4d-df9ffc7cd9bc",
                     "text": "She is counting. She will say when it is our turn."
                 }
             ]
         },
         {
             "id": "var-stroll-palace",
-            "everyTicks": 14,
+            "everyTicks": 15,
             "lines": [
                 {
                     "speaker": "add30037-1e06-45aa-bd25-710cee947b56",
@@ -2723,7 +2723,7 @@
         },
         {
             "id": "var-stroll-bank",
-            "everyTicks": 14,
+            "everyTicks": 13,
             "lines": [
                 {
                     "speaker": "add30039-8a5f-4eb1-a81c-1a8930f4a820",
@@ -2753,7 +2753,7 @@
         },
         {
             "id": "var-stroll-fountain",
-            "everyTicks": 14,
+            "everyTicks": 17,
             "lines": [
                 {
                     "speaker": "add30041-3a46-4cb7-826b-e7dcea28a019",

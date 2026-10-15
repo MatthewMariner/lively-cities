@@ -31,15 +31,20 @@
                     "plane": 0
                 },
                 {
-                    "x": 3003,
-                    "y": 3377,
+                    "x": 3004,
+                    "y": 3376,
                     "plane": 0
                 },
                 {
-                    "x": 3006,
-                    "y": 3380,
+                    "x": 3004,
+                    "y": 3379,
                     "plane": 0,
                     "pauseTicks": 5
+                },
+                {
+                    "x": 3000,
+                    "y": 3379,
+                    "plane": 0
                 },
                 {
                     "x": 2998,
@@ -1788,7 +1793,7 @@
         },
         {
             "id": "fal-stroll-park",
-            "everyTicks": 14,
+            "everyTicks": 13,
             "lines": [
                 {
                     "speaker": "add30022-e82a-4293-a063-b27e923a86b5",
@@ -1814,7 +1819,7 @@
         },
         {
             "id": "fal-stroll-bank",
-            "everyTicks": 14,
+            "everyTicks": 17,
             "lines": [
                 {
                     "speaker": "add30025-daee-4ece-b9c3-23c4ecb312cf",
@@ -1844,7 +1849,7 @@
         },
         {
             "id": "fal-stroll-west",
-            "everyTicks": 14,
+            "everyTicks": 15,
             "lines": [
                 {
                     "speaker": "add30027-795f-4204-9261-f11059bdc4f5",

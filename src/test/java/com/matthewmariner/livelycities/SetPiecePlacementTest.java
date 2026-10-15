@@ -4,9 +4,12 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import net.runelite.api.coords.WorldPoint;
 import org.junit.Test;
+import static com.matthewmariner.livelycities.Strollers.route;
+import static com.matthewmariner.livelycities.Strollers.waypoint;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
@@ -33,7 +36,10 @@ import static org.junit.Assert.assertTrue;
  *       11572.</li>
  * </ul>
  *
- * <p>Both rules are proved by breaking the shipped data, in
+ * <p>A third rule, {@link #twoCouplesOnOneRouteNeverShareATileOrTradeTiles}, is about the
+ * walkers rather than the standing figures and is documented there.
+ *
+ * <p>The first two rules are proved by breaking the shipped data, in
  * {@link #eachRuleCatchesItsBreakInTheShippedData}: the clean data first, then one
  * record moved at a time. Mutations run against {@link #problems} when this was written
  * (2026-10-14), each of them red there: deleting the shared-tile check fails the "Hodge
@@ -69,7 +75,12 @@ public class SetPiecePlacementTest
 		// most of it a street walked out and back along the same row). Draynor's (same
 		// day) added twelve standing figures and no route: 53 set pieces, 364 records. The
 		// four other water queues (2026-10-15) added twenty-four more standing figures and
-		// no route: 77 set pieces, 388 records.
+		// no route: 77 set pieces, 388 records. The last pass over the routes (2026-10-15)
+		// moved the distinct-tile pins and nothing else here: the park loop now goes round
+		// the flowerbeds by a rectangle and not out and back along one row (88 distinct
+		// tiles, 102 steps), the palace road lost the hairpin into the corner pocket at its
+		// seam (85, 96 steps) and the bank loop's return leg moved to its own row (83, since
+		// it is no longer the outward leg's tiles walked backwards). The west loop is as it was.
 		int setPieces = 0;
 		for (Placed record : shipped.records)
 		{
@@ -86,7 +97,7 @@ public class SetPiecePlacementTest
 		{
 			tiles += path.size();
 		}
-		assertEquals("distinct tiles across all four loops", 81 + 81 + 86 + 52, tiles);
+		assertEquals("distinct tiles across all four loops", 88 + 81 + 85 + 83, tiles);
 	}
 
 	@Test
@@ -124,6 +135,157 @@ public class SetPiecePlacementTest
 		assertTrue("there has to be an upstream Falador record to move", upstream != null);
 		assertProblem("an upstream record moved onto a step of the park loop",
 			moved(shipped, upstream.label, 2985, 3371, 0), shipped, "fal-square-park");
+	}
+
+	/**
+	 * <b>Two couples on one route are never on the same tile on the same tick, and never
+	 * trade tiles between two ticks.</b>
+	 *
+	 * <p>A couple is two records with one route and one phase and opposite lanes, so a pair
+	 * on one tile every tick is the point of it. The rule is about two <i>couples</i> (two
+	 * phases) on one loop, which is how Falador's park loop and Varrock's bank loop ship.
+	 * A walker stands on {@code S[floorMod(t + phase, |S|)]}, the engine's own expansion,
+	 * so the whole lap is simulated tick by tick rather than reasoned about. A lane is only
+	 * 40 units either side of the tile centre, so two couples that meet head-on on one row
+	 * render on top of each other whichever lanes they are in: the bank loop's return leg
+	 * ran back along {@code y = 3429}, the row its outward leg ran east along, and Hamo met
+	 * Cicely there twice a lap. Passing on the next row is fine, and is what the fix did.
+	 *
+	 * <p>The swap half exists because two walkers going opposite ways along one row with
+	 * an odd gap between them are never on one tile at a tick and still pass through each
+	 * other between two of them.
+	 *
+	 * <p>Mutations (2026-10-15), each red when it was written: reverting the shipped
+	 * {@code 12853.json} bank loop to its return leg on {@code y = 3429}, the data as it
+	 * was before the fix, fails this test itself (Hamo and Beatrix's tile at lap tick 47,
+	 * and a swap), and fails the distinct-tile pin in
+	 * {@link #noSetPieceSharesATileAndNothingStandsOnARoute} as well; skipping the loop over
+	 * the shipped pairs leaves {@code pairs} at zero and fails the count below; dropping the
+	 * same-tile comparison, dropping the swap comparison, and comparing a phase with itself
+	 * each fail a case of {@link #theCollisionRuleSeesTheOldBankLoopAndNothingElse}.
+	 *
+	 * <p>The neighbouring guard, the route rule above, was re-broken against the new tiles:
+	 * a stationary record put on the park loop's new stop ({@code 3004,3379}) and another on
+	 * the bank loop's new return row ({@code 3240,3430}) each turn
+	 * {@link #noSetPieceSharesATileAndNothingStandsOnARoute} red.
+	 */
+	@Test
+	public void twoCouplesOnOneRouteNeverShareATileOrTradeTiles()
+	{
+		RegionDataLoader loader = new RegionDataLoader(TestGson.injected());
+		List<String> problems = new ArrayList<>();
+		int pairs = 0;
+		for (int regionId : ShippedRegions.ids())
+		{
+			RegionDefinition region = loader.loadRegion(regionId);
+			assertTrue("region " + regionId + " failed to load", region != null);
+
+			Map<String, TreeSet<Integer>> phases = new TreeMap<>();
+			for (EntityDefinition entity : region.getEntities())
+			{
+				if (entity.getRoute() != null)
+				{
+					phases.computeIfAbsent(entity.getRoute().getId(), id -> new TreeSet<>())
+						.add(entity.getRoutePhaseTicks());
+				}
+			}
+
+			for (Map.Entry<String, TreeSet<Integer>> entry : phases.entrySet())
+			{
+				CitizenRoute route = region.getRoutes().get(entry.getKey());
+				List<Integer> list = new ArrayList<>(entry.getValue());
+				for (int i = 0; i < list.size(); i++)
+				{
+					for (int j = i + 1; j < list.size(); j++)
+					{
+						pairs++;
+						for (String problem : collisions(route, list.get(i), list.get(j)))
+						{
+							problems.add(regionId + ".json " + problem);
+						}
+					}
+				}
+			}
+		}
+
+		assertTrue("couples that meet on one tile: " + problems, problems.isEmpty());
+		// Falador's park loop (phases 0 and 53) and Varrock's bank loop (0 and 48) are the
+		// only two routes with two couples on them: the west loop and the palace road carry
+		// one each, and walkers in one phase are a couple, not a collision.
+		assertEquals("pairs of couples checked on a shared route", 2, pairs);
+	}
+
+	/**
+	 * The rule is not vacuous: it reports the bank loop as it shipped before its return
+	 * leg moved a row, and nothing about the loop as it ships, and each of its two halves
+	 * (the shared tile, the swap) has a case of its own.
+	 */
+	@Test
+	public void theCollisionRuleSeesTheOldBankLoopAndNothingElse()
+	{
+		// The loop as first shipped: the leg that closes it runs from 3253,3426 straight to
+		// 3233,3429 and then west along y = 3429, the row the outward leg runs east along.
+		CitizenRoute before = route("var-square-bank",
+			waypoint(3233, 3429, 0), waypoint(3220, 3429, 0), waypoint(3216, 3433, 0),
+			waypoint(3218, 3423, 0), waypoint(3218, 3426, 0), waypoint(3250, 3429, 0),
+			waypoint(3253, 3422, 0, 4), waypoint(3253, 3426, 0));
+		List<String> reported = collisions(before, 0, 48);
+		assertTrue("the old loop puts the couples on one tile on one tick: " + reported,
+			reported.stream().anyMatch(p -> p.contains("on the same tile")));
+
+		// The loop as it ships: the return leg a row north, on y = 3430.
+		CitizenRoute after = route("var-square-bank",
+			waypoint(3233, 3430, 0), waypoint(3220, 3430, 0), waypoint(3216, 3433, 0),
+			waypoint(3218, 3423, 0), waypoint(3218, 3426, 0), waypoint(3250, 3429, 0),
+			waypoint(3253, 3422, 0, 4), waypoint(3253, 3426, 0), waypoint(3249, 3430, 0));
+		assertEquals("the loop as it ships", new ArrayList<String>(), collisions(after, 0, 48));
+
+		// A line walked there and back (a 20-tick loop). Nine ticks apart the walkers are
+		// never on one tile and trade two between ticks 5 and 6; ten apart they meet on one.
+		CitizenRoute line = route("line", waypoint(3200, 3200, 0), waypoint(3210, 3200, 0));
+		List<String> swaps = collisions(line, 0, 9);
+		assertTrue("an odd gap is a swap and never a shared tile: " + swaps,
+			!swaps.isEmpty() && swaps.stream().allMatch(p -> p.contains("trade tiles")));
+		List<String> meets = collisions(line, 0, 10);
+		assertTrue("an even gap meets on a tile: " + meets,
+			meets.stream().anyMatch(p -> p.contains("on the same tile")));
+
+		// One phase is one couple, however it is spelled.
+		assertEquals("a couple is not a collision", new ArrayList<String>(),
+			collisions(line, 7, 7));
+	}
+
+	/**
+	 * Every tick of one lap on which two couples of a route, {@code phaseA} and
+	 * {@code phaseB} ticks into it, stand on one tile or trade tiles, one sentence each.
+	 * Walkers in one phase are one couple and are not compared with themselves.
+	 */
+	static List<String> collisions(CitizenRoute route, int phaseA, int phaseB)
+	{
+		List<String> out = new ArrayList<>();
+		if (phaseA == phaseB)
+		{
+			return out;
+		}
+		for (int t = 0; t < route.length(); t++)
+		{
+			WorldPoint a = route.tileAt((long) t + phaseA);
+			WorldPoint b = route.tileAt((long) t + phaseB);
+			WorldPoint nextA = route.tileAt((long) t + 1 + phaseA);
+			WorldPoint nextB = route.tileAt((long) t + 1 + phaseB);
+			if (a.equals(b))
+			{
+				out.add("route '" + route.getId() + "': phases " + phaseA + " and " + phaseB
+					+ " are on the same tile " + a.getX() + "," + a.getY() + " at lap tick " + t);
+			}
+			else if (a.equals(nextB) && b.equals(nextA))
+			{
+				out.add("route '" + route.getId() + "': phases " + phaseA + " and " + phaseB
+					+ " trade tiles " + a.getX() + "," + a.getY() + " and " + b.getX() + ","
+					+ b.getY() + " between lap ticks " + t + " and " + (t + 1));
+			}
+		}
+		return out;
 	}
 
 	/**
