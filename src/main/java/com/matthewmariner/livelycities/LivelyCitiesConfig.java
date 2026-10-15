@@ -313,7 +313,9 @@ public interface LivelyCitiesConfig extends Config
 		description = "How many remarks may be on screen at once. This is the setting that stops "
 			+ "a crowd becoming a wall of text — Varrock square holds forty citizens, and at "
 			+ "the tightest cadence the dials above allow, about nine of them would be talking "
-			+ "at any moment without a cap.",
+			+ "at any moment without a cap. Scripted conversations (a queue's banter, a "
+			+ "protest's chant) always say their lines and count towards it, so passing "
+			+ "remarks wait their turn.",
 		position = 5,
 		section = chatterSection
 	)
