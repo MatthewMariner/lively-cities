@@ -7,6 +7,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -283,9 +284,10 @@ public class RenderPolicyTest
 	 *
 	 * <p>Measured at {@link RenderPolicy#MAX_CULL_RADIUS}, not at the default: the
 	 * cap has to survive the widest setting the dial offers, not the one it ships
-	 * with. (Wandering can still push a momentary count a little past the static
-	 * figure, and the cap handles that by shedding the far edge of the crowd —
-	 * that is what it is for.)
+	 * with. (Movement cannot push a count past this figure. A wanderer is culled on
+	 * its authored tile wherever its walk has taken it, and a stroller, the one thing
+	 * culled where it actually is, is counted on every tile of its lap at once: see
+	 * {@link #densestNeighbourhood}.)
 	 *
 	 * <p>The density is computed from the shipped files rather than written down
 	 * here, so it keeps guarding the invariant as the data grows.
@@ -764,49 +766,110 @@ public class RenderPolicyTest
 
 	/**
 	 * The most entities that can be inside one cull radius at once, over every
-	 * player position the shipped data allows.
+	 * player position the shipped data allows <b>and every moment of every lap</b>.
 	 *
-	 * <p>A maximal window can always be slid until its low corner sits on an
-	 * entity, so those corners are the only centres worth trying — checking the
-	 * entities' own tiles as centres would undercount.
+	 * <p>A stroller is culled on the tile its route has it on at that tick
+	 * ({@code LivelyEntity.currentTile()}), not on its authored anchor, so it counts
+	 * here as present if <i>any</i> tile of its lap falls inside the window: the
+	 * worst case, where every couple has walked to the corner of its loop that the
+	 * player is standing nearest. Anything else is counted on its authored tile, which
+	 * is where a wanderer is culled however far its walk has taken it.
+	 *
+	 * <p>Written because it was anchor-based: from the anchors the busiest window held
+	 * 89 at the widest radius while the cull could see 90, so the cap's stated margin
+	 * was one short of the truth and the next loop through Varrock square could have
+	 * used up the rest with this test still green. Mutation: counting
+	 * {@code entity.getWorldLocation()} for strollers again (the old metric) went red in
+	 * {@link #everyDensityFigureInTheSourceIsTheOneItsSentenceNames}, which found the
+	 * stated 90 measuring 89.
+	 *
+	 * <p>Exact rather than sampled: every entity paints the square of centres that
+	 * would see it, once per entity however many of its tiles do, and the busiest
+	 * painted centre is the answer. Mutation: dropping the once-per-entity check counted
+	 * each lap tile as a citizen (606 in one window) and went red in both tests that
+	 * use this.
 	 */
 	private static Neighbourhood densestNeighbourhood(int radius)
 	{
-		List<WorldPoint> points = new ArrayList<>();
+		List<List<WorldPoint>> entities = new ArrayList<>();
+		int minX = Integer.MAX_VALUE;
+		int minY = Integer.MAX_VALUE;
+		int maxX = Integer.MIN_VALUE;
+		int maxY = Integer.MIN_VALUE;
 		for (EntityDefinition entity : shippedEntities())
 		{
-			points.add(entity.getWorldLocation());
+			List<WorldPoint> tiles = cullTiles(entity);
+			entities.add(tiles);
+			for (WorldPoint tile : tiles)
+			{
+				minX = Math.min(minX, tile.getX());
+				minY = Math.min(minY, tile.getY());
+				maxX = Math.max(maxX, tile.getX());
+				maxY = Math.max(maxY, tile.getY());
+			}
 		}
 
+		// Centres run from radius below the lowest tile to radius above the highest.
+		int originX = minX - radius;
+		int originY = minY - radius;
+		int width = maxX - minX + 2 * radius + 1;
+		int height = maxY - minY + 2 * radius + 1;
+		int[][] counts = new int[Constants.MAX_Z][];
+		int[][] paintedBy = new int[Constants.MAX_Z][];
+
 		Neighbourhood best = new Neighbourhood(0, 0, 0, 0);
-
-		for (WorldPoint xSource : points)
+		for (int index = 0; index < entities.size(); index++)
 		{
-			for (WorldPoint ySource : points)
+			int stamp = index + 1;
+			for (WorldPoint tile : entities.get(index))
 			{
-				int cx = xSource.getX() + radius;
-				int cy = ySource.getY() + radius;
-
-				int[] perPlane = new int[Constants.MAX_Z];
-				for (WorldPoint p : points)
+				int plane = tile.getPlane();
+				if (counts[plane] == null)
 				{
-					if (Math.abs(p.getX() - cx) <= radius && Math.abs(p.getY() - cy) <= radius)
-					{
-						perPlane[p.getPlane()]++;
-					}
+					counts[plane] = new int[width * height];
+					paintedBy[plane] = new int[width * height];
 				}
-
-				for (int plane = 0; plane < perPlane.length; plane++)
+				for (int cy = tile.getY() - radius; cy <= tile.getY() + radius; cy++)
 				{
-					if (perPlane[plane] > best.count)
+					int row = (cy - originY) * width;
+					for (int cx = tile.getX() - radius; cx <= tile.getX() + radius; cx++)
 					{
-						best = new Neighbourhood(perPlane[plane], cx, cy, plane);
+						int cell = row + cx - originX;
+						if (paintedBy[plane][cell] == stamp)
+						{
+							continue;
+						}
+						paintedBy[plane][cell] = stamp;
+						if (++counts[plane][cell] > best.count)
+						{
+							best = new Neighbourhood(counts[plane][cell], cx, cy, plane);
+						}
 					}
 				}
 			}
 		}
 
 		return best;
+	}
+
+	/**
+	 * Every tile the cull can judge an entity on: each tile of a working stroller's
+	 * lap, or the authored tile for anything else (including a stroller whose route
+	 * did not validate, which stands still on it).
+	 */
+	private static List<WorldPoint> cullTiles(EntityDefinition entity)
+	{
+		CitizenRoute route = entity.getRoute();
+		if (route == null)
+		{
+			return Collections.singletonList(entity.getWorldLocation());
+		}
+		List<WorldPoint> lap = new ArrayList<>(route.length());
+		for (int i = 0; i < route.length(); i++)
+		{
+			lap.add(new WorldPoint(route.xAt(i), route.yAt(i), route.getPlane()));
+		}
+		return lap;
 	}
 
 	/**

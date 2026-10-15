@@ -16,12 +16,16 @@ public final class RenderPolicy
 	 * Hard ceiling on simultaneously active {@code RuneLiteObject}s.
 	 *
 	 * <p>The densest neighbourhood in the shipped dataset is in Varrock (regions
-	 * 12852/12853, which hold 95 of the 388 entities between them): 71 entities
-	 * inside a 25-tile square, 89 inside a {@link #MAX_CULL_RADIUS}-tile one. So
+	 * 12852/12853, which hold 95 of the 388 entities between them): 73 entities
+	 * inside a 25-tile square, 90 inside a {@link #MAX_CULL_RADIUS}-tile one. So
 	 * this is headroom rather than a routine constraint — it exists so a future
 	 * region file cannot make the client build hundreds of models in one tick.
 	 * {@code RenderPolicyTest} recomputes that density from the shipped files
-	 * rather than trusting the numbers in this sentence.
+	 * rather than trusting the numbers in this sentence, and counts a stroller on
+	 * every tile of its lap, because the cull judges a stroller where its route has
+	 * it rather than on its anchor. (Counted on anchors the same windows held 71 and
+	 * 89, which understated the worst case by a figure the next loop through Varrock
+	 * square could have spent without a test noticing.)
 	 *
 	 * <p><b>Both figures are measured from an arbitrary tile</b>, because that is
 	 * what the cull check measures from: {@link #isCandidate} runs from wherever the
@@ -33,12 +37,12 @@ public final class RenderPolicy
 	 * <p>Not a config dial: its job is to stop a future region file asking the
 	 * client to build hundreds of models in one tick, which is a guard rather than
 	 * a preference. Do not mistake it for slack — the densest neighbourhood in the
-	 * shipped data holds 89 entities at {@link #MAX_CULL_RADIUS}, eight short of
+	 * shipped data holds 90 entities at {@link #MAX_CULL_RADIUS}, eight short of
 	 * this. An earlier version of this comment justified the constant by claiming
 	 * field runs "peaked at 16 active"; that figure was never recorded and is not
 	 * evidence of anything.
 	 */
-	public static final int MAX_ACTIVE_OBJECTS = 97;
+	public static final int MAX_ACTIVE_OBJECTS = 98;
 
 	/**
 	 * What one region-crossing tick is allowed to cost, in microseconds: 16667, one
@@ -160,8 +164,8 @@ public final class RenderPolicy
 	 * Varrock.
 	 *
 	 * <p><b>What it costs, and why three was too tight.</b> A cold walk into the densest
-	 * shipped neighbourhood — 89 entities inside {@link #MAX_CULL_RADIUS} — fills over
-	 * {@code ceil(89 / 9)} = 10 passes, about six seconds. At three it was 26 passes,
+	 * shipped neighbourhood — 90 entities inside {@link #MAX_CULL_RADIUS} — fills over
+	 * {@code ceil(90 / 9)} = 10 passes, about six seconds. At three it was 26 passes,
 	 * and the field measurement bears that out exactly: walking into Varrock square on
 	 * 2026-08-29 held 72 builds over on the first pass and drained them three at a time
 	 * over 24 further passes, so the crowd took <b>fourteen seconds</b> to finish

@@ -908,7 +908,7 @@ public class FrameTimingsTest
 	 * buildStartedAt, 0)}, green everywhere. {@code planned} is what the pass is about
 	 * to have on screen — the same value for every build inside one pass.
 	 *
-	 * <p><b>Why the fixture is 105 citizens and not 5.</b> With five, {@code planned},
+	 * <p><b>Why the fixture is 106 citizens and not 5.</b> With five, {@code planned},
 	 * {@code candidates.size()} and the fixture size are all 5, so the test passed
 	 * against {@code recordModelBuild(buildStartedAt, candidates.size())} too — an
 	 * expected value that coincides with a broken one, which is exactly the failure this
@@ -916,11 +916,12 @@ public class FrameTimingsTest
 	 * production: {@code planned} stops at {@link RenderPolicy#MAX_ACTIVE_OBJECTS} and
 	 * {@code candidates} does not, so in the densest shipped neighbourhood at
 	 * {@code CROWDED} the report would have claimed "at 120 objects active" for a pass
-	 * that put 97 on screen — overstating the load the timing was measured under, in
-	 * the one place the measurement matters. 105 candidates against a cap of 97 makes
+	 * that put 98 on screen — overstating the load the timing was measured under, in
+	 * the one place the measurement matters. 106 candidates against a cap of 98 makes
 	 * that gap real in the fixture. (90 against 80 until Varrock's set pieces raised
-	 * the cap on 2026-10-14; the fixture stays eight above it, as the cap does the
-	 * shipped data.)
+	 * the cap on 2026-10-14, and 105 against 97 until strollers were counted on every
+	 * tile of their lap on 2026-10-15; the fixture stays eight above it, as the cap
+	 * does the shipped data.)
 	 *
 	 * <p>Note this is only observable at all because {@code maxMicros} now starts at
 	 * {@code -1}: every sample here truncates to 0µs, and under the old {@code
@@ -931,24 +932,24 @@ public class FrameTimingsTest
 	public void theModelBuildMeterIsToldWhatThePassPlannedAndNotWhatItConsidered()
 	{
 		FrameTimings timings = new FrameTimings(true, true);
-		EntityScene scene = packedSceneWith(timings, 105);
+		EntityScene scene = packedSceneWith(timings, 106);
 
-		// Ninety-seven models no longer fit in one pass — that is what
+		// Ninety-eight models no longer fit in one pass — that is what
 		// RenderPolicy.MAX_MODEL_BUILDS_PER_PASS is for — so this is the same fixture
 		// arriving over the eleven passes it now takes. `planned` is unaffected by
-		// the build budget and is 97 on every one of them, which is the point.
+		// the build budget and is 98 on every one of them, which is the point.
 		VisibilityPasses.settle(scene, PLAYER, view);
 
-		assertEquals("all 105 have to be candidates, or the cap is not what bound",
-			105, scene.inScopeEntities().size());
+		assertEquals("all 106 have to be candidates, or the cap is not what bound",
+			106, scene.inScopeEntities().size());
 		assertEquals("and the cap has to bind, or planned and candidates.size() are the "
 				+ "same number again",
 			RenderPolicy.MAX_ACTIVE_OBJECTS, scene.countActive());
 
 		assertEquals("one build per object the pass planned for", (long) RenderPolicy.MAX_ACTIVE_OBJECTS,
 			timings.sampleCount(FrameTimings.Pass.MODEL_BUILD));
-		assertEquals("the model-build meter reports what the pass planned — 97 — and not the "
-				+ "105 candidates it sorted through to get there, and not the three it was "
+		assertEquals("the model-build meter reports what the pass planned — 98 — and not the "
+				+ "106 candidates it sorted through to get there, and not the three it was "
 				+ "allowed to build on the pass the sample came from",
 			RenderPolicy.MAX_ACTIVE_OBJECTS, timings.countAtMax(FrameTimings.Pass.MODEL_BUILD));
 	}

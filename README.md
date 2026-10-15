@@ -231,7 +231,7 @@ Stated plainly, because you will find them anyway.
   than it was — Varrock held 44% of the roster before the 2026-09-01 livery pass and holds
   26% after it — but Varrock is still the flagship, and its centre is the one part of the
   map that pass could not add to: the densest thirty-tile window in the dataset is on
-  Varrock square and already holds 89 authored entities against an object cap of 97. (The
+  Varrock square and already holds 90 authored entities against an object cap of 98. (The
   pass did add eight records to Varrock overall — seven in the church, region 12854, and
   one east of the east gate, region 13109 — just none of them in the square itself.)
 
