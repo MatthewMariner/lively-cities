@@ -18,6 +18,18 @@
 #   ./run-windows.sh --no-build   # skip the gradle step, relaunch the existing jar
 #   ./run-windows.sh --timings    # frame-time stopwatch on; play a few minutes, read the report
 #   ./run-windows.sh --audit      # walk every cache id the dataset needs, write a report, and say so
+#   ./run-windows.sh --as NAME    # always log in as character NAME from now on (remembered)
+#   ./run-windows.sh --forget     # stop pinning a character; use whoever the launcher last ran
+#
+# Pinning a character. The Jagex Launcher rewrites credentials.properties for
+# whichever character it last launched, so without a pin the dev client follows
+# the launcher. With one, this script keeps that character's login in its own
+# store under the staging folder and uses it every run: it picks up a fresh copy
+# whenever the launcher's file names the pinned character, and saves the token
+# RuneLite refreshes on the way out. The name is remembered in the staging folder,
+# never in this file, which is public. If there is no saved login yet (or it has
+# gone stale and the client sits at the login screen), pick that character in the
+# Jagex Launcher, press Play once, close RuneLite, and run this again.
 #
 # The last two are the same capabilities as `./gradlew runWithTimings` and
 # `./gradlew auditCacheIds` — and on this machine they are the ones to use.
@@ -56,15 +68,23 @@ isolated=1
 build=1
 timings=0
 audit=0
-for arg in "$@"; do
-	case "$arg" in
+pin_to=""
+forget=0
+while [ $# -gt 0 ]; do
+	case "$1" in
 		--isolated) isolated=1 ;;
 		--real-home) isolated=0 ;;
 		--no-build) build=0 ;;
 		--timings) timings=1 ;;
 		--audit) audit=1 ;;
-		*) echo "unknown option: $arg" >&2; exit 2 ;;
+		--as=*) pin_to="${1#--as=}" ;;
+		--as)
+			[ $# -ge 2 ] || { echo "--as needs a character name" >&2; exit 2; }
+			pin_to="$2"; shift ;;
+		--forget) forget=1 ;;
+		*) echo "unknown option: $1" >&2; exit 2 ;;
 	esac
+	shift
 done
 
 [ -x "$JRE" ] || { echo "RuneLite's bundled JRE not found at $JRE" >&2; exit 1; }
@@ -85,8 +105,48 @@ echo "==> staged $(du -h "${STAGE_UNIX}/${JAR_NAME}" | cut -f1) -> ${STAGE_WIN}\
 # character it last launched, so say who we are about to log in as. A stale or
 # absent file is why a dev client sits on the login screen.
 creds="${WIN_HOME_UNIX}/.runelite/credentials.properties"
-if [ -f "$creds" ]; then
-	echo "==> credentials: $(grep -oE '^JX_DISPLAY_NAME=.*' "$creds" | cut -d= -f2-) (written $(date -r "$creds" '+%H:%M:%S'))"
+iso_creds="${STAGE_UNIX}/home/.runelite/credentials.properties"
+
+# The pinned character, if any, lives beside the staged jar rather than in this file.
+pin_file="${STAGE_UNIX}/dev-character"
+store_dir="${STAGE_UNIX}/credentials"
+if [ "$forget" = 1 ]; then
+	rm -f "$pin_file"
+	echo "==> no character pinned; following the Jagex Launcher"
+fi
+if [ -n "$pin_to" ]; then
+	printf '%s\n' "$pin_to" > "$pin_file"
+	echo "==> pinned character: ${pin_to} (remembered in ${STAGE_WIN}\\dev-character)"
+fi
+character=""
+[ -f "$pin_file" ] && character="$(head -n1 "$pin_file" | tr -d '\r\n')"
+
+display_name_of() { grep -oE '^JX_DISPLAY_NAME=.*' "$1" 2>/dev/null | cut -d= -f2- | tr -d '\r'; }
+
+if [ -n "$character" ] && [ "$isolated" = 1 ]; then
+	# Keep the newest login that names the pinned character: the launcher's file
+	# when it was last used for this character, the isolated home's when RuneLite
+	# refreshed the token there, or the saved copy otherwise.
+	mkdir -p "$store_dir"
+	saved="${store_dir}/${character}.properties"
+	best=""
+	for f in "$creds" "$iso_creds" "$saved"; do
+		[ -f "$f" ] || continue
+		[ "$(display_name_of "$f" | tr '[:upper:]' '[:lower:]')" = "$(printf '%s' "$character" | tr '[:upper:]' '[:lower:]')" ] || continue
+		if [ -z "$best" ] || [ "$f" -nt "$best" ]; then best="$f"; fi
+	done
+	if [ -z "$best" ]; then
+		echo "!! no saved login for ${character} yet." >&2
+		echo "   In the Jagex Launcher pick ${character}, press Play once, close RuneLite," >&2
+		echo "   then run this again. (Launcher's file currently names: $(display_name_of "$creds"))" >&2
+		exit 1
+	fi
+	[ "$best" = "$saved" ] || cp -p "$best" "$saved"
+	creds="$saved"
+	echo "==> credentials: ${character} (pinned; login saved $(date -r "$saved" '+%Y-%m-%d %H:%M:%S'))"
+elif [ -f "$creds" ]; then
+	[ -n "$character" ] && echo "==> --real-home: the pinned character (${character}) does not apply; RuneLite picks from its own session"
+	echo "==> credentials: $(display_name_of "$creds") (written $(date -r "$creds" '+%H:%M:%S'))"
 else
 	echo "==> WARNING: no credentials.properties — the client will stop at the login screen."
 	echo "    Launch RuneLite once via the Jagex Launcher with the character you want."
@@ -195,4 +255,17 @@ if [ "$timings" = 1 ] || [ "$audit" = 1 ]; then
 fi
 
 echo "==> launching"
-exec "$JRE" "${jvm_args[@]}" -jar "${STAGE_WIN}\\${JAR_NAME}" --developer-mode --debug
+if [ -z "$character" ] || [ "$isolated" != 1 ]; then
+	exec "$JRE" "${jvm_args[@]}" -jar "${STAGE_WIN}\\${JAR_NAME}" --developer-mode --debug
+fi
+
+# Pinned: wait for the client, then keep the token RuneLite refreshed in the
+# isolated home, so the saved login does not go stale between runs.
+status=0
+"$JRE" "${jvm_args[@]}" -jar "${STAGE_WIN}\\${JAR_NAME}" --developer-mode --debug || status=$?
+if [ -f "$iso_creds" ] && [ "$iso_creds" -nt "$saved" ] \
+	&& [ "$(display_name_of "$iso_creds" | tr '[:upper:]' '[:lower:]')" = "$(printf '%s' "$character" | tr '[:upper:]' '[:lower:]')" ]; then
+	cp -p "$iso_creds" "$saved"
+	echo "==> saved ${character}'s refreshed login for next time"
+fi
+exit "$status"
