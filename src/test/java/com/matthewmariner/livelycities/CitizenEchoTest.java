@@ -196,7 +196,10 @@ public class CitizenEchoTest
 			violations.isEmpty());
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
-		// Sefton's had one, so he asks for and gets a second echo.
+		// Sefton's had one, so he asks for and gets a second echo. The re-bases of
+		// 2026-10-15 moved who seeds them and not how many: "Corliss" (Eugene's kit) is
+		// back to one, "Maud" (Jofridr's) seeds none where she seeded one, and "Marlow"
+		// ("Charlie"'s) seeds two where the gardener palette seeded none. -1 -1 +2.
 		assertEquals("the whole shipped echo roster has to have been asked", 51, checked);
 	}
 
@@ -353,7 +356,10 @@ public class CitizenEchoTest
 			dealsChecked > 50);
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
-		// Sefton's had one, so he asks for and gets a second echo.
+		// Sefton's had one, so he asks for and gets a second echo. The re-bases of
+		// 2026-10-15 moved who seeds them and not how many: "Corliss" (Eugene's kit) is
+		// back to one, "Maud" (Jofridr's) seeds none where she seeded one, and "Marlow"
+		// ("Charlie"'s) seeds two where the gardener palette seeded none. -1 -1 +2.
 		assertEquals("and the whole shipped echo roster has to have been asked",
 			51, echoesChecked);
 	}
@@ -479,9 +485,19 @@ public class CitizenEchoTest
 		// rule refuses 22 of them, 525 to 547. All twenty-four are "noEcho", so again none
 		// of it is a cost. Seven of the twenty-four have every rotation refused, which is
 		// the 118 to 125.
+		// Moved again by the re-bases of 2026-10-15, 1059 to 1078 and 547 to 549. Nine men
+		// off the female head kit onto "Nicholson"'s went from a two-colour palette to a
+		// four-colour one, 1 rotation to 3 each and none refused (+18); "Rushen" and
+		// "Sowerby" left six-colour kits for three- and five-colour ones (-3, -1, none
+		// refused before or after); "Corliss" went from Craftsman Jim's three colours to
+		// Eugene's six, 2 rotations to 5 with 4 refused (+3, +4); "Marlow" left the gardener
+		// palette, 3 rotations all refused, for "Charlie"'s, 5 all allowed (+2, -3); and
+		// "Maud" went from one six-colour kit to another, 5 either way but 5 refused where
+		// it was 4 (+1). Maud started being wholly refused and Marlow stopped, so the 125
+		// does not move.
 		assertEquals("distinct re-deals the palette rule refuses across the dataset — "
-				+ "547 of the 1059 the shipped citizen palettes admit",
-			547, refused);
+				+ "549 of the 1078 the shipped citizen palettes admit",
+			549, refused);
 		assertEquals("citizens whose whole wardrobe is refused by it",
 			125, citizensLeftWithNothing);
 
@@ -603,11 +619,17 @@ public class CitizenEchoTest
 		// day): its palettes' surviving deals, and the three villagers' new ones, add 28,
 		// again none painted a complexion. 402 until the four other water queues
 		// (2026-10-15): their palettes' surviving deals add 40, again all asked and none
-		// painted a complexion.
-		assertEquals("legs slots across every surviving deal", 442, legsSlotsChecked);
+		// painted a complexion. 442 until the re-bases of 2026-10-15: the nine men moved
+		// onto "Nicholson"'s kit gained two surviving deals each (+18), "Marlow" gained
+		// five (+5), and "Rushen" (-3), "Sowerby" (-1), "Corliss" (-1) and "Maud" (-1)
+		// lost some, none of them a complexion on the trousers.
+		assertEquals("legs slots across every surviving deal", 459, legsSlotsChecked);
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
-		// Sefton's had one, so he asks for and gets a second echo.
+		// Sefton's had one, so he asks for and gets a second echo. The re-bases of
+		// 2026-10-15 moved who seeds them and not how many: "Corliss" (Eugene's kit) is
+		// back to one, "Maud" (Jofridr's) seeds none where she seeded one, and "Marlow"
+		// ("Charlie"'s) seeds two where the gardener palette seeded none. -1 -1 +2.
 		assertEquals("and the whole shipped echo roster has to have been asked",
 			51, echoesChecked);
 	}
@@ -1408,7 +1430,10 @@ public class CitizenEchoTest
 		assertEquals("citizens that seeded at least one echo", 28, seeds.size());
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
-		// Sefton's had one, so he asks for and gets a second echo.
+		// Sefton's had one, so he asks for and gets a second echo. The re-bases of
+		// 2026-10-15 moved who seeds them and not how many: "Corliss" (Eugene's kit) is
+		// back to one, "Maud" (Jofridr's) seeds none where she seeded one, and "Marlow"
+		// ("Charlie"'s) seeds two where the gardener palette seeded none. -1 -1 +2.
 		assertEquals("echoes derived from them", 51, echoes);
 		// 49, 27 and 22 before the follow-up repainted the faces. "Tarik" stopped seeding
 		// (two off-box echoes gone: his one flesh face is now where no rotation may move
@@ -1735,17 +1760,22 @@ public class CitizenEchoTest
 		}
 
 		// 2 until Draynor's set pieces (2026-10-14) took the blocked anchor and crate tiles
-		// out of "Odell"'s box: what is left holds one of his two echoes.
+		// out of "Odell"'s box: what is left holds one of his two echoes. 3 until "Marlow"
+		// was re-based (2026-10-15) onto "Charlie"'s kit, whose palette deals where the
+		// gardener's dealt none: his box is two rows of four inside the manor grounds,
+		// beside Cuthbert, Bryn and the Ghost, and holds neither of his.
 		assertEquals("wanderers whose own box could not supply every echo they asked for: "
-				+ where, 3, toppedUpFromTheRing);
+				+ where, 4, toppedUpFromTheRing);
 
 		// The same fact counted in echoes rather than in sources, because CitizenEcho's
 		// "What that costs" paragraph quotes it in echoes and said "four" for as long as
 		// nothing checked it. A wanderer that gets neither of its two echoes out of its
 		// own box contributes two to this and one to the count above.
+		// 4 until "Marlow"'s re-base (2026-10-15): neither of his two new echoes finds a
+		// box tile far enough from his neighbours, so both stand on the ring.
 		assertEquals("echoes whose source carries a box but which stand on a ring offset "
 				+ "instead, because no box tile was far enough from everything else",
-			4, echoesPushedOffABox);
+			6, echoesPushedOffABox);
 	}
 
 	/**
@@ -2014,7 +2044,10 @@ public class CitizenEchoTest
 		// is inside the loop, so an empty roster would pass it having asked nothing.
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
-		// Sefton's had one, so he asks for and gets a second echo.
+		// Sefton's had one, so he asks for and gets a second echo. The re-bases of
+		// 2026-10-15 moved who seeds them and not how many: "Corliss" (Eugene's kit) is
+		// back to one, "Maud" (Jofridr's) seeds none where she seeded one, and "Marlow"
+		// ("Charlie"'s) seeds two where the gardener palette seeded none. -1 -1 +2.
 		assertEquals("the whole shipped echo roster has to have been asked", 51, checked);
 
 		assertEquals("echoes standing in a region their source's city does not claim — the "

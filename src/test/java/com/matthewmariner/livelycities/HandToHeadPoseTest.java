@@ -15,10 +15,10 @@ import static org.junit.Assert.assertTrue;
  * No citizen holds something in the right hand while standing in a pose that brings
  * the right hand up to the head.
  *
- * <p>Written because the set pieces did exactly that. Cecily and Ketil carry the
+ * <p>Written because the set pieces did exactly that. Cecily and Ketil carried the
  * right-hand bucket 543 and idle on NervousIdle, whose right hand goes to the mouth,
- * so the bucket sits in front of the face in every frame; Petra, Godfrey, Daoud and
- * Berenger carry it on Think, whose right hand scratches the head, so it swings up
+ * so the bucket sat in front of the face in every frame; Petra, Godfrey, Daoud and
+ * Berenger carried it on Think, whose right hand scratches the head, so it swung up
  * beside and over the crown for most of the loop. The game would hide the item for
  * Think (its sequence sets {@code rightHandItem=0}); this plugin draws one merged raw
  * model and cannot, and for NervousIdle the game does not even try. Nothing paired an
@@ -34,22 +34,27 @@ import static org.junit.Assert.assertTrue;
  * shipped human animation, every idle and walk among them, is at 0%. The child and
  * dwarf rigs have no right-hand label 50 to measure.
  *
- * <p><b>{@link #KNOWN} is temporary and can only shrink.</b> It is the six figures
- * above, compared exactly, so the data fix (a left-hand bucket 17371, or an idle that
- * leaves the right hand down) has to delete its entry here, and a seventh offender
- * fails rather than joining them. The follow-up that re-dresses the six empties it.
+ * <p><b>There is no list of known offenders any more.</b> The six figures above were
+ * named in one when this test was written, compared exactly so that it could only
+ * shrink. On 2026-10-15 all six were given the left-hand bucket 17371 in place of 543,
+ * which measures 0 frames over the head on both NervousIdle and Think, and the list
+ * was emptied and removed, so the rule now holds with no exceptions.
  *
  * <p>Mutations, each red here:
  * <ul>
+ *   <li>Cecily in 11828 (NervousIdle) given the right-hand 543 back (2026-10-15):
+ *       {@link #noRightHandPropOnAPoseThatLiftsTheRightHandToTheHead}, naming her.</li>
  *   <li>Walter in 11828 (Think, left-hand bucket 17371) given the right-hand 543:
- *       {@link #noRightHandPropOnAPoseThatLiftsTheRightHandToTheHead}, a seventh
- *       offender.</li>
+ *       the same test.</li>
  *   <li>Margery in 11828 (right-hand bucket, HumanIdle) given Think as her walk: the
  *       same test, which reads the move animation too.</li>
- *   <li>Think dropped from {@link #RIGHT_HAND_AT_HEAD}: the same test, four fewer than
- *       {@link #KNOWN}.</li>
+ *   <li>Think dropped from {@link #RIGHT_HAND_AT_HEAD}:
+ *       {@link #thePosesAreTheSequencesThatWereMeasured}. The offender test used to
+ *       catch this too, through the four Think figures it was carrying; with nobody
+ *       left on Think holding a right-hand prop it stays green, which is why the
+ *       measured set is pinned on its own.</li>
  *   <li>543 dropped from {@code BodySlots.RIGHT_HAND_PROP}:
- *       {@link #everyHeldPropIsOnOneSideOrTheOther} and the offender test.</li>
+ *       {@link #everyHeldPropIsOnOneSideOrTheOther}.</li>
  * </ul>
  */
 public class HandToHeadPoseTest
@@ -68,23 +73,6 @@ public class HandToHeadPoseTest
 		out.put(LivelyAnimation.SlapHead, "palm to the head: 29 of 43 ticks on both kits, rightHandItem 0");
 		out.put(LivelyAnimation.Think, "scratching the head: 56 (male) and 62 (female) of 90 ticks, rightHandItem 0");
 		out.put(LivelyAnimation.CheerLoop, "arms up: 40 of 104 ticks on both kits, rightHandItem 0");
-		return Collections.unmodifiableMap(out);
-	}
-
-	/**
-	 * Offenders the follow-up re-dresses. Uuid to name, so a failure names the figure.
-	 */
-	private static final Map<String, String> KNOWN = known();
-
-	private static Map<String, String> known()
-	{
-		Map<String, String> out = new TreeMap<>();
-		out.put("add30004-4e6d-49ec-9470-7eee907b224e", "Cecily (11828, NervousIdle)");
-		out.put("add30068-d091-4a6e-b006-b9c20ba36864", "Ketil (12342, NervousIdle)");
-		out.put("add30074-0984-4215-8894-16c630c77ba8", "Petra (10290, Think)");
-		out.put("add30056-9c2b-4de1-87a6-15de0a514e83", "Godfrey (12850, Think)");
-		out.put("add30062-da3e-4b41-afc7-25d37f66a51a", "Daoud (13105, Think)");
-		out.put("add30030-0900-482b-b3b0-803f06056a7b", "Berenger (12853, Think)");
 		return Collections.unmodifiableMap(out);
 	}
 
@@ -117,9 +105,9 @@ public class HandToHeadPoseTest
 		}
 
 		assertTrue("the shipped data has right-hand props to check: " + checked, checked >= 20);
-		assertEquals("right-hand props on a hand-to-head pose (the figures in KNOWN are the "
-				+ "set pieces awaiting their re-dress; nothing may join them)",
-			KNOWN.keySet(), offenders.keySet());
+		assertEquals("right-hand props on a hand-to-head pose (a bucket goes in the left "
+				+ "hand, 17371, or the figure gets an idle that leaves the right hand down)",
+			Collections.emptyMap(), offenders);
 	}
 
 	/**
@@ -156,7 +144,6 @@ public class HandToHeadPoseTest
 		{
 			assertEquals(pose.getKey().name(), (int) pose.getValue(), pose.getKey().getId());
 		}
-		assertTrue("KNOWN only ever shrinks from the six it started with", KNOWN.size() <= 6);
 	}
 
 	private static Integer rightHandProp(int[] modelIds)

@@ -522,13 +522,19 @@ two proven tiles named above.
 
 - [ ] **Corliss** — `3106, 3259, 0`, stationary, facing west
       Examine: "Somebody gave him directions and he is still working through them."
-      Kit: "Craftsman Jim" (11571), palette re-dealt · `HumanIdle` / `HumanWalk`
+      Kit: "Eugene" (12342), palette re-dealt · `HumanIdle` / `HumanWalk`
       **Re-based 2026-10-15.** He wore Sefton's kit, which is a man's body under the
       female hair-and-head kit `391`. Now Craftsman Jim's, the one-headed male kit
       Odell wears, dealt the other way round: a light grey tunic and trousers and
       brown hair. **What to look for:** a man's face, and that he does not read as
       Odell's twin three tiles away. Checked offline with the collision map:
       `ct walk 3106,3259,0` STANDABLE open=NES- walls=---W.
+      **Re-based again the same day.** Craftsman Jim's palette has three colours and so
+      two rotations, and Dunstan in Falador and Odell here had taken them both: he was
+      Dunstan's exact twin and a rotation of Odell three tiles away. Now a whole copy of
+      Eugene's kit (one head, `12137`), Eugene's palette rotated by one: a dark olive
+      tunic with blue sleeves, khaki trousers and brown hair. **What to look for:** that
+      he reads as nobody else in the lane.
       Placed near: the scenery prop at 3101,3259, 5 tiles
       **Note:** the furthest east of the six, and **the second-weakest placement in
       the group** — five tiles from the nearest proven tile, with no box under him.
@@ -538,7 +544,7 @@ two proven tiles named above.
 
 - [ ] **Maud** — `3093, 3258, 0`, stationary, facing east
       Examine: "Out at the west end, where it is quiet."
-      Kit: "Eugene" (12342), palette re-dealt · `HumanIdle` / `HumanWalk`
+      Kit: "Jofridr" (12853), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Sailor, 6 tiles
       **Note:** the furthest west of the six, the closest to Aggie's house, and
       **the weakest placement in the group** — six tiles from the Sailor and eight
@@ -553,6 +559,11 @@ two proven tiles named above.
       one-headed villager kit: a yellow-tan tunic, olive sleeves and trousers, dark
       brown hair. **What to look for:** one face, and that she is not standing in a
       wall (the placement note above still stands).
+      **Re-based again 2026-10-15.** The Eugene kit is the Student look: a man's head
+      (`12137`), jaw and torso, so she read as a man under a woman's name. Now a whole
+      copy of Jofridr's, a woman's kit with one head (`378`), Jofridr's palette rotated
+      by five: a grey bodice and sleeves, a dark grey skirt, pale grey shoes and light
+      brown hair. **What to look for:** a woman, with one face.
 
 - [ ] **Perrin** — `3103, 3256, 0`, stationary, facing south
       Examine: "Counting windows. He says he likes the architecture."
@@ -581,11 +592,16 @@ Both stand inside the Ghost's authored box or one tile off it.
 
 - [ ] **Marlow** — `3116, 3377, 0`, **wanders** `3116,3376 .. 3119,3377`, facing west
       Examine: "Keeps the grounds. Never after dark."
-      Kit: "Gardener" (12597), palette re-dealt · `HumanIdle` / `HumanWalk`
+      Kit: "Charlie" (12852), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Ghost, 4 tiles — his box is the western part of the Ghost's
       **Face repainted 2026-10-14.** The skin slot was `16026`, a dark green-brown,
       so the face and hands rendered that colour. Now `4556`, a light complexion.
       **What to look for:** a face that is not the hedge.
+      **Re-based 2026-10-15.** The gardener kit stacks three torso models (`28515`,
+      `4391` and `11812`) on one body. Now a whole copy of Charlie's, one torso and no
+      skin slot, so the face is the game's own; Charlie's palette rotated by four: a light
+      grey shirt and brown trousers. He no longer carries the watering can, which came
+      with the gardener kit. **What to look for:** one shirt, and a face.
 
 - [ ] **Cuthbert** — `3118, 3376, 0`, stationary, facing east
       Examine: "He came to value the manor, and now cannot get the smell of it out

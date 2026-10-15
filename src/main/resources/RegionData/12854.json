@@ -319,8 +319,8 @@
                 "plane": 0
             },
             "modelIds": [
-                391,
-                249,
+                217,
+                246,
                 25676,
                 14373,
                 185,
@@ -402,22 +402,27 @@
                 "plane": 0
             },
             "modelIds": [
-                391,
+                217,
                 246,
                 28515,
                 26632,
+                176,
                 28285,
-                185,
                 26630,
-                176
+                194,
+                185
             ],
             "baseOrientation": 1024,
             "modelRecolorFind": [
+                25238,
                 8741,
-                25238
+                43072,
+                6798
             ],
             "modelRecolorReplace": [
+                39,
                 10034,
+                40485,
                 39
             ],
             "idleAnimation": "HumanLeanReady"

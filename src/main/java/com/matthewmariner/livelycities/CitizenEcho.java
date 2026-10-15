@@ -162,7 +162,7 @@ import net.runelite.api.coords.WorldPoint;
  *
  * <p><b>What that costs.</b> An echo with nowhere legal left to stand is not derived
  * at all. Across the shipped files that now costs nothing — all <b>51</b> asked for
- * find a tile — but it still moves <b>4</b> of them, belonging to 3 wanderers, off a
+ * find a tile — but it still moves <b>6</b> of them, belonging to 4 wanderers, off a
  * wander-box tile onto a ring offset the collision map then has to vouch for.
  * Skipping is the same answer this class already gives an echo whose tile the
  * collision map refuses, and for the same reason: the alternative is moving it
@@ -174,7 +174,7 @@ import net.runelite.api.coords.WorldPoint;
  * "four others" when the real figure was in double digits. Nothing was checking
  * them. Everything is now — {@code CitizenEchoTest}'s
  * {@code theRingServesTheCitizensWithNoBoxAndTheWanderersWhoseBoxIsNotEnough}
- * recomputes the 4 and the 3, and {@code theShippedRosterIsHalfAgainAsBigUnderCrowded}
+ * recomputes the 6 and the 4, and {@code theShippedRosterIsHalfAgainAsBigUnderCrowded}
  * the 51. The one echo that used to have nowhere to stand — the "Mysterious Old
  * Man"'s second, in Varrock — is not blocked any more, because the flesh rule took
  * away the neighbours that were crowding it out. Nothing about the placement rule

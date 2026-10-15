@@ -211,8 +211,12 @@ public class BodySlotLintTest
 		// female head kit onto kits that aim one more slot apiece than "Sefton"'s and
 		// "Andre"'s did ("Corliss" onto Craftsman Jim's, "Bertram" and "Alard" onto
 		// Nicholson's). 630 until the four other water queues (2026-10-15): their twenty
-		// kit-built adults aim 51 more.
-		assertEquals("kit-base recolour slots the rule was asked about", 681, slotsAsked);
+		// kit-built adults aim 51 more. 681 until the re-bases of 2026-10-15: nine men
+		// moved off the female head kit (seven liveried, and "Elias" and "Odo") onto
+		// "Nicholson"'s, which aims the hair base where "Sefton"'s did not, one more slot
+		// apiece. "Maud", "Corliss", "Marlow", "Rushen" and "Sowerby" changed kits and
+		// aim as many kit-base slots as before.
+		assertEquals("kit-base recolour slots the rule was asked about", 690, slotsAsked);
 	}
 
 	/**
@@ -566,8 +570,12 @@ public class BodySlotLintTest
 			+ "left alone deliberately", 14, torso);
 		// 27 until "Maud" was re-based: her old kit had no hair slot, her new one paints
 		// the hair 5904, a dark brown, which is what hair is. Nobody was repainted.
+		// 28 until "Corliss" was re-based on 2026-10-15 onto "Eugene"'s kit, rotated so
+		// his hair is 5532, a mid brown; "Maud" moved too and her hair stays a brown
+		// (5421 for 5904), and the nine men moved onto "Nicholson"'s kit paint the hair
+		// 39, 61 or 8481, none of them in the gamut.
 		assertEquals("hair slots — blond, auburn and brown, which is what the gamut is "
-			+ "made of and why the rule cannot reach here", 28, hair);
+			+ "made of and why the rule cannot reach here", 29, hair);
 		assertEquals("footwear slots — the boots base is itself inside the gamut", 1, footwear);
 
 		// And the legs column of the same table, which is the rule.
@@ -1102,20 +1110,26 @@ public class BodySlotLintTest
 	 * one.
 	 *
 	 * <p>On 2026-10-15 "Corliss", "Hollis", "Bertram" and "Orrick" in Draynor and "Alard"
-	 * on the Ardougne farm were re-based onto shipped male kits with one head. The rest
-	 * are named here rather than fixed in the same commit: five are upstream's own
-	 * records ("Andre", "Sefton", "Jo", "Alexander" and the "Smithing apprentice"), the
-	 * kits the others were copied from; fourteen are the livery pass's, in other cities;
-	 * and three ("Elias" in Falador, "Odo" and "Berenger" in Varrock) are set pieces
-	 * that copied the same two kits. The comparison is exact, so a new one fails here,
-	 * and so does one that has been fixed and is still on the list.
+	 * on the Ardougne farm were re-based onto shipped male kits with one head. Seventeen
+	 * more were named here until a second pass the same day re-based them too: fourteen
+	 * of the livery pass's, in eight cities, and three set pieces ("Elias" in Falador,
+	 * "Odo" and "Berenger" in Varrock), all copies of "Sefton"'s or "Andre"'s kit. Those
+	 * on "Andre"'s now wear "Charlie"'s, the same body under head {@code 217} and jaw
+	 * {@code 246}, palette kept; those on "Sefton"'s wear "Nicholson"'s, the same body
+	 * under head {@code 217}, jaw {@code 246} and his hat, with the torso and legs colours
+	 * kept and a cuff and hair colour added. What is left is upstream's own five ("Andre",
+	 * "Sefton", "Jo", "Alexander" and the "Smithing apprentice"), the kits the others were
+	 * copied from. The comparison is exact, so a new one fails here, and so does one that
+	 * has been fixed and is still on the list.
 	 *
 	 * <p>Mutation (2026-10-15): putting "Hollis" back on "Andre"'s kit ({@code 391} for
 	 * {@code 217}, {@code 249} for {@code 246}) turned this red, with his label not on
 	 * the list; so did emptying {@link #MALE_JAWS}, with all twenty-two missing. Putting
 	 * "Maud"'s old kit back ({@code 391}, {@code 228} and {@code 54275}) turns this red
 	 * and still turns {@link #everyKitBuiltHumanCitizenWearsExactlyOneHead} red as well,
-	 * so the older guard was not made redundant by this one.
+	 * so the older guard was not made redundant by this one. After the second pass:
+	 * putting "Odo" back on head {@code 391} turned it red, naming him, and emptying
+	 * {@link #MALE_JAWS} turned it red with the five upstream names missing.
 	 */
 	@Test
 	public void noManWearsTheFemaleHeadKit()
@@ -1149,14 +1163,15 @@ public class BodySlotLintTest
 		assertEquals("kit-built human citizens the rule was asked about", 281, checked);
 	}
 
-	/** @see #noManWearsTheFemaleHeadKit */
+	/**
+	 * Upstream's own five, which are the kits the others were copied from and are left
+	 * as upstream shipped them. Nothing this project authored is on it.
+	 *
+	 * @see #noManWearsTheFemaleHeadKit
+	 */
 	private static final TreeSet<String> KNOWN_MEN_UNDER_THE_FEMALE_HEAD = new TreeSet<>(Arrays.asList(
-		"Alexander in 12853", "Andre in 12342", "Berenger in 12853", "Bosley in 12598",
-		"Bramwell in 12850", "Elias in 11828", "Eudo in 11829", "Garrick in 12854",
-		"Halvard in 12854", "Jo in 12852", "Krell in 12342", "Merribold in 12598",
-		"Mirek in 12342", "Odo in 12853", "Osbert in 11828", "Sefton in 12853",
-		"Selby in 11061", "Smithing apprentice in 12853", "Tahir in 13106", "Tam in 12850",
-		"Tarrant in 11317", "Zaid in 13105"));
+		"Alexander in 12853", "Andre in 12342", "Jo in 12852", "Sefton in 12853",
+		"Smithing apprentice in 12853"));
 
 	/**
 	 * <b>Nobody's face is painted a colour that is not skin.</b> Where a record aims a
@@ -1336,7 +1351,9 @@ public class BodySlotLintTest
 		// Varrock's (same day): four of its twelve do the same (84), and four of Draynor's
 		// twelve (same day) as well (88), and seven of the four other water queues' twenty
 		// adults (2026-10-15) re-deal the face, each inside the gamut and above the floor.
-		assertEquals("face slots the rule was asked about", 95, slotsAsked);
+		// 95 until "Marlow" was re-based the same day onto "Charlie"'s kit, which has no
+		// skin slot, so his face is the game's own.
+		assertEquals("face slots the rule was asked about", 94, slotsAsked);
 
 		// The measurement the floor rests on, taken from the data on every run so that it
 		// cannot be a number in a javadoc that stopped being true. See

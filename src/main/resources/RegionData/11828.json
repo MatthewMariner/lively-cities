@@ -572,23 +572,28 @@
                 "plane": 0
             },
             "modelIds": [
-                391,
+                217,
                 246,
                 28515,
                 26632,
+                176,
                 28285,
-                185,
                 26630,
-                176
+                194,
+                185
             ],
             "baseOrientation": 1536,
             "modelRecolorFind": [
+                25238,
                 8741,
-                25238
+                43072,
+                6798
             ],
             "modelRecolorReplace": [
+                102,
                 119,
-                102
+                40485,
+                39
             ],
             "idleAnimation": "HumanSmugIdle"
         },
@@ -932,7 +937,7 @@
                 14421,
                 14395,
                 185,
-                543
+                17371
             ],
             "baseOrientation": 512,
             "modelRecolorFind": [
@@ -1398,8 +1403,8 @@
                 "plane": 0
             },
             "modelIds": [
-                6086,
-                249,
+                214,
+                247,
                 28515,
                 26619,
                 28285,
@@ -1483,23 +1488,28 @@
                 "plane": 0
             },
             "modelIds": [
-                391,
+                217,
                 246,
                 28515,
                 26632,
+                176,
                 28285,
-                185,
                 26630,
-                176
+                194,
+                185
             ],
             "baseOrientation": 512,
             "modelRecolorFind": [
+                25238,
                 8741,
-                25238
+                43072,
+                6798
             ],
             "modelRecolorReplace": [
+                25,
                 24995,
-                25
+                24995,
+                8481
             ],
             "idleAnimation": "HumanIdle"
         },

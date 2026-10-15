@@ -40,7 +40,7 @@ import static org.junit.Assert.assertTrue;
  *
  * <p>Everything a walker acts on: which figures exist, where each one stands, which
  * way it faces, what its box is, what its Examine line says, what it says out loud,
- * and every one of the 57 Ground Markers. Not checked: the prose. Judgements like
+ * which shipped kit it is wearing, and every one of the 57 Ground Markers. Not checked: the prose. Judgements like
  * "the likeliest of the six to be inside a wall" are exactly the human reasoning the
  * file exists to record, and a test that tried to verify them would be inventing a
  * rule rather than enforcing one.
@@ -94,6 +94,10 @@ public class CityTopUpCheckTest
 		"Says: ((?:[^\\n]*)(?:\\n {6}(?!\\*)[^\\n]*)*)");
 
 	private static final Pattern QUOTED = Pattern.compile("\"(.*?)\"", Pattern.DOTALL);
+
+	/** The {@code Kit:} line: the donor's name and its region file. */
+	private static final Pattern KIT = Pattern.compile(
+		"Kit: \"(.+?)\" \\((\\d+)\\), palette re-dealt");
 
 	private static final Pattern MARKERS = Pattern.compile(
 		"```json\\n(\\[.*?\\])\\n```", Pattern.DOTALL);
@@ -423,6 +427,63 @@ public class CityTopUpCheckTest
 	private static String unwrap(String quoted)
 	{
 		return quoted.replaceAll("\\s+", " ").trim();
+	}
+
+	/**
+	 * Every entry names the kit its figure is actually wearing.
+	 *
+	 * <p>The {@code Kit:} line is what tells a walker which shipped figure this one ought
+	 * to look like, and figures here have been re-based onto other kits since the file
+	 * was written ("Odell" and "Maud" on 2026-10-14, "Corliss", "Maud" again and
+	 * "Marlow" on 2026-10-15). Nothing compared the line with the data, so an entry that
+	 * kept naming the old kit stayed green. The donor is the shipped record the line
+	 * names that is not one of this project's own ({@code add1}, {@code add2} or
+	 * {@code add3}), and it has to wear the same {@code modelIds} and
+	 * {@code modelRecolorFind} as the figure.
+	 *
+	 * <p>Mutation (2026-10-15): putting "Maud"'s entry back to
+	 * {@code Kit: "Eugene" (12342)} after her re-base onto "Jofridr"'s kit turned this
+	 * red, naming her.
+	 */
+	@Test
+	public void everyEntryNamesTheKitItsFigureIsWearing() throws IOException
+	{
+		TreeMap<String, EntityDefinition> donors = new TreeMap<>();
+		RegionDataLoader loader = new RegionDataLoader(TestGson.injected());
+		for (int regionId : ShippedRegions.ids())
+		{
+			for (EntityDefinition entity : loader.loadRegion(regionId).getEntities())
+			{
+				String uuid = entity.getUuid().toString();
+				if (entity.getName() != null && !uuid.startsWith("add1")
+					&& !uuid.startsWith("add2") && !uuid.startsWith("add3"))
+				{
+					donors.put(entity.getName() + "@" + entity.getRegionId(), entity);
+				}
+			}
+		}
+
+		TreeMap<String, EntityDefinition> ours = byName();
+		int checked = 0;
+		for (Entry entry : entries())
+		{
+			Matcher kit = KIT.matcher(entry.body);
+			assertTrue(entry.name + " does not name its kit", kit.find());
+
+			EntityDefinition donor = donors.get(kit.group(1) + "@" + kit.group(2));
+			assertTrue(entry.name + " names a kit that does not ship: " + kit.group(1)
+				+ " in " + kit.group(2), donor != null);
+
+			EntityDefinition figure = ours.get(entry.name);
+			assertTrue(entry.name + " names " + kit.group(1) + " as its kit and is not "
+					+ "wearing it: " + Arrays.toString(figure.getModelIds()) + " against "
+					+ Arrays.toString(donor.getModelIds()),
+				Arrays.equals(donor.getModelIds(), figure.getModelIds())
+					&& Arrays.equals(donor.getRecolorFind(), figure.getRecolorFind()));
+			checked++;
+		}
+
+		assertEquals("every figure has to have been checked", FIGURES, checked);
 	}
 
 	private static EntityDefinition record(String name) throws IOException

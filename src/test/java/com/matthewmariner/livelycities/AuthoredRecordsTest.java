@@ -507,11 +507,13 @@ public class AuthoredRecordsTest
 		// The second exception, added 2026-08-31 and bounded the same way: one slot, the
 		// legs slot, moved off a colour BodySlotLintTest now refuses there. See
 		// everyLegsLiftIsOneSlotMovedOffTheFleshGamutAndNothingElse for its shape and for
-		// why a whole-wardrobe re-rotation was not taken instead.
+		// why a whole-wardrobe re-rotation was not taken instead. "Marlow" left it on
+		// 2026-10-15, when he was re-based off the gardener kit (three torso models
+		// stacked) onto a whole copy of "Charlie"'s, rotated by four, which needs no lift.
 		assertEquals("authored records whose legs slot had to be lifted off the flesh "
 				+ "gamut the rotation dealt onto it: " + legsLifted,
 			new TreeSet<>(Arrays.asList(
-				"Brother Edwy", "Marlow", "Nessa", "Osric", "Tarik", "Tobias")),
+				"Brother Edwy", "Nessa", "Osric", "Tarik", "Tobias")),
 			legsLifted);
 
 		// The third exception, added 2026-10-14 and bounded the same way: one slot, the
@@ -526,10 +528,11 @@ public class AuthoredRecordsTest
 		// the same way: one slot, the face's, moved onto a complexion from a colour the
 		// rotation dealt it that is not one. See
 		// everyComplexionLiftIsTheFaceSlotAndNothingElse. Berta is not here: she was
-		// re-based on a kit with no skin slot, so her face is the game's own.
+		// re-based on a kit with no skin slot, so her face is the game's own, and so is
+		// "Marlow"'s since his re-base on 2026-10-15 (Charlie's kit has no skin slot).
 		assertEquals("authored records whose face slot had to be lifted onto a complexion "
 				+ "because the rotation dealt it a colour that is not one: " + complexionLifted,
-			new TreeSet<>(Arrays.asList("Alwin", "Fahd", "Halima", "Idris", "Ilsa", "Marlow",
+			new TreeSet<>(Arrays.asList("Alwin", "Fahd", "Halima", "Idris", "Ilsa",
 				"Nadir", "Osric", "Tarik", "Tobias", "Yusra")),
 			complexionLifted);
 
@@ -759,6 +762,11 @@ public class AuthoredRecordsTest
 	 *       this pass's judgement and not a rule, and it is written down as one.</li>
 	 * </ul>
 	 *
+	 * <p>"Marlow" is no longer one of them. On 2026-10-15 he was re-based off the
+	 * gardener kit, which stacks three torso models, onto a whole copy of "Charlie"'s,
+	 * which has no skin slot, so his face is the game's own and there is nothing left to
+	 * lift. The six forced lifts are unchanged; the not-forced ones are four.
+	 *
 	 * <h2>Mutation, and what it caught (2026-10-14)</h2>
 	 *
 	 * <ul>
@@ -853,19 +861,23 @@ public class AuthoredRecordsTest
 			}
 		}
 
+		// Eleven until 2026-10-15, when "Marlow" was re-based onto a whole copy of
+		// "Charlie"'s kit, which has no skin slot, so there is no face slot left to lift.
 		assertEquals("authored records carrying a complexion lift", new TreeSet<>(Arrays.asList(
-			"Alwin", "Fahd", "Halima", "Idris", "Ilsa", "Marlow", "Nadir", "Osric", "Tarik",
+			"Alwin", "Fahd", "Halima", "Idris", "Ilsa", "Nadir", "Osric", "Tarik",
 			"Tobias", "Yusra")), lifted);
 
-		// The split that keeps the javadoc above honest: five had a rotation that kept the
-		// face, and the other six are forced.
+		// The split that keeps the javadoc above honest: four had a rotation that kept the
+		// face (five until Marlow's re-base), and the other six are forced.
 		assertEquals("complexion lifts that had a rotation that kept the face available instead",
-			new TreeSet<>(Arrays.asList("Marlow", "Nadir", "Osric", "Tobias", "Yusra")),
+			new TreeSet<>(Arrays.asList("Nadir", "Osric", "Tobias", "Yusra")),
 			hadACleanRotationAvailable);
 
-		// Not everyone the same: the eleven are nine different complexions, by value.
-		assertEquals("distinct complexions across the eleven lifted faces: " + complexions,
-			9, complexions.size());
+		// Not everyone the same: the ten are eight different complexions, by value. Nine
+		// across eleven until "Marlow" was re-based (2026-10-15); his 4556 was the only
+		// lifted face in that tone.
+		assertEquals("distinct complexions across the ten lifted faces: " + complexions,
+			8, complexions.size());
 	}
 
 	/**
@@ -961,6 +973,10 @@ public class AuthoredRecordsTest
 	 *       judgement rather than a rule, so it is written down as one. ("Berta" was a
 	 *       third until she was re-based; see above.)</li>
 	 * </ul>
+	 *
+	 * <p>"Marlow" is no longer a lift at all: on 2026-10-15 he was re-based onto a whole
+	 * copy of "Charlie"'s kit with that palette rotated by four, which keeps the legs
+	 * slot a brown, so Tobias is the one gardener left carrying the lift.
 	 */
 	@Test
 	public void everyLegsLiftIsOneSlotMovedOffTheFleshGamutAndNothingElse()
@@ -1029,13 +1045,15 @@ public class AuthoredRecordsTest
 			}
 		}
 
+		// Six until 2026-10-15, when "Marlow" was re-based off the gardener kit onto a
+		// whole copy of "Charlie"'s, rotated by four, whose legs slot is not a tan.
 		assertEquals("authored records carrying a legs lift", new TreeSet<>(Arrays.asList(
-			"Brother Edwy", "Marlow", "Nessa", "Osric", "Tarik", "Tobias")), lifted);
+			"Brother Edwy", "Nessa", "Osric", "Tarik", "Tobias")), lifted);
 
-		// The count that keeps the javadoc above honest. Five of the six could have been
+		// The count that keeps the javadoc above honest. Four of the five could have been
 		// re-rotated instead; the one that could not is the one that is also a face lift.
 		assertEquals("legs lifts that had an untouched rotation available instead",
-			new TreeSet<>(Arrays.asList("Marlow", "Nessa", "Osric", "Tarik", "Tobias")),
+			new TreeSet<>(Arrays.asList("Nessa", "Osric", "Tarik", "Tobias")),
 			hadACleanRotationAvailable);
 	}
 
@@ -1307,6 +1325,59 @@ public class AuthoredRecordsTest
 		assertTrue("NOTICE item starting " + startsWith.trim() + " is not followed by "
 			+ endsWith.trim(), to > from);
 		return notice.substring(from, to);
+	}
+
+	/**
+	 * <b>No record this project authored is another record's exact twin.</b>
+	 *
+	 * <p>The re-deal rule above compares an authored record with its upstream donor and
+	 * nothing else, so two authored records that copy the same donor can land on the
+	 * same rotation and nothing notices. "Corliss" in Draynor did: until 2026-10-15 he
+	 * wore Craftsman Jim's kit with exactly "Dunstan"'s palette in Falador, kit, find
+	 * and replace all byte for byte, and a rotation of "Odell"'s three tiles from him.
+	 * He now wears "Eugene"'s kit. This holds every kit-built citizen of {@code add1},
+	 * {@code add2} and {@code add3} to it, against every citizen in the dataset; the
+	 * twins upstream shipped among its own records (the "Gardener" and "Mike", the three
+	 * "Ali"s) are theirs and are not asked about.
+	 *
+	 * <p>Mutation (2026-10-15): giving "Corliss" Craftsman Jim's kit and "Dunstan"'s
+	 * palette back turned this red, naming the pair.
+	 */
+	@Test
+	public void noRecordThisProjectAuthoredIsAnExactTwinOfAnother()
+	{
+		Map<String, String> byLook = new TreeMap<>();
+		for (Record record : shippedRecords())
+		{
+			if ("citizenRoster".equals(record.rosterKey) && record.modelIds.length > 0)
+			{
+				String look = Arrays.toString(record.modelIds) + Arrays.toString(record.recolorFind)
+					+ Arrays.toString(record.recolorReplace);
+				byLook.merge(look, record.describe(), (a, b) -> a + " and " + b);
+			}
+		}
+
+		TreeSet<String> twins = new TreeSet<>();
+		int asked = 0;
+		for (Record record : shippedRecords())
+		{
+			if (!"citizenRoster".equals(record.rosterKey) || record.modelIds.length == 0
+				|| !(record.isOurs() || record.isLiveried() || record.isSetPiece()))
+			{
+				continue;
+			}
+			asked++;
+			String look = Arrays.toString(record.modelIds) + Arrays.toString(record.recolorFind)
+				+ Arrays.toString(record.recolorReplace);
+			if (byLook.get(look).contains(" and "))
+			{
+				twins.add(byLook.get(look));
+			}
+		}
+
+		assertTrue("authored records wearing exactly another record's kit and palette: "
+			+ twins, twins.isEmpty());
+		assertEquals("kit-built citizens this project authored", 224, asked);
 	}
 
 	private static TreeMap<Integer, List<String>> liveriedRecordsByRegion()

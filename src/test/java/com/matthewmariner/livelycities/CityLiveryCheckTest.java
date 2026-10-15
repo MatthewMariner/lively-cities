@@ -243,6 +243,13 @@ public class CityLiveryCheckTest
 	 * <p>The donor's name and region are what let a walker say "this should look like
 	 * <i>that</i> figure in Varrock, in Falador's colours" — which is the only offline
 	 * description of what a liveried record ought to look like that exists.
+	 *
+	 * <p><b>And the donor is wearing the record's kit.</b> Until 2026-10-15 this asked only
+	 * that the name shipped, so a record re-based onto another kit could keep naming the
+	 * old one and stay green, and {@link #everyEdgevilleFigureIsItsDonorsColoursDarkened},
+	 * which reads its donor off this line, would then compare it with the wrong figure.
+	 * Mutation (2026-10-15): putting "Mirek"'s entry back to {@code Kit: "Sefton" (12853)}
+	 * after his re-base onto "Nicholson"'s kit turned this red, naming him.
 	 */
 	@Test
 	public void everyEntryNamesADonorThatShipsAndAPoseTheRecordActuallyPlays()
@@ -262,6 +269,7 @@ public class CityLiveryCheckTest
 			}
 		}
 
+		TreeMap<String, EntityDefinition> wearing = donorsByName();
 		int checked = 0;
 		for (Entry entry : entries())
 		{
@@ -275,6 +283,14 @@ public class CityLiveryCheckTest
 				Integer.parseInt(kit.group(2)));
 			assertEquals(entry.name + "'s pose",
 				ours.get(entry.name).getIdleAnimation().name(), kit.group(3));
+
+			EntityDefinition donor = wearing.get(kit.group(1) + "@" + kit.group(2));
+			assertNotNull(entry.name + "'s donor", donor);
+			assertTrue(entry.name + " names " + kit.group(1) + " as its kit and is not wearing "
+					+ "it: " + Arrays.toString(ours.get(entry.name).getModelIds()) + " against "
+					+ Arrays.toString(donor.getModelIds()),
+				Arrays.equals(donor.getModelIds(), ours.get(entry.name).getModelIds())
+					&& Arrays.equals(donor.getRecolorFind(), ours.get(entry.name).getRecolorFind()));
 			checked++;
 		}
 
@@ -659,7 +675,7 @@ public class CityLiveryCheckTest
 	 * apart either once one of them turns.
 	 *
 	 * <p>The margins are pinned too, because "no exact duplicate" is a low bar and the
-	 * data clears it by a lot: 26 distinct donor kits, no city reusing one more than
+	 * data clears it by a lot: 24 distinct donor kits, no city reusing one more than
 	 * twice, and no two records anywhere in the pass sharing even a city, a kit and a
 	 * pose. {@code NOTICE} item 12 claims the first two of those in prose and nothing
 	 * was checking them.
@@ -693,8 +709,13 @@ public class CityLiveryCheckTest
 			perCityKitUse.merge(city + " " + kit, 1, Integer::sum);
 		}
 
-		assertEquals("distinct donor kits, which NOTICE item 12 states as twenty-six",
-			26, kits.size());
+		// 26 until 2026-10-15, when the fourteen men wearing "Sefton"'s or "Andre"'s kit
+		// (a man's body under the female head kit 391) were re-based onto "Nicholson"'s
+		// and "Charlie"'s, and "Rushen" and "Sowerby" onto Craftsman Jim's and "Butler
+		// Jarvis"'s, all four of them kits the pass already used. Two kits went out of use
+		// and none came in.
+		assertEquals("distinct donor kits, which NOTICE item 12 states as twenty-four",
+			24, kits.size());
 
 		int worst = 0;
 		for (int uses : perCityKitUse.values())

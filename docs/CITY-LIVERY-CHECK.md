@@ -71,10 +71,12 @@ The separation is pinned by
 Within a city, four "cuts" vary the lightness of the torso and legs, and cut 3
 swaps the darker leg shade for the city's trim. **They do not vary the boots.** Only
 **8 of the 127** carry a boot slot at all, because a record repaints a slot only
-where its donor kit already aimed at one, and 24 of the 26 donor kits never aim at
-the boots base `4626`. The eight come from two donor kits — "Butler Jarvis" (5) and
-"Mysterious Old Man" (3) — and their boot colour is written on their `Livery:` line
-alongside the torso and the legs. Everybody else's footwear is whatever their donor
+where its donor kit already aimed at one, and 22 of the 24 donor kits never aim at
+the boots base `4626`. The eight come from two donor kits — "Butler Jarvis" (6) and
+"Mysterious Old Man" (2) — and their boot colour is written on their `Livery:` line
+alongside the torso and the legs. (It was 24 of 26, and five and three, until
+2026-10-15, when Sowerby moved from the second kit to the first and the fourteen men
+on Sefton's and Andre's kits moved to Nicholson's and Charlie's.) Everybody else's footwear is whatever their donor
 kit's boot model is authored in, untouched by this pass.
 
 `noEcho` is set on all 127, so the `Crowded` density derives nothing from them — a
@@ -261,7 +263,7 @@ a livery. The first half is true; the conclusion is not. A read-only decode of t
 | `Dark wizard` | 12853 | `4591` | `8741` torso, `25238` legs, `6798` hair |
 | `Saradomin wizard` | 12854 | `539` | `8741` torso, `25238` legs |
 
-Neither is among the 26 donor kits this pass used. What the two props actually are
+Neither is among the 24 donor kits this pass uses (26 until 2026-10-15). What the two props actually are
 can be settled offline and now has been:
 
 - **`539` is a weapon** — it is the wielded model of five items: 1215 "Dragon
@@ -333,8 +335,12 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
 
 - [ ] **Mirek** — `3091, 3503, 0`, stationary, facing south
       Examine: "He has not decided, and the deciding is the whole afternoon."
-      Kit: "Sefton" (12853) · `NervousIdle` / `HumanWalk`
+      Kit: "Nicholson" (12342) · `NervousIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
+      **Re-based 2026-10-15.** He wore Sefton's kit, a man's body under the female
+      hair-and-head kit `391`. Now Nicholson's, the same body under a man's head
+      (`217`, jaw `246`) and Nicholson's hat, with the same torso and legs colours.
+      **What to look for:** a man's face under the hat.
       Placed near: Damien, 5 tiles
 
 - [ ] **Ysolde** — `3096, 3501, 0`, **wanders** `3094,3500 .. 3098,3503`, facing west
@@ -354,8 +360,11 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
 
 - [ ] **Krell** — `3108, 3499, 0`, stationary, facing west
       Examine: "Warming his hands and putting off the walk."
-      Kit: "Andre" (12342) · `HumanIdle` / `HumanWalk`
+      Kit: "Charlie" (12852) · `HumanIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
+      **Re-based 2026-10-15.** He wore Andre's kit, a man's body under the female
+      hair-and-head kit `391`. Now Charlie's, the same body under a man's head
+      (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Eugene, 2 tiles
 
 - [ ] **Torvig** — `3110, 3495, 0`, stationary, facing south
@@ -437,8 +446,12 @@ three figures in the busiest place in the game.
 
 - [ ] **Merribold** — `3167, 3492, 0`, stationary, facing south
       Examine: "Holding a place in a queue that has stopped existing."
-      Kit: "Sefton" (12853) · `HumanIdle` / `HumanWalk`
+      Kit: "Nicholson" (12342) · `HumanIdle` / `HumanWalk`
       Livery: Grand Exchange cut 2 — torso `48685`, legs `48668`
+      **Re-based 2026-10-15.** He wore Sefton's kit, a man's body under the female
+      hair-and-head kit `391`. Now Nicholson's, the same body under a man's head
+      (`217`, jaw `246`) and Nicholson's hat, with the same torso and legs colours.
+      **What to look for:** a man's face under the hat.
       Placed near: Richard, 3 tiles
 
 - [ ] **Quill** — `3173, 3486, 0`, stationary, facing west
@@ -464,8 +477,11 @@ three figures in the busiest place in the game.
 
 - [ ] **Bosley** — `3157, 3491, 0`, stationary, facing east
       Examine: "He came for one thing and is leaving with four."
-      Kit: "Andre" (12342) · `HumanIdle` / `HumanWalk`
+      Kit: "Charlie" (12852) · `HumanIdle` / `HumanWalk`
       Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
+      **Re-based 2026-10-15.** He wore Andre's kit, a man's body under the female
+      hair-and-head kit `391`. Now Charlie's, the same body under a man's head
+      (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Rob, 3 tiles
 
 - [ ] **Crispin** — `3156, 3497, 0`, stationary, facing south
@@ -575,8 +591,11 @@ Exchange figure in one frame, this is the pair to report.
 
 - [ ] **Zaid** — `3304, 3141, 0`, stationary, facing east
       Examine: "Minding the gap in the fence, which is his whole job."
-      Kit: "Andre" (12342) · `ArmsCrossedReady` / `HumanWalk`
+      Kit: "Charlie" (12852) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Al Kharid cut 2 — torso `55075`, legs `55062`
+      **Re-based 2026-10-15.** He wore Andre's kit, a man's body under the female
+      hair-and-head kit `391`. Now Charlie's, the same body under a man's head
+      (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Nadir (unwalked), 5 tiles
 
 - [ ] **Amina** — `3311, 3147, 0`, stationary, facing south
@@ -632,8 +651,12 @@ Exchange figure in one frame, this is the pair to report.
 
 - [ ] **Tahir** — `3291, 3243, 0`, stationary, facing west
       Examine: "He would rather pay the toll than walk around."
-      Kit: "Sefton" (12853) · `HumanSmugIdle` / `HumanWalk`
+      Kit: "Nicholson" (12342) · `HumanSmugIdle` / `HumanWalk`
       Livery: Al Kharid cut 3 — torso `55085`, legs `99`
+      **Re-based 2026-10-15.** He wore Sefton's kit, a man's body under the female
+      hair-and-head kit `391`. Now Nicholson's, the same body under a man's head
+      (`217`, jaw `246`) and Nicholson's hat, with the same torso and legs colours.
+      **What to look for:** a man's face under the hat.
       Placed near: Reza (unwalked), 4 tiles
 
 ### Region 13361 — the desert east of the city
@@ -786,8 +809,12 @@ Catherby and is flagged below.
 
 - [ ] **Selby** — `2761, 3433, 0`, stationary, facing west
       Examine: "Further in for the good wood, he says. He is not going further in."
-      Kit: "Sefton" (12853) · `HumanIdle` / `HumanWalk`
+      Kit: "Nicholson" (12342) · `HumanIdle` / `HumanWalk`
       Livery: Catherby cut 0 — torso `34490`, legs `34472`
+      **Re-based 2026-10-15.** He wore Sefton's kit, a man's body under the female
+      hair-and-head kit `391`. Now Nicholson's, the same body under a man's head
+      (`217`, jaw `246`) and Nicholson's hat, with the same torso and legs colours.
+      **What to look for:** a man's face under the hat.
       Placed near: Forester, 3 tiles
 
 - [ ] **Ingrid** — `2754, 3434, 0`, stationary, facing east
@@ -827,8 +854,11 @@ Catherby and is flagged below.
 
 - [ ] **Tarrant** — `2830, 3439, 0`, stationary, facing north
       Examine: "Mending nothing, watching everything."
-      Kit: "Andre" (12342) · `Think` / `HumanWalk`
+      Kit: "Charlie" (12852) · `Think` / `HumanWalk`
       Livery: Catherby cut 2 — torso `34480`, legs `34462`
+      **Re-based 2026-10-15.** He wore Andre's kit, a man's body under the female
+      hair-and-head kit `391`. Now Charlie's, the same body under a man's head
+      (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Osric (unwalked), 4 tiles
 
 - [ ] **Maren** — `2823, 3439, 0`, **wanders** `2821,3437 .. 2825,3442`, facing south
@@ -985,8 +1015,12 @@ edit.
 
 - [ ] **Rushen** — `3099, 3251, 0`, stationary, facing north
       Examine: "Down from the north end, and glad of it."
-      Kit: "Wilhelm" (10804) · `Think` / `HumanWalk`
+      Kit: "Craftsman Jim" (11571) · `Think` / `HumanWalk`
       Livery: Draynor cut 1 — torso `23363`, legs `23346`
+      **Re-based 2026-10-15.** He wore Wilhelm's kit, which stacks three torso
+      models and one of them, `4123`, is a woman's. Now Craftsman Jim's, one torso,
+      the same head `214`, with the same torso and legs colours and his near-black
+      hair kept. **What to look for:** one tunic, worn the way a man wears it.
       Placed near: Sailor, 9 tiles
       Says: "It is quieter down here."
       **Reach note:** 9 tiles from the nearest proven tile, with nothing else under it. Walk this one early.
@@ -1023,8 +1057,12 @@ edit.
 
 - [ ] **Sowerby** — `3122, 3375, 0`, stationary, facing west
       Examine: "Here to value something, and putting it off."
-      Kit: "Mysterious Old Man" (12853) · `Think` / `HumanWalk`
+      Kit: "Butler Jarvis" (12853) · `Think` / `HumanWalk`
       Livery: Draynor cut 1 — torso `23363`, legs `23346`, boots `54049`
+      **Re-based 2026-10-15.** He wore the Mysterious Old Man's kit, which stacks
+      three torso models and one of them, `4123`, is a woman's. Now Butler Jarvis's,
+      one coat, with the same torso, legs and boots colours and the butler's own
+      hair. **What to look for:** one coat, and boots in the Draynor trim.
       Placed near: Ghost, 2 tiles
 
 - [ ] **Bryn** — `3116, 3374, 0`, stationary, facing north
@@ -1089,8 +1127,12 @@ walk first.
 
 - [ ] **Osbert** — `2972, 3387, 0`, stationary, facing west
       Examine: "Explaining the rules of the park to nobody in particular."
-      Kit: "Sefton" (12853) · `HumanSmugIdle` / `HumanWalk`
+      Kit: "Nicholson" (12342) · `HumanSmugIdle` / `HumanWalk`
       Livery: Falador cut 1 — torso `119`, legs `102`
+      **Re-based 2026-10-15.** He wore Sefton's kit, a man's body under the female
+      hair-and-head kit `391`. Now Nicholson's, the same body under a man's head
+      (`217`, jaw `246`) and Nicholson's hat, with the same torso and legs colours.
+      **What to look for:** a man's face under the hat.
       Placed near: Nessa (unwalked), 4 tiles
 
 - [ ] **Amice** — `2965, 3381, 0`, **wanders** `2963,3379 .. 2967,3383`, facing east
@@ -1137,8 +1179,11 @@ walk first.
 
 - [ ] **Eudo** — `2964, 3438, 0`, stationary, facing south
       Examine: "He has followed the squirrel this far and is committed now."
-      Kit: "Andre" (12342) · `NervousIdle` / `HumanWalk`
+      Kit: "Charlie" (12852) · `NervousIdle` / `HumanWalk`
       Livery: Falador cut 2 — torso `97`, legs `80`
+      **Re-based 2026-10-15.** He wore Andre's kit, a man's body under the female
+      hair-and-head kit `391`. Now Charlie's, the same body under a man's head
+      (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Squirrel, 2 tiles
 
 ### Region 12083 — the cabbage field
@@ -1178,8 +1223,11 @@ is within seven tiles of a shipped one.*
 
 - [ ] **Tam** — `3222, 3230, 0`, stationary, facing east
       Examine: "New here, and it shows."
-      Kit: "Andre" (12342) · `NervousIdle` / `HumanWalk`
+      Kit: "Charlie" (12852) · `NervousIdle` / `HumanWalk`
       Livery: Lumbridge cut 0 — torso `40500`, legs `40484`
+      **Re-based 2026-10-15.** He wore Andre's kit, a man's body under the female
+      hair-and-head kit `391`. Now Charlie's, the same body under a man's head
+      (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Mike, 3 tiles
 
 - [ ] **Nell** — `3229, 3230, 0`, stationary, facing west
@@ -1200,8 +1248,12 @@ is within seven tiles of a shipped one.*
 
 - [ ] **Bramwell** — `3225, 3239, 0`, stationary, facing east
       Examine: "He has been warned about the wizard and is looking anyway."
-      Kit: "Sefton" (12853) · `HumanLeanReady` / `HumanWalk`
+      Kit: "Nicholson" (12342) · `HumanLeanReady` / `HumanWalk`
       Livery: Lumbridge cut 0 — torso `40500`, legs `40484`
+      **Re-based 2026-10-15.** He wore Sefton's kit, a man's body under the female
+      hair-and-head kit `391`. Now Nicholson's, the same body under a man's head
+      (`217`, jaw `246`) and Nicholson's hat, with the same torso and legs colours.
+      **What to look for:** a man's face under the hat.
       Placed near: Dark wizard, 3 tiles
 
 - [ ] **Lisbeth** — `3231, 3244, 0`, stationary, facing west
@@ -1311,8 +1363,11 @@ the city or outside its east gate, where the window is empty.
 
 - [ ] **Halvard** — `3229, 3462, 0`, stationary, facing west
       Examine: "In from the north field, and still in his boots."
-      Kit: "Andre" (12342) · `HumanIdle` / `HumanWalk`
+      Kit: "Charlie" (12852) · `HumanIdle` / `HumanWalk`
       Livery: Varrock cut 1 — torso `10046`, legs `51`
+      **Re-based 2026-10-15.** He wore Andre's kit, a man's body under the female
+      hair-and-head kit `391`. Now Charlie's, the same body under a man's head
+      (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Lily, 3 tiles
 
 - [ ] **Wenna** — `3224, 3458, 0`, stationary, facing east
@@ -1323,8 +1378,12 @@ the city or outside its east gate, where the window is empty.
 
 - [ ] **Garrick** — `3216, 3501, 0`, stationary, facing south
       Examine: "Here on business, like everybody on this street."
-      Kit: "Sefton" (12853) · `HumanLeanReady` / `HumanWalk`
+      Kit: "Nicholson" (12342) · `HumanLeanReady` / `HumanWalk`
       Livery: Varrock cut 0 — torso `10034`, legs `39`
+      **Re-based 2026-10-15.** He wore Sefton's kit, a man's body under the female
+      hair-and-head kit `391`. Now Nicholson's, the same body under a man's head
+      (`217`, jaw `246`) and Nicholson's hat, with the same torso and legs colours.
+      **What to look for:** a man's face under the hat.
       Placed near: Kors Aertsen, 3 tiles
 
 ### Region 13109 — east of the east gate

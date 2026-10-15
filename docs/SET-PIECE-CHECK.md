@@ -164,7 +164,11 @@ rather than floating or buried in a leg, and the children clear of the line.
       Examine: "She keeps glancing at the pump, as though it might notice and hurry up."
       Part: conversation `fal-pump-queue`, line 5 of 14
       Walk: `ct walk 2952,3382,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: kit-built, a bucket in the right hand, idle `NervousIdle`
+      Look: kit-built, a bucket in the left hand, idle `NervousIdle`
+      **Bucket moved 2026-10-15.** It was the right-hand bucket `543`, and `NervousIdle`
+      brings the right hand to the mouth, so it sat in front of the face; now the
+      left-hand bucket `17371`. **What to look for:** the bucket at the left hand
+      through the whole idle, clear of the face.
 
 - [ ] **Piers** — `2953, 3382, 0` facing west
       uuid `add30005-80ca-485a-bb57-af2a9fff5c01`
@@ -351,6 +355,9 @@ they are still in earshot.
       Walk: `ct walk 2998,3377,0` STANDABLE open=NESW walls=---- (2026-10-14)
       Route: `fal-square-park`, phase 53, lane -1 (left); this tile is its anchor, a
       waypoint of the loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`
+      **Re-dressed 2026-10-15.** He wore head `6086` with its white headwrap, the Al
+      Kharid market seller's whole kit. Now a bare head, `214` with the jaw `247`,
+      everything else kept. **What to look for:** no headwrap, and dark hair.
 
 - [ ] **Matilda** — `2995, 3368, 0` facing south
       uuid `add30025-daee-4ece-b9c3-23c4ecb312cf`
@@ -367,6 +374,11 @@ they are still in earshot.
       Walk: `ct walk 2953,3379,0` STANDABLE open=NESW walls=---- (2026-10-14)
       Route: `fal-square-west`, phase 0, lane -1 (left); this tile is its anchor, a
       waypoint of the loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`
+      **Re-dressed 2026-10-15.** He wore Sefton's kit, a man's body under the female
+      hair-and-head kit `391`. Now Nicholson's, the same body under head `217`, jaw
+      `246` and Nicholson's hat, with his green tunic and dark trousers kept, the
+      sleeves in the tunic's green and brown hair. **What to look for:** a man's face
+      under the hat.
 
 - [ ] **Sabine** — `2960, 3364, 0` facing north
       uuid `add30027-795f-4204-9261-f11059bdc4f5`
@@ -409,6 +421,11 @@ fighting the pigeon or Emme for the same square of ground, and the children clea
       Part: conversation `var-fountain-queue`, lines 2 and 10 of 14
       Walk: `ct walk 3210,3425,0` STANDABLE open=-ESW walls=---- (2026-10-14)
       Look: kit-built, a bucket in the right hand, idle `HumanIdle`
+      **Re-dressed 2026-10-15.** He wore Sefton's kit, a man's body under the female
+      hair-and-head kit `391`. Now Nicholson's, the same body under head `217`, jaw
+      `246` and Nicholson's hat, with his blue tunic and brown trousers kept, blue
+      cuffs and grey hair; the bucket stays in his right hand, which `HumanIdle` keeps
+      down. **What to look for:** a man's face under the hat.
 
 - [ ] **Edith** — `3210, 3424, 0` facing north
       uuid `add30029-a63c-4301-a8c3-dc2448b1b416`
@@ -422,7 +439,12 @@ fighting the pigeon or Emme for the same square of ground, and the children clea
       Examine: "He brings up the palace whenever water comes up, and sometimes when it does not."
       Part: conversation `var-fountain-queue`, lines 3 and 5 of 14
       Walk: `ct walk 3210,3423,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: kit-built, a bucket in the right hand, idle `Think`
+      Look: kit-built, a bucket in the left hand, idle `Think`
+      **Re-dressed 2026-10-15.** He wore Andre's kit, a man's body under the female
+      hair-and-head kit `391`, and the right-hand bucket `543`, which `Think` swung over
+      his head. Now Charlie's kit (head `217`, jaw `246`) with his palette kept, and the
+      left-hand bucket `17371`. **What to look for:** a man's face, and the bucket
+      staying at his left hand while he scratches his head.
 
 - [ ] **Hilda** — `3210, 3422, 0` facing north
       uuid `add30031-9064-4367-86b8-46400effe0fe`
@@ -430,6 +452,9 @@ fighting the pigeon or Emme for the same square of ground, and the children clea
       Part: conversation `var-fountain-queue`, lines 4 and 12 of 14
       Walk: `ct walk 3210,3422,0` STANDABLE open=NESW walls=---- (2026-10-14)
       Look: kit-built, a bucket in the left hand, idle `NervousIdle`
+      **Hair recoloured 2026-10-15.** It was `12876`, which decodes to a pale lime
+      (hue 12, saturation 4, lightness 76). Now `8638`, a pale blond (hue 8,
+      saturation 3, lightness 62). **What to look for:** blond hair.
 
 - [ ] **Colm** — `3210, 3421, 0` facing north
       uuid `add30032-9879-42cf-ab4d-df9ffc7cd9bc`
@@ -444,6 +469,9 @@ fighting the pigeon or Emme for the same square of ground, and the children clea
       Part: conversation `var-fountain-queue`, lines 7 and 13 of 14
       Walk: `ct walk 3210,3420,0` STANDABLE open=NESW walls=---- (2026-10-14)
       Look: kit-built, a bucket in the left hand, idle `HumanIdle`
+      **Re-dressed 2026-10-15.** He wore head `6086` with its white headwrap, the Al
+      Kharid market seller's whole kit. Now a bare head, `217` with the bearded jaw
+      `249`, everything else kept. **What to look for:** no headwrap, and dark hair.
 
 - [ ] **Pip** — `3211, 3423, 0` facing west
       uuid `add30034-d997-4ae3-a7eb-526b306e73be`
@@ -458,6 +486,9 @@ fighting the pigeon or Emme for the same square of ground, and the children clea
       Part: conversation `var-fountain-queue`, line 11 of 14
       Walk: `ct walk 3209,3421,0` STANDABLE open=NESW walls=---- (2026-10-14)
       Look: kit-built, idle `ChildStarJump`
+      **Hair recoloured 2026-10-15.** It was `14908`, which decodes to a lime green
+      (hue 14, saturation 4, lightness 60). Now `8892`, a golden blond (hue 8,
+      saturation 5, lightness 60). **What to look for:** blond hair.
 
 ### Varrock: couples on two loops (region 12853)
 
@@ -721,7 +752,11 @@ castle, the goblins by the river and the new adventurers; Jankin asks about the 
       Examine: "He has counted the castle's windows twice while waiting and got two answers."
       Part: conversation `lum-fountain-queue`, line 4 of 10
       Walk: `ct walk 3221,3214,0` STANDABLE open=NESW walls=---- (2026-10-15)
-      Look: kit-built, a bucket in the right hand, idle `Think`
+      Look: kit-built, a bucket in the left hand, idle `Think`
+      **Bucket moved 2026-10-15.** It was the right-hand bucket `543`, and `Think`
+      lifts the right hand to scratch the head, so it swung over the crown; now the
+      left-hand bucket `17371`. **What to look for:** the bucket at the left hand
+      through the whole idle, clear of the face.
 
 - [ ] **Lettice** — `3221, 3215, 0` facing south
       uuid `add30057-6c2a-4ff5-93e9-b4ad86719d9f`
@@ -780,7 +815,11 @@ and the ten-coin toll gate.
       Examine: "He has quoted the price of the gate to everyone in the queue and is starting again."
       Part: conversation `alk-well-queue`, lines 4 and 7 of 10
       Walk: `ct walk 3290,3183,0` STANDABLE open=NESW walls=---- (2026-10-15)
-      Look: kit-built, a bucket in the right hand, idle `Think`
+      Look: kit-built, a bucket in the left hand, idle `Think`
+      **Bucket moved 2026-10-15.** It was the right-hand bucket `543`, and `Think`
+      lifts the right hand to scratch the head, so it swung over the crown; now the
+      left-hand bucket `17371`. **What to look for:** the bucket at the left hand
+      through the whole idle, clear of the face.
 
 - [ ] **Yara** — `3289, 3183, 0` facing east
       uuid `add30063-3bf2-4a2e-bd23-dfb60ede7050`
@@ -833,7 +872,11 @@ talk in `edge-well-queue`, eleven lines, about the ditch and the bank.
       Examine: "He says he is queueing for water and not for a quiet place to avoid the bank."
       Part: conversation `edge-well-queue`, lines 4 and 11 of 11
       Walk: `ct walk 3085,3499,0` STANDABLE open=NESW walls=---- (2026-10-15)
-      Look: kit-built, a bucket in the right hand, idle `NervousIdle`
+      Look: kit-built, a bucket in the left hand, idle `NervousIdle`
+      **Bucket moved 2026-10-15.** It was the right-hand bucket `543`, and `NervousIdle`
+      brings the right hand to the mouth, so it sat in front of the face; now the
+      left-hand bucket `17371`. **What to look for:** the bucket at the left hand
+      through the whole idle, clear of the face.
 
 - [ ] **Una** — `3085, 3498, 0` facing north
       uuid `add30069-cd2c-46d7-a5c9-7947ecb13eb4`
@@ -887,7 +930,11 @@ it. The child, Perkin, stands south of the line at `2609, 3253`. They talk in
       Examine: "She mucks out at the zoo and has walked here for water no animal has been near."
       Part: conversation `ard-well-queue`, lines 4 and 7 of 10
       Walk: `ct walk 2609,3254,0` STANDABLE open=NESW walls=---- (2026-10-15)
-      Look: kit-built, a bucket in the right hand, idle `Think`
+      Look: kit-built, a bucket in the left hand, idle `Think`
+      **Bucket moved 2026-10-15.** It was the right-hand bucket `543`, and `Think`
+      lifts the right hand to scratch the head, so it swung over the crown; now the
+      left-hand bucket `17371`. **What to look for:** the bucket at the left hand
+      through the whole idle, clear of the face.
 
 - [ ] **Oswin** — `2608, 3254, 0` facing east
       uuid `add30075-e155-4ccc-8eee-a67c70e211f7`
@@ -895,6 +942,9 @@ it. The child, Perkin, stands south of the line at `2609, 3253`. They talk in
       Part: conversation `ard-well-queue`, line 3 of 10
       Walk: `ct walk 2608,3254,0` STANDABLE open=NESW walls=---- (2026-10-15)
       Look: kit-built, a bucket in the left hand, idle `NervousIdle`
+      **Re-dressed 2026-10-15.** He wore head `6086` with its white headwrap, the Al
+      Kharid market seller's whole kit. Now a bare head, `217` with the jaw `246`,
+      everything else kept. **What to look for:** no headwrap, and dark hair.
 
 - [ ] **Rosamund** — `2607, 3254, 0` facing east
       uuid `add30076-04b3-4d27-b92e-f24334339aaf`

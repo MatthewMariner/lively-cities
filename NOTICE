@@ -569,8 +569,8 @@ They are no longer byte-identical to upstream, in fourteen ways.
      What they are made of is entirely theirs, exactly as at item 8: every one of
      the one hundred and twenty-seven wears a "modelIds" array copied whole out of a
      record already in this dataset, with that record's own "modelRecolorFind" kept
-     as-is. Twenty-six distinct donor kits are used and no city reuses one more than
-     twice. No new cache id enters the data: the dataset still holds exactly 324
+     as-is. Twenty-four distinct donor kits are used (twenty-six until the re-bases
+     at item 14) and no city reuses one more than twice. No new cache id enters the data: the dataset still holds exactly 324
      distinct model ids and 72 distinct animation names, the same two figures items
      8 and 9 record.
 
@@ -584,9 +584,10 @@ They are no longer byte-identical to upstream, in fourteen ways.
      the legs slot (find 25238) with its city's.
 
      A boot slot (find 4626) is repainted too, but only where the donor kit already
-     had one, and 24 of the 26 donor kits do not aim at the boots base at all. So
+     had one, and 22 of the 24 donor kits do not aim at the boots base at all. So
      the boots are 8 records of the 127, not 127, and they come from two donor kits:
-     "Butler Jarvis" (5) and "Mysterious Old Man" (3). This notice said the pass
+     "Butler Jarvis" (6) and "Mysterious Old Man" (2), five and three until "Sowerby"
+     was re-based at item 14. This notice said the pass
      painted "the torso slot, the legs slot and the boot slot" until 2026-08-30,
      which reads as all three on every record and was true of none of them; the
      companion document made the same mistake in the other direction by describing
@@ -969,6 +970,35 @@ They are no longer byte-identical to upstream, in fourteen ways.
      head kit 391 and now wear shipped male kits with one head: Craftsman Jim's,
      Charlie's or Nicholson's. These stay items 8 and 12 records, under those items'
      rules and markers; what changed is a tile, a box, or which shipped kit they copy.
+
+     A second pass the same day (2026-10-15) re-dressed the rest. Seventeen more men
+     wore a man's body under the head kit 391: fourteen of item 12's (Mirek, Krell,
+     Merribold, Bosley, Zaid, Tahir, Selby, Tarrant, Osbert, Eudo, Tam, Bramwell,
+     Halvard and Garrick) and three of this item's (Elias, Odo and Berenger). Those on
+     "Andre"'s kit now wear "Charlie"'s, which is the same body under a man's head, with
+     every colour kept; those on "Sefton"'s wear "Nicholson"'s, the same body under a
+     man's head and a hat, with the torso and legs colours kept and a cuff and hair
+     colour added. "Rushen" and "Sowerby" (item 12) and "Marlow" (item 8) wore three
+     torso models stacked, and Rushen's and Sowerby's included 4123, a woman's; they now
+     wear Craftsman Jim's, Butler Jarvis's and Charlie's kits, the first two in their
+     Draynor livery and Marlow with Charlie's palette rotated by four. "Maud" (item 8)
+     had been re-based at item 13 onto "Eugene"'s kit, which is a man's head, jaw and
+     torso; she now wears a whole copy of "Jofridr"'s, a woman's kit with one head,
+     rotated by five, and "Corliss", who wore the same palette as "Dunstan" in Falador,
+     now wears "Eugene"'s rotated by one. This supersedes the lines at item 13 that put
+     Maud on Eugene's kit and Marlow's face at 4556; Marlow's new kit has no skin slot.
+     Of this item's own: the six water carriers whose idle lifts the right hand to the
+     head (Cecily, Ketil, Petra, Godfrey, Daoud and Berenger) carry the left-hand bucket
+     17371 in place of 543; Tamsin's and Hilda's hair, which decoded to lime greens, is
+     now blond (8892 and 8638); and Oswin, Reynold and Wystan wore the Al Kharid market
+     seller's whole kit, white headwrap 6086 and all, in Ardougne, Falador and Varrock.
+     They keep its body and their palettes under a bare head and jaw that shipped kits
+     already wear together (217 with 246 or 249, 214 with 247), which makes theirs the
+     seller's kit with the head changed rather than a whole copy: the one exception to
+     the whole-copy rule below, made so that the torso, legs and colours a reviewer had
+     already looked at did not move. Names, uuids, tiles, examine text and remarks are
+     untouched, and the distinct model id and animation name figures given below do
+     not move.
 
      What these records may be, as rules the build holds them to. They are citizens or
      scenery and nothing else: an "add3" record in citizenRoster is a citizen type, and
