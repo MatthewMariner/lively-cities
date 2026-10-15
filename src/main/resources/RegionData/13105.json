@@ -462,7 +462,281 @@
                 8472
             ],
             "idleAnimation": "Think"
+        },
+        {
+            "name": "Jabir",
+            "examineText": "He is first at the well and keeps glancing north, as though the toll gate might follow him.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30060-fec2-4632-a695-0292a732c6f1",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3292,
+                "y": 3183,
+                "plane": 0
+            },
+            "modelIds": [
+                6086,
+                249,
+                28515,
+                26619,
+                28285,
+                185,
+                176,
+                543
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                4550
+            ],
+            "modelRecolorReplace": [
+                10352,
+                10556,
+                5684
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Soraya",
+            "examineText": "She wears her shawl damp, which is the one trick the heat has not found.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30061-ca2a-46a8-bb99-3d36d4a45401",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3291,
+                "y": 3183,
+                "plane": 0
+            },
+            "modelIds": [
+                391,
+                364,
+                18554,
+                3848,
+                353,
+                431,
+                14395,
+                185,
+                17371
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                4550,
+                8741,
+                25238,
+                59515
+            ],
+            "modelRecolorReplace": [
+                5548,
+                55070,
+                55062,
+                120
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Daoud",
+            "examineText": "He has quoted the price of the gate to everyone in the queue and is starting again.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30062-da3e-4b41-afc7-25d37f66a51a",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3290,
+                "y": 3183,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                247,
+                302,
+                27139,
+                179,
+                28285,
+                185,
+                543
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                6798,
+                8741
+            ],
+            "modelRecolorReplace": [
+                10664,
+                14,
+                1830
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Yara",
+            "examineText": "She is standing in the shade of the person in front, and takes a step with them.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30063-3bf2-4a2e-bd23-dfb60ede7050",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3289,
+                "y": 3183,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                17371
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                8610,
+                942,
+                16,
+                10330,
+                10423,
+                100
+            ],
+            "idleAnimation": "NervousIdle"
+        },
+        {
+            "name": "Imran",
+            "examineText": "He walked in from Lumbridge this morning and is still telling the heat about it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30064-fda4-4ae7-8fb7-a0722e128074",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3288,
+                "y": 3183,
+                "plane": 0
+            },
+            "modelIds": [
+                230,
+                246,
+                28515,
+                26619,
+                176,
+                256,
+                543
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798
+            ],
+            "modelRecolorReplace": [
+                9522,
+                10338,
+                8470
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Samir",
+            "examineText": "He is trying to stand in the shadow of a bucket and has been moved three times.",
+            "remarks": [],
+            "uuid": "add30065-59ed-49ae-911b-0bb9456c00bc",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3289,
+                "y": 3184,
+                "plane": 0
+            },
+            "modelIds": [
+                56138,
+                56179,
+                56164
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                22426,
+                22424,
+                11162,
+                6550
+            ],
+            "modelRecolorReplace": [
+                10694,
+                28,
+                54818,
+                8466
+            ],
+            "idleAnimation": "ChildStarJump"
         }
     ],
-    "sceneryRoster": []
+    "sceneryRoster": [],
+    "conversations": [
+        {
+            "id": "alk-well-queue",
+            "everyTicks": 10,
+            "lines": [
+                {
+                    "speaker": "add30060-fec2-4632-a695-0292a732c6f1",
+                    "text": "I have been in this queue since the sun was a bit lower."
+                },
+                {
+                    "speaker": "add30061-ca2a-46a8-bb99-3d36d4a45401",
+                    "text": "That is every hour of the day, Jabir."
+                },
+                {
+                    "speaker": "add30060-fec2-4632-a695-0292a732c6f1",
+                    "text": "It is hotter now. I can feel it in the bucket."
+                },
+                {
+                    "speaker": "add30062-da3e-4b41-afc7-25d37f66a51a",
+                    "text": "Ten coins to pass the gate, and the water is free."
+                },
+                {
+                    "speaker": "add30063-3bf2-4a2e-bd23-dfb60ede7050",
+                    "text": "Free water, a ten-coin gate. That is how they get you."
+                },
+                {
+                    "speaker": "add30064-fda4-4ae7-8fb7-a0722e128074",
+                    "text": "I paid the toll this morning. A fine for walking, I call it."
+                },
+                {
+                    "speaker": "add30062-da3e-4b41-afc7-25d37f66a51a",
+                    "text": "The gate guard says it keeps the road tidy."
+                },
+                {
+                    "speaker": "add30061-ca2a-46a8-bb99-3d36d4a45401",
+                    "text": "The road is a stripe of sand. It was tidy already."
+                },
+                {
+                    "speaker": "add30065-59ed-49ae-911b-0bb9456c00bc",
+                    "text": "Is the well deep? Could I live in it? It is cool."
+                },
+                {
+                    "speaker": "add30060-fec2-4632-a695-0292a732c6f1",
+                    "text": "You can have the well when I have had my turn."
+                }
+            ]
+        }
+    ]
 }

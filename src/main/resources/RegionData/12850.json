@@ -707,6 +707,243 @@
                 8472
             ],
             "idleAnimation": "Think"
+        },
+        {
+            "name": "Wulfric",
+            "examineText": "He is first in line and in no hurry to find out what that earns him.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30054-32cc-4896-b614-24b1ea125c50",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3221,
+                "y": 3212,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176,
+                543
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                41370,
+                26148,
+                9774,
+                22,
+                12,
+                11956
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Osanna",
+            "examineText": "She has watched three generations of adventurers cross this courtyard and has notes.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30055-d1e8-41ba-82ae-66617b21822c",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3221,
+                "y": 3213,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                17371
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                28062,
+                812,
+                10908,
+                812,
+                10306,
+                45
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Godfrey",
+            "examineText": "He has counted the castle's windows twice while waiting and got two answers.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30056-9c2b-4de1-87a6-15de0a514e83",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3221,
+                "y": 3214,
+                "plane": 0
+            },
+            "modelIds": [
+                223,
+                26630,
+                246,
+                299,
+                26619,
+                176,
+                260,
+                185,
+                543
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741
+            ],
+            "modelRecolorReplace": [
+                8478,
+                38440
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Lettice",
+            "examineText": "Her bucket has been mended so often that the patches have patches.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30057-6c2a-4ff5-93e9-b4ad86719d9f",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3221,
+                "y": 3215,
+                "plane": 0
+            },
+            "modelIds": [
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185,
+                17371
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                5532,
+                4550,
+                8741
+            ],
+            "modelRecolorReplace": [
+                54682,
+                9764,
+                4546,
+                59944
+            ],
+            "idleAnimation": "NervousIdle"
+        },
+        {
+            "name": "Hamond",
+            "examineText": "He says the goblins by the river have shouted about armour since his father's time.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30058-a711-4812-928c-1b4a654f8125",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3221,
+                "y": 3216,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185,
+                543
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                11678,
+                44710,
+                44710,
+                8488
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Jankin",
+            "examineText": "He has been told the fountain is not for paddling and is considering the wording.",
+            "remarks": [],
+            "uuid": "add30059-a196-42a6-8b49-fc7dfaf5c15c",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3223,
+                "y": 3214,
+                "plane": 0
+            },
+            "modelIds": [
+                56095,
+                56187,
+                56139,
+                56217
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                22426,
+                22294,
+                6550,
+                8893
+            ],
+            "modelRecolorReplace": [
+                23212,
+                34,
+                9636,
+                10816
+            ],
+            "idleAnimation": "ChildPlay1"
         }
     ],
     "sceneryRoster": [
@@ -737,6 +974,54 @@
                 43216
             ],
             "idleAnimation": "Sitting"
+        }
+    ],
+    "conversations": [
+        {
+            "id": "lum-fountain-queue",
+            "everyTicks": 10,
+            "lines": [
+                {
+                    "speaker": "add30054-32cc-4896-b614-24b1ea125c50",
+                    "text": "Another new adventurer walked out of the castle today."
+                },
+                {
+                    "speaker": "add30055-d1e8-41ba-82ae-66617b21822c",
+                    "text": "They always look so pleased with their little swords."
+                },
+                {
+                    "speaker": "add30054-32cc-4896-b614-24b1ea125c50",
+                    "text": "He asked me where the dungeon was. Which one, I said."
+                },
+                {
+                    "speaker": "add30056-9c2b-4de1-87a6-15de0a514e83",
+                    "text": "I would not go in the cellar. The rats have organised."
+                },
+                {
+                    "speaker": "add30057-6c2a-4ff5-93e9-b4ad86719d9f",
+                    "text": "The goblins by the river have organised too, I hear."
+                },
+                {
+                    "speaker": "add30058-a711-4812-928c-1b4a654f8125",
+                    "text": "Still about armour. Half of them want it red."
+                },
+                {
+                    "speaker": "add30057-6c2a-4ff5-93e9-b4ad86719d9f",
+                    "text": "And the other half want it green. Years, it has been."
+                },
+                {
+                    "speaker": "add30059-a196-42a6-8b49-fc7dfaf5c15c",
+                    "text": "Can I put my feet in the fountain? Only the toes."
+                },
+                {
+                    "speaker": "add30055-d1e8-41ba-82ae-66617b21822c",
+                    "text": "No, love. Last time it was the toes and then the rest."
+                },
+                {
+                    "speaker": "add30054-32cc-4896-b614-24b1ea125c50",
+                    "text": "Every hero starts by being told off at this fountain."
+                }
+            ]
         }
     ]
 }

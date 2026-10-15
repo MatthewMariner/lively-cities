@@ -74,8 +74,8 @@ final class CitizenRemarks
 
 	/**
 	 * @return a remark holder, or {@code null} if this entity has nothing to say —
-	 * which is most of the dataset. Of the 320 shipped citizens 54 carry remarks,
-	 * 234 carry an empty array and 32 carry no {@code remarks} field at all; scenery
+	 * which is most of the dataset. Of the 344 shipped citizens 54 carry remarks,
+	 * 258 carry an empty array and 32 carry no {@code remarks} field at all; scenery
 	 * never speaks. {@link EntityDefinition} has already flattened all four cases
 	 * into "the array is empty".
 	 */

@@ -64,9 +64,10 @@ public class SetPieceCheckTest
 	 * eleven and its two props, and the six who walk the two loops. 41 since Varrock's
 	 * (same day): the square fountain queue's eight and the six who walk the palace road
 	 * and the bank loop. 53 since Draynor's (same day): eight beside the village's quest
-	 * doors, the bank and the market, and four at the manor gate.
+	 * doors, the bank and the market, and four at the manor gate. 77 since the four other
+	 * water queues (2026-10-15): six each at Lumbridge, Al Kharid, Edgeville and Ardougne.
 	 */
-	private static final int FIGURES = 53;
+	private static final int FIGURES = 77;
 
 	/** A fenced block, which is where the format's worked example lives. */
 	private static final Pattern FENCE = Pattern.compile("```.*?```", Pattern.DOTALL);

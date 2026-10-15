@@ -84,11 +84,13 @@ import net.runelite.api.coords.WorldPoint;
  *       supports only one — 23 of them ask for two and 5 for one, so <b>51</b> echoes
  *       are asked for and all 51 find somewhere legal to stand (see below).</li>
  * </ul>
- * That comes to <b>51 echoes against 320 authored citizens — 371 in total,
- * 1.16×</b> (269, 319 and 1.19× until the Falador set pieces of 2026-10-14 added 25
+ * That comes to <b>51 echoes against 344 authored citizens — 395 in total,
+ * 1.15×</b> (269, 319 and 1.19× until the Falador set pieces of 2026-10-14 added 25
  * citizens that seed nothing, 294, 344 and 1.17× until Varrock's added 14 more, and 50
  * echoes, 308 and 358 until Draynor's added 12 more that seed nothing and re-based
- * "Corliss" onto a kit whose palette deals two ways rather than one). {@code CitizenEchoTest} recomputes all of those numbers from the
+ * "Corliss" onto a kit whose palette deals two ways rather than one, and 320, 371
+ * and 1.16× until the four other water queues of 2026-10-15 added 24 more that seed
+ * nothing). {@code CitizenEchoTest} recomputes all of those numbers from the
  * shipped files rather than trusting this paragraph.
  *
  * <p><b>The multiplier fell to 1.19× on 2026-09-01 without a single echo being
@@ -276,10 +278,10 @@ final class CitizenEcho
 	 * copies of one body in one doorway.
 	 *
 	 * <p>It is <b>not</b> the number that produces a doubling, and this javadoc said it
-	 * was until the 2026-08-30 pass: two per citizen would turn 320 into 960 only if
+	 * was until the 2026-08-30 pass: two per citizen would turn 344 into 1,032 only if
 	 * every citizen seeded two, and after the record, flesh and body rules 28 of them
 	 * seed at all. The figure it actually produces is the one in this class's javadoc —
-	 * 51 echoes, 371 in total, 1.16× — and this constant is only its ceiling. A cap and a
+	 * 51 echoes, 395 in total, 1.15× — and this constant is only its ceiling. A cap and a
 	 * total are different claims, and stating the cap as though it were the total is
 	 * how "roughly twice as many" outlived the arithmetic that supported it.
 	 */
@@ -669,7 +671,7 @@ final class CitizenEcho
 			// ModelData.scale, so the no-op is {-1,-1,-1} and {0,0,0} would collapse the
 			// figure to a point. Rather than guess at an identity no shipped record uses,
 			// any authored scale at all is refused — a record that does not want to be
-			// resized simply has no scale field, which is what 355 of the 364 shipped
+			// resized simply has no scale field, which is what 379 of the 388 shipped
 			// records do — only 9 carry one, and 2 of those are citizens.
 			return false;
 		}

@@ -972,6 +972,238 @@
                 37776
             ],
             "idleAnimation": "HumanLeanReady"
+        },
+        {
+            "name": "Edric",
+            "examineText": "He keeps one eye on the Wilderness ditch, in case the Wilderness has something to say.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30066-4521-48b5-bce7-fcb2ee1d8531",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3085,
+                "y": 3501,
+                "plane": 0
+            },
+            "modelIds": [
+                223,
+                26630,
+                246,
+                299,
+                26619,
+                176,
+                260,
+                185,
+                543
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741
+            ],
+            "modelRecolorReplace": [
+                9496,
+                27038
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Hild",
+            "examineText": "She was told the bank has a queue too, and made a point of it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30067-d902-42e1-ad18-74c9640e77fc",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3085,
+                "y": 3500,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                17371
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                8470,
+                1698,
+                1698,
+                4652,
+                18
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Ketil",
+            "examineText": "He says he is queueing for water and not for a quiet place to avoid the bank.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30068-d091-4a6e-b006-b9c20ba36864",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3085,
+                "y": 3499,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176,
+                543
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                28,
+                29092,
+                8606,
+                16,
+                8,
+                9004
+            ],
+            "idleAnimation": "NervousIdle"
+        },
+        {
+            "name": "Una",
+            "examineText": "She holds a bucket in one hand and a bank slip in the other and cannot say which is heavier.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30069-cd2c-46d7-a5c9-7947ecb13eb4",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3085,
+                "y": 3498,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185,
+                17371
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                41374,
+                9626,
+                10808,
+                41374
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Thorold",
+            "examineText": "He has been to the ditch and back twice today and has nothing in his bucket to show for it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30070-6cda-4f0c-b089-29ef89a332da",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3085,
+                "y": 3497,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                247,
+                302,
+                27139,
+                179,
+                28285,
+                185,
+                543
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                6798,
+                8741
+            ],
+            "modelRecolorReplace": [
+                38172,
+                9498,
+                31134
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Jory",
+            "examineText": "He has been told to keep away from the ditch and is practising walking away in a straight line.",
+            "remarks": [],
+            "uuid": "add30071-a55e-4c92-8345-2eb3e2dae1ec",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3084,
+                "y": 3499,
+                "plane": 0
+            },
+            "modelIds": [
+                56095,
+                56187,
+                56139,
+                56217
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                22426,
+                22294,
+                6550,
+                8893
+            ],
+            "modelRecolorReplace": [
+                41518,
+                26,
+                8606,
+                11832
+            ],
+            "idleAnimation": "ChildPlay2"
         }
     ],
     "sceneryRoster": [
@@ -1000,6 +1232,58 @@
                 10939
             ],
             "idleAnimation": "FallenManIdle"
+        }
+    ],
+    "conversations": [
+        {
+            "id": "edge-well-queue",
+            "everyTicks": 10,
+            "lines": [
+                {
+                    "speaker": "add30066-4521-48b5-bce7-fcb2ee1d8531",
+                    "text": "Is this the queue for the well or the bank?"
+                },
+                {
+                    "speaker": "add30067-d902-42e1-ad18-74c9640e77fc",
+                    "text": "The bank queue is the one that goes round the corner."
+                },
+                {
+                    "speaker": "add30066-4521-48b5-bce7-fcb2ee1d8531",
+                    "text": "They both go round a corner. This is Edgeville."
+                },
+                {
+                    "speaker": "add30068-d091-4a6e-b006-b9c20ba36864",
+                    "text": "I am only in this queue to avoid the other queue."
+                },
+                {
+                    "speaker": "add30069-cd2c-46d7-a5c9-7947ecb13eb4",
+                    "text": "I have a bucket in one hand and a slip in the other."
+                },
+                {
+                    "speaker": "add30070-6cda-4f0c-b089-29ef89a332da",
+                    "text": "I went up to the ditch this morning. Had a look."
+                },
+                {
+                    "speaker": "add30067-d902-42e1-ad18-74c9640e77fc",
+                    "text": "And?"
+                },
+                {
+                    "speaker": "add30070-6cda-4f0c-b089-29ef89a332da",
+                    "text": "And I came back down. That was the look."
+                },
+                {
+                    "speaker": "add30071-a55e-4c92-8345-2eb3e2dae1ec",
+                    "text": "Is it true the people past the ditch are rude?"
+                },
+                {
+                    "speaker": "add30069-cd2c-46d7-a5c9-7947ecb13eb4",
+                    "text": "Yes, love, and not one of them can queue."
+                },
+                {
+                    "speaker": "add30068-d091-4a6e-b006-b9c20ba36864",
+                    "text": "That is the real danger up there. No queues."
+                }
+            ]
         }
     ]
 }

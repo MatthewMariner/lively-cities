@@ -897,14 +897,19 @@ They are no longer byte-identical to upstream, in fourteen ways.
      constants below) goes in first, so that the first record to carry the marker is
      already being checked by it. Each commit that adds records fills the table and the
      count in the same commit; the Falador records filled the first row, the
-     Varrock records the second, and the Draynor records the two between them.
+     Varrock records the second, the Draynor records the two between them, and the
+     four other water queues the four after.
 
      Where they went:
 
+       10290   6   Ardougne well           Joyce, Osbern, Petra, Oswin, Rosamund, Perkin
        11828   27   Falador square          Hodge, Margery, Walter, Cecily, Piers, Avice, Tibb, Emmot, Ivo, Rohese, Osmund, Felice, Warin, Wymond, Lambert, Clement, Old protester, Benedict, Mabel, Gilbert, Hawise, Reynold, Matilda, Elias, Sabine, add30020, add30021
        12338   8   Draynor village         Wymar, Agnes, Ralf, Mirabel, Tibby, Simkin, Herve, Ysmay
        12340   4   Draynor Manor gate      Ebba, Godwin, Joan, Hob
+       12342   6   Edgeville well          Edric, Hild, Ketil, Una, Thorold, Jory
+       12850   6   Lumbridge fountain      Wulfric, Osanna, Godfrey, Lettice, Hamond, Jankin
        12853   14   Varrock square          Odo, Edith, Berenger, Hilda, Colm, Wystan, Pip, Tamsin, Ansel, Linnet, Hamo, Beatrix, Rafe, Cicely
+       13105   6   Al Kharid well          Jabir, Soraya, Daoud, Yara, Imran, Samir
 
      Falador, 2026-10-14: a queue of six at the Waterpump with two children beside
      it, eleven at the protest south of the statue with a dwarf multicannon (add30020)
@@ -937,6 +942,22 @@ They are no longer byte-identical to upstream, in fourteen ways.
      stake whittler's knife comes with the kit he copies. They bring no model id the
      dataset did not hold, and one animation name, WaveLoop (one of the six constants
      the scaffolding added), for the guide.
+
+     The other four water queues, 2026-10-15: six figures each, five adults with a
+     bucket (543 in the right hand, 17371 in the left) and a child on the small
+     humanoid rig, facing the water along a line of five tiles that the cache toolkit's
+     queue search found open. At Lumbridge, north of the south fountain in the castle
+     courtyard ("lum-fountain-queue"); at Al Kharid, west of the well on the town's main
+     road ("alk-well-queue"); at Edgeville, south of the well ("edge-well-queue"); and
+     at Ardougne, west of the well outside the south wall of the zoo ("ard-well-queue").
+     Each talks for ten or eleven lines, one every 10 ticks, in its city's voice: the
+     castle, the goblins by the river and the new adventurers; the heat and the toll
+     gate; the Wilderness ditch and the bank; the market, the thieves and the zoo. The
+     Al Kharid six carry no desert theme tag, which the placement lint does not ask of
+     a citizen who is simply a person in Al Kharid; they wear the town's own kits. All
+     twenty-four are whole copies of shipped one-headed kits with a palette of their
+     own, and they bring no model id and no animation name the dataset did not already
+     hold, so the 328 and 79 given below stand. Their tiles were checked on 2026-10-15.
 
      The same commit walked every Draynor record from items 8 and 12, and the one
      vendored record and one prop in 12338, against the collision map. Four figures

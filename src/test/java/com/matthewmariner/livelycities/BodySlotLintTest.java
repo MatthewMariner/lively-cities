@@ -116,8 +116,10 @@ public class BodySlotLintTest
 		// six at the water queue and six walking the two loops. 237 until Varrock's (same
 		// day) added twelve more: the fountain queue's six adults and the six who walk the
 		// palace road and the bank loop. 249 until Draynor's (same day) added twelve more,
-		// every one of them a whole copy of a shipped one-headed kit.
-		assertEquals("kit-built human citizens the rule was asked about", 261, checked);
+		// every one of them a whole copy of a shipped one-headed kit. 281 until the four
+		// other water queues (2026-10-15) added twenty more, the adults on five whole
+		// copies of shipped kits each; their four children are on the small-humanoid rig.
+		assertEquals("kit-built human citizens the rule was asked about", 281, checked);
 	}
 
 	/**
@@ -208,8 +210,9 @@ public class BodySlotLintTest
 		// day): its twelve aim 34 garment slots, and three male villagers moved off the
 		// female head kit onto kits that aim one more slot apiece than "Sefton"'s and
 		// "Andre"'s did ("Corliss" onto Craftsman Jim's, "Bertram" and "Alard" onto
-		// Nicholson's).
-		assertEquals("kit-base recolour slots the rule was asked about", 630, slotsAsked);
+		// Nicholson's). 630 until the four other water queues (2026-10-15): their twenty
+		// kit-built adults aim 51 more.
+		assertEquals("kit-base recolour slots the rule was asked about", 681, slotsAsked);
 	}
 
 	/**
@@ -333,8 +336,9 @@ public class BodySlotLintTest
 		// this having asked nothing at all. 196 until the Falador set pieces (NOTICE item
 		// 14): each of their twelve kit-built humans aims one legs-base slot. 208 until
 		// Varrock's twelve (same day), which aim one apiece too, and 220 until Draynor's
-		// twelve (same day), which do the same.
-		assertEquals("legs-base recolour slots the rule was asked about", 232, slotsAsked);
+		// twelve (same day), which do the same. 232 until the four other water queues
+		// (2026-10-15): their twenty kit-built adults aim one apiece too.
+		assertEquals("legs-base recolour slots the rule was asked about", 252, slotsAsked);
 	}
 
 	/**
@@ -452,8 +456,12 @@ public class BodySlotLintTest
 		}
 
 		TreeMap<String, Integer> expected = new TreeMap<>();
-		expected.put("Al Kharid", 4);
-		expected.put("Ardougne", 4);
+		// 4 and 4 until the four other water queues (2026-10-15) put "Samir" and "Perkin",
+		// each a whole copy of the same child kit as "Emmot", at Al Kharid's well and
+		// Ardougne's. Their kit has no legs-base slot, and a child of the other child kit
+		// ("Jankin", "Jory") aims it, so Lumbridge and Edgeville do not move.
+		expected.put("Al Kharid", 5);
+		expected.put("Ardougne", 5);
 		expected.put("Catherby", 4);
 		expected.put("Draynor", 2);
 		expected.put("Edgeville", 1);
@@ -465,9 +473,10 @@ public class BodySlotLintTest
 		expected.put("Varrock", 26);
 
 		// 52 until the Falador set pieces (NOTICE item 14) added "Emmot", decoded above;
-		// 53 until Varrock's added "Tamsin", who wears the same kit.
+		// 53 until Varrock's added "Tamsin", who wears the same kit; 54 until the four other
+		// water queues added "Samir" and "Perkin" on it too.
 		assertEquals("citizens carrying a leg model that no recolour pair aims at, so "
-			+ "neither rule above has an opinion about their colour", 54, blind);
+			+ "neither rule above has an opinion about their colour", 56, blind);
 		assertEquals("and the city they are in, because Lumbridge's eight are the ones "
 			+ "the 2026-08-31 report was about", expected, byCity);
 		assertEquals("the Lumbridge eight, each of them decoded in this test's javadoc",
@@ -813,12 +822,14 @@ public class BodySlotLintTest
 		// ... and then Varrock's (same day): the queue's two children are two more on the
 		// small-humanoid rig (36), and its twelve adults and strollers are twelve more
 		// kit-built humans the rule is asked about (249 of the 352). Draynor's (same day)
-		// are twelve kit-built humans and nothing else (261 of the 364).
-		assertEquals("citizens that are not on the human skeleton", 36, notOnTheHumanRig);
+		// are twelve kit-built humans and nothing else (261 of the 364). The four other
+		// water queues (2026-10-15) add four children on the small-humanoid rig (40) and
+		// twenty kit-built adults (281 of the 388).
+		assertEquals("citizens that are not on the human skeleton", 40, notOnTheHumanRig);
 		assertEquals("citizens that are one whole-body mesh rather than a kit", 5, wholeFigure);
-		assertEquals("leaving the citizens the rule is asked about", 261, checked);
+		assertEquals("leaving the citizens the rule is asked about", 281, checked);
 		assertEquals("and the five have to be the whole shipped dataset",
-			364, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
+			388, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
 	}
 
 	/**
@@ -1057,7 +1068,7 @@ public class BodySlotLintTest
 		// item 14) added twelve kit-built humans, each with one head; 237 until Varrock's
 		// twelve (same day), each with one head too; 249 until Draynor's twelve (same day),
 		// the same.
-		assertEquals("kit-built human citizens the rule was asked about", 261, checked);
+		assertEquals("kit-built human citizens the rule was asked about", 281, checked);
 	}
 
 	/**
@@ -1135,7 +1146,7 @@ public class BodySlotLintTest
 
 		assertEquals("men under the female head kit, which can only be removed from this "
 			+ "list", KNOWN_MEN_UNDER_THE_FEMALE_HEAD, found);
-		assertEquals("kit-built human citizens the rule was asked about", 261, checked);
+		assertEquals("kit-built human citizens the rule was asked about", 281, checked);
 	}
 
 	/** @see #noManWearsTheFemaleHeadKit */
@@ -1323,8 +1334,9 @@ public class BodySlotLintTest
 		// 74 until the Falador set pieces (NOTICE item 14): six of their twelve kit-built
 		// humans re-deal the face, each inside the gamut and above the floor. 80 until
 		// Varrock's (same day): four of its twelve do the same (84), and four of Draynor's
-		// twelve (same day) as well (88).
-		assertEquals("face slots the rule was asked about", 88, slotsAsked);
+		// twelve (same day) as well (88), and seven of the four other water queues' twenty
+		// adults (2026-10-15) re-deal the face, each inside the gamut and above the floor.
+		assertEquals("face slots the rule was asked about", 95, slotsAsked);
 
 		// The measurement the floor rests on, taken from the data on every run so that it
 		// cannot be a number in a javadoc that stopped being true. See
@@ -1736,8 +1748,9 @@ public class BodySlotLintTest
 		}
 
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
-		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more.
-		assertEquals("the whole shipped roster", 364, out.size());
+		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more;
+		// 364 until the four other water queues added 24 more.
+		assertEquals("the whole shipped roster", 388, out.size());
 		return out;
 	}
 }

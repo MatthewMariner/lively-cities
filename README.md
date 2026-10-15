@@ -32,7 +32,7 @@ Varrock square has a handful of guards and a general store. Falador's streets ar
 Lumbridge is a castle with nobody in it. The world is beautifully built and almost entirely
 unpopulated, and once you notice it you cannot stop noticing it.
 
-Lively Cities adds **364 hand-placed figures** across **27 regions** — a fletching apprentice
+Lively Cities adds **388 hand-placed figures** across **27 regions** — a fletching apprentice
 working at her bench, a drunken peasant near the tavern, two thieves sitting on a wall in
 Varrock, a squirrel, a rat, someone cooking over a fire. Some stand, some sit, some walk a
 route. They talk occasionally. They are entirely local to your client: no packets, no server
@@ -40,11 +40,11 @@ load, and **nothing another player can see**.
 
 | | |
 |---|---|
-| **364 entities** | 320 citizens + 44 pieces of scenery |
-| **63 wander**, 12 stroll, 245 stand still | the twelve walk four fixed loops in couples, two through Falador and two through Varrock; 5 of the 245 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
-| **9 places** | Varrock (119), Lumbridge (35), Falador (53), Al Kharid (24), Ardougne (24), Catherby (24), Draynor (37), the Grand Exchange (25), Edgeville (23) |
+| **388 entities** | 344 citizens + 44 pieces of scenery |
+| **63 wander**, 12 stroll, 269 stand still | the twelve walk four fixed loops in couples, two through Falador and two through Varrock; 5 of the 269 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
+| **9 places** | Varrock (119), Lumbridge (41), Falador (53), Al Kharid (30), Ardougne (30), Catherby (24), Draynor (37), the Grand Exchange (25), Edgeville (29) |
 | **A colour per city** | Varrock's gold, Falador's white, Lumbridge's blue, Ardougne's red — measured off the game's own banners and armour. The other four liveried cities have no heraldry of their own, so their colours are named choices instead, and Edgeville has no livery at all |
-| **371 at Crowded** | an optional density that adds 51 derived extras on top |
+| **395 at Crowded** | an optional density that adds 51 derived extras on top |
 
 <!-- SCREENSHOT: a close-up of two or three citizens with distinct appearances, ideally one
      mid-walk. Save as docs/img/citizens.png and replace with:
@@ -166,8 +166,8 @@ This is the part that matters more than the citizens, and it is deliberate.
   per-frame work is sliding walking figures between tiles.
   Measured over 19,000 frames of ordinary play: **8µs at the 99th percentile**, about
   half a percent of one frame. That figure is from 2026-08-29, at 184 entities; the
-  dataset held 311 after the 2026-09-01 livery pass and holds 364 since the Falador,
-  Varrock and Draynor set pieces of 2026-10-14, and it has not been re-measured — that needs a live client and is
+  dataset held 311 after the 2026-09-01 livery pass and holds 388 since the Falador,
+  Varrock and Draynor set pieces of 2026-10-14 and the four other water queues of 2026-10-15, and it has not been re-measured — that needs a live client and is
   outstanding.
   `./gradlew runWithTimings` reproduces it.
 
@@ -227,7 +227,7 @@ What is new is everything that stops it dying the same way:
 Stated plainly, because you will find them anyway.
 
 - **The dataset is still lopsided, and it is nine places rather than twenty-four.**
-  320 citizens for the whole game, 85 of them in Varrock. It is a good deal less lopsided
+  344 citizens for the whole game, 85 of them in Varrock. It is a good deal less lopsided
   than it was — Varrock held 44% of the roster before the 2026-09-01 livery pass and holds
   26% after it — but Varrock is still the flagship, and its centre is the one part of the
   map that pass could not add to: the densest thirty-tile window in the dataset is on
@@ -281,7 +281,7 @@ Stated plainly, because you will find them anyway.
   executes nothing. There is no script engine here and none is planned. The five records
   (Eugene in Edgeville, the Assistant Apothecary and the Gardener in Varrock, Mike in
   Lumbridge, Emme in Varrock) therefore stand exactly where they were placed, playing their
-  idle animation, indistinguishable in behaviour from the 240 `StationaryCitizen`s. The field
+  idle animation, indistinguishable in behaviour from the 264 `StationaryCitizen`s. The field
   is carried through the loader rather than dropped so that the shipped files stay a faithful
   copy of the format they came from — see `EntityRecord`, which says the same thing at the
   field. Anything a reader might think those five do, they do not.
@@ -366,7 +366,7 @@ Stated plainly, because you will find them anyway.
   `FrameTimings`' javadoc and in `docs/SUBMISSION.md`.
 - **Crowded adds derived figures, not authored ones.** They are silent, they do not wander,
   and they wear their source's colours rearranged. They are ambience, not characters.
-  It adds 51 of them against 320 authored citizens, and it adds them unevenly: 21 in
+  It adds 51 of them against 344 authored citizens, and it adds them unevenly: 21 in
   Varrock, 10 in Draynor, 8 in Falador, **none at all in Lumbridge**. That is a smaller
   and patchier setting than it was — it used to add 184 — because most of what it used
   to add was wrong, and it is a smaller share of the crowd than it was again because the

@@ -37,7 +37,7 @@ against your pushed HEAD and shows the plugin as **outdated** the moment they di
 | Offline dataset audit | *(part of the above)* | green |
 | No filesystem API in `src/main` | *(part of the above — `ShippedSourceTest`)* | green; see [below](#no-filesystem-writes-in-the-shipped-jar) |
 | Cache ids still resolve | `./run-windows.sh --audit` | no failing ids outside the known-permanent-null section |
-| Frame cost still inside its thresholds | `./run-windows.sh --timings`, then play for a few minutes | measured 2026-08-29 at 184 entities: per-frame p99 **8µs**, per-tick p99 **5.50ms**. The dataset is now 364 entities (311 after the 2026-09-01 livery pass, 27 more from the Falador set pieces of 2026-10-14, 14 more from Varrock's, 12 more from Draynor's) — **re-measure outstanding, needs a live client** |
+| Frame cost still inside its thresholds | `./run-windows.sh --timings`, then play for a few minutes | measured 2026-08-29 at 184 entities: per-frame p99 **8µs**, per-tick p99 **5.50ms**. The dataset is now 388 entities (311 after the 2026-09-01 livery pass, 27 more from the Falador set pieces of 2026-10-14, 14 more from Varrock's, 12 more from Draynor's, 24 more from the four other water queues of 2026-10-15) — **re-measure outstanding, needs a live client** |
 | Hub file-level preflight | `yarn workspace @toolchain/server osrs:preflight "/path/to/lively-cities"` | `Result: PASS` |
 | Compiles under the hub's own build | see [Verifying the hub build](#verifying-the-hub-build) | `BUILD SUCCESSFUL`, 71 classes — re-run 2026-10-15 |
 | Side panel driven in a live client | open the sidebar button, walk between two cities, toggle a card, move the density dial, hide somebody and restore them from the row | **still outstanding** — the panel's live counts and every colour on it need a running client |
@@ -348,7 +348,7 @@ appears verbatim in merged hub PRs — it answers the reviewer's actual question
 
 **The frame-cost figures above are as submitted, and are now stale by entity count.**
 They were measured 2026-08-29 at 184 entities; the dataset has since grown to 311 after
-the 2026-09-01 livery pass, to 338 with the Falador set pieces of 2026-10-14, to 352 with Varrock's and to 364 with Draynor's. The table in [Before you file an
+the 2026-09-01 livery pass, to 338 with the Falador set pieces of 2026-10-14, to 352 with Varrock's, to 364 with Draynor's and to 388 with the four other water queues'. The table in [Before you file an
 update](#before-you-file-an-update) carries the re-measure as outstanding rather than
 guessing a new number — that needs a live client, which this document cannot supply.
 
