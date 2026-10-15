@@ -7,8 +7,15 @@ package com.matthewmariner.livelycities;
  * the 1.12.36 API jar and then checked in — no reflection, no mocking
  * framework, nothing generated at runtime. It exists so {@link FakeClient} can implement
  * the 8 methods the render core actually calls without hand-typing the other
- * 313: a method this plugin has never used fails loudly the first time a test
+ * 317: a method this plugin has never used fails loudly the first time a test
  * reaches it, instead of quietly returning {@code null}.
+ *
+ * <p>Brought up to 1.13.2 by the same javap diff rather than regenerated: that
+ * release removed {@code getVar(int)} and the two {@code Model} overloads of
+ * {@code mergeModels}, and added {@code macroExpand(String)} and six varp
+ * accessors ({@code getVarpsLong}, {@code getServerVarpsLong}, {@code setVarpValue},
+ * {@code getVarpLongValue}, {@code getServerVarpLongValue}, {@code setVarpLongValue}).
+ * None of them is one the plugin calls.
  *
  * <p>One method per line on purpose. This is a lookup table, not code to read.
  */
@@ -201,12 +208,17 @@ class StubClient implements net.runelite.api.Client
 	@Override public net.runelite.api.WorldView getTopLevelWorldView() { throw unsupported("getTopLevelWorldView"); }
 	@Override public int getTotalLevel() { throw unsupported("getTotalLevel"); }
 	@Override public java.lang.String getUsername() { throw unsupported("getUsername"); }
-	@Override public int getVar(int a0) { throw unsupported("getVar"); }
 	@Override public net.runelite.api.VarbitComposition getVarbit(int a0) { throw unsupported("getVarbit"); }
 	@Override public int getVarbitValue(int a0) { throw unsupported("getVarbitValue"); }
 	@Override public int getVarbitValue(int[] a0, int a1) { throw unsupported("getVarbitValue"); }
 	@Override public int getVarcIntValue(int a0) { throw unsupported("getVarcIntValue"); }
 	@Override public java.lang.String getVarcStrValue(int a0) { throw unsupported("getVarcStrValue"); }
+	@Override public long[] getVarpsLong() { throw unsupported("getVarpsLong"); }
+	@Override public long[] getServerVarpsLong() { throw unsupported("getServerVarpsLong"); }
+	@Override public void setVarpValue(int a0, int a1) { throw unsupported("setVarpValue"); }
+	@Override public long getVarpLongValue(int a0) { throw unsupported("getVarpLongValue"); }
+	@Override public long getServerVarpLongValue(int a0) { throw unsupported("getServerVarpLongValue"); }
+	@Override public void setVarpLongValue(int a0, long a1) { throw unsupported("setVarpLongValue"); }
 	@Override public int getVarpValue(int a0) { throw unsupported("getVarpValue"); }
 	@Override public int[] getVarps() { throw unsupported("getVarps"); }
 	@Override public int getViewportHeight() { throw unsupported("getViewportHeight"); }
@@ -251,11 +263,10 @@ class StubClient implements net.runelite.api.Client
 	@Override public net.runelite.api.Model loadModel(int a0) { throw unsupported("loadModel"); }
 	@Override public net.runelite.api.Model loadModel(int a0, short[] a1, short[] a2) { throw unsupported("loadModel"); }
 	@Override public net.runelite.api.ModelData loadModelData(int a0) { throw unsupported("loadModelData"); }
+	@Override public java.lang.String macroExpand(java.lang.String a0) { throw unsupported("macroExpand"); }
 	@Override public void menuAction(int a0, int a1, net.runelite.api.MenuAction a2, int a3, int a4, java.lang.String a5, java.lang.String a6) { throw unsupported("menuAction"); }
-	@Override public net.runelite.api.Model mergeModels(net.runelite.api.Model... a0) { throw unsupported("mergeModels"); }
 	@Override public net.runelite.api.ModelData mergeModels(net.runelite.api.ModelData... a0) { throw unsupported("mergeModels"); }
 	@Override public net.runelite.api.ModelData mergeModels(net.runelite.api.ModelData[] a0, int a1) { throw unsupported("mergeModels"); }
-	@Override public net.runelite.api.Model mergeModels(net.runelite.api.Model[] a0, int a1) { throw unsupported("mergeModels"); }
 	@Override public java.util.Map<java.lang.Integer, net.runelite.api.ChatLineBuffer> getChatLineMap() { throw unsupported("getChatLineMap"); }
 	@Override public java.util.Map<java.lang.Integer, net.runelite.api.SpritePixels> getSpriteOverrides() { throw unsupported("getSpriteOverrides"); }
 	@Override public java.util.Map<java.lang.Integer, net.runelite.api.SpritePixels> getWidgetSpriteOverrides() { throw unsupported("getWidgetSpriteOverrides"); }

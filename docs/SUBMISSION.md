@@ -70,7 +70,7 @@ S=$(mktemp -d)
 git archive HEAD src/main | tar -x -C "$S"
 curl -so "$S/build.gradle" \
   https://raw.githubusercontent.com/runelite/plugin-hub-tooling/master/package/src/main/resources/net/runelite/pluginhub/packager/standard-build.gradle
-sed -i 's|compileOnly "net.runelite:client"|compileOnly "net.runelite:client:1.12.37"|' "$S/build.gradle"
+sed -i 's|compileOnly "net.runelite:client"|compileOnly "net.runelite:client:1.13.2"|' "$S/build.gradle"
 echo "rootProject.name = 'lively-cities'" > "$S/settings.gradle"
 cp -r gradle gradlew "$S/"
 ( cd "$S" && ./gradlew compileJava )
