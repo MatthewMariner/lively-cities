@@ -36,8 +36,13 @@ and `RegionDataLoaderTest` already assert, over the shipped JSON alone:
   distinct-`npcAppearanceId` count is pinned (currently 7) — if either test
   fails after you *intentionally* changed the dataset, update the pinned
   number in `ModelIdAuditTest`; if you did not touch the dataset, something
-  else changed it. (The crowd at `Crowded` is 320 — 269 authored citizens
-  plus 51 derived ones. It read 326 until the 2026-08-29 quality pass and
+  else changed it. (The crowd at `Crowded` is 319 — 269 authored citizens
+  plus 50 derived ones. It read 320 until the 2026-10-14 head repair, when the farm
+  woman "Hesper" stopped seeding two (a head painted a complexion cannot be dealt
+  round a wardrobe), and 318 in the commit that made that change, until the face
+  repaint that followed it moved three more seeds (a palette whose colours are all skin, or whose face
+  and trim now match, has a rotation that crosses no boundary, and a palette with one
+  skin tone among greys has none); it read 326 until the 2026-08-29 quality pass and
   briefly read 324 before that, which a note here once called a coincidence
   with the model-id count; it is not even that any more. The two are unrelated
   quantities and neither should ever be "corrected" to agree with the other:

@@ -14,7 +14,7 @@ The files under src/main/resources/RegionData/ are derived from that project's
 region data (format version 0.8). Redistribution of those files retains the
 copyright notice above as the BSD 2-Clause License requires.
 
-They are no longer byte-identical to upstream, in twelve ways.
+They are no longer byte-identical to upstream, in thirteen ways.
 
   1. Only a subset ships. This plugin carried 45 of their region files; as of
      2026-08-24 it carries 27, covering nine places. The other eighteen files —
@@ -317,8 +317,9 @@ They are no longer byte-identical to upstream, in twelve ways.
      ours are "Forester", "Nicholson", "Assistant Apothecary", "Mary" and "Silver
      merchant", which paint an arm or a hand — models 176, 353, 159 and 27139 are a
      hand or forearm in 4550 below and a cuff in 43072 above, so painting the cuff
-     4550 is a rolled sleeve — and "Thalindra", who paints a close-fitting head
-     covering (model 405) and so reads as bald. All six are skin on skin. They are
+     4550 is a rolled sleeve — and "Thalindra", who paints the head itself (model
+     405, which is the whole head and is authored in one colour) the face colour,
+     which is the right way to dress it. All six are skin on skin. They are
      counted and named by
      BodySlotLintTest.theSkinBaseOnANonGarmentSlotIsUpstreamsAloneAndIsNamed, so the
      figure cannot grow in silence.
@@ -436,7 +437,8 @@ They are no longer byte-identical to upstream, in twelve ways.
        Sela                  10804   cuff        5584 -> 82
 
      Two of those turn a bare forearm into a sleeve ("Wynn" and "Sela"), which is a
-     visible change and is named here rather than buried in the count.
+     visible change and is named here rather than buried in the count. ("Berta" is no
+     longer one of the seventeen's mirrors: item 13 re-based her on another kit.)
 
      One thing this modification does not explain, and what the answer turned out to
      be. The report named Falador and Lumbridge. Falador holds three of the seventeen
@@ -719,7 +721,7 @@ They are no longer byte-identical to upstream, in twelve ways.
      the record was authored to say. CitizenEcho's own javadoc proposed this field,
      declined to add it until a record needed it, and named the condition; these are
      that record. Because they seed nothing, the "Crowded" density still adds exactly
-     the 51 derived figures it added before this pass.
+     the derived figures it added before this pass (51 then; 50 since item 13).
 
      What is ours on these records is the writing and the placement: names, examine
      text, remarks, tiles, orientations, wander boxes, the palette values above and
@@ -740,7 +742,124 @@ They are no longer byte-identical to upstream, in twelve ways.
      Lumbridge half of the owner's report is now accounted for by the 52 records that
      carry a leg model and aim no slot at it.
 
-BSD-2 permits all twelve modifications, the subsetting at item 1 included — this
+ 13. Thirty-three records had their appearance changed on 2026-10-14: eight
+     because the owner looked at the shipped plugin and reported that the people on
+     the Ardougne farm had no heads and that Odell in Draynor did not look right,
+     and twenty-five more in a follow-up that went looking for the same fault
+     elsewhere. Both reports were true, and neither was a missing model. The eight
+     come first.
+
+     The farm people have heads. Model 405 is a head authored in a single colour,
+     27548, and "Hesper" (item 8), "Cerise" and "Thistle" and "Nimm" (item 12) all
+     answered that colour with 10508, a near-black brown, so the whole head rendered
+     black under a hat of the same colour. Their donor, the vendored "Thalindra",
+     answers it with 4550 and looks right. The four now answer it with a complexion:
+
+       Hesper    10548   head 10508 -> 4529   tanned    hat 10508 -> 43420 slate blue
+       Cerise    10548   head 10508 -> 4558   fair      hat 10508 -> 99    off-white
+       Thistle   12338   head 10508 -> 5572   golden    hat 10508 -> 8613  straw
+       Nimm      12342   head 10508 -> 4645   brown     hat 10508 -> 43420 slate blue
+
+     "Hesper" first shipped this repair with her donor's near-black hat kept, on the
+     reasoning that it read as a headscarf over a face. It was still a black hat, and
+     the follow-up gave it a colour: her palette is now her donor's rotated by one
+     instead of by two, which lands the donor's face colour on the hat slot instead of
+     on the chest, and item 10's face lift (the face colour may not be left on a slot
+     aimed at a garment) paints that slot the slate blue 43420 she wore on her chest.
+     It needed no exception she did not already carry: this face lift and, below, a
+     head lift. Item 8's rule that she wear
+     her donor's palette rotated could not hold the head, since every rotation of
+     Thalindra's palette moves the one complexion off the head slot, so she carries a
+     third bounded exception beside item 10's face lifts and item 11's legs lifts:
+     one slot, the head's, moved onto a complexion.
+     AuthoredRecordsTest.noRotationOfTheFarmDonorCouldHaveGivenTheHeadASkinTone
+     proves that one was forced. Her chest is now her donor's near-black, so item 10's
+     line that her torso was repainted 4550 -> 43420 is superseded: the 43420 is on
+     her head.
+
+     "Pell" (12340) and "Nettie" (12338), item 12's, had the same fault by a
+     different route: a face slot answered with a flat grey (43030) and a dark
+     crimson (916). They are now 5565 and 4541.
+
+     "Odell" and "Maud" (12338), item 8's, wore the Elder Chaos hood, model 54275,
+     over a head of their own — and "Maud" over two, 391 and 228. That hood is a head
+     with a hood on it (38 skin faces, the same as 208's), so each of them had two or
+     three faces in one space, and "Odell" a palette dealt for another figure on top
+     of it. Both were re-based on whole copies of other vendored kits, as item 8
+     requires of every record of ours: "Odell" on "Craftsman Jim" (11571), palette
+     rotated by one, and "Maud" on "Eugene" (12342), palette rotated by four. Their
+     names, uuids, tiles, wander boxes, examine text and remarks are untouched.
+     This also supersedes the line at item 11 that "Maud" had a torso moved
+     3486 -> 8613: that kit is no longer hers.
+
+     Every colour above is a colour the dataset already carried except 4529, which
+     is new; colours are not model ids and nothing counts them. No model id was
+     added: the distinct-model-id figure is still 324.
+
+     The follow-up, the same day. The face rule above looked at hue and saturation
+     only, because it borrowed the plugin's flesh gamut, and a near-black in the skin
+     hue band passed it: "Hesper" painted 4485 (hue 4, saturation 3, lightness 5) and
+     every test stayed green. The face rule now has a lightness floor of its own,
+     17 on the game's 0 to 127 scale, in BodySlots.FACE_MIN_LIGHTNESS and not in the
+     plugin. The darkest complexion the gamut accepts and upstream ships on purpose is
+     6806 on "Ambatu" at 22; the lightest black that ever shipped is 10508 at 12; the
+     floor is the midpoint of that gap, and a test holds both edges. CitizenEcho's
+     gamut is untouched.
+
+     The same fault was in 24 more records, and all 24 were ours. They painted the
+     face slot (find 4550) a dark crimson 916, a flat grey 43030, a white, an olive,
+     a dark blue or "Marlow"'s dark green-brown 16026, because a rotation of a donor's
+     palette deals whatever the donor wore on a trim onto the face. Each was
+     repainted to a complexion the dataset already carried, a different one from its
+     neighbours where it could be; nothing else about any of them moved.
+
+       top-up (item 8)
+       Idris 10804 43030 -> 5565   Osric 11317 8472 -> 5555    Ilsa 11317 916 -> 4562
+       Alwin 11828 82 -> 4564      Tobias 12083 37394 -> 5565  Marlow 12340 16026 -> 4556
+       Tarik 13105 10351 -> 6705   Nadir 13105 10353 -> 4525   Halima 13105 127 -> 6709
+       Fahd 13106 10351 -> 4645    Yusra 13361 8472 -> 5555
+
+       livery (item 12), whose palettes are authored and so needed no exception
+       Sancie 10804 916 -> 4564    Halvor 11061 43030 -> 4541  Rowena 11317 916 -> 2524
+       Godric 11828 43030 -> 3507  Editha 11828 916 -> 4558    Rand 12342 43030 -> 4541
+       Ysolde 12342 916 -> 5572    Winnifred 12598 916 -> 4558 Marchant 12598 43030 -> 3507
+       Nell 12850 916 -> 4562      Ordric 12850 43030 -> 5555  Amina 13105 916 -> 4645
+       Hakim 13106 43030 -> 6705
+
+     The eleven top-up records are a donor's palette rotated, and a rotation cannot say
+     "and then give him a face", so AuthoredRecordsTest gained a further bounded
+     exception beside the three above: one slot, the skin-base slot, moved onto a
+     colour BodySlots.isAFace accepts from one it refuses. Six of the eleven ("Idris",
+     "Ilsa", "Alwin", "Tarik", "Halima", "Fahd") are forced, in that no rotation of
+     their donors keeps a face on the face without breaking another rule; five
+     ("Osric", "Tobias", "Marlow", "Nadir", "Yusra") are not, and had a rotation that
+     was not taken for the reason item 11 gives for its own: it repaints every slot to
+     fix one. Both groups are pinned by name in
+     AuthoredRecordsTest.everyComplexionLiftIsTheFaceSlotAndNothingElse.
+
+     "Berta" (11828), item 8's, was a whole copy of upstream "Lily" and wore two heads,
+     217 and 390, the same fault as "Maud". She is re-based on a whole copy of "Jofridr"
+     (12853), a kit with one head and no skin slot, so her face is the game's own, with
+     the palette rotated by four. Her name, uuid, tile, orientation, examine text and
+     remarks are untouched. This supersedes the two lines about her at item 11
+     (legs 5400 -> 8472, torso 5400 -> 8472): that kit is no longer hers, and her new
+     rotation needs no lift.
+
+     Every colour in the follow-up is again one the dataset already carried, and no
+     model id was added: the distinct-model-id figure is still 324. Because a palette
+     whose face is now a complexion crosses the skin boundary under fewer rotations,
+     the "Crowded" density moved from 318 to 319 (50 derived figures): "Tarik" stopped
+     seeding two, "Nadir" started two and "Alwin" one.
+
+     What this item does not fix, and the test that names it. Five upstream kits still
+     wear two or more heads ("Lily", "Jo", "Krazok", "Alexander", and the Varrock "Dark
+     wizard"), named in BodySlotLintTest.everyKitBuiltHumanCitizenWearsExactlyOneHead,
+     where the list can only shrink. No record paints a face outside the gamut or
+     below the floor.
+
+     None of the thirty-three has been verified in game.
+
+BSD-2 permits all thirteen modifications, the subsetting at item 1 included — this
 note exists so nobody assumes the vendored data still matches the source it came
 from, or that what ships here is all of what they published.
 

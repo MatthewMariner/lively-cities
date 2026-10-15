@@ -194,7 +194,7 @@ public class CitizenEchoTest
 
 		assertTrue("echo(es) with a body an anonymous passer-by cannot have: " + violations,
 			violations.isEmpty());
-		assertEquals("the whole shipped echo roster has to have been asked", 51, checked);
+		assertEquals("the whole shipped echo roster has to have been asked", 50, checked);
 	}
 
 	/**
@@ -275,7 +275,7 @@ public class CitizenEchoTest
 	 * colour across the boundary or it does not.
 	 *
 	 * <p>Asserted twice over: once about every deal {@code distinctDeals} would issue
-	 * for every shipped palette, and once about the 51 echoes actually derived, which
+	 * for every shipped palette, and once about the 50 echoes actually derived, which
 	 * is the population that ships. The second is not implied by the first — it also
 	 * covers {@code echoesOfSource} handing {@code redeal} the deal it said it would.
 	 */
@@ -343,7 +343,7 @@ public class CitizenEchoTest
 		assertTrue("the shipped palettes have to offer some deals to check: " + dealsChecked,
 			dealsChecked > 50);
 		assertEquals("and the whole shipped echo roster has to have been asked",
-			51, echoesChecked);
+			50, echoesChecked);
 	}
 
 	/**
@@ -420,11 +420,36 @@ public class CitizenEchoTest
 			}
 		}
 
+		// Moved by the 2026-10-14 head repair, 448 of 847 and 105 before it: "Hesper",
+		// "Cerise", "Thistle" and "Nimm" went from a head painted a near-black cloth
+		// colour to a head painted a complexion, so each now has exactly one flesh colour
+		// in its palette and every rotation of it would move that off the face — four
+		// wardrobes newly refused. "Nettie" went the other way: her face and her trim are
+		// now both flesh tones, and a rotation by three keeps both where they are. "Maud"
+		// was re-based on a six-colour kit (two rotations became five), which is the 847
+		// to 851.
+		// Moved again by the follow-up the same day, 467 of 851 and 108 before it, when
+		// twenty-four faces were repainted a complexion and "Berta" was re-based. Ten
+		// wardrobes changed, and the rest of the dataset did not:
+		//   - "Sancie", "Rowena", "Editha", "Ysolde", "Winnifred", "Nell" and "Amina"
+		//     (the Grace kit) and "Alwin" each had a grey, crimson or white face and one
+		//     flesh tone on a trim; the face is now flesh too, so exactly one rotation
+		//     (the one that swaps the two) keeps every colour on its own side of the
+		//     skin. Eight rotations newly allowed, eight fewer refused.
+		//   - "Nadir" had a flesh torso, a flesh cuff and a grey face; all three are now
+		//     flesh, so both of his rotations are allowed. Two fewer refused.
+		//   - "Tarik" went the other way: one flesh tone on a face among two greys, so
+		//     both of his rotations are now refused. Two more.
+		//   - "Berta" swapped one six-colour palette for another and the rule's verdict
+		//     on her did not change; her kit has five rotations either way.
+		// 467 - 8 - 2 + 2 = 459, and nine wardrobes stopped being wholly refused and one
+		// started, 108 - 9 + 1 = 100. The 851 does not move: no palette's length or
+		// repetition changed.
 		assertEquals("distinct re-deals the palette rule refuses across the dataset — "
-				+ "448 of the 847 the shipped citizen palettes admit",
-			448, refused);
+				+ "459 of the 851 the shipped citizen palettes admit",
+			459, refused);
 		assertEquals("citizens whose whole wardrobe is refused by it",
-			105, citizensLeftWithNothing);
+			100, citizensLeftWithNothing);
 
 		assertNotNull("the worked example has to still be in the dataset", mary);
 		assertArray("Mary's authored find slots",
@@ -534,9 +559,12 @@ public class CitizenEchoTest
 		// The sample guards. Both loops look for a counterexample, so a dataset with no
 		// legs slots left in it would satisfy them having asked nothing.
 		assertTrue("deals to check: " + dealsChecked, dealsChecked > 50);
-		assertEquals("legs slots across every surviving deal", 350, legsSlotsChecked);
+		// 335 before the face repaint of 2026-10-14: seven wardrobes with a legs slot gained
+		// their one swap-the-face-and-the-trim rotation, and "Tarik", who has one, lost both
+		// of his. +7 - 2 = +5. "Nadir" and "Alwin" gained deals too but aim no legs slot.
+		assertEquals("legs slots across every surviving deal", 340, legsSlotsChecked);
 		assertEquals("and the whole shipped echo roster has to have been asked",
-			51, echoesChecked);
+			50, echoesChecked);
 	}
 
 	/**
@@ -1328,10 +1356,16 @@ public class CitizenEchoTest
 
 		assertEquals("the authored citizen roster", 269, citizens);
 		assertEquals("citizens that seeded at least one echo", 28, seeds.size());
-		assertEquals("echoes derived from them", 51, echoes);
+		assertEquals("echoes derived from them", 50, echoes);
+		// 49, 27 and 22 before the follow-up repainted the faces. "Tarik" stopped seeding
+		// (two off-box echoes gone: his one flesh face is now where no rotation may move
+		// it), and "Nadir" (a wanderer, two echoes inside his box) and "Alwin" (one
+		// off-box echo) started, because a palette whose colours are all flesh, or whose
+		// face and trim now match, has a rotation that crosses no boundary. 49 - 2 + 3 = 50;
+		// 27 + 2 = 29 in a box; 22 - 2 + 1 = 21 off one.
 		assertEquals("of which this many stand inside an authored wander box", 29, fromBoxes);
 		assertEquals("the rest stand on a derived offset the collision map has to vouch for",
-			22, echoes - fromBoxes);
+			21, echoes - fromBoxes);
 
 		// The floor, stated as the two rosters rather than as `echoes >= 0`, which is
 		// what this line used to say: `echoes` is a counter that is only ever
@@ -1521,6 +1555,8 @@ public class CitizenEchoTest
 		assertEquals("of those, the ones with no second slot to deal into", 22, tooFewPairs);
 		assertEquals("and the ones whose every re-deal is the deal it started with",
 			1, everyRedealIsTheSame);
+		// 37 before the face repaint of the same day: "Alwin" and "Nadir" left this class
+		// (their palettes now have a rotation that crosses nothing) and "Tarik" joined it.
 		assertEquals("and the ones whose every re-deal would move a colour across the "
 				+ "flesh boundary", 36, everyRedealCrossesTheSkin);
 		assertEquals("leaving the seeds", 28, seeds);
@@ -1640,7 +1676,7 @@ public class CitizenEchoTest
 	}
 
 	/**
-	 * Every uuid in play — 142 authored citizens, 42 scenery records and 51 echoes —
+	 * Every uuid in play — 142 authored citizens, 42 scenery records and 50 echoes —
 	 * has to be distinct.
 	 *
 	 * <p>A collision would mean two entities the user cannot tell apart in the
@@ -1671,7 +1707,7 @@ public class CitizenEchoTest
 		}
 
 		assertTrue("uuid collision(s): " + clashes, clashes.isEmpty());
-		assertEquals("311 authored entities plus 51 echoes", 362, seen.size());
+		assertEquals("311 authored entities plus 50 echoes", 361, seen.size());
 	}
 
 	/**
@@ -1842,7 +1878,7 @@ public class CitizenEchoTest
 	 * their echoes cannot reach a border.
 	 *
 	 * <p>What is still asserted over the real files, and is the claim that actually
-	 * matters, is the rule itself: <b>every one of the 51 echoes takes its governing
+	 * matters, is the rule itself: <b>every one of the 50 echoes takes its governing
 	 * region from its source's tile, not from its own.</b> That is checked echo by
 	 * echo below and cannot go green by there being nothing to check. The two
 	 * behavioural halves the strays used to demonstrate are checked directly instead —
@@ -1884,7 +1920,7 @@ public class CitizenEchoTest
 
 		// The sample guard, in the same spirit as the rest of this file: the rule above
 		// is inside the loop, so an empty roster would pass it having asked nothing.
-		assertEquals("the whole shipped echo roster has to have been asked", 51, checked);
+		assertEquals("the whole shipped echo roster has to have been asked", 50, checked);
 
 		assertEquals("echoes standing in a region their source's city does not claim — the "
 				+ "shipped data no longer contains this case at all: " + strayRegions,
@@ -1929,7 +1965,7 @@ public class CitizenEchoTest
 			checked++;
 		}
 
-		assertEquals("the shipped echo roster", 51, checked);
+		assertEquals("the shipped echo roster", 50, checked);
 	}
 
 	private static String describe(EntityDefinition entity)

@@ -81,17 +81,17 @@ import net.runelite.api.coords.WorldPoint;
  *       {@link #keepsEachColourOnItsOwnSideOfTheSkin};</li>
  *   <li>the remaining <b>28</b> seed {@link #MAX_ECHOES_PER_CITIZEN} echoes each
  *       where their palette supports two <i>distinct</i> re-deals, and one where it
- *       supports only one — 23 of them ask for two and 5 for one, so <b>51</b> echoes
- *       are asked for and all 51 find somewhere legal to stand (see below).</li>
+ *       supports only one — 22 of them ask for two and 6 for one, so <b>50</b> echoes
+ *       are asked for and all 50 find somewhere legal to stand (see below).</li>
  * </ul>
- * That comes to <b>51 echoes against 269 authored citizens — 320 in total,
+ * That comes to <b>50 echoes against 269 authored citizens — 319 in total,
  * 1.19×</b>. {@code CitizenEchoTest} recomputes all of those numbers from the
  * shipped files rather than trusting this paragraph.
  *
  * <p><b>The multiplier fell to 1.19× on 2026-09-01 without a single echo being
  * lost</b>, and the direction is worth reading correctly: 127 authored citizens
- * arrived, none of them seeds, so the derived half of the crowd is unchanged at 51
- * while the authored half nearly doubled. That is this feature doing a smaller share
+ * arrived, none of them seeds, so the derived half of the crowd was unchanged, at 51
+ * then, while the authored half nearly doubled. That is this feature doing a smaller share
  * of the work rather than doing it worse — the answer to "Lumbridge gets no echoes at
  * all" was always going to be authored content, and that is what arrived.
  *
@@ -118,7 +118,7 @@ import net.runelite.api.coords.WorldPoint;
  *
  * <p>Whether {@link CrowdDensity#CROWDED} still earns its place at 1.19× is a fair
  * question and a separate one. It is worth asking with the shape of the answer in
- * view rather than only the average: Varrock gets 21 echoes, Draynor 9 and Falador 8,
+ * view rather than only the average: Varrock gets 21 echoes, Draynor 9 and Falador 9,
  * while <b>Lumbridge gets none at all</b>, so for a player standing there the setting
  * does nothing whatever. That was an argument about content — several cities were thin
  * and wanted authoring — and the 2026-09-01 pass is the content. The case for this
@@ -276,7 +276,7 @@ final class CitizenEcho
 	 * was until the 2026-08-30 pass: two per citizen would turn 269 into 807 only if
 	 * every citizen seeded two, and after the record, flesh and body rules 28 of them
 	 * seed at all. The figure it actually produces is the one in this class's javadoc —
-	 * 51 echoes, 320 in total, 1.19× — and this constant is only its ceiling. A cap and a
+	 * 50 echoes, 319 in total, 1.19× — and this constant is only its ceiling. A cap and a
 	 * total are different claims, and stating the cap as though it were the total is
 	 * how "roughly twice as many" outlived the arithmetic that supported it.
 	 */

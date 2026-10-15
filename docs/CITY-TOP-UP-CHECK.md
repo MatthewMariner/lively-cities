@@ -133,6 +133,9 @@ desert east of the city.*
       Examine: "Twice a day, every goat."
       Kit: "Ali the wanderer" (13106), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Ali the goat herder, 3 tiles
+      **Face repainted 2026-10-14.** The skin slot was `10351`, a near-white grey,
+      so the face and hands rendered that colour. Now `6705`, a deep bronze. **What
+      to look for:** a face and hands that are not white.
 
 - [ ] **Nadir** — `3309, 3139, 0`, **wanders** `3306,3137 .. 3311,3142`, facing east
       Examine: "He walks the road to the pass and back."
@@ -148,11 +151,17 @@ desert east of the city.*
       and two south" until 2026-08-29, which understated the west reach by three
       tiles on the one entry the doc singles out as most likely to cross a
       fence.)
+      **Face repainted 2026-10-14.** The skin slot was `10353`, a near-white grey,
+      so the face and hands rendered that colour. Now `4525`, a brown. **What to
+      look for:** a face and hands that are not white.
 
 - [ ] **Halima** — `3316, 3143, 0`, stationary, facing west
       Examine: "Waiting for the shade."
       Kit: "Afrah" (12853), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Ali the goat herder, 3 tiles (and Abex the goat, 3 tiles)
+      **Face repainted 2026-10-14.** The skin slot was `127`, white, so the face and
+      hands rendered that colour. Now `6709`, a bronze. **What to look for:** a face
+      and hands that are not white.
 
 ### Region 13106 — the road north of the toll gate
 
@@ -163,6 +172,9 @@ piece of vouched-for ground in Al Kharid.
       Examine: "On this road since dawn."
       Kit: "Ali the spy" (13361), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Ali the wanderer, 8 tiles
+      **Face repainted 2026-10-14.** The skin slot was `10351`, a near-white grey,
+      so the face and hands rendered that colour. Now `4645`, a dark brown. **What
+      to look for:** a face and hands that are not white.
 
 - [ ] **Reza** — `3287, 3241, 0`, **wanders** `3283,3240 .. 3290,3245`, facing south
       Examine: "Heading north, if the gate is open."
@@ -176,6 +188,9 @@ piece of vouched-for ground in Al Kharid.
       personally."
       Kit: "Ava" (12595), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Ali the spy, 4 tiles — inside his authored box
+      **Face repainted 2026-10-14.** The skin slot was `8472`, a dark olive, so the
+      face and hands rendered that colour. Now `5555`, a weathered tan. **What to
+      look for:** a face and hands that are not olive.
 
 ---
 
@@ -201,6 +216,9 @@ the town-centre ground the predecessor vouched for.
       Placed near: Charlie, 6 tiles
       **Note:** this is the south-west corner of Charlie's box, so it is the tile
       in this group most likely to be against a wall.
+      **Face repainted 2026-10-14.** The skin slot was `8472`, a dark olive, so the
+      face and hands rendered that colour. Now `5555`, a weathered tan. **What to
+      look for:** a face and hands that are not olive.
 
 - [ ] **Wynn** — `2829, 3442, 0`, **wanders** `2826,3441 .. 2829,3446`, facing north
       Examine: "She is looking for someone who was here a moment ago."
@@ -218,6 +236,9 @@ the town-centre ground the predecessor vouched for.
       Says: "You can see Entrana on a clear day." / "Not today, mind."
       **Box note:** Joanne is the only proven tile out here on the eastern shore,
       and her box is invented rather than inherited. Walk all four corners.
+      **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
+      face and hands rendered that colour. Now `4562`, a fair complexion. **What to
+      look for:** arms and face the same believable colour.
 
 ### Region 11061 — the woods west of the town
 
@@ -261,11 +282,22 @@ the city thin.
       Kit: "Sir Wendes" (11828), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Sir Wendes, 5 tiles
       Says: "It is easier to wear than to carry." / "The park is quieter than the courtyard."
+      **Face repainted 2026-10-14.** The skin slot was `82`, a flat grey, so the
+      face and hands rendered that colour. Now `4564`, a pale complexion. **What to
+      look for:** a face above the armour rather than a grey one.
 
 - [ ] **Berta** — `2962, 3383, 0`, stationary, facing west
       Examine: "She comes to the park to get away from the forge."
-      Kit: "Lily" (12854), palette re-dealt · `HumanIdle` / `HumanWalk`
+      Kit: "Jofridr" (12853), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Sir Wendes, 8 tiles — the south-west corner of his box
+      **Re-based 2026-10-14.** She used to wear a whole copy of the Lily kit, which
+      carries two heads (a hooded one and a second of its own) in one space. Now a
+      one-headed villager kit: pale grey trousers, a dark grey top and grey hair by
+      the palette, with three accent slots (tan, orange-brown and brown) whose parts
+      are not identified here. She has no skin slot of her own any more, so her face
+      and hands are the game's standard skin tone. **What to look for:** one face,
+      and whether the palette reads as a person at all; it was dealt for the kit, not
+      chosen for her.
 
 - [ ] **Dunstan** — `2967, 3383, 0`, **wanders** `2963,3382 .. 2970,3387`, facing south
       Examine: "Pacing out a measurement, and losing count."
@@ -284,6 +316,9 @@ the city thin.
       Kit: "Mike" (12850), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Brassican Mage, 4 tiles — inside his 17x8 box
       Says: "Two hundred and six." / "It was two hundred and eight yesterday."
+      **Face repainted 2026-10-14.** The skin slot was `37394`, a dark blue, so the
+      face and hands rendered that colour. Now `5565`, a golden tan. **What to look
+      for:** a face and hands that are not blue.
 
 ### Region 11829 — north of the wall
 
@@ -361,7 +396,20 @@ top-up pass.
       **Repaletted 2026-08-30.** Her torso slot was painted `4550` (a face colour),
       so her chest rendered as bare skin. Now `43420`, a dark slate blue — the one
       accent on an otherwise near-black figure. **What to look for:** whether she
-      still reads as a farmhand rather than as a silhouette.
+      still reads as a farmhand rather than as a silhouette. (Since 2026-10-14 that
+      accent is on her headscarf, not her chest; see below.)
+      **Head repainted 2026-10-14.** Her head (model `405`, which is the whole head
+      and is authored in one colour, `27548`) had been answered with `10508`, a
+      near-black brown, so from the front she had a black blob where a face goes.
+      Now `4529`, a tanned complexion. **What to look for:** a face under the
+      headscarf, and the same on Cerise (fair), Thistle (golden) and Nimm (brown).
+      **Headscarf recoloured 2026-10-14, later the same day.** The scarf was still
+      `10508`, a near-black, over the new face. Now `43420`, the slate blue her chest
+      used to carry, and her chest is the near-black `10508` of the farm kit. Her
+      palette is her donor's rotated by one rather than two, which is what moves the
+      slate blue from the chest to the scarf. **What to look for:** a tanned face
+      under a slate-blue scarf on a dark dress, and nobody else on the farm wearing
+      quite that blue except Nimm.
 
 ### Region 10804 — the Legends' Guild path
 
@@ -378,6 +426,9 @@ These four stand along it, which reads as a queue.
       Examine: "He has been told to come back with a better letter."
       Kit: "Ak-Haranu" (12853), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Legends' Guard, 7 tiles
+      **Face repainted 2026-10-14.** The skin slot was `43030`, a flat grey, so the
+      face and hands rendered that colour. Now `5565`, a golden tan. **What to look
+      for:** a face and hands that are not grey.
 
 - [ ] **Wilhelm** — `2728, 3354, 0`, stationary, facing south
       Examine: "Somebody's luggage came up this hill on his back, and he is still
@@ -444,9 +495,14 @@ two proven tiles named above.
 
 - [ ] **Odell** — `3103, 3261, 0`, **wanders** `3101,3260 .. 3105,3262`, facing south
       Examine: "He starts up the manor path and thinks better of it."
-      Kit: "Krazok" (12852), palette re-dealt · `HumanIdle` / `HumanWalk`
+      Kit: "Craftsman Jim" (11571), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: the scenery prop at 3101,3259, 2 tiles
       Says: "Not today."
+      **Re-based 2026-10-14.** He used to wear the Krazok dark-wizard kit, which
+      carries two heads (a hooded one and the Elder Chaos hood, which is a head with a
+      hood on it), under a palette dealt for somebody else. Now a plain villager kit
+      with one head: grey hair, an olive tunic and pale trousers. **What to look for:**
+      one face, and whether he reads as a Draynor local who is wandering the lane.
 
 - [ ] **Corliss** — `3106, 3259, 0`, stationary, facing west
       Examine: "Somebody gave him directions and he is still working through them."
@@ -460,7 +516,7 @@ two proven tiles named above.
 
 - [ ] **Maud** — `3093, 3258, 0`, stationary, facing east
       Examine: "Out at the west end, where it is quiet."
-      Kit: "Jo" (12852), palette re-dealt · `HumanIdle` / `HumanWalk`
+      Kit: "Eugene" (12342), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Sailor, 6 tiles
       **Note:** the furthest west of the six, the closest to Aggie's house, and
       **the weakest placement in the group** — six tiles from the Sailor and eight
@@ -470,6 +526,11 @@ two proven tiles named above.
       distance", which was fiction invented to justify a tile chosen for lack of
       vouched-for ground. She is at the west end because that is where the evidence
       ran out, and the note above is where that belongs.)
+      **Re-based 2026-10-14.** She used to wear the Jo kit, which carries the Elder
+      Chaos hood beside two heads of its own (three faces in one space). Now a plain
+      one-headed villager kit: a yellow-tan tunic, olive sleeves and trousers, dark
+      brown hair. **What to look for:** one face, and that she is not standing in a
+      wall (the placement note above still stands).
 
 - [ ] **Perrin** — `3103, 3256, 0`, stationary, facing south
       Examine: "Counting windows. He says he likes the architecture."
@@ -495,6 +556,9 @@ Both stand inside the Ghost's authored box or one tile off it.
       Examine: "Keeps the grounds. Never after dark."
       Kit: "Gardener" (12597), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Ghost, 4 tiles — his box is the western part of the Ghost's
+      **Face repainted 2026-10-14.** The skin slot was `16026`, a dark green-brown,
+      so the face and hands rendered that colour. Now `4556`, a light complexion.
+      **What to look for:** a face that is not the hedge.
 
 - [ ] **Cuthbert** — `3118, 3376, 0`, stationary, facing east
       Examine: "He came to value the manor, and now cannot get the smell of it out

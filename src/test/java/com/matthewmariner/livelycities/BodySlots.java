@@ -199,6 +199,186 @@ final class BodySlots
 		56095, 56138, 56187);
 
 	/**
+	 * A head: the model that carries a citizen's face. A <b>subset of {@link #NO_SLOT}</b>
+	 * rather than a fifth set beside it — a head fills none of the three body slots, and
+	 * the six sets above still partition the dataset exactly as before.
+	 *
+	 * <h2>How it was measured</h2>
+	 *
+	 * <p>By the same read-only decode of {@code idx7} in the 1.12.36 cache as the sets
+	 * above: every shipped model id's vertex bounding box and its face-colour histogram.
+	 * A model is a head when <b>all three</b> of these hold, and they are measurements
+	 * rather than a judgement of how head-like something looks:
+	 *
+	 * <ul>
+	 *   <li><b>It reaches the crown:</b> {@code min y <= -185}. The shallowest of the 29
+	 *       below tops out at {@code -192} ({@code 390}, {@code 391}, {@code 393}); the
+	 *       highest model that carries any skin and is not a head tops out at
+	 *       {@code -178} (the hair bands {@code 246}–{@code 253}, {@code 5215},
+	 *       {@code 9620}, each with ten or sixteen skin faces at most).</li>
+	 *   <li><b>It ends at the chin or neck, not below it:</b> {@code -175 <= max y <= -130}.
+	 *       The heads end between {@code -164} and {@code -155}, bar {@code 207}
+	 *       ({@code -133}) and {@code 214} ({@code -150}) which carry a neck. A whole
+	 *       body reaches {@code y >= -1}, so {@code 25671}, the one whole figure that
+	 *       carries skin and reaches the crown, fails this by more than a hundred units.
+	 *       The hats and hair pieces that reach the crown ({@code 377}, {@code 8798},
+	 *       {@code 11352}) stop above {@code -175}.</li>
+	 *   <li><b>It carries the face:</b> at least 30 faces in {@link #SKIN_BASE} — or, for
+	 *       the one head that is authored in a single colour, at least 100 in
+	 *       {@link #SINGLE_COLOUR_HEAD_BASE}. Every head below has 32 or more; no model
+	 *       that reaches the crown and is not a head has any. This is the criterion that
+	 *       keeps a hood or a hat out: {@code 229}, the full helm, has the right bounds
+	 *       ({@code -199..-164}) and no skin at all, which is the point of a helm.</li>
+	 * </ul>
+	 *
+	 * <p>Measured rows, {@code id  crown..chin  faces in the face colour}:
+	 *
+	 * <pre>
+	 *   206  -201..-163   88     207  -198..-133   38     208  -198..-161   38
+	 *   211  -196..-164   92     214  -196..-150   50     217  -196..-164   56
+	 *   219  -196..-164   32     220  -195..-164   74     223  -196..-164  102
+	 *   228  -196..-164   80     230  -196..-164  121     231  -196..-164  121
+	 *   235  -197..-164  112     378  -198..-161  108     390  -192..-158   52
+	 *   391  -192..-161   80     393  -192..-161   54     398  -194..-155   46
+	 *   405  -193..-161  136*   5430  -198..-161   38    6085  -208..-164   84
+	 *  6086  -200..-164   84    6848  -196..-164  105    9452  -200..-164   86
+	 * 12137  -196..-164  104   18086  -196..-164  106   26120  -201..-164  102
+	 * 27619  -203..-163  108   54275  -198..-156   38
+	 *   * 136 faces of 27548, not 4550 — see {@link #SINGLE_COLOUR_HEAD}
+	 * </pre>
+	 *
+	 * <p>{@code 54275} is in the list and that is deliberate: the "Elder Chaos druid
+	 * hood" is not a hood laid over a head, it is a head with a hood on it — 38 skin
+	 * faces, the same as {@code 208}, plus 88 of a brown-red hood. Worn beside any other
+	 * head it is a second face in the same space, which is what the two-heads rule in
+	 * {@link BodySlotLintTest} is about. The decoder is approximate on absolute bounds
+	 * (it is off by a few units on {@code 185} and {@code 16519}). The first-pass table
+	 * those bounds were read from, {@code bounds.json}, has no usable entry for 38
+	 * shipped ids, mostly legs, boots and dwarf parts: 37 are absent from it and
+	 * {@code 32204} is recorded in it as a decode that did not fit. That is a statement
+	 * about the table and not about the decoder. The later decoder, {@code mb4.bounds},
+	 * returns a result for 323 of the 324 shipped ids and fails only on {@code 32204},
+	 * but several of the 37 results it adds are visibly rough (a bound of several
+	 * thousand units on a part that is a few dozen across), so the third criterion
+	 * carries the argument for them rather than the first two: for all 37 the colours
+	 * decode exactly and none has a single face in either face colour, which rules them
+	 * out regardless of where their vertices fall. {@code 32204} does not decode at
+	 * all; it is the Rift guardian's whole body, already in {@link #LEGS},
+	 * {@link #FEET} and {@link #HANDS}.
+	 */
+	static final Set<Integer> HEAD = set(
+		206, 207, 208, 211, 214, 217, 219, 220, 223, 228, 230, 231, 235, 378,
+		390, 391, 393, 398, 405, 5430, 6085, 6086, 6848, 9452, 12137, 18086, 26120, 27619,
+		54275);
+
+	/**
+	 * The one shipped head that is authored in a single colour.
+	 *
+	 * <p>Every other head carries the face in {@link #SKIN_BASE}, the colour the client
+	 * substitutes per player. {@code 405} has no {@code 4550} at all: 136 of its 140
+	 * faces are {@code 27548} (hue 26, saturation 7, lightness 28, a dark green) and the
+	 * other four are the colour-0 filler every model carries. The head, face and all, is
+	 * that one colour, so the slot a record must aim at to give it a complexion is
+	 * {@code find = 27548}, not {@code find = 4550}.
+	 *
+	 * <p><b>This is the head and not "a close-fitting head covering".</b> The javadoc in
+	 * {@link BodySlotLintTest} used to call it that, and that reading is why four
+	 * records shipped with black heads: a covering is a garment, a garment may be any
+	 * colour, and {@code 10508} (hue 10, saturation 2, lightness 12, a near-black brown)
+	 * is a perfectly good garment colour. Its bounds are {@code -193..-161} at
+	 * {@code x = +-10} — the same box as {@code 391} and {@code 393} — and it is the
+	 * only head model in the kit that record wears. The hat above it is {@code 377}
+	 * ({@code -218..-180}).
+	 */
+	static final int SINGLE_COLOUR_HEAD = 405;
+
+	/** @see #SINGLE_COLOUR_HEAD */
+	static final int SINGLE_COLOUR_HEAD_BASE = 27548;
+
+	/**
+	 * The colour of the hat that sits on {@link #SINGLE_COLOUR_HEAD}: model {@code 377},
+	 * {@code -218..-180}, all of it {@code 38814} (hue 37, saturation 7, a saturated
+	 * blue). The farm kit's other slot a record may aim at to dress that head.
+	 */
+	static final int SINGLE_COLOUR_HEAD_HAT_BASE = 38814;
+
+	/**
+	 * The full helm. {@code -199..-164} like a head and with no skin in it at all — 220
+	 * faces of dark steel greys — so it replaces a head rather than joining one. A kit
+	 * that wears it has no head model and no face to colour, and the head rules treat
+	 * that as the one legitimate zero.
+	 */
+	static final int FULL_HELM = 229;
+
+	/**
+	 * @return the colour a record must aim a {@code modelRecolorFind} slot at to repaint
+	 * this head's face: {@link #SKIN_BASE}, except on the one single-colour head
+	 */
+	static int faceColourOf(int headModelId)
+	{
+		return headModelId == SINGLE_COLOUR_HEAD ? SINGLE_COLOUR_HEAD_BASE : SKIN_BASE;
+	}
+
+	/**
+	 * The lightness floor of a face: a colour painted onto a head's face slot has to be
+	 * inside {@link CitizenEcho#isFlesh}'s gamut <b>and</b> have a lightness of at least
+	 * this, on the game's 7-bit scale ({@code colour & 0x7F}).
+	 *
+	 * <h2>Why a floor, when the gamut deliberately has none</h2>
+	 *
+	 * <p>{@link CitizenEcho#isFlesh} is a test of hue and saturation, and says so: it is a
+	 * rule about where skin-coloured paint may go, not about how dark a complexion may be,
+	 * and the {@code Crowded} derivation relies on it staying that way. A rule about a
+	 * <i>face</i> is a different question. A face that is hue 4, saturation 3 and
+	 * lightness 5 passes the gamut and renders as a black head, which is the fault this
+	 * table's head rules exist to catch. It was demonstrated, not guessed: "Hesper"'s
+	 * face painted {@code 4485} (hue 4, saturation 3, lightness 5) kept every head test
+	 * green before the floor existed.
+	 *
+	 * <h2>How it was measured, 2026-10-14</h2>
+	 *
+	 * <p>Over the 74 face slots in the shipped dataset (every {@code find} slot aimed at
+	 * a head's face colour, see {@link #faceColourOf}):
+	 *
+	 * <ul>
+	 *   <li><b>The darkest face the gamut accepts is {@code 6806}: hue 6, saturation 5,
+	 *       lightness 22.</b> It is upstream's "Ambatu" in Al Kharid, a dark-skinned
+	 *       character and not a fault; the next darkest is this project's own "Merryn" at
+	 *       {@code 2714}, lightness 26, and every face added since is lightness 37 or
+	 *       more. A floor above 22 would refuse a face upstream ships on purpose.</li>
+	 *   <li><b>The lightest black face that ever shipped is {@code 10508}: hue 10,
+	 *       saturation 2, lightness 12.</b> It is the colour four farm and village records
+	 *       painted their head, under a hat of the same colour, and it is what a player
+	 *       called "no head". It is outside the gamut by hue, so the gamut caught it; the
+	 *       floor exists for the same colour moved one hue band to the left, where
+	 *       {@code 4485} (lightness 5) is the probe. No shipped face is in the hue band
+	 *       and black, so the floor has nothing to refuse today and is there for the next
+	 *       record that tries it.</li>
+	 *   <li>The other off-gamut faces that shipped were a dark crimson ({@code 916},
+	 *       lightness 20), a flat grey ({@code 43030}, lightness 22) and a dark blue
+	 *       ({@code 37394}, lightness 18). They are wrong by hue or saturation and are no
+	 *       evidence about lightness: a face is not refused for being dark, only for being
+	 *       black.</li>
+	 * </ul>
+	 *
+	 * <p>The floor is the midpoint of the gap between the two: 12 is the lightest black
+	 * ever shipped, 22 is the darkest complexion upstream ships, and 17 is five from each.
+	 * It is a judgement inside a measured gap and not a measurement, and the gap is
+	 * asserted by {@link BodySlotLintTest#theFaceLightnessFloorSitsInTheGapBetweenTheBlackHeadAndTheDarkestComplexion}
+	 * so that moving it out of the gap fails a test rather than a reviewer's memory.
+	 */
+	static final int FACE_MIN_LIGHTNESS = 17;
+
+	/**
+	 * @return whether {@code colour} is acceptable on a head's face slot: inside the flesh
+	 * gamut, and at least {@link #FACE_MIN_LIGHTNESS} light
+	 */
+	static boolean isAFace(short colour)
+	{
+		return CitizenEcho.isFlesh(colour) && (colour & 0x7F) >= FACE_MIN_LIGHTNESS;
+	}
+
+	/**
 	 * The four repair parts, and the only model ids the 2026-08-29 body-slot repair
 	 * added to any record.
 	 *

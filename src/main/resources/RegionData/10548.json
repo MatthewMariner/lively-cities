@@ -75,9 +75,9 @@
             ],
             "modelRecolorReplace": [
                 10508,
+                10508,
                 43420,
-                10508,
-                10508,
+                4529,
                 10508
             ],
             "idleAnimation": "HumanIdle"
@@ -117,8 +117,8 @@
             "modelRecolorReplace": [
                 1950,
                 1965,
-                10508,
-                10508,
+                99,
+                4558,
                 1965
             ],
             "idleAnimation": "HumanIdle"
