@@ -115,8 +115,9 @@ public class BodySlotLintTest
 		// 225 until the Falador set pieces (NOTICE item 14) added twelve kit-built humans:
 		// six at the water queue and six walking the two loops. 237 until Varrock's (same
 		// day) added twelve more: the fountain queue's six adults and the six who walk the
-		// palace road and the bank loop.
-		assertEquals("kit-built human citizens the rule was asked about", 249, checked);
+		// palace road and the bank loop. 249 until Draynor's (same day) added twelve more,
+		// every one of them a whole copy of a shipped one-headed kit.
+		assertEquals("kit-built human citizens the rule was asked about", 261, checked);
 	}
 
 	/**
@@ -203,8 +204,12 @@ public class BodySlotLintTest
 		// slots where her old one aimed two (the hood-wearing "Jo" kit had only legs and
 		// torso); "Odell"'s new kit aims the same three his old one did. 534 until the
 		// Falador set pieces (NOTICE item 14): their twelve kit-built humans aim 30 more.
-		// 564 until Varrock's (same day): its twelve aim 29 more.
-		assertEquals("kit-base recolour slots the rule was asked about", 593, slotsAsked);
+		// 564 until Varrock's (same day): its twelve aim 29 more. 593 until Draynor's (same
+		// day): its twelve aim 34 garment slots, and three male villagers moved off the
+		// female head kit onto kits that aim one more slot apiece than "Sefton"'s and
+		// "Andre"'s did ("Corliss" onto Craftsman Jim's, "Bertram" and "Alard" onto
+		// Nicholson's).
+		assertEquals("kit-base recolour slots the rule was asked about", 630, slotsAsked);
 	}
 
 	/**
@@ -327,8 +332,9 @@ public class BodySlotLintTest
 		// over slots, so a dataset that had stopped aiming at the legs base would pass
 		// this having asked nothing at all. 196 until the Falador set pieces (NOTICE item
 		// 14): each of their twelve kit-built humans aims one legs-base slot. 208 until
-		// Varrock's twelve (same day), which aim one apiece too.
-		assertEquals("legs-base recolour slots the rule was asked about", 220, slotsAsked);
+		// Varrock's twelve (same day), which aim one apiece too, and 220 until Draynor's
+		// twelve (same day), which do the same.
+		assertEquals("legs-base recolour slots the rule was asked about", 232, slotsAsked);
 	}
 
 	/**
@@ -806,12 +812,13 @@ public class BodySlotLintTest
 		assertEquals("citizens dressed from an NPC composition", 18, dressedFromAnNpc);
 		// ... and then Varrock's (same day): the queue's two children are two more on the
 		// small-humanoid rig (36), and its twelve adults and strollers are twelve more
-		// kit-built humans the rule is asked about (249 of the 352).
+		// kit-built humans the rule is asked about (249 of the 352). Draynor's (same day)
+		// are twelve kit-built humans and nothing else (261 of the 364).
 		assertEquals("citizens that are not on the human skeleton", 36, notOnTheHumanRig);
 		assertEquals("citizens that are one whole-body mesh rather than a kit", 5, wholeFigure);
-		assertEquals("leaving the citizens the rule is asked about", 249, checked);
+		assertEquals("leaving the citizens the rule is asked about", 261, checked);
 		assertEquals("and the five have to be the whole shipped dataset",
-			352, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
+			364, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
 	}
 
 	/**
@@ -1048,8 +1055,9 @@ public class BodySlotLintTest
 		// The sample guard: the rule is inside a loop, so a predicate that stopped matching
 		// would pass this having asked nothing. 225 until the Falador set pieces (NOTICE
 		// item 14) added twelve kit-built humans, each with one head; 237 until Varrock's
-		// twelve (same day), each with one head too.
-		assertEquals("kit-built human citizens the rule was asked about", 249, checked);
+		// twelve (same day), each with one head too; 249 until Draynor's twelve (same day),
+		// the same.
+		assertEquals("kit-built human citizens the rule was asked about", 261, checked);
 	}
 
 	/**
@@ -1060,6 +1068,84 @@ public class BodySlotLintTest
 	private static final TreeSet<String> KNOWN_MULTI_HEADED = new TreeSet<>(Arrays.asList(
 		"Alexander in 12853", "Dark wizard in 12853", "Jo in 12852", "Krazok in 12852",
 		"Lily in 12854"));
+
+	/**
+	 * The female hair-and-head kit: identity kit 51, body part 7, whose one model is
+	 * {@code 391} (read from the identity kit table of OpenRS2 cache #2740, build 241,
+	 * on 2026-10-15).
+	 */
+	private static final int FEMALE_HEAD_KIT = 391;
+
+	/**
+	 * The male jaw kits: identity kits 10 to 17, body part 1, whose models are
+	 * {@code 246} to {@code 253} (same table, same day). A beard or a bare chin.
+	 */
+	private static final Set<Integer> MALE_JAWS = new TreeSet<>(Arrays.asList(
+		246, 247, 248, 249, 250, 251, 252, 253));
+
+	/**
+	 * <b>No man wears the female head kit.</b> A kit that carries {@code 391} and a male
+	 * jaw is a man's body and chin under a woman's head and hair, which is what the
+	 * owner's "Draynor NPCs aren't showing up properly" was partly about: one head, so
+	 * {@link #everyKitBuiltHumanCitizenWearsExactlyOneHead} is satisfied, and the wrong
+	 * one.
+	 *
+	 * <p>On 2026-10-15 "Corliss", "Hollis", "Bertram" and "Orrick" in Draynor and "Alard"
+	 * on the Ardougne farm were re-based onto shipped male kits with one head. The rest
+	 * are named here rather than fixed in the same commit: five are upstream's own
+	 * records ("Andre", "Sefton", "Jo", "Alexander" and the "Smithing apprentice"), the
+	 * kits the others were copied from; fourteen are the livery pass's, in other cities;
+	 * and three ("Elias" in Falador, "Odo" and "Berenger" in Varrock) are set pieces
+	 * that copied the same two kits. The comparison is exact, so a new one fails here,
+	 * and so does one that has been fixed and is still on the list.
+	 *
+	 * <p>Mutation (2026-10-15): putting "Hollis" back on "Andre"'s kit ({@code 391} for
+	 * {@code 217}, {@code 249} for {@code 246}) turned this red, with his label not on
+	 * the list; so did emptying {@link #MALE_JAWS}, with all twenty-two missing. Putting
+	 * "Maud"'s old kit back ({@code 391}, {@code 228} and {@code 54275}) turns this red
+	 * and still turns {@link #everyKitBuiltHumanCitizenWearsExactlyOneHead} red as well,
+	 * so the older guard was not made redundant by this one.
+	 */
+	@Test
+	public void noManWearsTheFemaleHeadKit()
+	{
+		TreeSet<String> found = new TreeSet<>();
+		int checked = 0;
+		for (EntityDefinition entity : shipped())
+		{
+			if (!isKitBuiltHuman(entity))
+			{
+				continue;
+			}
+
+			checked++;
+			if (!contains(entity.getModelIds(), FEMALE_HEAD_KIT))
+			{
+				continue;
+			}
+			for (int modelId : entity.getModelIds())
+			{
+				if (MALE_JAWS.contains(modelId))
+				{
+					found.add(entity.getName() + " in " + entity.getRegionId());
+					break;
+				}
+			}
+		}
+
+		assertEquals("men under the female head kit, which can only be removed from this "
+			+ "list", KNOWN_MEN_UNDER_THE_FEMALE_HEAD, found);
+		assertEquals("kit-built human citizens the rule was asked about", 261, checked);
+	}
+
+	/** @see #noManWearsTheFemaleHeadKit */
+	private static final TreeSet<String> KNOWN_MEN_UNDER_THE_FEMALE_HEAD = new TreeSet<>(Arrays.asList(
+		"Alexander in 12853", "Andre in 12342", "Berenger in 12853", "Bosley in 12598",
+		"Bramwell in 12850", "Elias in 11828", "Eudo in 11829", "Garrick in 12854",
+		"Halvard in 12854", "Jo in 12852", "Krell in 12342", "Merribold in 12598",
+		"Mirek in 12342", "Odo in 12853", "Osbert in 11828", "Sefton in 12853",
+		"Selby in 11061", "Smithing apprentice in 12853", "Tahir in 13106", "Tam in 12850",
+		"Tarrant in 11317", "Zaid in 13105"));
 
 	/**
 	 * <b>Nobody's face is painted a colour that is not skin.</b> Where a record aims a
@@ -1236,8 +1322,9 @@ public class BodySlotLintTest
 		// re-based on a kit that has no skin slot at all, so her face is the game's own.
 		// 74 until the Falador set pieces (NOTICE item 14): six of their twelve kit-built
 		// humans re-deal the face, each inside the gamut and above the floor. 80 until
-		// Varrock's (same day): four of its twelve do the same (84).
-		assertEquals("face slots the rule was asked about", 84, slotsAsked);
+		// Varrock's (same day): four of its twelve do the same (84), and four of Draynor's
+		// twelve (same day) as well (88).
+		assertEquals("face slots the rule was asked about", 88, slotsAsked);
 
 		// The measurement the floor rests on, taken from the data on every run so that it
 		// cannot be a number in a javadoc that stopped being true. See
@@ -1602,8 +1689,8 @@ public class BodySlotLintTest
 		}
 
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
-		// 338 until Varrock's added 14 more citizens.
-		assertEquals("the whole shipped roster", 352, out.size());
+		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more.
+		assertEquals("the whole shipped roster", 364, out.size());
 		return out;
 	}
 }

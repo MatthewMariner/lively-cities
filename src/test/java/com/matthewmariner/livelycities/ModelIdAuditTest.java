@@ -110,7 +110,8 @@ public class ModelIdAuditTest
 		// 304 and 7 until the Falador set pieces (NOTICE item 14): fourteen kit-built
 		// citizens and two props from model ids, eleven protesters from a composition.
 		// 320 until Varrock's set pieces (same day): fourteen more kit-built citizens.
-		assertEquals("entities dressed from raw model ids", 334, fromModelIds);
+		// 334 until Draynor's (same day): twelve more.
+		assertEquals("entities dressed from raw model ids", 346, fromModelIds);
 		assertEquals("entities dressed from an NPC appearance", 18, fromNpcAppearance);
 	}
 

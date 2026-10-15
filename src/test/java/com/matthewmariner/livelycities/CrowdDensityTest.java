@@ -220,8 +220,8 @@ public class CrowdDensityTest
 	{
 		List<UUID> uuids = shippedUuids();
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
-		// 338 until Varrock's added 14 more citizens.
-		assertEquals("the whole shipped roster", 352, uuids.size());
+		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more.
+		assertEquals("the whole shipped roster", 364, uuids.size());
 
 		for (CrowdDensity density : CrowdDensity.values())
 		{

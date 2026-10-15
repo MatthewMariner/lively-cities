@@ -44,7 +44,9 @@ public class CitizenDirectoryTest
 		expected.put(City.AL_KHARID, 24);
 		expected.put(City.ARDOUGNE, 24);
 		expected.put(City.CATHERBY, 24);
-		expected.put(City.DRAYNOR, 24);
+		// 24 until Draynor's set pieces (same day) added eight in the village and four at
+		// the manor gate.
+		expected.put(City.DRAYNOR, 36);
 		expected.put(City.EDGEVILLE, 22);
 		// 26 until the Falador set pieces (NOTICE item 14) added 25 citizens.
 		expected.put(City.FALADOR, 51);
@@ -66,8 +68,8 @@ public class CitizenDirectoryTest
 		}
 
 		assertEquals("and the nine cards between them account for every shipped citizen",
-			308, total);
-		assertEquals("which is also how many the index holds", 308, directory.size());
+			320, total);
+		assertEquals("which is also how many the index holds", 320, directory.size());
 	}
 
 	/**
@@ -76,7 +78,7 @@ public class CitizenDirectoryTest
 	 *
 	 * <p>Walks the dataset rather than sampling it: an index built from a loop over
 	 * {@code City.values()} can miss a whole region — a city naming a file that does not
-	 * parse is skipped rather than fatal, deliberately — and 307 of 308 is a defect no
+	 * parse is skipped rather than fatal, deliberately — and 319 of 320 is a defect no
 	 * total would show, because the total is what the same loop produced.
 	 */
 	@Test
@@ -112,8 +114,8 @@ public class CitizenDirectoryTest
 		}
 
 		// 269 until the Falador set pieces (NOTICE item 14) added 25 citizens; 294 until
-		// Varrock's added 14 more.
-		assertEquals("a walk that checked nothing would pass", 308, checked);
+		// Varrock's added 14 more; 308 until Draynor's added 12 more.
+		assertEquals("a walk that checked nothing would pass", 320, checked);
 	}
 
 	/**
@@ -173,10 +175,10 @@ public class CitizenDirectoryTest
 		{
 			assertNotNull(directory.find(uuid));
 		}
-		assertEquals("the fixture has to have asked about something", 308,
+		assertEquals("the fixture has to have asked about something", 320,
 			directory.authoredUuids().size());
 
-		assertFalse("308 authored lookups must not have derived a single echo",
+		assertFalse("320 authored lookups must not have derived a single echo",
 			directory.hasBuiltEchoIndex());
 	}
 
@@ -328,7 +330,7 @@ public class CitizenDirectoryTest
 
 		assertEquals("a uuid in two files is a row that names whichever city won: "
 			+ duplicates, 0, duplicates.size());
-		assertEquals(308, seen.size());
+		assertEquals(320, seen.size());
 	}
 
 	private static CitizenDirectory shipped()

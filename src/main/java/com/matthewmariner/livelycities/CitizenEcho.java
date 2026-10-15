@@ -81,12 +81,14 @@ import net.runelite.api.coords.WorldPoint;
  *       {@link #keepsEachColourOnItsOwnSideOfTheSkin};</li>
  *   <li>the remaining <b>28</b> seed {@link #MAX_ECHOES_PER_CITIZEN} echoes each
  *       where their palette supports two <i>distinct</i> re-deals, and one where it
- *       supports only one — 22 of them ask for two and 6 for one, so <b>50</b> echoes
- *       are asked for and all 50 find somewhere legal to stand (see below).</li>
+ *       supports only one — 23 of them ask for two and 5 for one, so <b>51</b> echoes
+ *       are asked for and all 51 find somewhere legal to stand (see below).</li>
  * </ul>
- * That comes to <b>50 echoes against 308 authored citizens — 358 in total,
+ * That comes to <b>51 echoes against 320 authored citizens — 371 in total,
  * 1.16×</b> (269, 319 and 1.19× until the Falador set pieces of 2026-10-14 added 25
- * citizens that seed nothing, and 294, 344 and 1.17× until Varrock's added 14 more). {@code CitizenEchoTest} recomputes all of those numbers from the
+ * citizens that seed nothing, 294, 344 and 1.17× until Varrock's added 14 more, and 50
+ * echoes, 308 and 358 until Draynor's added 12 more that seed nothing and re-based
+ * "Corliss" onto a kit whose palette deals two ways rather than one). {@code CitizenEchoTest} recomputes all of those numbers from the
  * shipped files rather than trusting this paragraph.
  *
  * <p><b>The multiplier fell to 1.19× on 2026-09-01 without a single echo being
@@ -119,7 +121,7 @@ import net.runelite.api.coords.WorldPoint;
  *
  * <p>Whether {@link CrowdDensity#CROWDED} still earns its place at 1.19× is a fair
  * question and a separate one. It is worth asking with the shape of the answer in
- * view rather than only the average: Varrock gets 21 echoes, Draynor 9 and Falador 9,
+ * view rather than only the average: Varrock gets 21 echoes, Draynor 10 and Falador 9,
  * while <b>Lumbridge gets none at all</b>, so for a player standing there the setting
  * does nothing whatever. That was an argument about content — several cities were thin
  * and wanted authoring — and the 2026-09-01 pass is the content. The case for this
@@ -158,7 +160,7 @@ import net.runelite.api.coords.WorldPoint;
  *
  * <p><b>What that costs.</b> An echo with nowhere legal left to stand is not derived
  * at all. Across the shipped files that now costs nothing — all <b>51</b> asked for
- * find a tile — but it still moves <b>3</b> of them, belonging to 2 wanderers, off a
+ * find a tile — but it still moves <b>4</b> of them, belonging to 3 wanderers, off a
  * wander-box tile onto a ring offset the collision map then has to vouch for.
  * Skipping is the same answer this class already gives an echo whose tile the
  * collision map refuses, and for the same reason: the alternative is moving it
@@ -170,7 +172,7 @@ import net.runelite.api.coords.WorldPoint;
  * "four others" when the real figure was in double digits. Nothing was checking
  * them. Everything is now — {@code CitizenEchoTest}'s
  * {@code theRingServesTheCitizensWithNoBoxAndTheWanderersWhoseBoxIsNotEnough}
- * recomputes the 3 and the 2, and {@code theShippedRosterIsHalfAgainAsBigUnderCrowded}
+ * recomputes the 4 and the 3, and {@code theShippedRosterIsHalfAgainAsBigUnderCrowded}
  * the 51. The one echo that used to have nowhere to stand — the "Mysterious Old
  * Man"'s second, in Varrock — is not blocked any more, because the flesh rule took
  * away the neighbours that were crowding it out. Nothing about the placement rule
@@ -274,10 +276,10 @@ final class CitizenEcho
 	 * copies of one body in one doorway.
 	 *
 	 * <p>It is <b>not</b> the number that produces a doubling, and this javadoc said it
-	 * was until the 2026-08-30 pass: two per citizen would turn 308 into 924 only if
+	 * was until the 2026-08-30 pass: two per citizen would turn 320 into 960 only if
 	 * every citizen seeded two, and after the record, flesh and body rules 28 of them
 	 * seed at all. The figure it actually produces is the one in this class's javadoc —
-	 * 50 echoes, 358 in total, 1.16× — and this constant is only its ceiling. A cap and a
+	 * 51 echoes, 371 in total, 1.16× — and this constant is only its ceiling. A cap and a
 	 * total are different claims, and stating the cap as though it were the total is
 	 * how "roughly twice as many" outlived the arithmetic that supported it.
 	 */
@@ -667,7 +669,7 @@ final class CitizenEcho
 			// ModelData.scale, so the no-op is {-1,-1,-1} and {0,0,0} would collapse the
 			// figure to a point. Rather than guess at an identity no shipped record uses,
 			// any authored scale at all is refused — a record that does not want to be
-			// resized simply has no scale field, which is what 343 of the 352 shipped
+			// resized simply has no scale field, which is what 355 of the 364 shipped
 			// records do — only 9 carry one, and 2 of those are citizens.
 			return false;
 		}

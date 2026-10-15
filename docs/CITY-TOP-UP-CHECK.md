@@ -484,8 +484,8 @@ are listed in:
 | | Figure | Nearest proven tile | Box? |
 |---|---|---|---|
 | 1 | Maud | 6 (Sailor) | no |
-| 2 | Corliss | 5 (prop) | no |
-| 3 | Bram | 3 (Sailor) | no |
+| 2 | Bram | 6 (Sailor) | no |
+| 3 | Corliss | 5 (prop) | no |
 | 4 | Perrin | 3 (prop) | no |
 | 5 | Odell | 2 (prop) | his own, unverified |
 | 6 | Hollis | 2 (Sailor) | no |
@@ -493,12 +493,17 @@ are listed in:
 Distances are Chebyshev (the number of steps a player takes), measured from the
 two proven tiles named above.
 
-- [ ] **Bram** — `3096, 3261, 0`, stationary, facing north
+- [ ] **Bram** — `3093, 3261, 0`, stationary, facing west
       Examine: "Minding somebody else's cart, and taking it seriously."
       Kit: "Charlie" (12852), palette re-dealt · `HumanIdle` / `HumanWalk`
-      Placed near: Sailor, 3 tiles
+      Placed near: Sailor, 6 tiles
+      **Moved 2026-10-15.** He stood on `3096, 3261`, which is a crate in the
+      north-west corner of Ned's house, inside its wall. Now on the open ground two
+      tiles east of the cart he is minding (`3090..3092, 3261..3262`), facing it, and
+      still at `y 3261`. Checked offline with the collision map: `ct walk 3093,3261,0`
+      STANDABLE open=NES- walls=----.
 
-- [ ] **Odell** — `3103, 3261, 0`, **wanders** `3101,3260 .. 3105,3262`, facing south
+- [ ] **Odell** — `3103, 3261, 0`, **wanders** `3103,3260 .. 3105,3262`, facing south
       Examine: "He starts up the manor path and thinks better of it."
       Kit: "Craftsman Jim" (11571), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: the scenery prop at 3101,3259, 2 tiles
@@ -508,10 +513,22 @@ two proven tiles named above.
       hood on it), under a palette dealt for somebody else. Now a plain villager kit
       with one head: grey hair, an olive tunic and pale trousers. **What to look for:**
       one face, and whether he reads as a Draynor local who is wandering the lane.
+      **Box narrowed 2026-10-15.** It ran from `x 3101`, which put two of its tiles
+      inside Ned's east wall: the anchor at `3101, 3261` and a crate at `3102, 3261`,
+      both blocked, and `3101, 3260`, which is indoors. It now starts at `x 3103`, all
+      nine tiles outside the wall. His own tile did not move. Checked offline with the
+      collision map: `ct walk 3103,3261,0` STANDABLE open=NES- walls=----, and every
+      tile of `3103,3260 .. 3105,3262` STANDABLE.
 
 - [ ] **Corliss** — `3106, 3259, 0`, stationary, facing west
       Examine: "Somebody gave him directions and he is still working through them."
-      Kit: "Sefton" (12853), palette re-dealt · `HumanIdle` / `HumanWalk`
+      Kit: "Craftsman Jim" (11571), palette re-dealt · `HumanIdle` / `HumanWalk`
+      **Re-based 2026-10-15.** He wore Sefton's kit, which is a man's body under the
+      female hair-and-head kit `391`. Now Craftsman Jim's, the one-headed male kit
+      Odell wears, dealt the other way round: a light grey tunic and trousers and
+      brown hair. **What to look for:** a man's face, and that he does not read as
+      Odell's twin three tiles away. Checked offline with the collision map:
+      `ct walk 3106,3259,0` STANDABLE open=NES- walls=---W.
       Placed near: the scenery prop at 3101,3259, 5 tiles
       **Note:** the furthest east of the six, and **the second-weakest placement in
       the group** — five tiles from the nearest proven tile, with no box under him.
@@ -549,9 +566,14 @@ two proven tiles named above.
 
 - [ ] **Hollis** — `3099, 3258, 0`, stationary, facing north
       Examine: "He is here about the willow trees."
-      Kit: "Andre" (12342), palette re-dealt · `HumanIdle` / `HumanWalk`
+      Kit: "Charlie" (12852), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Sailor, 2 tiles
       Says: "They are not all mine."
+      **Re-based 2026-10-15.** He wore Andre's kit, a man's body under the female
+      hair-and-head kit `391`. Charlie's is the same body with a man's head and the same
+      palette, so his colours did not move. **What to look for:** a man's face. He is
+      indoors, on the rug in Ned's front room; checked offline with the collision map:
+      `ct walk 3099,3258,0` STANDABLE open=-E-W walls=----.
 
 ### Region 12340 — Draynor Manor grounds
 
@@ -603,7 +625,7 @@ in yellow, and the south-west and north-east corners of the twelve new wander
 boxes in cyan.
 
 ```json
-[{"regionId":13105,"regionX":46,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Tarik"},{"regionId":13105,"regionX":45,"regionY":3,"z":0,"color":"#FFFFFF00","label":"Nadir"},{"regionId":13105,"regionX":52,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Halima"},{"regionId":13106,"regionX":20,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Fahd"},{"regionId":13106,"regionX":23,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Reza"},{"regionId":13361,"regionX":11,"regionY":15,"z":0,"color":"#FFFFFF00","label":"Yusra"},{"regionId":11317,"regionX":11,"regionY":52,"z":0,"color":"#FFFFFF00","label":"Merryn"},{"regionId":11317,"regionX":10,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Osric"},{"regionId":11317,"regionX":13,"regionY":50,"z":0,"color":"#FFFFFF00","label":"Wynn"},{"regionId":11317,"regionX":35,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Ilsa"},{"regionId":11061,"regionX":3,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Aldous"},{"regionId":11061,"regionX":5,"regionY":51,"z":0,"color":"#FFFFFF00","label":"Peri"},{"regionId":11828,"regionX":21,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Alwin"},{"regionId":11828,"regionX":18,"regionY":55,"z":0,"color":"#FFFFFF00","label":"Berta"},{"regionId":11828,"regionX":23,"regionY":55,"z":0,"color":"#FFFFFF00","label":"Dunstan"},{"regionId":11828,"regionX":24,"regionY":60,"z":0,"color":"#FFFFFF00","label":"Nessa"},{"regionId":12083,"regionX":51,"regionY":28,"z":0,"color":"#FFFFFF00","label":"Tobias"},{"regionId":11829,"regionX":16,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Marta"},{"regionId":10290,"regionX":34,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Anselm"},{"regionId":10290,"regionX":37,"regionY":13,"z":0,"color":"#FFFFFF00","label":"Brother Edwy"},{"regionId":10548,"regionX":38,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Hesper"},{"regionId":10804,"regionX":40,"regionY":34,"z":0,"color":"#FFFFFF00","label":"Coren"},{"regionId":10804,"regionX":41,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Idris"},{"regionId":10804,"regionX":40,"regionY":26,"z":0,"color":"#FFFFFF00","label":"Wilhelm"},{"regionId":10804,"regionX":41,"regionY":24,"z":0,"color":"#FFFFFF00","label":"Sela"},{"regionId":12338,"regionX":24,"regionY":61,"z":0,"color":"#FFFFFF00","label":"Bram"},{"regionId":12338,"regionX":31,"regionY":61,"z":0,"color":"#FFFFFF00","label":"Odell"},{"regionId":12338,"regionX":34,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Corliss"},{"regionId":12338,"regionX":21,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Maud"},{"regionId":12338,"regionX":31,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Perrin"},{"regionId":12338,"regionX":27,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Hollis"},{"regionId":12340,"regionX":44,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Marlow"},{"regionId":12340,"regionX":46,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Cuthbert"},{"regionId":13105,"regionX":42,"regionY":1,"z":0,"color":"#FF00FFFF","label":"Nadir box SW"},{"regionId":13105,"regionX":47,"regionY":6,"z":0,"color":"#FF00FFFF","label":"Nadir box NE"},{"regionId":13106,"regionX":17,"regionY":42,"z":0,"color":"#FF00FFFF","label":"Fahd box SW"},{"regionId":13106,"regionX":23,"regionY":46,"z":0,"color":"#FF00FFFF","label":"Fahd box NE"},{"regionId":13106,"regionX":19,"regionY":40,"z":0,"color":"#FF00FFFF","label":"Reza box SW"},{"regionId":13106,"regionX":26,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Reza box NE"},{"regionId":11317,"regionX":10,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Wynn box SW"},{"regionId":11317,"regionX":13,"regionY":54,"z":0,"color":"#FF00FFFF","label":"Wynn box NE"},{"regionId":11317,"regionX":33,"regionY":41,"z":0,"color":"#FF00FFFF","label":"Ilsa box SW"},{"regionId":11317,"regionX":37,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Ilsa box NE"},{"regionId":11061,"regionX":3,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Peri box SW"},{"regionId":11061,"regionX":6,"regionY":53,"z":0,"color":"#FF00FFFF","label":"Peri box NE"},{"regionId":11828,"regionX":19,"regionY":54,"z":0,"color":"#FF00FFFF","label":"Dunstan box SW"},{"regionId":11828,"regionX":26,"regionY":59,"z":0,"color":"#FF00FFFF","label":"Dunstan box NE"},{"regionId":11829,"regionX":14,"regionY":40,"z":0,"color":"#FF00FFFF","label":"Marta box SW"},{"regionId":11829,"regionX":18,"regionY":43,"z":0,"color":"#FF00FFFF","label":"Marta box NE"},{"regionId":10548,"regionX":38,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Hesper box SW"},{"regionId":10548,"regionX":41,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Hesper box NE"},{"regionId":10804,"regionX":40,"regionY":23,"z":0,"color":"#FF00FFFF","label":"Sela box SW"},{"regionId":10804,"regionX":41,"regionY":28,"z":0,"color":"#FF00FFFF","label":"Sela box NE"},{"regionId":12338,"regionX":29,"regionY":60,"z":0,"color":"#FF00FFFF","label":"Odell box SW"},{"regionId":12338,"regionX":33,"regionY":62,"z":0,"color":"#FF00FFFF","label":"Odell box NE"},{"regionId":12340,"regionX":44,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Marlow box SW"},{"regionId":12340,"regionX":47,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Marlow box NE"}]
+[{"regionId":13105,"regionX":46,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Tarik"},{"regionId":13105,"regionX":45,"regionY":3,"z":0,"color":"#FFFFFF00","label":"Nadir"},{"regionId":13105,"regionX":52,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Halima"},{"regionId":13106,"regionX":20,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Fahd"},{"regionId":13106,"regionX":23,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Reza"},{"regionId":13361,"regionX":11,"regionY":15,"z":0,"color":"#FFFFFF00","label":"Yusra"},{"regionId":11317,"regionX":11,"regionY":52,"z":0,"color":"#FFFFFF00","label":"Merryn"},{"regionId":11317,"regionX":10,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Osric"},{"regionId":11317,"regionX":13,"regionY":50,"z":0,"color":"#FFFFFF00","label":"Wynn"},{"regionId":11317,"regionX":35,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Ilsa"},{"regionId":11061,"regionX":3,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Aldous"},{"regionId":11061,"regionX":5,"regionY":51,"z":0,"color":"#FFFFFF00","label":"Peri"},{"regionId":11828,"regionX":21,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Alwin"},{"regionId":11828,"regionX":18,"regionY":55,"z":0,"color":"#FFFFFF00","label":"Berta"},{"regionId":11828,"regionX":23,"regionY":55,"z":0,"color":"#FFFFFF00","label":"Dunstan"},{"regionId":11828,"regionX":24,"regionY":60,"z":0,"color":"#FFFFFF00","label":"Nessa"},{"regionId":12083,"regionX":51,"regionY":28,"z":0,"color":"#FFFFFF00","label":"Tobias"},{"regionId":11829,"regionX":16,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Marta"},{"regionId":10290,"regionX":34,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Anselm"},{"regionId":10290,"regionX":37,"regionY":13,"z":0,"color":"#FFFFFF00","label":"Brother Edwy"},{"regionId":10548,"regionX":38,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Hesper"},{"regionId":10804,"regionX":40,"regionY":34,"z":0,"color":"#FFFFFF00","label":"Coren"},{"regionId":10804,"regionX":41,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Idris"},{"regionId":10804,"regionX":40,"regionY":26,"z":0,"color":"#FFFFFF00","label":"Wilhelm"},{"regionId":10804,"regionX":41,"regionY":24,"z":0,"color":"#FFFFFF00","label":"Sela"},{"regionId":12338,"regionX":21,"regionY":61,"z":0,"color":"#FFFFFF00","label":"Bram"},{"regionId":12338,"regionX":31,"regionY":61,"z":0,"color":"#FFFFFF00","label":"Odell"},{"regionId":12338,"regionX":34,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Corliss"},{"regionId":12338,"regionX":21,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Maud"},{"regionId":12338,"regionX":31,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Perrin"},{"regionId":12338,"regionX":27,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Hollis"},{"regionId":12340,"regionX":44,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Marlow"},{"regionId":12340,"regionX":46,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Cuthbert"},{"regionId":13105,"regionX":42,"regionY":1,"z":0,"color":"#FF00FFFF","label":"Nadir box SW"},{"regionId":13105,"regionX":47,"regionY":6,"z":0,"color":"#FF00FFFF","label":"Nadir box NE"},{"regionId":13106,"regionX":17,"regionY":42,"z":0,"color":"#FF00FFFF","label":"Fahd box SW"},{"regionId":13106,"regionX":23,"regionY":46,"z":0,"color":"#FF00FFFF","label":"Fahd box NE"},{"regionId":13106,"regionX":19,"regionY":40,"z":0,"color":"#FF00FFFF","label":"Reza box SW"},{"regionId":13106,"regionX":26,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Reza box NE"},{"regionId":11317,"regionX":10,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Wynn box SW"},{"regionId":11317,"regionX":13,"regionY":54,"z":0,"color":"#FF00FFFF","label":"Wynn box NE"},{"regionId":11317,"regionX":33,"regionY":41,"z":0,"color":"#FF00FFFF","label":"Ilsa box SW"},{"regionId":11317,"regionX":37,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Ilsa box NE"},{"regionId":11061,"regionX":3,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Peri box SW"},{"regionId":11061,"regionX":6,"regionY":53,"z":0,"color":"#FF00FFFF","label":"Peri box NE"},{"regionId":11828,"regionX":19,"regionY":54,"z":0,"color":"#FF00FFFF","label":"Dunstan box SW"},{"regionId":11828,"regionX":26,"regionY":59,"z":0,"color":"#FF00FFFF","label":"Dunstan box NE"},{"regionId":11829,"regionX":14,"regionY":40,"z":0,"color":"#FF00FFFF","label":"Marta box SW"},{"regionId":11829,"regionX":18,"regionY":43,"z":0,"color":"#FF00FFFF","label":"Marta box NE"},{"regionId":10548,"regionX":38,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Hesper box SW"},{"regionId":10548,"regionX":41,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Hesper box NE"},{"regionId":10804,"regionX":40,"regionY":23,"z":0,"color":"#FF00FFFF","label":"Sela box SW"},{"regionId":10804,"regionX":41,"regionY":28,"z":0,"color":"#FF00FFFF","label":"Sela box NE"},{"regionId":12338,"regionX":31,"regionY":60,"z":0,"color":"#FF00FFFF","label":"Odell box SW"},{"regionId":12338,"regionX":33,"regionY":62,"z":0,"color":"#FF00FFFF","label":"Odell box NE"},{"regionId":12340,"regionX":44,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Marlow box SW"},{"regionId":12340,"regionX":47,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Marlow box NE"}]
 ```
 
 ## Suggested route

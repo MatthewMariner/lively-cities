@@ -896,12 +896,14 @@ They are no longer byte-identical to upstream, in fourteen ways.
      (this item, the test, the checklist in docs/SET-PIECE-CHECK.md and the animation
      constants below) goes in first, so that the first record to carry the marker is
      already being checked by it. Each commit that adds records fills the table and the
-     count in the same commit; the Falador records filled the first row and the
-     Varrock records the second.
+     count in the same commit; the Falador records filled the first row, the
+     Varrock records the second, and the Draynor records the two between them.
 
      Where they went:
 
        11828   27   Falador square          Hodge, Margery, Walter, Cecily, Piers, Avice, Tibb, Emmot, Ivo, Rohese, Osmund, Felice, Warin, Wymond, Lambert, Clement, Old protester, Benedict, Mabel, Gilbert, Hawise, Reynold, Matilda, Elias, Sabine, add30020, add30021
+       12338   8   Draynor village         Wymar, Agnes, Ralf, Mirabel, Tibby, Simkin, Herve, Ysmay
+       12340   4   Draynor Manor gate      Ebba, Godwin, Joan, Hob
        12853   14   Varrock square          Odo, Edith, Berenger, Hilda, Colm, Wystan, Pip, Tamsin, Ansel, Linnet, Hamo, Beatrix, Rafe, Cicely
 
      Falador, 2026-10-14: a queue of six at the Waterpump with two children beside
@@ -922,6 +924,30 @@ They are no longer byte-identical to upstream, in fourteen ways.
      kits with a palette of their own; the buckets are the same two models as
      Falador's, so Varrock brings no model id and no animation name that the dataset
      did not already hold, and the 328 and 78 given below stand.
+
+     Draynor, 2026-10-14 (tiles checked 2026-10-15): twelve figures beside the
+     village's quests rather than in them, none of them a copy of a quest character.
+     In the village, two garlic sellers and a man whittling stakes on the lane up to
+     Morgan's house ("dra-garlic-lane"), one woman queueing at Aggie's door for a dye,
+     a woman with wool for a wig and a sailor after a boat to Crandor queueing at Ned's
+     ("dra-ned-door"), a retired bank guard outside the bank and a gossip at the
+     market. At the manor gate, a ghost-tour guide with two customers and a farmer
+     asking after a chicken that used to be a man ("dra-manor-gate"). All twelve are
+     kit-built, whole copies of shipped one-headed kits with a palette of their own; the
+     stake whittler's knife comes with the kit he copies. They bring no model id the
+     dataset did not hold, and one animation name, WaveLoop (one of the six constants
+     the scaffolding added), for the guide.
+
+     The same commit walked every Draynor record from items 8 and 12, and the one
+     vendored record and one prop in 12338, against the collision map. Four figures
+     stood on blocked ground and moved one to three tiles (Bram off a crate in Ned's
+     house, Wilda off a bookshelf in the Wise Old Man's, Hessa out of a tree, Orrick off
+     the garden fence), Bryn moved off the manor's north wall, and the wander boxes of
+     Odell and Thistle were narrowed to tiles that can be stood on. Corliss, Hollis,
+     Bertram, Orrick and Alard (in Ardougne) wore a man's body under the female hair and
+     head kit 391 and now wear shipped male kits with one head: Craftsman Jim's,
+     Charlie's or Nicholson's. These stay items 8 and 12 records, under those items'
+     rules and markers; what changed is a tile, a box, or which shipped kit they copy.
 
      What these records may be, as rules the build holds them to. They are citizens or
      scenery and nothing else: an "add3" record in citizenRoster is a citizen type, and
@@ -957,16 +983,18 @@ They are no longer byte-identical to upstream, in fourteen ways.
      brought four new model ids (the buckets 543 and 17371, the dwarf multicannon 2328
      and the Asgarnia flagpole 2281) and six animation names new to the data
      (HumanPumpSink, ProtesterReady, ProtestReady, CheerLoop, AngryLoop and
-     ChildStarJump), so it now holds 328 and 78; and nine NPC ids to dress from, which
-     takes the distinct "npcAppearanceId" count from 7 to 16. A record that brings a new
-     model id or a new animation name moves those figures, and the commit that adds it
-     restates them here.
+     ChildStarJump), so it held 328 and 78; and nine NPC ids to dress from, which
+     takes the distinct "npcAppearanceId" count from 7 to 16. Draynor's tour guide is
+     the first record to use WaveLoop, so it now holds 328 and 79. A record that brings
+     a new model id or a new animation name moves those figures, and the commit that
+     adds it restates them here.
 
      What is ours on these records is the writing and the placement: names,
      examine text, remarks and conversation lines, tiles, orientations and routes. The
      tiles have been checked offline against Skretzo's collision map through the cache
-     toolkit on 2026-10-14, which says whether a tile can be stood on and nothing about
-     whether a figure looks right there. docs/SET-PIECE-CHECK.md says how, and is the
+     toolkit on 2026-10-14 (Draynor's on 2026-10-15), which says whether a tile can be
+     stood on and nothing about whether a figure looks right there.
+     docs/SET-PIECE-CHECK.md says how, and is the
      list of what still has to be walked in game. None of them has been.
 
 BSD-2 permits all fourteen modifications, the subsetting at item 1 included — this

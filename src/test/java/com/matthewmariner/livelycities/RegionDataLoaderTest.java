@@ -238,8 +238,9 @@ public class RegionDataLoaderTest
 	 * The shipped dataset, loaded through the real resource prefix. Audited by
 	 * hand: 27 files, 308 citizens (103 vendored, plus the six cameos, the 33
 	 * townsfolk authored for the five thin cities on 2026-08-29, the 127 liveried
-	 * townsfolk authored on 2026-09-01 and the 25 Falador and 14 Varrock set-piece
-	 * figures of 2026-10-14), 44 scenery (42, and the set pieces' two props), every record valid.
+	 * townsfolk authored on 2026-09-01 and the 25 Falador, 14 Varrock and 12 Draynor
+	 * set-piece figures of 2026-10-14), 44 scenery (42, and the set pieces' two props),
+	 * every record valid.
 	 */
 	@Test
 	public void loadsTheWholeShippedDatasetWithoutSkippingAnything()
@@ -264,7 +265,7 @@ public class RegionDataLoaderTest
 		}
 
 		assertEquals("region file count", 27, files);
-		assertEquals("citizen count", 308, citizens);
+		assertEquals("citizen count", 320, citizens);
 		assertEquals("scenery count", 44, scenery);
 		assertEquals("nothing in the shipped data should be skipped", 0, skipped);
 	}
@@ -286,7 +287,8 @@ public class RegionDataLoaderTest
 	 * on 2026-10-14 added nineteen standing figures, three couples walking a loop and two
 	 * props; the same day's Varrock set pieces added eight more standing figures (the
 	 * fountain queue) and three more couples, which makes 228 standing and twelve
-	 * strolling.
+	 * strolling. Draynor's, the same day, added twelve standing figures and nothing that
+	 * walks: 240 standing, 245 with the five scripted ones.
 	 */
 	@Test
 	public void theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes()
@@ -311,15 +313,15 @@ public class RegionDataLoaderTest
 
 		assertEquals("wandering citizens", 63, (int) byType.get(EntityType.WanderingCitizen));
 		assertEquals("strolling citizens", 12, (int) byType.get(EntityType.StrollingCitizen));
-		assertEquals("stationary citizens", 228, (int) byType.get(EntityType.StationaryCitizen));
+		assertEquals("stationary citizens", 240, (int) byType.get(EntityType.StationaryCitizen));
 		assertEquals("scripted citizens, which behave exactly like stationary ones because "
 			+ "nothing runs their script", 5, (int) byType.get(EntityType.ScriptedCitizen));
 		assertEquals("scenery", 44, (int) byType.get(EntityType.Scenery));
 
-		assertEquals("the five flavours have to be the whole dataset", 352,
+		assertEquals("the five flavours have to be the whole dataset", 364,
 			byType.values().stream().mapToInt(Integer::intValue).sum());
-		assertEquals("and the README's \"233 stand still\" is the two motionless flavours "
-				+ "added together", 233,
+		assertEquals("and the README's \"245 stand still\" is the two motionless flavours "
+				+ "added together", 245,
 			byType.get(EntityType.StationaryCitizen) + byType.get(EntityType.ScriptedCitizen));
 	}
 
@@ -624,8 +626,8 @@ public class RegionDataLoaderTest
 			actual.keySet(), declared.keySet());
 		assertEquals("the README's per-city entity counts", actual, declared);
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
-		// 338 until Varrock's added 14 more citizens.
-		assertEquals("and they have to be the whole dataset", 352, total);
+		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more.
+		assertEquals("and they have to be the whole dataset", 364, total);
 	}
 
 	/**
@@ -664,7 +666,9 @@ public class RegionDataLoaderTest
 		expected.put(City.AL_KHARID, 24);
 		expected.put(City.ARDOUGNE, 24);
 		expected.put(City.CATHERBY, 24);
-		expected.put(City.DRAYNOR, 24);
+		// 24 until Draynor's set pieces (same day) added twelve figures beside the quests:
+		// eight in the village (12338.json) and four at the manor gate (12340.json).
+		expected.put(City.DRAYNOR, 36);
 		expected.put(City.EDGEVILLE, 22);
 		// 26 until the Falador set pieces (NOTICE item 14) added a water queue of eight, a
 		// protest of eleven and three couples on two loops.
@@ -701,7 +705,7 @@ public class RegionDataLoaderTest
 		// city, and the totals would still pass if a figure moved between two cities.
 		assertEquals("the nine cities between them claim every shipped region file",
 			27, regions);
-		assertEquals("and hold every shipped citizen", 308, total);
+		assertEquals("and hold every shipped citizen", 320, total);
 	}
 
 	private static void assertArrayEqualsInt(int[] expected, int[] actual)

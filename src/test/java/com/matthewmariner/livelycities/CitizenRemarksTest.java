@@ -281,8 +281,9 @@ public class CitizenRemarksTest
 		assertEquals("citizens carrying at least one remark", 54, carryRemarks);
 		// 183 and 42 until the Falador set pieces (NOTICE item 14): their 25 citizens
 		// carry "remarks": [] and speak only in their conversations, and their two props
-		// carry no field. 208 until Varrock's (same day): its 14 citizens do the same.
-		assertEquals("citizens carrying \"remarks\": []", 222, carryAnEmptyArray);
+		// carry no field. 208 until Varrock's (same day): its 14 citizens do the same. 222
+		// until Draynor's (same day): its 12 do the same.
+		assertEquals("citizens carrying \"remarks\": []", 234, carryAnEmptyArray);
 		assertEquals("citizens carrying no remarks field at all", 32, carryNoField);
 		assertEquals("scenery records, none of which carry the field", 44, scenery);
 		assertEquals("and none of them carry it", 0, sceneryWithARemarksField);
@@ -290,16 +291,16 @@ public class CitizenRemarksTest
 		assertEquals("the three citizen spellings have to be the whole roster and nothing "
 				+ "more — a split that does not add up is the failure this test exists for",
 			citizens, carryRemarks + carryAnEmptyArray + carryNoField);
-		assertEquals("and the roster is the shipped one", 308, citizens);
+		assertEquals("and the roster is the shipped one", 320, citizens);
 
 		assertEquals("every spelling of silence ends up as one empty array, which is what "
 				+ "EntityDefinition.NO_REMARKS is shared across",
 			carryAnEmptyArray + carryNoField + scenery, silent);
 		assertEquals("and that shared array covers this many of the shipped entities — the "
 				+ "figure EntityDefinition.NO_REMARKS and LivelyEntity.remarks both quote",
-			298, silent);
-		assertEquals("352 shipped entities, and the ones with nothing to say",
-			352, silent + carryRemarks);
+			310, silent);
+		assertEquals("364 shipped entities, and the ones with nothing to say",
+			364, silent + carryRemarks);
 	}
 
 	/**

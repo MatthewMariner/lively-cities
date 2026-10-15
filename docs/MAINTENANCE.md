@@ -38,8 +38,11 @@ and `RegionDataLoaderTest` already assert, over the shipped JSON alone:
   pieces dressed their protest as nine of the game's protesters) — if either test
   fails after you *intentionally* changed the dataset, update the pinned
   number in `ModelIdAuditTest`; if you did not touch the dataset, something
-  else changed it. (The crowd at `Crowded` is 358 — 308 authored citizens
-  plus 50 derived ones. It read 344 until the Varrock set pieces added 14 citizens
+  else changed it. (The crowd at `Crowded` is 371 — 320 authored citizens
+  plus 51 derived ones. It read 358 until the Draynor set pieces added 12 citizens
+  that seed nothing and re-based "Corliss" onto a kit whose palette deals two ways
+  where his old one dealt one, so he seeds a second echo; 344 until the Varrock set
+  pieces added 14 citizens
   that seed nothing either, 319 until the Falador set pieces added 25 citizens,
   none of which seeds anything, and 320 until the 2026-10-14 head repair, when the farm
   woman "Hesper" stopped seeding two (a head painted a complexion cannot be dealt

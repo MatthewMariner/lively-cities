@@ -57,7 +57,8 @@ public class ShippedConversationLintTest
 	 * checked, and pinned so that a red one says when that changed: five, all in
 	 * {@code 11828.json} (the water queue, the protest and three couples), since the
 	 * Falador set pieces, and nine since Varrock's, which add four to {@code 12853.json}
-	 * (the fountain queue and three couples). Mutation: an over-long line in
+	 * (the fountain queue and three couples), and twelve since Draynor's, which add two
+	 * to {@code 12338.json} and one to {@code 12340.json}. Mutation: an over-long line in
 	 * {@code fal-pump-queue} turned this red on that data (2026-10-14).
 	 */
 	@Test
@@ -73,7 +74,7 @@ public class ShippedConversationLintTest
 
 		assertTrue(conversations + " shipped conversation(s) checked; broken: " + violations,
 			violations.isEmpty());
-		assertEquals("shipped conversations checked", 9, conversations);
+		assertEquals("shipped conversations checked", 12, conversations);
 	}
 
 	/**

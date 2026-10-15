@@ -66,7 +66,8 @@ public class SetPiecePlacementTest
 		// pieces and 352 records; four routes, adding the palace road (97 steps a lap, 86
 		// distinct tiles, since the approach is walked up one column and down the next but
 		// the main road is walked out and back) and the bank loop (93 steps, 52 distinct,
-		// most of it a street walked out and back along the same row).
+		// most of it a street walked out and back along the same row). Draynor's (same
+		// day) added twelve standing figures and no route: 53 set pieces, 364 records.
 		int setPieces = 0;
 		for (Placed record : shipped.records)
 		{
@@ -75,8 +76,8 @@ public class SetPiecePlacementTest
 				setPieces++;
 			}
 		}
-		assertEquals("set-piece records checked for a shared tile", 41, setPieces);
-		assertEquals("records checked against the routes", 352, shipped.records.size());
+		assertEquals("set-piece records checked for a shared tile", 53, setPieces);
+		assertEquals("records checked against the routes", 364, shipped.records.size());
 		assertEquals("routes walked", 4, shipped.routes.size());
 		int tiles = 0;
 		for (TreeSet<String> path : shipped.routes.values())

@@ -1,6 +1,6 @@
 # Set-piece check
 
-**Status: 41 figures to walk, none walked yet: 27 in Falador and 14 in Varrock.** This file says how the
+**Status: 53 figures to walk, none walked yet: 27 in Falador, 14 in Varrock and 12 in Draynor.** This file says how the
 tiles were checked before they were shipped, what that check cannot tell you, and
 then lists every set-piece figure with its tile. Each commit that adds `add3` records
 adds one entry per record in the same commit, and `SetPieceCheckTest` turns the build
@@ -536,3 +536,140 @@ couples without a fuss.
       Walk: `ct walk 3239,3429,0` STANDABLE open=NESW walls=---- (2026-10-14)
       Route: `var-square-bank`, phase 48, lane 1 (right); this tile is its anchor, a tile of the
       loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`
+
+### Draynor: beside the quests, not in them (regions 12338 and 12340)
+
+Twelve figures who stand next to Draynor's quests rather than in them. None of them is a
+copy of a quest character: Morgan, Aggie, Ned, Count Draynor, Veronica, Professor
+Oddenstein, Leela, Joe, Lady Keli, the Wise Old Man and Spria are on the deny list in
+`AuthoredRecordsTest`, and every figure here is kit-built from a shipped one-headed kit
+with a palette of its own. Nobody walks, so there is no route to keep clear. The places
+come from FACTS section D (each house identified by its quest scenery, since NPC spawns
+are not in the cache) and every tile was checked with `ct walk` and looked at with
+`ct locs` on 2026-10-15.
+
+Two of the places the brief suggested are not used, and why. Morgan's door (`3098, 3271`)
+is in region 12339, which ships no file and which no city claims, so a figure there
+would be one the Draynor checkbox could not switch off; the garlic sellers stand instead
+at the north edge of 12338 (`y 3263`), on the lane up to his house, five tiles short of
+the region line. Draynor has no water source with room for a seven-tile line (FACTS
+section A), so there is no queue here. The jail is not used either: the market gossip
+talks about it from the market.
+
+**The manor gate** (region 12340). The gate is the open two-tile gap at `x 3109..3110` in
+the fence along `y 3330/3331`, flanked by two lanterns. The game marks the start of Ernest
+the Chicken at `3110, 3330`, so Veronica can be standing in the gap; the four figures keep
+two tiles clear of it on either side. Ebba leads a ghost tour that ends at the gate: she
+stands with her back to the fence east of the gap and waves her two customers on
+(`WaveLoop`, the one animation name this batch adds), and Godwin and Joan stand facing her
+and the manor. Hob, a farmer with a sack, faces them from the west side of the gap. They
+talk in `dra-manor-gate`, twelve lines, one every 12 ticks. Look for: the gap left clear,
+nobody in the fence, and Ebba's wave reading as "this way" rather than "goodbye".
+
+- [ ] **Ebba** — `3113, 3330, 0` facing south
+      uuid `add30042-ea68-4e31-a98b-93146746e42c`
+      Examine: "She has led this tour to the gate a hundred times and through it never."
+      Part: conversation `dra-manor-gate`, lines 1, 3, 7, 10 and 12 of 12
+      Walk: `ct walk 3113,3330,0` STANDABLE open=--SW walls=NE-- (2026-10-15)
+      Look: kit-built (Mary's kit), idle `WaveLoop`, the fence at her back
+
+- [ ] **Godwin** — `3113, 3328, 0` facing north
+      uuid `add30043-a099-4b10-8650-6ff2d5f88d08`
+      Examine: "He paid for the ghost tour and is hoping for very little ghost."
+      Part: conversation `dra-manor-gate`, lines 2, 5 and 11 of 12
+      Walk: `ct walk 3113,3328,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built (Charlie's kit), idle `NervousIdle`
+
+- [ ] **Joan** — `3114, 3328, 0` facing north
+      uuid `add30044-e428-490e-a8a4-1b5b47124774`
+      Examine: "She came for the fright and is getting it secondhand, off Godwin."
+      Part: conversation `dra-manor-gate`, lines 4 and 9 of 12
+      Walk: `ct walk 3114,3328,0` STANDABLE open=NE-W walls=---- (2026-10-15)
+      Look: kit-built (Ava's kit), idle `HumanSmugIdle`
+
+- [ ] **Hob** — `3107, 3329, 0` facing east
+      uuid `add30045-c01e-40c1-bd31-b8bd9eeb3aa1`
+      Examine: "He has walked up from the farm with a sack, in case the chicken comes quietly."
+      Part: conversation `dra-manor-gate`, lines 6 and 8 of 12
+      Walk: `ct walk 3107,3329,0` STANDABLE open=-ES- walls=N--W (2026-10-15)
+      Look: kit-built (Eugene's kit), idle `Think`, in the corner the fence makes west of
+      the gap
+
+**The lane up to Morgan's** (region 12338). Open ground along `y 3263`, north of Ned's
+house and below Morgan's, where everyone going up to his door passes. Wymar sells garlic
+facing Agnes, who already wears six bulbs of it; Ralf whittles stakes beside him, facing
+down the lane, with the Fletching apprentice's knife and `Fletching` idle. `x 3098` is left
+clear between Agnes and Wymar. They talk in `dra-garlic-lane`, ten lines, one every 12
+ticks. Look for: the knife in Ralf's hand rather than in his leg, and the three reading as
+a stall rather than a queue.
+
+- [ ] **Wymar** — `3099, 3263, 0` facing west
+      uuid `add30046-a39b-4702-83e0-783a1eeeaac6`
+      Examine: "He has pitched where everybody walking up to Morgan's has to pass him."
+      Part: conversation `dra-garlic-lane`, lines 1, 3, 8 and 10 of 10
+      Walk: `ct walk 3099,3263,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built (Nicholson's kit, with the hat), idle `HumanIdle`
+
+- [ ] **Agnes** — `3097, 3263, 0` facing east
+      uuid `add30047-e6fe-4a77-95f9-5660d04422a8`
+      Examine: "She smells strongly of garlic and is confident it is worth it."
+      Part: conversation `dra-garlic-lane`, lines 2, 4, 6 and 9 of 10
+      Walk: `ct walk 3097,3263,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built (Joanne's kit), idle `SuzieIdle`
+
+- [ ] **Ralf** — `3101, 3263, 0` facing south
+      uuid `add30048-3210-4ffb-b0c9-3b2847147502`
+      Examine: "He whittles stakes, and nobody who buys one has ever said what for."
+      Part: conversation `dra-garlic-lane`, lines 5 and 7 of 10
+      Walk: `ct walk 3101,3263,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built (the Fletching apprentice's kit, knife included), idle `Fletching`
+
+**Aggie's and Ned's doors** (region 12338). Aggie's door is on the east wall of her house
+at `3088, 3258`, and Mirabel queues one tile back from its step (`3089, 3258` is left
+clear), facing it; Bertram, a liveried figure already there, stands beside the step. Ned's
+door is on his east wall at `3101, 3258`; Tibby, with wool for a wig, and Simkin, a sailor
+who wants a boat to Crandor, queue one and two tiles back from its step (`3102, 3258` is
+left clear), facing it. They talk in `dra-ned-door`, eight lines, one every 12 ticks;
+Mirabel says nothing. Look for: both doorsteps clear, and Tibby and Simkin reading as a
+queue of two rather than a collision.
+
+- [ ] **Mirabel** — `3090, 3258, 0` facing west
+      uuid `add30049-86e6-4be2-b3c5-88e02fc2525f`
+      Examine: "She is the whole of the queue outside Aggie's, and is taking it seriously."
+      Part: none
+      Walk: `ct walk 3090,3258,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built (Jofridr's kit), idle `Think`, dressed drab on purpose
+
+- [ ] **Tibby** — `3103, 3258, 0` facing west
+      uuid `add30050-ea8a-48bf-b742-99206d955ca4`
+      Examine: "She has an armful of wool and an appointment Ned does not know about yet."
+      Part: conversation `dra-ned-door`, lines 2, 4, 6 and 8 of 8
+      Walk: `ct walk 3103,3258,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built (Grace's kit), idle `HumanIdle`, a wool-white top
+
+- [ ] **Simkin** — `3104, 3258, 0` facing west
+      uuid `add30051-9db8-45cd-b644-474679e374c0`
+      Examine: "A sailor in want of a captain, and he has heard that Ned will do."
+      Part: conversation `dra-ned-door`, lines 1, 3, 5 and 7 of 8
+      Walk: `ct walk 3104,3258,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built (Charlie's kit in navy and white), idle `HumanIdle`
+
+**The bank and the market** (region 12338). Herve stands outside the bank with its north
+wall at his back, two tiles east of its doors (`3092..3093`), facing the Wise Old Man's
+house across the lane. Ysmay stands at the west side of the rag market stall (`3083..3084,
+3251..3252`), facing it. Neither speaks; their examine lines carry them. Look for: the
+bank doors clear, and Ysmay not inside the stall's counter.
+
+- [ ] **Herve** — `3095, 3247, 0` facing north
+      uuid `add30052-11b3-454e-b315-90887db30c56`
+      Examine: "He guarded the bank the day it was robbed and still keeps an eye on the house across the lane."
+      Part: none
+      Walk: `ct walk 3095,3247,0` STANDABLE open=NE-W walls=--S- (2026-10-15)
+      Look: kit-built (Craftsman Jim's kit, white-haired), idle `ArmsCrossedReady`
+
+- [ ] **Ysmay** — `3082, 3251, 0` facing east
+      uuid `add30053-d1a5-462f-80aa-d9e945f63c4d`
+      Examine: "She knows who is in the jail, what for, and what they had for breakfast."
+      Part: none
+      Walk: `ct walk 3082,3251,0` STANDABLE open=N-SW walls=---- (2026-10-15)
+      Look: kit-built (Mary's kit), idle `SuzieIdle`

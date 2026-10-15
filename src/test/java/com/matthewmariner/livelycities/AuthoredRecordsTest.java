@@ -127,8 +127,13 @@ public class AuthoredRecordsTest
 	 * <p>Varrock, 2026-10-14: 14 more citizens, all in {@code 12853.json} (the water
 	 * queue at the square fountain's eight, and three strolling couples on two routes:
 	 * one on the palace road, two on the bank loop). No props.
+	 *
+	 * <p>Draynor, 2026-10-14: 12 more citizens beside the village's quests rather than in
+	 * them, eight in {@code 12338.json} (the garlic lane below Morgan's, Aggie's and Ned's
+	 * doors, the bank and the market) and four in {@code 12340.json} (a ghost tour and a
+	 * farmer at the manor gate). No props.
 	 */
-	private static final int SET_PIECE_CITIZENS = 39;
+	private static final int SET_PIECE_CITIZENS = 51;
 
 	/** @see #SET_PIECE_CITIZENS */
 	private static final int SET_PIECE_SCENERY = 2;
@@ -1245,8 +1250,8 @@ public class AuthoredRecordsTest
 			entities.addAll(loader.loadRegion(regionId).getEntities());
 		}
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
-		// 338 until Varrock's added 14 more citizens.
-		assertEquals("the whole shipped roster", 352, entities.size());
+		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more.
+		assertEquals("the whole shipped roster", 364, entities.size());
 
 		for (EntityDefinition entity : entities)
 		{

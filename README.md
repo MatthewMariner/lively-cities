@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.12.37-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-649-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-650-brightgreen)](#development)
 
 </div>
 
@@ -32,7 +32,7 @@ Varrock square has a handful of guards and a general store. Falador's streets ar
 Lumbridge is a castle with nobody in it. The world is beautifully built and almost entirely
 unpopulated, and once you notice it you cannot stop noticing it.
 
-Lively Cities adds **352 hand-placed figures** across **27 regions** — a fletching apprentice
+Lively Cities adds **364 hand-placed figures** across **27 regions** — a fletching apprentice
 working at her bench, a drunken peasant near the tavern, two thieves sitting on a wall in
 Varrock, a squirrel, a rat, someone cooking over a fire. Some stand, some sit, some walk a
 route. They talk occasionally. They are entirely local to your client: no packets, no server
@@ -40,11 +40,11 @@ load, and **nothing another player can see**.
 
 | | |
 |---|---|
-| **352 entities** | 308 citizens + 44 pieces of scenery |
-| **63 wander**, 12 stroll, 233 stand still | the twelve walk four fixed loops in couples, two through Falador and two through Varrock; 5 of the 233 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
-| **9 places** | Varrock (119), Lumbridge (35), Falador (53), Al Kharid (24), Ardougne (24), Catherby (24), Draynor (25), the Grand Exchange (25), Edgeville (23) |
+| **364 entities** | 320 citizens + 44 pieces of scenery |
+| **63 wander**, 12 stroll, 245 stand still | the twelve walk four fixed loops in couples, two through Falador and two through Varrock; 5 of the 245 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
+| **9 places** | Varrock (119), Lumbridge (35), Falador (53), Al Kharid (24), Ardougne (24), Catherby (24), Draynor (37), the Grand Exchange (25), Edgeville (23) |
 | **A colour per city** | Varrock's gold, Falador's white, Lumbridge's blue, Ardougne's red — measured off the game's own banners and armour. The other four liveried cities have no heraldry of their own, so their colours are named choices instead, and Edgeville has no livery at all |
-| **344 at Crowded** | an optional density that adds 50 derived extras on top |
+| **371 at Crowded** | an optional density that adds 51 derived extras on top |
 
 <!-- SCREENSHOT: a close-up of two or three citizens with distinct appearances, ideally one
      mid-walk. Save as docs/img/citizens.png and replace with:
@@ -166,8 +166,8 @@ This is the part that matters more than the citizens, and it is deliberate.
   per-frame work is sliding walking figures between tiles.
   Measured over 19,000 frames of ordinary play: **8µs at the 99th percentile**, about
   half a percent of one frame. That figure is from 2026-08-29, at 184 entities; the
-  dataset held 311 after the 2026-09-01 livery pass and holds 352 since the Falador and
-  Varrock set pieces of 2026-10-14, and it has not been re-measured — that needs a live client and is
+  dataset held 311 after the 2026-09-01 livery pass and holds 364 since the Falador,
+  Varrock and Draynor set pieces of 2026-10-14, and it has not been re-measured — that needs a live client and is
   outstanding.
   `./gradlew runWithTimings` reproduces it.
 
@@ -217,7 +217,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **649 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **650 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -227,7 +227,7 @@ What is new is everything that stops it dying the same way:
 Stated plainly, because you will find them anyway.
 
 - **The dataset is still lopsided, and it is nine places rather than twenty-four.**
-  308 citizens for the whole game, 85 of them in Varrock. It is a good deal less lopsided
+  320 citizens for the whole game, 85 of them in Varrock. It is a good deal less lopsided
   than it was — Varrock held 44% of the roster before the 2026-09-01 livery pass and holds
   26% after it — but Varrock is still the flagship, and its centre is the one part of the
   map that pass could not add to: the densest thirty-tile window in the dataset is on
@@ -257,13 +257,16 @@ Stated plainly, because you will find them anyway.
   Even topped up, some cities are still populated somewhere other than where a player
   would look for them. This plugin ships no region file for East Ardougne's market square,
   so Ardougne's figures are at the monastery, the farm and the Legends' Guild path, and it
-  ships no proven ground in Al Kharid's market either. Draynor now holds 24 citizens in
-  two groups: 18 in region 12338, on the ground north of Ned's house and east toward the
-  manor gate, and 6 in the manor grounds (region 12340) beside the Ghost's box. The 12338
-  group is the thinnest evidence in either pass rather than vouched-for ground — that file
-  shipped exactly one citizen, Sailor, and one piece of scenery before either pass touched
-  it, so seventeen figures hang off those same two proven tiles, and
-  `docs/CITY-TOP-UP-CHECK.md` and `docs/CITY-LIVERY-CHECK.md` between them say which two.
+  ships no proven ground in Al Kharid's market either. Draynor now holds 36 citizens in
+  two regions: 26 in region 12338, around Ned's house, the lanes beside it, the bank and the
+  market, and 10 in region 12340, six in the manor grounds beside the Ghost's box and four at
+  the manor gate. The 18 that predate the set pieces in 12338 are the thinnest evidence in
+  either pass rather than vouched-for ground — that file shipped exactly one citizen,
+  Sailor, and one piece of scenery before either pass touched it, so seventeen figures hang
+  off those same two proven tiles, and `docs/CITY-TOP-UP-CHECK.md` and
+  `docs/CITY-LIVERY-CHECK.md` between them say which two. On 2026-10-15 every Draynor tile
+  was checked offline against a collision map, and the five figures that were standing in a
+  wall, a bookcase, a tree, a fence or on a crate were moved a tile or two.
 
   Fifteen thinner places were removed outright on 2026-08-24 rather than shipped as they
   were: thirteen of the original twenty-four held one or two figures, and ticking "Canifis"
@@ -278,7 +281,7 @@ Stated plainly, because you will find them anyway.
   executes nothing. There is no script engine here and none is planned. The five records
   (Eugene in Edgeville, the Assistant Apothecary and the Gardener in Varrock, Mike in
   Lumbridge, Emme in Varrock) therefore stand exactly where they were placed, playing their
-  idle animation, indistinguishable in behaviour from the 228 `StationaryCitizen`s. The field
+  idle animation, indistinguishable in behaviour from the 240 `StationaryCitizen`s. The field
   is carried through the loader rather than dropped so that the shipped files stay a faithful
   copy of the format they came from — see `EntityRecord`, which says the same thing at the
   field. Anything a reader might think those five do, they do not.
@@ -363,8 +366,8 @@ Stated plainly, because you will find them anyway.
   `FrameTimings`' javadoc and in `docs/SUBMISSION.md`.
 - **Crowded adds derived figures, not authored ones.** They are silent, they do not wander,
   and they wear their source's colours rearranged. They are ambience, not characters.
-  It adds 51 of them against 308 authored citizens, and it adds them unevenly: 21 in
-  Varrock, 9 in Draynor, 8 in Falador, **none at all in Lumbridge**. That is a smaller
+  It adds 51 of them against 320 authored citizens, and it adds them unevenly: 21 in
+  Varrock, 10 in Draynor, 8 in Falador, **none at all in Lumbridge**. That is a smaller
   and patchier setting than it was — it used to add 184 — because most of what it used
   to add was wrong, and it is a smaller share of the crowd than it was again because the
   authored half nearly doubled on 2026-09-01 while this half did not move. The 127
@@ -399,7 +402,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 649 tests
+./gradlew build            # compile and run the 650 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)

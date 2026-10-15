@@ -36,7 +36,7 @@
             "regionId": 12338,
             "entityType": "StationaryCitizen",
             "worldLocation": {
-                "x": 3096,
+                "x": 3093,
                 "y": 3261,
                 "plane": 0
             },
@@ -50,7 +50,7 @@
                 26630,
                 176
             ],
-            "baseOrientation": 1024,
+            "baseOrientation": 512,
             "modelRecolorFind": [
                 25238,
                 8741,
@@ -77,7 +77,7 @@
             ],
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
-                "x": 3101,
+                "x": 3103,
                 "y": 3260,
                 "plane": 0
             },
@@ -129,23 +129,24 @@
                 "plane": 0
             },
             "modelIds": [
-                391,
-                246,
-                28515,
-                26632,
+                214,
+                247,
+                302,
+                27139,
+                179,
                 28285,
-                185,
-                26630,
-                176
+                185
             ],
             "baseOrientation": 512,
             "modelRecolorFind": [
-                8741,
-                25238
+                25238,
+                6798,
+                8741
             ],
             "modelRecolorReplace": [
-                39,
-                21541
+                61,
+                8472,
+                7236
             ],
             "idleAnimation": "HumanIdle"
         },
@@ -257,8 +258,8 @@
                 "plane": 0
             },
             "modelIds": [
-                391,
-                249,
+                217,
+                246,
                 25676,
                 14373,
                 185,
@@ -381,8 +382,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3091,
-                "y": 3255,
+                "x": 3092,
+                "y": 3256,
                 "plane": 0
             },
             "modelIds": [
@@ -426,23 +427,28 @@
                 "plane": 0
             },
             "modelIds": [
-                391,
+                217,
                 246,
                 28515,
                 26632,
+                176,
                 28285,
-                185,
                 26630,
-                176
+                194,
+                185
             ],
             "baseOrientation": 512,
             "modelRecolorFind": [
+                25238,
                 8741,
-                25238
+                43072,
+                6798
             ],
             "modelRecolorReplace": [
+                23334,
                 23351,
-                23334
+                8472,
+                8481
             ],
             "idleAnimation": "Think"
         },
@@ -457,7 +463,7 @@
             "noEcho": true,
             "worldLocation": {
                 "x": 3101,
-                "y": 3253,
+                "y": 3254,
                 "plane": 0
             },
             "modelIds": [
@@ -495,13 +501,13 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3106,
+                "x": 3105,
                 "y": 3254,
                 "plane": 0
             },
             "modelIds": [
-                391,
-                249,
+                217,
+                246,
                 25676,
                 14373,
                 185,
@@ -702,13 +708,13 @@
             "remarks": [],
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
-                "x": 3101,
-                "y": 3247,
+                "x": 3102,
+                "y": 3248,
                 "plane": 0
             },
             "wanderBoxTR": {
                 "x": 3105,
-                "y": 3251,
+                "y": 3250,
                 "plane": 0
             },
             "uuid": "add20086-3d29-4eaf-aaae-9a5a3220c36c",
@@ -746,6 +752,332 @@
                 23351
             ],
             "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Wymar",
+            "examineText": "He has pitched where everybody walking up to Morgan's has to pass him.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30046-a39b-4702-83e0-783a1eeeaac6",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3099,
+                "y": 3263,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                20,
+                9542,
+                9542,
+                8481
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Agnes",
+            "examineText": "She smells strongly of garlic and is confident it is worth it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30047-e6fe-4a77-95f9-5660d04422a8",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3097,
+                "y": 3263,
+                "plane": 0
+            },
+            "modelIds": [
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                5532,
+                4550,
+                8741
+            ],
+            "modelRecolorReplace": [
+                41374,
+                41374,
+                4552,
+                10458
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Ralf",
+            "examineText": "He whittles stakes, and nobody who buys one has ever said what for.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30048-3210-4ffb-b0c9-3b2847147502",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3101,
+                "y": 3263,
+                "plane": 0
+            },
+            "modelIds": [
+                235,
+                248,
+                28515,
+                10980,
+                8925,
+                4045,
+                28512,
+                26630,
+                185,
+                176
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                4550,
+                4626,
+                22177
+            ],
+            "modelRecolorReplace": [
+                10520,
+                30104,
+                10508,
+                4535,
+                8460,
+                908
+            ],
+            "idleAnimation": "Fletching"
+        },
+        {
+            "name": "Mirabel",
+            "examineText": "She is the whole of the queue outside Aggie's, and is taking it seriously.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30049-86e6-4be2-b3c5-88e02fc2525f",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3090,
+                "y": 3258,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                8345,
+                8360,
+                10905,
+                8360,
+                8345,
+                10279
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Tibby",
+            "examineText": "She has an armful of wool and an appointment Ned does not know about yet.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30050-ea8a-48bf-b742-99206d955ca4",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3103,
+                "y": 3258,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                8481,
+                4545,
+                9444,
+                43294,
+                916,
+                23976
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Simkin",
+            "examineText": "A sailor in want of a captain, and he has heard that Ned will do.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30051-9db8-45cd-b644-474679e374c0",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3104,
+                "y": 3258,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                8410,
+                44692,
+                127,
+                44692,
+                44692,
+                127
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Herve",
+            "examineText": "He guarded the bank the day it was robbed and still keeps an eye on the house across the lane.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30052-11b3-454e-b315-90887db30c56",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3095,
+                "y": 3247,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                247,
+                302,
+                27139,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                6798,
+                8741
+            ],
+            "modelRecolorReplace": [
+                20,
+                120,
+                41133
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Ysmay",
+            "examineText": "She knows who is in the jail, what for, and what they had for breakfast.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30053-d1a5-462f-80aa-d9e945f63c4d",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3082,
+                "y": 3251,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                803,
+                8594,
+                1556,
+                803
+            ],
+            "idleAnimation": "SuzieIdle"
         }
     ],
     "sceneryRoster": [
@@ -770,6 +1102,92 @@
             "modelRecolorFind": [],
             "modelRecolorReplace": [],
             "idleAnimation": "HumanIdle"
+        }
+    ],
+    "conversations": [
+        {
+            "id": "dra-garlic-lane",
+            "everyTicks": 12,
+            "lines": [
+                {
+                    "speaker": "add30046-a39b-4702-83e0-783a1eeeaac6",
+                    "text": "Garlic. Fresh garlic. Last stop before the manor."
+                },
+                {
+                    "speaker": "add30047-e6fe-4a77-95f9-5660d04422a8",
+                    "text": "I am already wearing six bulbs, Wymar."
+                },
+                {
+                    "speaker": "add30046-a39b-4702-83e0-783a1eeeaac6",
+                    "text": "Six is a beginner's number."
+                },
+                {
+                    "speaker": "add30047-e6fe-4a77-95f9-5660d04422a8",
+                    "text": "Morgan up the lane keeps a whole cupboard of it."
+                },
+                {
+                    "speaker": "add30048-3210-4ffb-b0c9-3b2847147502",
+                    "text": "And a stake. Never go up there without a stake."
+                },
+                {
+                    "speaker": "add30047-e6fe-4a77-95f9-5660d04422a8",
+                    "text": "Ralf, you sell stakes."
+                },
+                {
+                    "speaker": "add30048-3210-4ffb-b0c9-3b2847147502",
+                    "text": "That is how I know how important they are."
+                },
+                {
+                    "speaker": "add30046-a39b-4702-83e0-783a1eeeaac6",
+                    "text": "Two bulbs and a stake, for a friend. Eight coins."
+                },
+                {
+                    "speaker": "add30047-e6fe-4a77-95f9-5660d04422a8",
+                    "text": "Nobody has come visiting me all week."
+                },
+                {
+                    "speaker": "add30046-a39b-4702-83e0-783a1eeeaac6",
+                    "text": "Then it is working, madam."
+                }
+            ]
+        },
+        {
+            "id": "dra-ned-door",
+            "everyTicks": 12,
+            "lines": [
+                {
+                    "speaker": "add30051-9db8-45cd-b644-474679e374c0",
+                    "text": "Is this the queue for Ned?"
+                },
+                {
+                    "speaker": "add30050-ea8a-48bf-b742-99206d955ca4",
+                    "text": "It is. I am here about a wig."
+                },
+                {
+                    "speaker": "add30051-9db8-45cd-b644-474679e374c0",
+                    "text": "I am here about a boat. To Crandor."
+                },
+                {
+                    "speaker": "add30050-ea8a-48bf-b742-99206d955ca4",
+                    "text": "Crandor? There is a dragon on Crandor."
+                },
+                {
+                    "speaker": "add30051-9db8-45cd-b644-474679e374c0",
+                    "text": "Which is why I want a man who knows rope."
+                },
+                {
+                    "speaker": "add30050-ea8a-48bf-b742-99206d955ca4",
+                    "text": "He knows wool too. I have brought him a whole sheep's worth."
+                },
+                {
+                    "speaker": "add30051-9db8-45cd-b644-474679e374c0",
+                    "text": "Will he do a wig and a boat in one day, do you think?"
+                },
+                {
+                    "speaker": "add30050-ea8a-48bf-b742-99206d955ca4",
+                    "text": "He will do one, and talk about the other."
+                }
+            ]
         }
     ]
 }

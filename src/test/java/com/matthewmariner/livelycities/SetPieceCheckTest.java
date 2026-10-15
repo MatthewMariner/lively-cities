@@ -63,9 +63,10 @@ public class SetPieceCheckTest
 	 * the Falador set pieces (NOTICE item 14): the water queue's eight, the protest's
 	 * eleven and its two props, and the six who walk the two loops. 41 since Varrock's
 	 * (same day): the square fountain queue's eight and the six who walk the palace road
-	 * and the bank loop.
+	 * and the bank loop. 53 since Draynor's (same day): eight beside the village's quest
+	 * doors, the bank and the market, and four at the manor gate.
 	 */
-	private static final int FIGURES = 41;
+	private static final int FIGURES = 53;
 
 	/** A fenced block, which is where the format's worked example lives. */
 	private static final Pattern FENCE = Pattern.compile("```.*?```", Pattern.DOTALL);

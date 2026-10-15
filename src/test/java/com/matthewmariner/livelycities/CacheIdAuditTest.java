@@ -118,8 +118,9 @@ public class CacheIdAuditTest
 		RegionDataLoader loader = new RegionDataLoader(TestGson.injected());
 		CacheIdAudit.DatasetIds dataset = CacheIdAudit.collect(loader);
 
-		// 72 until the Falador set pieces (NOTICE item 14) used six names new to the data.
-		assertEquals(78, dataset.animationIdsByName.size());
+		// 72 until the Falador set pieces (NOTICE item 14) used six names new to the data;
+		// 78 until Draynor's tour guide (same day) waved with WaveLoop.
+		assertEquals(79, dataset.animationIdsByName.size());
 		assertTrue("BeeIdle is used by the dataset and must be one of the collected names",
 			dataset.animationIdsByName.containsKey("BeeIdle"));
 		assertEquals(0, (int) dataset.animationIdsByName.get("BeeIdle"));

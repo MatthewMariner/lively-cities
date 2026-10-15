@@ -212,7 +212,7 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3114,
+                "x": 3116,
                 "y": 3374,
                 "plane": 0
             },
@@ -239,7 +239,228 @@
                 23341
             ],
             "idleAnimation": "NervousIdle"
+        },
+        {
+            "name": "Ebba",
+            "examineText": "She has led this tour to the gate a hundred times and through it never.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30042-ea68-4e31-a98b-93146746e42c",
+            "regionId": 12340,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3113,
+                "y": 3330,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                22046,
+                8596,
+                1694,
+                8596
+            ],
+            "idleAnimation": "WaveLoop"
+        },
+        {
+            "name": "Godwin",
+            "examineText": "He paid for the ghost tour and is hoping for very little ghost.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30043-a099-4b10-8650-6ff2d5f88d08",
+            "regionId": 12340,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3113,
+                "y": 3328,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                30,
+                39592,
+                30,
+                39592,
+                30,
+                39592
+            ],
+            "idleAnimation": "NervousIdle"
+        },
+        {
+            "name": "Joan",
+            "examineText": "She came for the fright and is getting it secondhand, off Godwin.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30044-e428-490e-a8a4-1b5b47124774",
+            "regionId": 12340,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3114,
+                "y": 3328,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                56729,
+                64045,
+                64045,
+                4537,
+                8892
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Hob",
+            "examineText": "He has walked up from the farm with a sack, in case the chicken comes quietly.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30045-c01e-40c1-bd31-b8bd9eeb3aa1",
+            "regionId": 12340,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3107,
+                "y": 3329,
+                "plane": 0
+            },
+            "modelIds": [
+                12137,
+                246,
+                28515,
+                10723,
+                10980,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                8860,
+                10004,
+                25238,
+                6798,
+                933
+            ],
+            "modelRecolorReplace": [
+                8604,
+                8468,
+                8468,
+                10644,
+                74,
+                10644
+            ],
+            "idleAnimation": "Think"
         }
     ],
-    "sceneryRoster": []
+    "sceneryRoster": [],
+    "conversations": [
+        {
+            "id": "dra-manor-gate",
+            "everyTicks": 12,
+            "lines": [
+                {
+                    "speaker": "add30042-ea68-4e31-a98b-93146746e42c",
+                    "text": "And this is the manor. We do not go in."
+                },
+                {
+                    "speaker": "add30043-a099-4b10-8650-6ff2d5f88d08",
+                    "text": "Why not?"
+                },
+                {
+                    "speaker": "add30042-ea68-4e31-a98b-93146746e42c",
+                    "text": "Because the tour ends at the gate, and so do I."
+                },
+                {
+                    "speaker": "add30044-e428-490e-a8a4-1b5b47124774",
+                    "text": "I dare you to touch the gate, Godwin."
+                },
+                {
+                    "speaker": "add30043-a099-4b10-8650-6ff2d5f88d08",
+                    "text": "I am touching the air near the gate. That counts."
+                },
+                {
+                    "speaker": "add30045-c01e-40c1-bd31-b8bd9eeb3aa1",
+                    "text": "Pardon me. Has anybody seen a chicken about?"
+                },
+                {
+                    "speaker": "add30042-ea68-4e31-a98b-93146746e42c",
+                    "text": "A chicken? This is a ghost tour, sir."
+                },
+                {
+                    "speaker": "add30045-c01e-40c1-bd31-b8bd9eeb3aa1",
+                    "text": "He was a man last week. Tall for a chicken. Polite."
+                },
+                {
+                    "speaker": "add30044-e428-490e-a8a4-1b5b47124774",
+                    "text": "Is that part of the tour?"
+                },
+                {
+                    "speaker": "add30042-ea68-4e31-a98b-93146746e42c",
+                    "text": "It is now. Half price if you find him."
+                },
+                {
+                    "speaker": "add30043-a099-4b10-8650-6ff2d5f88d08",
+                    "text": "Something just screamed in the top window."
+                },
+                {
+                    "speaker": "add30042-ea68-4e31-a98b-93146746e42c",
+                    "text": "That is the professor. He does that on the hour."
+                }
+            ]
+        }
+    ]
 }

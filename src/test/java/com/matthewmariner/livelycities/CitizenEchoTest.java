@@ -194,7 +194,10 @@ public class CitizenEchoTest
 
 		assertTrue("echo(es) with a body an anonymous passer-by cannot have: " + violations,
 			violations.isEmpty());
-		assertEquals("the whole shipped echo roster has to have been asked", 50, checked);
+		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
+		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
+		// Sefton's had one, so he asks for and gets a second echo.
+		assertEquals("the whole shipped echo roster has to have been asked", 51, checked);
 	}
 
 	/**
@@ -251,9 +254,12 @@ public class CitizenEchoTest
 		}
 
 		// 269 until the Falador set pieces (NOTICE item 14) added 25 citizens; 294 until
-		// Varrock's added 14 more.
-		assertEquals("the citizen roster", 308, citizens);
-		assertEquals("citizens whose body is doing something", 48, refusedCount);
+		// Varrock's added 14 more; 308 until Draynor's added 12 more.
+		assertEquals("the citizen roster", 320, citizens);
+		// 48 until Draynor's set pieces (same day): "Ralf" whittles stakes with the
+		// Fletching apprentice's knife in his hand. He carries "noEcho" too, so this costs
+		// the crowd nothing; it is the rule recognising a body at work.
+		assertEquals("citizens whose body is doing something", 49, refusedCount);
 	}
 
 	// --- The flesh rule -------------------------------------------------------
@@ -277,7 +283,7 @@ public class CitizenEchoTest
 	 * colour across the boundary or it does not.
 	 *
 	 * <p>Asserted twice over: once about every deal {@code distinctDeals} would issue
-	 * for every shipped palette, and once about the 50 echoes actually derived, which
+	 * for every shipped palette, and once about the 51 echoes actually derived, which
 	 * is the population that ships. The second is not implied by the first — it also
 	 * covers {@code echoesOfSource} handing {@code redeal} the deal it said it would.
 	 */
@@ -344,8 +350,11 @@ public class CitizenEchoTest
 		// dataset would satisfy them having asked nothing.
 		assertTrue("the shipped palettes have to offer some deals to check: " + dealsChecked,
 			dealsChecked > 50);
+		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
+		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
+		// Sefton's had one, so he asks for and gets a second echo.
 		assertEquals("and the whole shipped echo roster has to have been asked",
-			50, echoesChecked);
+			51, echoesChecked);
 	}
 
 	/**
@@ -457,11 +466,18 @@ public class CitizenEchoTest
 		// rule refuses 28 of them, 480 to 508. Again none of it is a cost, since all
 		// fourteen are "noEcho" or strollers. Eight of the fourteen have every rotation
 		// refused, which is the 106 to 114.
+		// Moved again by Draynor's (same day), 940 to 985 and 508 to 525: its twelve
+		// palettes admit 44 rotations and the rule refuses 17 of them, every rotation of
+		// the four wardrobes that re-deal a face ("Agnes", "Ralf", "Tibby", "Joan"), which
+		// is the 114 to 118; all twelve are "noEcho". Re-basing three villagers off the
+		// female head kit moved the rest: "Alard" has 3 rotations where he had 5,
+		// "Bertram" 3 where he had 1 and "Corliss" 2 where he had 1, and the rule refuses
+		// none of them, so 44 - 2 + 2 + 1 = 45.
 		assertEquals("distinct re-deals the palette rule refuses across the dataset — "
-				+ "508 of the 940 the shipped citizen palettes admit",
-			508, refused);
+				+ "525 of the 985 the shipped citizen palettes admit",
+			525, refused);
 		assertEquals("citizens whose whole wardrobe is refused by it",
-			114, citizensLeftWithNothing);
+			118, citizensLeftWithNothing);
 
 		assertNotNull("the worked example has to still be in the dataset", mary);
 		assertArray("Mary's authored find slots",
@@ -577,10 +593,15 @@ public class CitizenEchoTest
 		// 340 until the Falador set pieces (NOTICE item 14): their palettes' surviving
 		// deals add 17 legs slots, every one of them asked and none painted a complexion.
 		// 357 until Varrock's (same day): their palettes' surviving deals add 17 more legs
-		// slots, again all asked and none painted a complexion.
-		assertEquals("legs slots across every surviving deal", 374, legsSlotsChecked);
+		// slots, again all asked and none painted a complexion. 374 until Draynor's (same
+		// day): its palettes' surviving deals, and the three villagers' new ones, add 28,
+		// again none painted a complexion.
+		assertEquals("legs slots across every surviving deal", 402, legsSlotsChecked);
+		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
+		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
+		// Sefton's had one, so he asks for and gets a second echo.
 		assertEquals("and the whole shipped echo roster has to have been asked",
-			50, echoesChecked);
+			51, echoesChecked);
 	}
 
 	/**
@@ -1372,19 +1393,27 @@ public class CitizenEchoTest
 
 		// 269 until the Falador set pieces (NOTICE item 14) added 25 citizens, every one
 		// of them "noEcho" or a stroller, so the seeds and echoes below did not move; 294
-		// until Varrock's 14 (same day), which are the same.
-		assertEquals("the authored citizen roster", 308, citizens);
+		// until Varrock's 14 (same day), which are the same; 308 until Draynor's 12 (same
+		// day), all of them "noEcho".
+		assertEquals("the authored citizen roster", 320, citizens);
 		assertEquals("citizens that seeded at least one echo", 28, seeds.size());
-		assertEquals("echoes derived from them", 50, echoes);
+		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
+		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
+		// Sefton's had one, so he asks for and gets a second echo.
+		assertEquals("echoes derived from them", 51, echoes);
 		// 49, 27 and 22 before the follow-up repainted the faces. "Tarik" stopped seeding
 		// (two off-box echoes gone: his one flesh face is now where no rotation may move
 		// it), and "Nadir" (a wanderer, two echoes inside his box) and "Alwin" (one
 		// off-box echo) started, because a palette whose colours are all flesh, or whose
 		// face and trim now match, has a rotation that crosses no boundary. 49 - 2 + 3 = 50;
 		// 27 + 2 = 29 in a box; 22 - 2 + 1 = 21 off one.
-		assertEquals("of which this many stand inside an authored wander box", 29, fromBoxes);
+		// 28 and 23 since Draynor's set pieces (same day): "Odell"'s box used to reach
+		// through Ned's east wall onto the anchor and a crate, and one of his two echoes
+		// stood on that anchor; the box now stops at the wall, which leaves room for one
+		// echo, so the other goes to the ring. "Corliss"'s second echo is off-box too.
+		assertEquals("of which this many stand inside an authored wander box", 28, fromBoxes);
 		assertEquals("the rest stand on a derived offset the collision map has to vouch for",
-			21, echoes - fromBoxes);
+			23, echoes - fromBoxes);
 
 		// The floor, stated as the two rosters rather than as `echoes >= 0`, which is
 		// what this line used to say: `echoes` is a counter that is only ever
@@ -1442,8 +1471,10 @@ public class CitizenEchoTest
 			worstShare <= 0.5);
 
 		// Pinned as well as bounded, so that a data change which moved it says so
-		// instead of drifting quietly upwards inside the ceiling.
-		assertEquals("the worst city's derived share", 0.2727, worstShare, 0.0001);
+		// instead of drifting quietly upwards inside the ceiling. It is Draynor's, and it
+		// read 0.2727 (9 against 24) until Draynor's set pieces (2026-10-14) added twelve
+		// authored figures and "Corliss"'s new palette gave him a second echo: 10 against 36.
+		assertEquals("the worst city's derived share", 0.2174, worstShare, 0.0001);
 
 		// There used to be a `total/authored` assertion here pinning the ratio to four
 		// decimal places. It could not fail: `citizens` and `echoes` are both pinned
@@ -1570,10 +1601,11 @@ public class CitizenEchoTest
 		// 127 until the Falador set pieces (NOTICE item 14), whose 19 standing figures all
 		// carry "noEcho": true (their six strollers are refused by type, above). 146 until
 		// Varrock's queue (same day): eight more standing figures with "noEcho", and the
-		// six strollers it adds are refused by type too.
+		// six strollers it adds are refused by type too. 154 until Draynor's (same day):
+		// twelve standing figures, every one "noEcho".
 		assertEquals("records that refuse the derivation outright, which is the 127 "
 				+ "liveried townsfolk of 2026-09-01 and the set pieces' standing figures, "
-				+ "and nothing else — see EntityRecord.noEcho", 154, refusedByTheirOwnRecord);
+				+ "and nothing else — see EntityRecord.noEcho", 166, refusedByTheirOwnRecord);
 		assertEquals("sitting on something, miming a tool, welded to a bench, scaled or "
 				+ "nudged — a body an anonymous passer-by cannot have", 48, bodyIsDoingSomething);
 		assertEquals("citizens that get as far as the palette check", 87, reachThePaletteCheck);
@@ -1592,9 +1624,9 @@ public class CitizenEchoTest
 		assertEquals("and the gates between them account for every citizen in the dataset "
 				+ "exactly once — a set of counts that does not add up is the drift this "
 				+ "test exists to catch",
-			308, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
+			320, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
 				+ reachThePaletteCheck);
-		assertEquals("citizens that seed nothing", 12 + 22 + 1 + 36 + 48 + 6 + 1 + 154, 308 - seeds);
+		assertEquals("citizens that seed nothing", 12 + 22 + 1 + 36 + 48 + 6 + 1 + 166, 320 - seeds);
 	}
 
 	/**
@@ -1629,10 +1661,10 @@ public class CitizenEchoTest
 
 		// 269 and 206 until the Falador set pieces (NOTICE item 14) added 25 citizens,
 		// none of them with a wander box; 294 and 231 until Varrock's added 14 more, the
-		// same.
-		assertEquals("the authored citizen roster", 308, citizens);
+		// same; 308 and 245 until Draynor's added 12 more, the same again.
+		assertEquals("the authored citizen roster", 320, citizens);
 		assertEquals("citizens with no authored box, for whom the ring is the only source "
-				+ "of candidate ground", 245, withNoBox);
+				+ "of candidate ground", 257, withNoBox);
 		assertEquals("the rest carry one", 63, citizens - withNoBox);
 
 		int toppedUpFromTheRing = 0;
@@ -1691,8 +1723,10 @@ public class CitizenEchoTest
 			}
 		}
 
+		// 2 until Draynor's set pieces (2026-10-14) took the blocked anchor and crate tiles
+		// out of "Odell"'s box: what is left holds one of his two echoes.
 		assertEquals("wanderers whose own box could not supply every echo they asked for: "
-				+ where, 2, toppedUpFromTheRing);
+				+ where, 3, toppedUpFromTheRing);
 
 		// The same fact counted in echoes rather than in sources, because CitizenEcho's
 		// "What that costs" paragraph quotes it in echoes and said "four" for as long as
@@ -1700,7 +1734,7 @@ public class CitizenEchoTest
 		// own box contributes two to this and one to the count above.
 		assertEquals("echoes whose source carries a box but which stand on a ring offset "
 				+ "instead, because no box tile was far enough from everything else",
-			3, echoesPushedOffABox);
+			4, echoesPushedOffABox);
 	}
 
 	/**
@@ -1736,8 +1770,9 @@ public class CitizenEchoTest
 
 		assertTrue("uuid collision(s): " + clashes, clashes.isEmpty());
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
-		// 338 until Varrock's added 14 more citizens.
-		assertEquals("352 authored entities plus 50 echoes", 402, seen.size());
+		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more,
+		// when "Corliss"'s new palette also gave him a second echo (50 to 51).
+		assertEquals("364 authored entities plus 51 echoes", 415, seen.size());
 	}
 
 	/**
@@ -1819,8 +1854,8 @@ public class CitizenEchoTest
 		}
 
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
-		// 338 until Varrock's added 14 more citizens.
-		assertEquals("the fixture has to be the whole authored roster", 352, authoredCount);
+		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more.
+		assertEquals("the fixture has to be the whole authored roster", 364, authoredCount);
 		assertTrue("separation violation(s) involving a derived citizen: " + violations,
 			violations.isEmpty());
 		// 42 until the Falador set pieces (NOTICE item 14): a queue and a protest are people
@@ -1828,8 +1863,12 @@ public class CitizenEchoTest
 		// shared tile (SetPiecePlacementTest holds the set pieces to that). 70 until Varrock's
 		// (same day) added 13 more: the fountain queue is six adults in a line with two
 		// children beside it, and Emme, who was already there, now stands next to its front.
+		// 83 until Draynor's (same day) added 4: two pairs of visitors who came together
+		// (Godwin and Joan at the manor gate, Tibby and Simkin at Ned's door), Mirabel one
+		// tile behind Bertram at Aggie's door, and Bram, moved off a crate to stand by the
+		// cart, now beside Mabb and her barrow.
 		assertEquals("hand-placed entities closer than the minimum to each other, which is "
-				+ "authored content and none of this feature's business", 83, authoredPairs);
+				+ "authored content and none of this feature's business", 87, authoredPairs);
 		assertEquals("of which this many share a tile exactly", 8, authoredCollisions);
 	}
 
@@ -1916,7 +1955,7 @@ public class CitizenEchoTest
 	 * their echoes cannot reach a border.
 	 *
 	 * <p>What is still asserted over the real files, and is the claim that actually
-	 * matters, is the rule itself: <b>every one of the 50 echoes takes its governing
+	 * matters, is the rule itself: <b>every one of the 51 echoes takes its governing
 	 * region from its source's tile, not from its own.</b> That is checked echo by
 	 * echo below and cannot go green by there being nothing to check. The two
 	 * behavioural halves the strays used to demonstrate are checked directly instead —
@@ -1958,7 +1997,10 @@ public class CitizenEchoTest
 
 		// The sample guard, in the same spirit as the rest of this file: the rule above
 		// is inside the loop, so an empty roster would pass it having asked nothing.
-		assertEquals("the whole shipped echo roster has to have been asked", 50, checked);
+		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
+		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
+		// Sefton's had one, so he asks for and gets a second echo.
+		assertEquals("the whole shipped echo roster has to have been asked", 51, checked);
 
 		assertEquals("echoes standing in a region their source's city does not claim — the "
 				+ "shipped data no longer contains this case at all: " + strayRegions,
@@ -2003,7 +2045,8 @@ public class CitizenEchoTest
 			checked++;
 		}
 
-		assertEquals("the shipped echo roster", 50, checked);
+		// 50 until Draynor's set pieces (2026-10-14) gave "Corliss" a second echo.
+		assertEquals("the shipped echo roster", 51, checked);
 	}
 
 	private static String describe(EntityDefinition entity)
@@ -2134,8 +2177,8 @@ public class CitizenEchoTest
 		}
 
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
-		// 338 until Varrock's added 14 more citizens.
-		assertEquals("the whole shipped roster", 352, out.size());
+		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more.
+		assertEquals("the whole shipped roster", 364, out.size());
 		return out;
 	}
 

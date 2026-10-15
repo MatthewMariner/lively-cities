@@ -204,8 +204,12 @@ public class LivelyAnimationTest
 		// HumanPumpSink at the pump, ProtesterReady, ProtestReady, CheerLoop and AngryLoop
 		// at the protest, and ChildStarJump beside the queue. Their walkers use HumanWalk
 		// and HumanIdle, which were already counted.
-		assertEquals("distinct animation names in the dataset", 78, ShippedAnimationNames.all().size());
-		assertEquals("distinct animations resolved onto definitions", 78, seen.size());
+		//
+		// 78 -> 79 is Draynor's set pieces (same day): the tour guide at the manor gate
+		// waves her group on with WaveLoop, which the scaffolding added for exactly this
+		// and nothing had used yet. Everything else there plays an idle already counted.
+		assertEquals("distinct animation names in the dataset", 79, ShippedAnimationNames.all().size());
+		assertEquals("distinct animations resolved onto definitions", 79, seen.size());
 	}
 
 	/**
