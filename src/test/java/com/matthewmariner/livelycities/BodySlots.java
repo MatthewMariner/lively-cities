@@ -193,6 +193,33 @@ final class BodySlots
 		// X 21..58. Neither crosses the spine.
 		543, 17371);
 
+	/**
+	 * The {@link #HELD_PROP}s that ride the <b>right hand</b>, so a pose that lifts the
+	 * right hand to the head lifts these with it. {@code HandToHeadPoseTest} is what
+	 * reads it.
+	 *
+	 * <p>Measured, not guessed from the sign of x (2026-10-15, {@code ct model} against
+	 * OpenRS2 cache #2740, then each one merged onto Ketil's kit and played through
+	 * NervousIdle 10680 and Think 857 offline): every model here carries human-rig
+	 * vertex label 50, the right-hand held-item group, or 27, the right hand itself
+	 * (491, 510, 539, 540, 563), and every one reaches the head in all 12 frames of
+	 * NervousIdle and in 7 to 17 of Think's 21. The bucket 543 is label 50 throughout.
+	 */
+	static final Set<Integer> RIGHT_HAND_PROP = set(
+		491, 509, 510, 539, 540, 543, 546, 562, 563, 4045, 4591, 7368, 18541, 23178,
+		25685, 31889, 46747);
+
+	/**
+	 * The rest of {@link #HELD_PROP}, listed so that a new held prop has to be put on one
+	 * side or the other rather than defaulting to "not the right hand". Measured the same
+	 * way: label 28, the left-hand held item (17371, 23179, 25684, 27650, 31911, none of
+	 * which comes up to the head on Think); 238 is labelled as part of the head; 7723 the
+	 * torso; 2990, 2992 and 2993 sit on the dwarf rig, 56217 on the child rig; and the
+	 * scenery model 24884 has no labels at all.
+	 */
+	static final Set<Integer> OTHER_HELD_PROP = set(
+		238, 2990, 2992, 2993, 7723, 17371, 23179, 24884, 25684, 27650, 31911, 56217);
+
 	/** Body geometry that fills none of the three slots: heads, hair, hats, torsos, arms, capes. */
 	static final Set<Integer> NO_SLOT = set(
 		159, 164, 194, 196, 201, 206, 207, 208, 211, 214, 217, 219, 220, 223,
