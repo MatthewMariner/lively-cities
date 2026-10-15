@@ -1303,6 +1303,53 @@ public class BodySlotLintTest
 	}
 
 	/**
+	 * <b>The hat on the single-colour head is never a complexion.</b> Model {@code 377}
+	 * sits directly on {@code 405}'s face and is about the same size, so a hat painted a
+	 * colour {@link BodySlots#isAFace} would accept reads as a second face stacked on the
+	 * first — the doubled head the head rules exist to stop, arrived at through a
+	 * garment slot instead of a second head model.
+	 *
+	 * <p>{@link #theSingleColourHeadAndItsHatAreNeverOneColour} does not reach this: a hat
+	 * in {@code 4558} under a face in {@code 4529} is two colours, and both of them skin.
+	 * Neither did the re-deal rule in {@code AuthoredRecordsTest}, until its face lift
+	 * was narrowed by the same review that wrote this.
+	 *
+	 * <p>Mutation (2026-10-15, the one the adversarial review ran): "Hesper"'s
+	 * {@code modelRecolorReplace[2]}, her hat, from {@code 43420} to {@code 4558} — red
+	 * here. Before this test existed that edit left the whole suite green.
+	 */
+	@Test
+	public void theHatOnTheSingleColourHeadIsNeverAComplexion()
+	{
+		int asked = 0;
+		for (EntityDefinition entity : shipped())
+		{
+			if (!contains(entity.getModelIds(), BodySlots.SINGLE_COLOUR_HEAD))
+			{
+				continue;
+			}
+
+			short[] find = entity.getRecolorFind();
+			short[] replace = entity.getRecolorReplace();
+			for (int i = 0; i < find.length; i++)
+			{
+				if ((find[i] & 0xFFFF) != BodySlots.SINGLE_COLOUR_HEAD_HAT_BASE)
+				{
+					continue;
+				}
+
+				asked++;
+				assertFalse(entity.label() + " in " + entity.getRegionId() + ".json paints the hat on "
+						+ "the single-colour head a complexion (" + (replace[i] & 0xFFFF) + "), so it reads "
+						+ "as a second face",
+					BodySlots.isAFace(replace[i]));
+			}
+		}
+
+		assertEquals("hat slots on the single-colour head", 5, asked);
+	}
+
+	/**
 	 * The head table is a subset of the rows already in {@link BodySlots}, its size is
 	 * pinned, and a handful of its members and its two face colours are named.
 	 *
