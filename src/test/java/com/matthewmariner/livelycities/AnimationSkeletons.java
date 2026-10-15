@@ -89,6 +89,12 @@ final class AnimationSkeletons
 		put(LivelyAnimation.DrunkPlayerReady, HUMAN); // DRUNK_PLAYER_READY
 		put(LivelyAnimation.VarrockTrampReady, HUMAN); // VARROCK_TRAMP_READY
 		put(LivelyAnimation.NervousIdle, HUMAN); // NERVOUS_IDLE
+		put(LivelyAnimation.ProtestReady, HUMAN); // HUMAN_PROTEST_READY
+		put(LivelyAnimation.ProtesterReady, HUMAN); // DH_VEX_READY
+		put(LivelyAnimation.ProtesterWalk, HUMAN); // DH_VEX_WALK
+		put(LivelyAnimation.CheerLoop, HUMAN); // EMOTE_CHEER_LOOP
+		put(LivelyAnimation.AngryLoop, HUMAN); // EMOTE_ANGRY_LOOP
+		put(LivelyAnimation.WaveLoop, HUMAN); // EMOTE_WAVE_LOOP
 		put(LivelyAnimation.Grabbing, HUMAN); // HUMAN_OPENDOORR
 		put(LivelyAnimation.Eat, HUMAN); // HUMAN_EAT
 		put(LivelyAnimation.RangeCook, HUMAN); // HUMAN_COOKING

@@ -44,6 +44,56 @@ public class LivelyAnimationTest
 			byId(915));
 	}
 
+	/**
+	 * The six constants the set pieces added, each pinned to the gameval constant it was
+	 * built from and to the framemap {@code ct seq} read off the cache (0 for all six).
+	 *
+	 * <p>The id is what makes a name mean something, so it is asserted per name; the
+	 * framemap is asserted here as well as swept by {@code AnimationSkeletonTest}
+	 * because that sweep only complains about a mismatch between a citizen's two
+	 * animations, and nothing ships using these yet. Mutation: change {@code CheerLoop}
+	 * to 195 and the first assertion goes red; delete its {@code AnimationSkeletons} row
+	 * and {@code everyAnimationConstantHasAFramemap} and the third assertion both do;
+	 * set it to 244 (on the denylist) and
+	 * {@link #noShippedAnimationIsOnTheSmoothingDenylist} does.
+	 */
+	@Test
+	public void theSetPieceAnimationsAreTheirGamevalIdsOnThePlayerSkeleton()
+	{
+		Object[][] expected = {
+			{"ProtestReady", 2797}, // HUMAN_PROTEST_READY
+			{"ProtesterReady", 9018}, // DH_VEX_READY
+			{"ProtesterWalk", 9017}, // DH_VEX_WALK
+			{"CheerLoop", 196}, // EMOTE_CHEER_LOOP
+			{"AngryLoop", 193}, // EMOTE_ANGRY_LOOP
+			{"WaveLoop", 197}, // EMOTE_WAVE_LOOP
+		};
+
+		for (Object[] row : expected)
+		{
+			LivelyAnimation animation = LivelyAnimation.fromName((String) row[0]);
+			assertNotNull(row[0] + " is not in the enum", animation);
+			assertEquals(row[0] + " id", (int) (Integer) row[1], animation.getId());
+			assertEquals(row[0] + " framemap", (Integer) AnimationSkeletons.HUMAN,
+				AnimationSkeletons.framemapOf(animation));
+		}
+		assertEquals("six constants, none of them a duplicate of an older id", 6, expected.length);
+		for (Object[] row : expected)
+		{
+			int count = 0;
+			for (LivelyAnimation animation : LivelyAnimation.values())
+			{
+				if (animation.getId() == (Integer) row[1])
+				{
+					count++;
+				}
+			}
+			// ChildWalk and ChildIdle already hold 189 and 195, the neighbouring emote
+			// loops; an id two names share is ambiguous to anything looking one up by id.
+			assertEquals(row[0] + " shares its id with another constant", 1, count);
+		}
+	}
+
 	private static LivelyAnimation byId(int id)
 	{
 		for (LivelyAnimation animation : LivelyAnimation.values())

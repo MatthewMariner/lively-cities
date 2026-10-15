@@ -13,7 +13,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
@@ -99,6 +102,80 @@ public class AuthoredRecordsTest
 	private static final int LIVERIED = 127;
 
 	/**
+	 * The uuid prefix every record the <b>set pieces</b> add carries ({@code NOTICE}
+	 * item 14): water queues, the Falador protest, strolling couples and the Draynor
+	 * quest-adjacent figures, 2026-10-14.
+	 *
+	 * <p>A third marker for the same reason the second was not the first: these make a
+	 * different claim. Items 8 and 12 are about a kit being somebody else's; these are
+	 * about what a record may be (see {@link #setPieceOffences}), and they may be
+	 * scenery, which item 8's test refuses outright.
+	 */
+	private static final String SET_PIECE_MARKER = "add3";
+
+	/**
+	 * How many set-piece records ship in {@code citizenRoster} and in
+	 * {@code sceneryRoster}. <b>Zero and zero</b>: this scaffolding went in before any
+	 * record did, so every test that counts them is vacuous until a content commit moves
+	 * these two numbers, and says why beside them. They are kept apart because the
+	 * citizen total some other pins quote (269) moves with the first and the scenery
+	 * total (42) with the second.
+	 */
+	private static final int SET_PIECE_CITIZENS = 0;
+
+	/** @see #SET_PIECE_CITIZENS */
+	private static final int SET_PIECE_SCENERY = 0;
+
+	private static final int SET_PIECES = SET_PIECE_CITIZENS + SET_PIECE_SCENERY;
+
+	/**
+	 * The interactive characters of Draynor's quests, by name, with every NPC id the
+	 * cache gives them (ground truth: {@code FACTS.md} section E, read from OpenRS2
+	 * cache #2740, 2026-10-14). A set-piece record may be dressed from an NPC through
+	 * {@code npcAppearanceId}, but never from one of these: the point of the Draynor
+	 * figures is that they stand <i>near</i> the quest, and a copy of Morgan beside the
+	 * real Morgan is a bug report. Several characters have more than one id because the
+	 * game swaps between a "multi" NPC and its visible forms.
+	 */
+	private static final Map<String, int[]> QUEST_NPCS = questNpcs();
+
+	/** @see #QUEST_NPCS */
+	private static final Set<Integer> QUEST_NPC_IDS = questNpcIds(QUEST_NPCS);
+
+	private static Map<String, int[]> questNpcs()
+	{
+		Map<String, int[]> npcs = new LinkedHashMap<>();
+		npcs.put("Morgan", new int[]{3479, 16274, 16275});
+		npcs.put("Count Draynor", new int[]{3481, 3482, 16278});
+		npcs.put("Veronica", new int[]{3561});
+		npcs.put("Professor Oddenstein", new int[]{3562});
+		npcs.put("Ernest", new int[]{3563, 10556, 2831, 6142});
+		npcs.put("Aggie", new int[]{4284, 120, 121});
+		npcs.put("Ned", new int[]{4280, 5864});
+		npcs.put("Leela", new int[]{4274});
+		npcs.put("Joe", new int[]{11642, 11577});
+		npcs.put("Lady Keli", new int[]{11643, 11578});
+		npcs.put("Prince Ali", new int[]{11644, 11645});
+		npcs.put("Wise Old Man", new int[]{2108});
+		npcs.put("Spria", new int[]{10434});
+		npcs.put("Dr Harlow", new int[]{3480, 16277});
+		return npcs;
+	}
+
+	private static Set<Integer> questNpcIds(Map<String, int[]> npcs)
+	{
+		Set<Integer> ids = new TreeSet<>();
+		for (int[] group : npcs.values())
+		{
+			for (int id : group)
+			{
+				ids.add(id);
+			}
+		}
+		return ids;
+	}
+
+	/**
 	 * The disclosure's own table, parsed back out of {@code NOTICE}.
 	 *
 	 * <p>Lines look like {@code 10290   2   Ardougne monastery      Anselm, Brother
@@ -128,6 +205,7 @@ public class AuthoredRecordsTest
 
 		int upstream = 0;
 		int liveried = 0;
+		int setPieces = 0;
 		for (ShippedCitizens.Entry citizen : ShippedCitizens.all())
 		{
 			if (citizen.uuid.startsWith(MARKER))
@@ -138,6 +216,10 @@ public class AuthoredRecordsTest
 			{
 				liveried++;
 			}
+			else if (citizen.uuid.startsWith(SET_PIECE_MARKER))
+			{
+				setPieces++;
+			}
 			else
 			{
 				upstream++;
@@ -146,14 +228,18 @@ public class AuthoredRecordsTest
 
 		// The other half of the claim, and the half that would rot silently: a marker
 		// is only a marker if nothing else wears it. 109 is the roster as it stood
-		// before either pass, cameos included, and it must not move again — a third
+		// before either pass, cameos included, and it must not move again — a later
 		// pass that reached for "add1" or "add2" would show up here as this number
-		// falling rather than as a marker quietly meaning two things.
+		// falling rather than as a marker quietly meaning two things. The set pieces
+		// (2026-10-14) have a marker of their own and are counted apart for that reason.
 		assertEquals("citizens that predate both passes and must carry neither marker",
 			109, upstream);
 		assertEquals("citizens carrying the '" + LIVERY_MARKER + "' marker", LIVERIED, liveried);
-		assertEquals("and the three parts are the whole roster",
-			269, authored + liveried + upstream);
+		assertEquals("citizens carrying the '" + SET_PIECE_MARKER + "' marker",
+			SET_PIECE_CITIZENS, setPieces);
+		assertEquals("and the four parts are the whole roster: 269 before the set pieces, "
+				+ "plus the set pieces' citizens",
+			269 + SET_PIECE_CITIZENS, authored + liveried + setPieces + upstream);
 	}
 
 	/**
@@ -301,7 +387,7 @@ public class AuthoredRecordsTest
 			List<Record> donors = new ArrayList<>();
 			for (Record candidate : all)
 			{
-				if (candidate.isOurs() || candidate.isLiveried())
+				if (candidate.isOurs() || candidate.isLiveried() || candidate.isSetPiece())
 				{
 					// A record this project authored is not evidence that a kit predates
 					// it — and that is true of the later pass as well as this one. The
@@ -1017,7 +1103,7 @@ public class AuthoredRecordsTest
 
 		TreeMap<Integer, List<String>> declared = new TreeMap<>();
 		int declaredTotal = 0;
-		Matcher matcher = ROW.matcher(noticeItem(notice, "\n 12. ", "\nBSD-2 permits"));
+		Matcher matcher = ROW.matcher(noticeItem(notice, "\n 12. ", "\n 13. "));
 		while (matcher.find())
 		{
 			int region = Integer.parseInt(matcher.group(1));
@@ -1143,6 +1229,7 @@ public class AuthoredRecordsTest
 	{
 		TreeSet<String> refuse = new TreeSet<>();
 		TreeSet<String> liveried = new TreeSet<>();
+		TreeSet<String> setPieces = new TreeSet<>();
 
 		RegionDataLoader loader = new RegionDataLoader(TestGson.injected());
 		List<EntityDefinition> entities = new ArrayList<>();
@@ -1163,10 +1250,21 @@ public class AuthoredRecordsTest
 			{
 				liveried.add(label);
 			}
+			if (entity.getUuid().toString().startsWith(SET_PIECE_MARKER))
+			{
+				setPieces.add(label);
+			}
 		}
 
-		assertEquals("records carrying \"noEcho\": true", LIVERIED, refuse.size());
-		assertEquals("and they are exactly the liveried ones", liveried, refuse);
+		// The set pieces carry the flag too (NOTICE item 14), so "exactly the liveried
+		// ones" became "exactly the liveried ones and the set pieces". Each is held to
+		// its own count first, so a flag moving from one group to the other still fails.
+		assertEquals("liveried records", LIVERIED, liveried.size());
+		assertEquals("set-piece records", SET_PIECES, setPieces.size());
+		TreeSet<String> expected = new TreeSet<>(liveried);
+		expected.addAll(setPieces);
+		assertEquals("records carrying \"noEcho\": true", LIVERIED + SET_PIECES, refuse.size());
+		assertEquals("and they are exactly the liveried ones and the set pieces", expected, refuse);
 	}
 
 	/**
@@ -1196,6 +1294,277 @@ public class AuthoredRecordsTest
 			}
 		}
 		return ours;
+	}
+
+	/** {@code add3NNNN-xxxx-4xxx-[89ab]xxx-xxxxxxxxxxxx}, as the add1 and add2 uuids are shaped. */
+	private static final Pattern SET_PIECE_UUID = Pattern.compile(
+		"add3\\d{4}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}");
+
+	/**
+	 * The set-piece batch is counted, and its uuids are well formed.
+	 *
+	 * <p><b>Vacuous today, and this says so.</b> {@link #SET_PIECES} is zero, so the loop
+	 * below runs over nothing and every "for each record" assertion is true of the empty
+	 * set. What is not vacuous is the two counts, which fail the moment a record is added
+	 * without the pins being moved, the uuid-shape control at the end, and
+	 * {@link #aSetPieceRecordIsHeldToTheRules}, which proves the rules fire against a
+	 * fixture. The first content commit makes the loop real; it must move
+	 * {@link #SET_PIECE_CITIZENS} and {@link #SET_PIECE_SCENERY} and say why beside them.
+	 *
+	 * <p>The shape is {@code add3NNNN-xxxx-4xxx-yxxx-xxxxxxxxxxxx}: lowercase, a four
+	 * decimal digit counter and a version-4 shape like the {@code add1} and {@code add2}
+	 * uuids, with no two counters alike.
+	 */
+	@Test
+	public void theSetPieceBatchIsCountedAndItsUuidsAreWellFormed()
+	{
+		int citizens = 0;
+		int scenery = 0;
+		TreeSet<String> uuids = new TreeSet<>();
+		TreeSet<String> counters = new TreeSet<>();
+		List<String> malformed = new ArrayList<>();
+
+		for (Record record : shippedRecords())
+		{
+			if (!record.isSetPiece())
+			{
+				continue;
+			}
+
+			if ("citizenRoster".equals(record.rosterKey))
+			{
+				citizens++;
+			}
+			else
+			{
+				scenery++;
+			}
+			if (!SET_PIECE_UUID.matcher(record.uuid).matches())
+			{
+				malformed.add(record.describe() + " has uuid " + record.uuid);
+			}
+			assertTrue("uuid " + record.uuid + " appears twice", uuids.add(record.uuid));
+			assertTrue("uuid counter " + record.uuid.substring(0, 8) + " appears twice",
+				counters.add(record.uuid.substring(0, 8)));
+		}
+
+		assertTrue("set-piece uuids that are not add3NNNN-xxxx-4xxx-[89ab]xxx-xxxxxxxxxxxx: "
+			+ malformed, malformed.isEmpty());
+		assertEquals("set-piece records in citizenRoster", SET_PIECE_CITIZENS, citizens);
+		assertEquals("set-piece records in sceneryRoster", SET_PIECE_SCENERY, scenery);
+
+		// The shape check itself, against uuids it must accept and refuse, so a pattern
+		// that matched everything (or nothing) cannot make the loop above pass.
+		assertTrue(SET_PIECE_UUID.matcher("add30001-1a2b-4c3d-8e4f-0123456789ab").matches());
+		assertFalse("not version 4", SET_PIECE_UUID.matcher(
+			"add30001-1a2b-1c3d-8e4f-0123456789ab").matches());
+		assertFalse("variant out of range", SET_PIECE_UUID.matcher(
+			"add30001-1a2b-4c3d-ce4f-0123456789ab").matches());
+		assertFalse("counter is not four digits", SET_PIECE_UUID.matcher(
+			"add3001-1a2b-4c3d-8e4f-0123456789ab").matches());
+		assertFalse("upper case", SET_PIECE_UUID.matcher(
+			"add30001-1A2B-4c3d-8e4f-0123456789ab").matches());
+		assertFalse("another pass's marker", SET_PIECE_UUID.matcher(
+			"add20001-1a2b-4c3d-8e4f-0123456789ab").matches());
+	}
+
+	/**
+	 * The rules a set-piece record is held to, applied to the shipped data.
+	 *
+	 * <p>Citizens or scenery and nothing else, never a cameo, never dressed from one of
+	 * Draynor's interactive quest NPCs, and {@code "noEcho": true}. The rules are
+	 * {@link #setPieceOffences}; {@link #aSetPieceRecordIsHeldToTheRules} proves they can
+	 * fail. Run over the shipped data this is vacuous today (see
+	 * {@link #theSetPieceBatchIsCountedAndItsUuidsAreWellFormed}), so the sample guard at
+	 * the end is the count and not "at least one".
+	 */
+	@Test
+	public void everySetPieceRecordObeysTheSetPieceRules()
+	{
+		List<Record> setPieces = new ArrayList<>();
+		for (Record record : shippedRecords())
+		{
+			if (record.isSetPiece())
+			{
+				setPieces.add(record);
+			}
+		}
+
+		List<String> offences = setPieceOffences(setPieces);
+		assertTrue("set-piece records that break the rules: " + offences, offences.isEmpty());
+		assertEquals("every set-piece record has to have been put through the rules",
+			SET_PIECES, setPieces.size());
+	}
+
+	/**
+	 * The rules, as a function over any records, so the code that judges the shipped
+	 * data can also be pointed at a fixture.
+	 *
+	 * @return one sentence per offence; empty if every record is fine
+	 */
+	private static List<String> setPieceOffences(List<Record> records)
+	{
+		List<String> offences = new ArrayList<>();
+		for (Record record : records)
+		{
+			EntityType type = EntityType.fromName(record.entityType);
+			if (type == null)
+			{
+				offences.add(record.describe() + " has no recognised entityType: "
+					+ record.entityType);
+			}
+			else if ("citizenRoster".equals(record.rosterKey) && !type.isCitizen())
+			{
+				offences.add(record.describe() + " is in citizenRoster and is " + type);
+			}
+			else if ("sceneryRoster".equals(record.rosterKey) && type != EntityType.Scenery)
+			{
+				offences.add(record.describe() + " is in sceneryRoster and is " + type);
+			}
+
+			if (record.cameo)
+			{
+				offences.add(record.describe() + " is flagged as a cameo");
+			}
+			if (QUEST_NPC_IDS.contains(record.npcAppearanceId))
+			{
+				offences.add(record.describe() + " is dressed from interactive quest NPC "
+					+ record.npcAppearanceId);
+			}
+			if (!record.noEcho)
+			{
+				offences.add(record.describe() + " does not carry \"noEcho\": true");
+			}
+		}
+		return offences;
+	}
+
+	/**
+	 * <b>The rules are proved by breaking them.</b> A fixture that obeys every rule is
+	 * clean; each rule is then broken on its own and has to produce exactly one offence;
+	 * and every one of the 28 quest NPC ids has to be refused.
+	 *
+	 * <p>Mutations run against this test when it was written (2026-10-14), each red:
+	 * emptying {@link #QUEST_NPC_IDS} fails the 28-id loop; dropping one id from a
+	 * character's group fails the loop on that id and the pinned size; deleting the
+	 * {@code cameo} check fails the cameo case; making the roster/type comparison accept
+	 * anything fails both roster cases; deleting the {@code noEcho} check fails the
+	 * noEcho case.
+	 */
+	@Test
+	public void aSetPieceRecordIsHeldToTheRules()
+	{
+		assertTrue("records that obey the rules are clean",
+			setPieceOffences(Arrays.asList(
+				fixture("citizenRoster", "StrollingCitizen", false, true, 0),
+				fixture("citizenRoster", "StationaryCitizen", false, true, 1234),
+				fixture("sceneryRoster", "Scenery", false, true, 0))).isEmpty());
+
+		assertEquals("a cameo", 1, setPieceOffences(Arrays.asList(
+			fixture("citizenRoster", "StationaryCitizen", true, true, 0))).size());
+		assertEquals("no noEcho", 1, setPieceOffences(Arrays.asList(
+			fixture("citizenRoster", "StationaryCitizen", false, false, 0))).size());
+		assertEquals("a citizen type in the scenery roster", 1, setPieceOffences(Arrays.asList(
+			fixture("sceneryRoster", "StationaryCitizen", false, true, 0))).size());
+		assertEquals("scenery in the citizen roster", 1, setPieceOffences(Arrays.asList(
+			fixture("citizenRoster", "Scenery", false, true, 0))).size());
+		assertEquals("an entity type that does not exist", 1, setPieceOffences(Arrays.asList(
+			fixture("citizenRoster", "Bystander", false, true, 0))).size());
+
+		int refused = 0;
+		for (Map.Entry<String, int[]> npc : QUEST_NPCS.entrySet())
+		{
+			for (int id : npc.getValue())
+			{
+				List<String> offences = setPieceOffences(Arrays.asList(
+					fixture("citizenRoster", "StationaryCitizen", false, true, id)));
+				assertEquals(npc.getKey() + " (" + id
+					+ ") is a real quest NPC and has to be refused", 1, offences.size());
+				refused++;
+			}
+		}
+		assertEquals("quest NPC ids on the deny list", 28, refused);
+		assertEquals("and as a set, none listed twice", 28, QUEST_NPC_IDS.size());
+		assertEquals("characters on it", 14, QUEST_NPCS.size());
+
+		// The list is a set of ids, not a range: the neighbours of a denied id are fine.
+		assertTrue(setPieceOffences(Arrays.asList(
+			fixture("citizenRoster", "StationaryCitizen", false, true, 3478))).isEmpty());
+		assertTrue(setPieceOffences(Arrays.asList(
+			fixture("citizenRoster", "StationaryCitizen", false, true, 3483))).isEmpty());
+	}
+
+	private static Record fixture(String roster, String entityType, boolean cameo,
+		boolean noEcho, int npcAppearanceId)
+	{
+		return new Record(11828, roster, "add30001-1a2b-4c3d-8e4f-0123456789ab", "Fixture",
+			new int[0], new int[0], new int[0], entityType, cameo, noEcho, npcAppearanceId);
+	}
+
+	/**
+	 * {@code NOTICE} item 14's table, checked the way items 8 and 12 are: region, count
+	 * and name against the shipped data. A scenery record has no name, so it is listed by
+	 * its uuid counter ({@code add30012}). <b>Vacuous today</b>: the table is empty and so
+	 * are the records, so this proves the item exists, names its marker and agrees with
+	 * zero; it starts checking rows with the first record.
+	 */
+	@Test
+	public void theSetPieceNoticeTableMatchesWhatWasActuallyAdded() throws IOException
+	{
+		String notice = new String(
+			Files.readAllBytes(new File("NOTICE").toPath()), StandardCharsets.UTF_8);
+
+		assertTrue("NOTICE has to state the set-piece marker, or a reader cannot find "
+			+ "these records", notice.contains("beginning \"" + SET_PIECE_MARKER + "\""));
+		assertTrue("and the grep line that finds them",
+			notice.contains("grep '\"uuid\": \"" + SET_PIECE_MARKER + "'"));
+
+		TreeMap<Integer, List<String>> declared = new TreeMap<>();
+		int declaredTotal = 0;
+		Matcher matcher = ROW.matcher(noticeItem(notice, "\n 14. ", "\nBSD-2 permits"));
+		while (matcher.find())
+		{
+			int region = Integer.parseInt(matcher.group(1));
+			int count = Integer.parseInt(matcher.group(2));
+			List<String> names = new ArrayList<>();
+			for (String name : matcher.group(3).split(","))
+			{
+				String trimmed = name.trim().replaceAll("\\s+", " ");
+				if (!trimmed.isEmpty())
+				{
+					names.add(trimmed);
+				}
+			}
+
+			assertEquals("NOTICE row for region " + region + " names " + names.size()
+				+ " record(s) but claims " + count, count, names.size());
+			assertEquals("NOTICE row for region " + region + " lists a name twice",
+				names.size(), new TreeSet<>(names).size());
+			assertFalse("region " + region + " is listed twice in NOTICE item 14",
+				declared.containsKey(region));
+			declared.put(region, names);
+			declaredTotal += count;
+		}
+
+		assertEquals("the row counts have to sum to the total NOTICE claims",
+			SET_PIECES, declaredTotal);
+
+		TreeMap<Integer, List<String>> actual = new TreeMap<>();
+		for (Record record : shippedRecords())
+		{
+			if (record.isSetPiece())
+			{
+				actual.computeIfAbsent(record.fileRegionId, k -> new ArrayList<>())
+					.add(record.tableLabel());
+			}
+		}
+		assertEquals("the regions NOTICE lists have to be the regions that changed",
+			actual.keySet(), declared.keySet());
+		for (Integer region : actual.keySet())
+		{
+			assertEquals("records NOTICE lists for " + region,
+				new TreeSet<>(declared.get(region)), new TreeSet<>(actual.get(region)));
+		}
 	}
 
 	/**
@@ -1316,8 +1685,12 @@ public class AuthoredRecordsTest
 	 *   <li><b>A head lift.</b> The rotation would land a colour outside the flesh gamut
 	 *       on the {@link BodySlots#SINGLE_COLOUR_HEAD_BASE} slot — the face of model
 	 *       {@code 405}, which is authored in a single colour and so can only be given a
-	 *       complexion through that one slot — and the candidate paints a colour inside
-	 *       it. That colour may not be {@link CitizenEcho#PLAYER_SKIN_BASE} itself, because
+	 *       complexion through that one slot — and the candidate paints a colour
+	 *       {@link BodySlots#isAFace} accepts: inside the flesh gamut <i>and</i> above the
+	 *       lightness floor, which is the test the complexion lift below applies to the
+	 *       face slot and which this branch applied only in part until 2026-10-14 (a bare
+	 *       {@code isFlesh} here accepted a near-black head such as 4485). That colour
+	 *       may not be {@link CitizenEcho#PLAYER_SKIN_BASE} itself, because
 	 *       {@link BodySlotLintTest#theSkinBaseOnANonGarmentSlotIsUpstreamsAloneAndIsNamed}
 	 *       refuses it on any authored slot not aimed at skin, and this keeps the two
 	 *       from disagreeing. One record, 2026-10-14, and
@@ -1393,7 +1766,7 @@ public class AuthoredRecordsTest
 				}
 				else if ((find[i] & 0xFFFF) == BodySlots.SINGLE_COLOUR_HEAD_BASE
 					&& !CitizenEcho.isFlesh(dealt[i])
-					&& CitizenEcho.isFlesh(mine[i])
+					&& BodySlots.isAFace(mine[i])
 					&& (mine[i] & 0xFFFF) != CitizenEcho.PLAYER_SKIN_BASE)
 				{
 					head++;
@@ -1604,7 +1977,11 @@ public class AuthoredRecordsTest
 				string(record, "name"),
 				ints(record, "modelIds"),
 				ints(record, "modelRecolorFind"),
-				ints(record, "modelRecolorReplace")));
+				ints(record, "modelRecolorReplace"),
+				string(record, "entityType"),
+				bool(record, "cameo"),
+				bool(record, "noEcho"),
+				integer(record, "npcAppearanceId")));
 		}
 	}
 
@@ -1612,6 +1989,18 @@ public class AuthoredRecordsTest
 	{
 		JsonElement value = record.get(key);
 		return value != null && value.isJsonPrimitive() ? value.getAsString() : null;
+	}
+
+	private static boolean bool(JsonObject record, String key)
+	{
+		JsonElement value = record.get(key);
+		return value != null && value.isJsonPrimitive() && value.getAsBoolean();
+	}
+
+	private static int integer(JsonObject record, String key)
+	{
+		JsonElement value = record.get(key);
+		return value != null && value.isJsonPrimitive() ? value.getAsInt() : 0;
 	}
 
 	private static int[] ints(JsonObject record, String key)
@@ -1641,6 +2030,10 @@ public class AuthoredRecordsTest
 		final int[] modelIds;
 		final int[] recolorFind;
 		final int[] recolorReplace;
+		final String entityType;
+		final boolean cameo;
+		final boolean noEcho;
+		final int npcAppearanceId;
 
 		Record(
 			int fileRegionId,
@@ -1649,7 +2042,11 @@ public class AuthoredRecordsTest
 			String name,
 			int[] modelIds,
 			int[] recolorFind,
-			int[] recolorReplace)
+			int[] recolorReplace,
+			String entityType,
+			boolean cameo,
+			boolean noEcho,
+			int npcAppearanceId)
 		{
 			this.fileRegionId = fileRegionId;
 			this.rosterKey = rosterKey;
@@ -1658,6 +2055,10 @@ public class AuthoredRecordsTest
 			this.modelIds = modelIds;
 			this.recolorFind = recolorFind;
 			this.recolorReplace = recolorReplace;
+			this.entityType = entityType;
+			this.cameo = cameo;
+			this.noEcho = noEcho;
+			this.npcAppearanceId = npcAppearanceId;
 		}
 
 		boolean isOurs()
@@ -1668,6 +2069,17 @@ public class AuthoredRecordsTest
 		boolean isLiveried()
 		{
 			return uuid != null && uuid.startsWith(LIVERY_MARKER);
+		}
+
+		boolean isSetPiece()
+		{
+			return uuid != null && uuid.startsWith(SET_PIECE_MARKER);
+		}
+
+		/** What the NOTICE table calls this record: its name, or for scenery its uuid counter. */
+		String tableLabel()
+		{
+			return name != null && !name.trim().isEmpty() ? name : uuid.substring(0, 8);
 		}
 
 		String describe()

@@ -6,11 +6,12 @@
  * plugin (BSD 2-Clause, see NOTICE), because the region dataset this plugin
  * loads stores animations by those exact names.
  *
- * Nine constants are not theirs: HumanLeanReady, ArmsCrossedReady, MageReady,
+ * Fifteen constants are not theirs: HumanLeanReady, ArmsCrossedReady, MageReady,
  * HumanSmugIdle, DrunkPlayerReady, VarrockTrampReady, NervousIdle,
  * GnomeChildReady and GnomeChildWalk, added here for records this project
- * authored, re-posed or moved onto the skeleton their models are rigged to. See
- * their javadoc.
+ * authored, re-posed or moved onto the skeleton their models are rigged to, and
+ * ProtestReady, ProtesterReady, ProtesterWalk, CheerLoop, AngryLoop and WaveLoop,
+ * added for the set pieces. See their javadoc.
  */
 package com.matthewmariner.livelycities;
 
@@ -131,6 +132,66 @@ public enum LivelyAnimation
 	 * was authored face-down on {@link #FallenManIdle}.
 	 */
 	NervousIdle(10680),
+
+	// --- Set-piece poses and gaits, framemap 0 ------------------------------
+	//
+	// Not from the predecessor plugin's table either. Each is named for the gameval
+	// AnimationID constant it is built from, and each was read off the cache with
+	// `seq` rather than assumed: all six drive framemap 0, the player skeleton, and
+	// none is on RuneLite's Animation Smoothing denylist.
+
+	/**
+	 * A human standing with a placard held up, the protest's pose.
+	 *
+	 * <p>{@code AnimationID.HUMAN_PROTEST_READY = 2797}, 26 frames over 332 client ticks,
+	 * framemap 0, and it holds neither hand item: it leaves both as the model has them,
+	 * so a protester's banner model is not stripped off by playing it.
+	 */
+	ProtestReady(2797),
+
+	/**
+	 * A standing ready pose with some movement in it, for a protester who is not holding
+	 * perfectly still.
+	 *
+	 * <p>{@code AnimationID.DH_VEX_READY = 9018}, 49 frames over 147 client ticks,
+	 * framemap 0, hand items left as the model has them. Paired with
+	 * {@link #ProtesterWalk} as a stationary and a moving gait for a sign carrier.
+	 */
+	ProtesterReady(9018),
+
+	/**
+	 * The matching walk, for a protester who marches rather than strolls.
+	 *
+	 * <p>{@code AnimationID.DH_VEX_WALK = 9017}, 16 frames over 48 client ticks, framemap 0,
+	 * hand items left as the model has them. See {@link #ProtesterReady}.
+	 */
+	ProtesterWalk(9017),
+
+	/**
+	 * A human cheering, looped.
+	 *
+	 * <p>{@code AnimationID.EMOTE_CHEER_LOOP = 196}, 17 frames over 104 client ticks,
+	 * framemap 0. <b>Hides both hand items</b> (left and right item {@code 0}), as every
+	 * {@code EMOTE_*_LOOP} does, so a figure holding a bucket or a placard in its model
+	 * loses it for as long as this plays. Give it to figures that hold nothing.
+	 */
+	CheerLoop(196),
+
+	/**
+	 * A human shaking a fist, looped.
+	 *
+	 * <p>{@code AnimationID.EMOTE_ANGRY_LOOP = 193}, 11 frames over 72 client ticks,
+	 * framemap 0, hand items hidden. See {@link #CheerLoop}.
+	 */
+	AngryLoop(193),
+
+	/**
+	 * A human waving, looped.
+	 *
+	 * <p>{@code AnimationID.EMOTE_WAVE_LOOP = 197}, 11 frames over 72 client ticks,
+	 * framemap 0, hand items hidden. See {@link #CheerLoop}.
+	 */
+	WaveLoop(197),
 
 	// Actions
 	Grabbing(551),

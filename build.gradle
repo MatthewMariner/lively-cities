@@ -53,7 +53,7 @@ tasks.named('test') {
 		exceptionFormat = 'full'
 	}
 
-	// Two files outside the source sets are read by tests, and Gradle cannot know
+	// Files outside the source sets are read by tests, and Gradle cannot know
 	// that on its own. Without these declarations, editing NOTICE or the top-up
 	// check and running `./gradlew test` reports nothing and exits 0: the task is
 	// up to date, because none of its declared inputs appeared to change, and the
@@ -64,6 +64,7 @@ tasks.named('test') {
 	//   NOTICE                     AuthoredRecordsTest
 	//   docs/CITY-TOP-UP-CHECK.md  CityTopUpCheckTest
 	//   docs/CITY-LIVERY-CHECK.md  CityLiveryCheckTest
+	//   docs/SET-PIECE-CHECK.md    SetPieceCheckTest
 	//   README.md                  RegionDataLoaderTest
 	//   docs/SUBMISSION.md         RegionDataLoaderTest
 	//
@@ -77,6 +78,9 @@ tasks.named('test') {
 		.withPathSensitivity(PathSensitivity.RELATIVE)
 	inputs.file(rootProject.file('docs/CITY-LIVERY-CHECK.md'))
 		.withPropertyName('cityLiveryCheck')
+		.withPathSensitivity(PathSensitivity.RELATIVE)
+	inputs.file(rootProject.file('docs/SET-PIECE-CHECK.md'))
+		.withPropertyName('setPieceCheck')
 		.withPathSensitivity(PathSensitivity.RELATIVE)
 	inputs.file(rootProject.file('README.md'))
 		.withPropertyName('readme')

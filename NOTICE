@@ -14,7 +14,7 @@ The files under src/main/resources/RegionData/ are derived from that project's
 region data (format version 0.8). Redistribution of those files retains the
 copyright notice above as the BSD 2-Clause License requires.
 
-They are no longer byte-identical to upstream, in thirteen ways.
+They are no longer byte-identical to upstream, in fourteen ways.
 
   1. Only a subset ships. This plugin carried 45 of their region files; as of
      2026-08-24 it carries 27, covering nine places. The other eighteen files —
@@ -299,11 +299,15 @@ They are no longer byte-identical to upstream, in thirteen ways.
      still 324.
 
        Wynn          11317   legs    4550 -> 37394   dark blue trousers
-       Hesper        10548   torso   4550 -> 43420   dark slate-blue tunic
+       Hesper        10548   torso   4550 -> 43420   dark slate-blue tunic   (superseded by item 13)
        Aldous        11061   torso   4550 -> 12700   dark olive tunic
        Marta         11829   hair    4550 -> 39      dark grey hair
        Brother Edwy  10290   boot    4550 -> 7187    near-black boots
        Sela          10804   collar  4550 -> 107     light grey collar
+
+     Hesper's row is superseded by item 13 and no longer describes what ships: her
+     torso is now her donor's near-black again, and the 43420 moved to her hat slot.
+     It is left in the table as the record of what was done on 2026-08-30.
 
      Why a repalette and not a different rotation. Item 8's rule is that each of the
      thirty-three wears its donor's palette rotated. For these six no rotation works:
@@ -366,7 +370,7 @@ They are no longer byte-identical to upstream, in thirteen ways.
        Tobias                12083   3507 (h3/s3/l51) -> 12700 (h12/s3/l28)
        Brother Edwy          10290   4329 (h4/s1/l105) -> 103  (h0/s0/l103)
        Osric                 11317   6709 (h6/s4/l53) -> 43181 (h42/s1/l45)
-       Berta                 11828   5400 (h5/s2/l24) -> 8472  (h8/s2/l24)
+       Berta                 11828   5400 (h5/s2/l24) -> 8472  (h8/s2/l24)   (superseded by item 13)
        Nessa                 11828   5421 (h5/s2/l45) -> 10539 (h10/s2/l43)
        Tarik                 13105   5555 (h5/s3/l51) -> 10421 (h10/s1/l53)
 
@@ -381,6 +385,10 @@ They are no longer byte-identical to upstream, in thirteen ways.
        Jofridr               12853   7353 (h7/s1/l57) -> 61    (h0/s0/l61)
        Silver merchant       12853   5584 (h5/s3/l80) -> 82    (h0/s0/l82)
        Lily                  12854   5400 (h5/s2/l24) -> 8472  (h8/s2/l24)
+
+     Berta's row is superseded by item 13: she was re-based on another kit on
+     2026-10-14, and the kit this row repainted is no longer hers. The row stays as the
+     record of what was done on 2026-08-30.
 
      How each replacement was chosen. The move is proportional to how wrong the colour
      was, because two of the seventeen are not obviously wrong at all. "Master Thief"
@@ -428,13 +436,16 @@ They are no longer byte-identical to upstream, in thirteen ways.
      mirrors of the table above, not decisions:
 
        Brother Edwy          10290   hair        6689 -> 8481
-       Berta                 11828   torso       5400 -> 8472
+       Berta                 11828   torso       5400 -> 8472   (superseded by item 13)
        Nessa                 11828   find 5400   7353 -> 61
        Wynn                  11317   cuff        5532 -> 8472
-       Maud                  12338   torso       3486 -> 8613
+       Maud                  12338   torso       3486 -> 8613   (superseded by item 13)
        Corliss               12338   torso       7331 -> 39
        Perrin                12338   find 8720   5260 -> 5132
        Sela                  10804   cuff        5584 -> 82
+
+     Of those eight, the "Berta" and "Maud" rows are superseded by item 13 and describe
+     kits those two no longer wear. The other six stand.
 
      Two of those turn a bare forearm into a sleeve ("Wynn" and "Sela"), which is a
      visible change and is named here rather than buried in the count. ("Berta" is no
@@ -859,7 +870,76 @@ They are no longer byte-identical to upstream, in thirteen ways.
 
      None of the thirty-three has been verified in game.
 
-BSD-2 permits all thirteen modifications, the subsetting at item 1 included — this
+ 14. Records are being added on 2026-10-14 for the set pieces, and two optional keys
+     are written into the region files. They are ours, not theirs. The owner asked for
+     "little things that make the city feel alive", and the answer is four small scenes
+     rather than more individual townsfolk: water queues at a city's water source, an
+     "eternal protest" in Falador's square, couples strolling a fixed route through
+     Falador and Varrock, and a handful of Draynor figures who stand beside that
+     village's quest rather than in it. Where they are made of people, those people are
+     told apart from the citizens at items 8 and 12 by what they do together rather
+     than by what they wear.
+
+     How a reader tells ours from theirs, and from items 8's and 12's. The marker is in
+     the uuid, as it is at those two, and it is a third one: every record added in this
+     pass has a "uuid" beginning "add3", every record added on 2026-08-29 begins "add1",
+     every record added on 2026-09-01 begins "add2", and no record from upstream begins
+     with any of them.
+
+         grep '"uuid": "add3' src/main/resources/RegionData/*.json
+
+     returns exactly the records this item counts and nothing else.
+     src/test/java/com/matthewmariner/livelycities/AuthoredRecordsTest.java reads the
+     table below out of this NOTICE and checks it against the shipped data, so a record
+     that is not in it, or one that has moved, fails the build. As of the commit that
+     introduced this item the table is empty and the count is zero: the scaffolding
+     (this item, the test, the checklist in docs/SET-PIECE-CHECK.md and the animation
+     constants below) goes in first, so that the first record to carry the marker is
+     already being checked by it. Each commit that adds records fills the table and the
+     count in the same commit.
+
+     Where they went:
+
+       (none yet)
+
+     What these records may be, as rules the build holds them to. They are citizens or
+     scenery and nothing else: an "add3" record in citizenRoster is a citizen type, and
+     one in sceneryRoster is scenery, which is where a banner, a cannon or a bucket on
+     the ground belongs. None carries "cameo": true. A record may be dressed from an NPC
+     through "npcAppearanceId", as item 3's is, but never from one of the interactive
+     characters of Draynor's quests, so that nobody stands next to the real one: Morgan
+     (3479, 16274, 16275), Count Draynor (3481, 3482, 16278), Veronica (3561), Professor
+     Oddenstein (3562), Ernest (3563, 10556, 2831, 6142), Aggie (4284, 120, 121), Ned
+     (4280, 5864), Leela (4274), Joe (11642, 11577), Lady Keli (11643, 11578), Prince Ali
+     (11644, 11645), the Wise Old Man (2108), Spria (10434) and Dr Harlow (3480, 16277).
+     That list is AuthoredRecordsTest.QUEST_NPC_IDS, and the test that uses it is proved
+     against a fixture rather than only against data that has nothing to catch. Kit-built
+     figures are held to the same rules as at item 8: a whole copy of a shipped kit, so
+     BodySlotLintTest's one-head, legs, hands and feet rules apply to them unchanged.
+     Every record carries "noEcho": true, as item 12's do, so the "Crowded" density
+     derives nothing from them.
+
+     Two things are new to the data format, and both are optional, so a reader that does
+     not know them still loads the files. A region file may carry a top-level "routes"
+     array, each route a closed loop of waypoints that a record of the new entity type
+     "StrollingCitizen" walks, and a top-level "conversations" array, each conversation
+     a list of lines with the uuid of the citizen who says each. Neither key appears in
+     their format 0.8, and "version" stays at 0.8. Neither changes a vendored record.
+
+     Six animation constants were added to LivelyAnimation.java for these figures, and
+     are listed with the others that are not theirs, below. Nothing in the data uses
+     them yet, so the dataset still holds exactly 324 distinct model ids and 72 distinct
+     animation names. A record that brings a new model id or a new animation name moves
+     those figures, and the commit that adds it restates them here.
+
+     What is ours on these records will be the writing and the placement: names,
+     examine text, remarks and conversation lines, tiles, orientations and routes. The
+     tiles have been checked offline against Skretzo's collision map through the cache
+     toolkit on 2026-10-14, which says whether a tile can be stood on and nothing about
+     whether a figure looks right there. docs/SET-PIECE-CHECK.md says how, and is the
+     list of what still has to be walked in game. None of them has been.
+
+BSD-2 permits all fourteen modifications, the subsetting at item 1 included — this
 note exists so nobody assumes the vendored data still matches the source it came
 from, or that what ships here is all of what they published.
 
@@ -867,7 +947,7 @@ The animation name -> id table in
 src/main/java/com/matthewmariner/livelycities/LivelyAnimation.java is likewise
 derived from that project (its AnimationID enum), because the region data
 addresses animations by those exact names — the names are part of the data
-format, not an implementation choice. Nine constants in it are not theirs, each
+format, not an implementation choice. Fifteen constants in it are not theirs, each
 added because their table had no name for something a record here needed:
 
   HumanLeanReady    916    AnimationID.HUMAN_LEAN_READY
@@ -879,11 +959,19 @@ added because their table had no name for something a record here needed:
   NervousIdle       10680  AnimationID.NERVOUS_IDLE
   GnomeChildReady   2331   AnimationID.GNOME_READY
   GnomeChildWalk    12042  AnimationID.GNOME_WALK
+  ProtestReady      2797   AnimationID.HUMAN_PROTEST_READY
+  ProtesterReady    9018   AnimationID.DH_VEX_READY
+  ProtesterWalk     9017   AnimationID.DH_VEX_WALK
+  CheerLoop         196    AnimationID.EMOTE_CHEER_LOOP
+  AngryLoop         193    AnimationID.EMOTE_ANGRY_LOOP
+  WaveLoop          197    AnimationID.EMOTE_WAVE_LOOP
 
 The first four are standing poses for the cameo records above; the next three are
 standing poses for the four re-posed citizens in modification 5; the last two are
 the small-humanoid rig's own stand and walk, for modification 7. All nine are
-still used by a record that ships.
+still used by a record that ships. The six after them are the set pieces' poses
+and gaits, for modification 14: a protester's stand and march, and three human
+emotes. They are all on the player skeleton, and none is used by a record yet.
 
 Nothing was removed from that table when the eighteen region files went. It is a
 name -> id mapping transcribed from theirs, and a name means what it meant whether

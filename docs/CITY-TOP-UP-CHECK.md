@@ -293,11 +293,14 @@ the city thin.
       **Re-based 2026-10-14.** She used to wear a whole copy of the Lily kit, which
       carries two heads (a hooded one and a second of its own) in one space. Now a
       one-headed villager kit: pale grey trousers, a dark grey top and grey hair by
-      the palette, with three accent slots (tan, orange-brown and brown) whose parts
-      are not identified here. She has no skin slot of her own any more, so her face
-      and hands are the game's standard skin tone. **What to look for:** one face,
-      and whether the palette reads as a person at all; it was dealt for the kit, not
-      chosen for her.
+      the palette, with three accent slots (tan, a vivid yellow and brown) whose parts
+      are not identified here. The yellow is `11187`, which decodes to hue 10,
+      saturation 7, lightness 51 on the game's scale, i.e. a saturated yellow and
+      not the orange-brown this entry called it until the heads review. She has no
+      skin slot of her own any more, so her face and hands are the game's standard
+      skin tone. **What to look for:** one face, and whether the palette reads as a
+      person at all (and whether that yellow is loud on a grey figure); it was dealt
+      for the kit, not chosen for her.
 
 - [ ] **Dunstan** — `2967, 3383, 0`, **wanders** `2963,3382 .. 2970,3387`, facing south
       Examine: "Pacing out a measurement, and losing count."
@@ -402,14 +405,16 @@ top-up pass.
       and is authored in one colour, `27548`) had been answered with `10508`, a
       near-black brown, so from the front she had a black blob where a face goes.
       Now `4529`, a tanned complexion. **What to look for:** a face under the
-      headscarf, and the same on Cerise (fair), Thistle (golden) and Nimm (brown).
+      headscarf, and the same on Cerise (fair) beside her. The same repair was made
+      away from this farm, to Thistle (golden, Draynor, region 12338) and to Nimm
+      (brown, Edgeville, region 12342), who are walked with their own cities.
       **Headscarf recoloured 2026-10-14, later the same day.** The scarf was still
       `10508`, a near-black, over the new face. Now `43420`, the slate blue her chest
       used to carry, and her chest is the near-black `10508` of the farm kit. Her
       palette is her donor's rotated by one rather than two, which is what moves the
       slate blue from the chest to the scarf. **What to look for:** a tanned face
-      under a slate-blue scarf on a dark dress, and nobody else on the farm wearing
-      quite that blue except Nimm.
+      under a slate-blue scarf on a dark dress. Nimm, in Edgeville and not on this
+      farm, wears the same blue on her hat.
 
 ### Region 10804 — the Legends' Guild path
 
