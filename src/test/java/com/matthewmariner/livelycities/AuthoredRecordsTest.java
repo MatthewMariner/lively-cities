@@ -635,11 +635,18 @@ public class AuthoredRecordsTest
 	 *   <li>Painting her head {@code 4550} instead, which the donor does and the lint in
 	 *       {@link BodySlotLintTest} forbids on an authored slot, fails here too: a head
 	 *       lift may not be the skin base.</li>
-	 *   <li>Painting her <i>hat</i> slot a complexion, which is a different slot with a
-	 *       different job, fails the re-deal rule. With the {@code find = 27548} test
-	 *       deleted from the lift branch of {@code reDealOf} the same edit passes, which
-	 *       is what shows that test, and nothing else, is what keeps the exception to
-	 *       one slot.</li>
+	 *   <li>Painting her <i>hat</i> slot a complexion — {@code modelRecolorReplace[2]}
+	 *       from {@code 43420} to {@code 4558} — fails the re-deal rule, here and in
+	 *       {@link #everyAuthoredKitIsAWholeCopyOfAShippedKitWithThePaletteReDealt} and
+	 *       {@link #noRotationOfThoseSixDonorsCouldHaveHeldTheFaceColourInPlace}. It did
+	 *       not until 2026-10-15. This bullet used to say it did, and the adversarial
+	 *       review made exactly that edit and watched the suite stay green: the rotation
+	 *       that deals her donor's {@code 4550} onto the hat made the slot a face lift,
+	 *       and a face lift accepted anything but {@code 4550} itself. The face lift now
+	 *       refuses a complexion on the {@link BodySlots#SINGLE_COLOUR_HEAD_HAT_BASE}
+	 *       slot; take that clause back out of {@code reDealOf} and the edit goes green
+	 *       here again. {@link BodySlotLintTest#theHatOnTheSingleColourHeadIsNeverAComplexion}
+	 *       catches the same edit on its own, without reference to any donor.</li>
 	 * </ul>
 	 */
 	@Test
@@ -1686,8 +1693,10 @@ public class AuthoredRecordsTest
 	 * <ul>
 	 *   <li><b>A face lift.</b> The rotation would land
 	 *       {@link CitizenEcho#PLAYER_SKIN_BASE} on a {@code find} the donor did not aim
-	 *       at skin, and the candidate paints something that is not the face colour. Six
-	 *       records, 2026-08-30, and
+	 *       at skin, and the candidate paints something that is not the face colour —
+	 *       and, on the {@link BodySlots#SINGLE_COLOUR_HEAD_HAT_BASE} slot, not any
+	 *       other complexion either, because a hat in skin on that head is a second
+	 *       face (2026-10-15). Six records, 2026-08-30, and
 	 *       {@link #noRotationOfThoseSixDonorsCouldHaveHeldTheFaceColourInPlace} proves
 	 *       each was forced.</li>
 	 *   <li><b>A legs lift.</b> The rotation would land a colour inside
@@ -1768,8 +1777,11 @@ public class AuthoredRecordsTest
 
 				if ((dealt[i] & 0xFFFF) == CitizenEcho.PLAYER_SKIN_BASE
 					&& (find[i] & 0xFFFF) != CitizenEcho.PLAYER_SKIN_BASE
-					&& (mine[i] & 0xFFFF) != CitizenEcho.PLAYER_SKIN_BASE)
+					&& (mine[i] & 0xFFFF) != CitizenEcho.PLAYER_SKIN_BASE
+					&& !((find[i] & 0xFFFF) == BodySlots.SINGLE_COLOUR_HEAD_HAT_BASE && BodySlots.isAFace(mine[i])))
 				{
+					// Not onto the single-colour head's hat as another complexion: that
+					// is the face colour moved one shade, onto a slot that sits on a face.
 					face++;
 				}
 				else if ((find[i] & 0xFFFF) == BodySlots.LEGS_BASE

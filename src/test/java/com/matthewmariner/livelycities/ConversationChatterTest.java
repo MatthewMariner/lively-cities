@@ -17,7 +17,8 @@ import static org.junit.Assert.assertTrue;
  *
  * <p><b>The script is a pure function of the chatter tick</b>, so most of these
  * tests record a transcript — which line started on which tick — and compare it
- * with {@code floorMod(tick / step, n)} worked out by hand. That is the property
+ * with {@code floorMod(tick / step - 1, n)} worked out by hand: the first slot after
+ * a reset begins on tick {@code step} and says line 0. That is the property
  * the set pieces lean on: a mute, a despawn or the off switch can cost a line, but
  * none of them can put the script out of step, because there is nothing stored that
  * could drift. A full concurrent cap cannot cost one at all — scripted lines are exempt
@@ -84,16 +85,51 @@ public class ConversationChatterTest
 		List<Said> transcript = record(60);
 
 		assertEquals(Arrays.asList(
-			new Said(6, second, MOVING),
-			new Said(12, third, TUESDAY),
-			new Said(18, first, MORNING),
-			new Said(24, second, MOVING),
-			new Said(30, third, TUESDAY),
-			new Said(36, first, MORNING),
-			new Said(42, second, MOVING),
-			new Said(48, third, TUESDAY),
-			new Said(54, first, MORNING),
-			new Said(60, second, MOVING)), transcript);
+			new Said(6, first, MORNING),
+			new Said(12, second, MOVING),
+			new Said(18, third, TUESDAY),
+			new Said(24, first, MORNING),
+			new Said(30, second, MOVING),
+			new Said(36, third, TUESDAY),
+			new Said(42, first, MORNING),
+			new Said(48, second, MOVING),
+			new Said(54, third, TUESDAY),
+			new Said(60, first, MORNING)), transcript);
+	}
+
+	/**
+	 * <b>A script starts at its beginning</b>: the first line said after the chatter
+	 * clock is reset is line 0, on the first scene and on every one after it — a
+	 * login, a world hop, a teleport's loading screen.
+	 *
+	 * <p>Written because it did not. The clock is advanced before anything else in a
+	 * tick, so the first slot to begin after a reset is the one on tick {@code step},
+	 * and the line formula gave that slot line 1: every conversation opened on its
+	 * reply, and the Falador protest on its second chant. The transcript in
+	 * {@link #aScriptSaysOneLinePerSlotInOrderByTheCitizenItNames} had that pinned as
+	 * correct.
+	 *
+	 * <p>Mutation: taking the {@code - 1} back out of {@code CitizenChatter.lineIndexAt}
+	 * — red here (both scenes open on "Is it moving?") and in every transcript in this
+	 * class.
+	 */
+	@Test
+	public void theFirstLineSaidAfterAResetIsTheFirstLineOfTheScript()
+	{
+		spawnQueue(6);
+		assertEquals("on the first scene", Arrays.asList(new Said(6, first, MORNING)), record(6));
+
+		// Somewhere in the middle of the script, then a loading screen.
+		runTicks(10);
+		assertEquals(16, scene.getChatterTick());
+		scene.invalidate("LOADING");
+		assertEquals("the fixture has to reset the clock", 0, scene.getChatterTick());
+
+		scene.syncRegions(view);
+		VisibilityPasses.settle(scene, PLAYER, view);
+		assertEquals("and on the scene after it", Arrays.asList(
+			new Said(6, first, MORNING),
+			new Said(12, second, MOVING)), record(12));
 	}
 
 	/**
@@ -104,9 +140,9 @@ public class ConversationChatterTest
 	 * <p>Mutations: deleting the {@code return 0} after {@code silence(entities)} in
 	 * {@code CitizenChatter.onGameTick} let the lines through with the switch off and
 	 * this went red. Replacing {@link CitizenChatter#lineIndexAt} with a cursor that
-	 * advanced only when a line was shown resumed on "Morning." (the line after the
-	 * last one said, at tick 12) instead of "Is it moving?" (the line tick 42 owns),
-	 * and this went red.
+	 * advanced only when a line was shown resumed on "Not since Tuesday." (the line
+	 * after the last one said, at tick 12) instead of "Morning." (the line tick 42
+	 * owns), and this went red.
 	 */
 	@Test
 	public void theHardOffSwitchSilencesAConversationAndTheScriptKeepsTime()
@@ -132,7 +168,7 @@ public class ConversationChatterTest
 		List<Said> transcript = record(6);
 
 		assertEquals("the first line back is the one tick 42 owns", Arrays.asList(
-			new Said(42, second, MOVING)), transcript);
+			new Said(42, first, MORNING)), transcript);
 	}
 
 	/**
@@ -154,10 +190,10 @@ public class ConversationChatterTest
 		List<Said> transcript = record(36);
 
 		assertEquals(Arrays.asList(
-			new Said(12, third, TUESDAY),
-			new Said(18, first, MORNING),
-			new Said(30, third, TUESDAY),
-			new Said(36, first, MORNING)), transcript);
+			new Said(6, first, MORNING),
+			new Said(18, third, TUESDAY),
+			new Said(24, first, MORNING),
+			new Said(36, third, TUESDAY)), transcript);
 	}
 
 	/**
@@ -183,9 +219,9 @@ public class ConversationChatterTest
 			scene.wrapperFor(far).isActive());
 
 		assertEquals(Arrays.asList(
-			new Said(6, second, MOVING),
-			new Said(18, first, MORNING),
-			new Said(24, second, MOVING)), record(24));
+			new Said(6, first, MORNING),
+			new Said(12, second, MOVING),
+			new Said(24, first, MORNING)), record(24));
 
 		// Now off the screen rather than out of range: hidden, and despawned by the
 		// visibility pass, which is the path a menu Hide takes.
@@ -194,7 +230,7 @@ public class ConversationChatterTest
 		assertFalse(scene.wrapperFor(second).isActive());
 
 		assertEquals(Arrays.asList(
-			new Said(36, first, MORNING)), record(24));
+			new Said(42, first, MORNING)), record(24));
 	}
 
 	/**
@@ -223,10 +259,10 @@ public class ConversationChatterTest
 		config.setRemarkIntervalTicks(200);
 
 		assertEquals(Arrays.asList(
-			new Said(12, second, MOVING),
-			new Said(24, third, TUESDAY),
-			new Said(36, first, MORNING),
-			new Said(48, second, MOVING)), record(48));
+			new Said(12, first, MORNING),
+			new Said(24, second, MOVING),
+			new Said(36, third, TUESDAY),
+			new Said(48, first, MORNING)), record(48));
 	}
 
 	/**
@@ -428,6 +464,78 @@ public class ConversationChatterTest
 		assertTrue("and the script, which the cap does not refuse, has to have taken the total past it: "
 			+ scriptPastTheCap, scriptPastTheCap > 0);
 		assertTrue("and the script has to have been on screen throughout", scriptOnScreen > 500);
+	}
+
+	/**
+	 * <b>A speaker who is still talking when its next line comes due is one bubble,
+	 * not two.</b> The new line replaces the old one over the same head, so it adds
+	 * nothing to the count the random remarks are admitted against.
+	 *
+	 * <p>A monologue — one citizen saying every line — on a 7-tick slot with a 9-tick
+	 * dwell, so its bubble is always still up when the next line arrives, beside a
+	 * street of twelve talkers and a cap of two. The screen then holds the speaker
+	 * plus at most one random remark, and on a slot tick with the street quiet that
+	 * one place is open: a remark rolled for that tick has to be able to take it.
+	 *
+	 * <p>Mutation: {@code placeLine} returning {@code true} instead of
+	 * {@code !already}, which counted the speaker a second time on every slot tick
+	 * and so refused every remark due on one, against a screen showing one bubble
+	 * under a cap of two — red. No other test noticed: everywhere else the speakers
+	 * take turns, and a line's dwell never outlasts its speaker's turn coming round.
+	 */
+	@Test
+	public void aSpeakerStillTalkingWhenItsNextLineComesIsCountedOnce()
+	{
+		List<EntityDefinition> crowd = regions.talkingCrowd(VARROCK_NORTH, 3218, 3418, 12);
+		List<EntityDefinition> everyone = new ArrayList<>(crowd);
+		everyone.add(first);
+		spawn(everyone, FakeRegions.conversation("monologue", 70,
+			FakeRegions.line(first, MORNING),
+			FakeRegions.line(first, MOVING),
+			FakeRegions.line(first, TUESDAY)));
+		config.setRemarkIntervalTicks(CitizenChatter.MIN_ROLL_INTERVAL_TICKS)
+			.setRemarkDwellTicks(CitizenChatter.MAX_DWELL_TICKS)
+			.setMaxConcurrentRemarks(2);
+
+		int step = CitizenChatter.conversationStepTicks(70, CitizenChatter.MIN_ROLL_INTERVAL_TICKS);
+		int dwell = CitizenChatter.conversationDwellTicks(CitizenChatter.effectiveDwellTicks(
+			CitizenChatter.MAX_DWELL_TICKS, CitizenChatter.MIN_ROLL_INTERVAL_TICKS), step);
+		assertTrue("the line has to outlast the slot, or the speaker is never talking when it comes due: "
+			+ dwell + " against " + step, dwell > step);
+
+		CitizenRemarks speaker = scene.wrapperFor(first).getRemarks();
+		boolean[] crowdWasTalking = new boolean[crowd.size()];
+		int slotsStillTalking = 0;
+		int startedOnSuchASlot = 0;
+		for (int t = 0; t < 4000; t++)
+		{
+			boolean wasTalking = speaker.isTalking();
+			scene.onGameTick(PLAYER, view);
+			int tick = scene.getChatterTick();
+
+			boolean remarkStarted = false;
+			int streetTalking = 0;
+			for (int c = 0; c < crowd.size(); c++)
+			{
+				boolean now = scene.wrapperFor(crowd.get(c)).getRemarks().isTalking();
+				remarkStarted |= now && !crowdWasTalking[c];
+				crowdWasTalking[c] = now;
+				streetTalking += now ? 1 : 0;
+			}
+
+			assertTrue("tick " + tick + ": the speaker is one bubble, so the street holds at most one",
+				streetTalking <= 1);
+			if (tick % step == 0 && wasTalking)
+			{
+				slotsStillTalking++;
+				startedOnSuchASlot += remarkStarted ? 1 : 0;
+			}
+		}
+
+		assertTrue("the speaker has to be mid-line when its slots come round, or this proves nothing: "
+			+ slotsStillTalking, slotsStillTalking > 400);
+		assertTrue("a remark due on a slot tick could not take the open place beside a speaker who was "
+			+ "already talking — the speaker was counted twice", startedOnSuchASlot > 20);
 	}
 
 	/**

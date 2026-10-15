@@ -9,6 +9,8 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -23,13 +25,18 @@ import static org.junit.Assert.assertTrue;
  * The authoring rules for strolling routes, checked over the shipped region files.
  *
  * <ul>
+ *   <li><b>A route has an id</b> — a route nothing can name is dropped.</li>
+ *   <li><b>Every waypoint is a tile</b>: {@code x}, {@code y} and {@code plane} all
+ *       present and in range. One that is not costs the loader the whole route, not
+ *       just that waypoint.</li>
  *   <li><b>A route has at least two waypoints, all on one plane.</b></li>
  *   <li><b>Consecutive waypoints are distinct</b>, counting the last and the first,
  *       since the loop closes there. Standing still is what {@code pauseTicks} is
  *       for.</li>
  *   <li><b>One lap is at most {@link CitizenRoute#MAX_LOOP_TICKS} ticks</b>: every
  *       leg's Chebyshev length plus every pause.</li>
- *   <li><b>Every {@code StrollingCitizen}'s route resolves in its own file.</b></li>
+ *   <li><b>Every {@code StrollingCitizen}'s route resolves in its own file, and is
+ *       on the walker's own plane.</b></li>
  *   <li><b>Every waypoint of a walker's route is within
  *       {@link CitizenRoute#ROUTE_REACH} tiles of that walker's
  *       {@code worldLocation}.</b></li>
@@ -50,8 +57,17 @@ import static org.junit.Assert.assertTrue;
  * checks, so it cannot quietly go back to checking nothing.
  * {@link #theLintSeesEachRuleBrokenInTheFixture()} is what proves it is not vacuous by
  * construction — it runs the same check over {@code TestRegionData/1062.json}, which
- * breaks every rule once (the distinct-waypoints rule twice, once across the wrap)
+ * breaks every rule once (the distinct-waypoints rule twice, once across the wrap;
+ * the waypoint and id rules twice each, one way per way the loader refuses them)
  * beside a route and a walker that sit exactly on the reach and loop-length limits.
+ *
+ * <p><b>What the lint has to agree with is the loader, rule for rule.</b> Three of
+ * these were added after an adversarial review found ways the loader degraded a
+ * route that this lint did not see: a waypoint with no {@code y} was quietly left
+ * out of the lint's list while {@link CitizenRoute#fromRecord} dropped the whole
+ * route over it; a route with no id raised nothing here and was dropped there; and
+ * the walker check compared {@code x} and {@code y} with its route while
+ * {@link EntityDefinition} stands a walker still whose route is on another plane.
  */
 public class ShippedRouteLintTest
 {
@@ -85,24 +101,39 @@ public class ShippedRouteLintTest
 	/**
 	 * The fixture breaks each rule, and the lint reports each break — and nothing else.
 	 *
-	 * <p>Mutations, one at a time in {@link #check}: deleting the two-waypoint test,
-	 * the one-plane test, the distinct-consecutive test, the loop-length test, the
-	 * route-resolves test, the reach test and the duplicate-id test each left its count
-	 * here at zero and this went red. Checking consecutive waypoints without the
-	 * last-to-first pair — red (one of two). Writing the loop-length test as
-	 * {@code >=} — red ({@code exactly-600} is reported); writing the reach test as
-	 * {@code >=} — red (the fine walker's waypoint exactly 32 tiles out is reported);
-	 * leaving the pauses out of the loop length — red ({@code 601} counts as 600).
-	 * Running the walker rules over every citizen rather than only strollers — red (the
-	 * bystander's stray {@code route} is reported).
+	 * <p>Mutations, one at a time in {@link #check}: dropping the not-a-tile report and
+	 * the walker's plane test each left its count here at zero and this went red; so
+	 * did checking a waypoint only for a missing coordinate and not for its range (the
+	 * {@code x: 0} waypoint went unreported), treating a blank id as an id (one of two),
+	 * letting a missing id through (it throws before anything is reported), and running
+	 * the loop rules over what is left of a route after a bad waypoint (the one tile
+	 * left of {@code off-the-map} is reported as too short a loop as well).
+	 *
+	 * <p>The older mutations, re-run against the fixture as it is now: deleting the
+	 * two-waypoint test, the one-plane test, the distinct-consecutive test, the
+	 * loop-length test, the route-resolves test, the reach test and the duplicate-id
+	 * test each left its count here at zero and this went red. Checking consecutive
+	 * waypoints without the last-to-first pair — red (one of two). Writing the
+	 * loop-length test as {@code >=} — red ({@code exactly-600} is reported); writing
+	 * the reach test as {@code >=} — red (the fine walker's waypoint exactly 32 tiles
+	 * out is reported); leaving the pauses out of the loop length — red ({@code 601}
+	 * counts as 600). Running the walker rules over every citizen rather than only
+	 * strollers — red (the bystander's stray {@code route} is reported).
 	 */
 	@Test
 	public void theLintSeesEachRuleBrokenInTheFixture() throws IOException
 	{
 		List<String> violations = new ArrayList<>();
 		int[] counts = check(read("TestRegionData/1062.json"), "1062.json", violations);
-		assertEquals("every route entry is looked at, usable or not", 10, counts[0]);
-		assertEquals("every stroller is looked at, and only strollers", 3, counts[1]);
+		assertEquals("every route entry is looked at, usable or not", 14, counts[0]);
+		assertEquals("every stroller is looked at, and only strollers", 4, counts[1]);
+
+		assertEquals("'holey' has no y on one waypoint, 'off-the-map' an x of 0: " + violations,
+			2, countContaining(violations, "is not a tile"));
+		assertEquals("one route with no id and one whose id is blank: " + violations,
+			2, countContaining(violations, "has no id"));
+		assertEquals("the walker upstairs of its route: " + violations,
+			1, countContaining(violations, "but its walker stands on plane"));
 
 		assertEquals("'lonely': " + violations, 1, countContaining(violations, "needs at least 2"));
 		assertEquals("'stairs': " + violations, 1, countContaining(violations, "more than one plane"));
@@ -113,7 +144,36 @@ public class ShippedRouteLintTest
 		assertEquals("the far walker, and not the fine one at exactly the reach: " + violations,
 			1, countContaining(violations, "tiles from its walker"));
 		assertEquals("'twice': " + violations, 1, countContaining(violations, "is used twice"));
-		assertEquals("and nothing else: " + violations, 8, violations.size());
+		assertEquals("and nothing else: " + violations, 13, violations.size());
+	}
+
+	/**
+	 * The other half of agreeing with the loader: everything the lint reports in the
+	 * fixture, the loader really does degrade, and everything it passes, the loader
+	 * keeps. Of fourteen route entries the loader keeps exactly the three with no
+	 * route-level report ({@code far} is a usable route; it is its walker that is too
+	 * far away), and of four walkers only the one with no report walks.
+	 *
+	 * <p>Not a mutation guard on the lint, and not meant as one; it is what stops the
+	 * fixture's breakages drifting into things the loader would actually accept, at
+	 * which point the lint test above would be pinning a false alarm.
+	 */
+	@Test
+	public void theLoaderDegradesExactlyWhatTheLintReportsInTheFixture()
+	{
+		RegionDefinition region = new RegionDataLoader(TestGson.injected(), "TestRegionData/").loadRegion(1062);
+		assertNotNull(region);
+		assertEquals(Arrays.asList("fine", "exactly-600", "far"), new ArrayList<>(region.getRoutes().keySet()));
+
+		Set<String> walking = new HashSet<>();
+		for (EntityDefinition entity : region.getEntities())
+		{
+			if (entity.getRoute() != null)
+			{
+				walking.add(entity.getName());
+			}
+		}
+		assertEquals(Collections.singleton("Fine walker"), walking);
 	}
 
 	/**
@@ -132,27 +192,40 @@ public class ShippedRouteLintTest
 			JsonArray array = routesElement.getAsJsonArray();
 			routeEntries = array.size();
 			Set<String> ids = new HashSet<>();
-			for (JsonElement element : array)
+			for (int index = 0; index < array.size(); index++)
 			{
+				JsonElement element = array.get(index);
 				if (!element.isJsonObject())
 				{
 					continue;
 				}
 				JsonObject route = element.getAsJsonObject();
 				String id = string(route.get("id"));
+				if (id == null || id.trim().isEmpty())
+				{
+					violations.add(file + " route #" + index + ": has no id, so nothing can name it and "
+						+ "the loader drops it");
+					continue;
+				}
 				String label = file + " route '" + id + "'";
 
-				if (id != null && !ids.add(id.trim()))
+				if (!ids.add(id.trim()))
 				{
 					violations.add(label + ": the id is used twice");
 				}
 
-				List<int[]> waypoints = waypoints(route.get("waypoints"));
-				if (id != null && !routes.containsKey(id.trim()))
+				List<int[]> waypoints = new ArrayList<>();
+				boolean allTiles = waypoints(label, route.get("waypoints"), waypoints, violations);
+				if (!routes.containsKey(id.trim()))
 				{
 					routes.put(id.trim(), waypoints);
 				}
-				checkLoop(label, waypoints, violations);
+				if (allTiles)
+				{
+					// With a waypoint missing, the loop the rest describe is not the
+					// route anybody authored, and the loader has dropped it already.
+					checkLoop(label, waypoints, violations);
+				}
 			}
 		}
 
@@ -238,6 +311,12 @@ public class ShippedRouteLintTest
 			return;
 		}
 
+		if (!waypoints.isEmpty() && waypoints.get(0)[2] != anchor[2])
+		{
+			violations.add(label + ": route '" + routeId + "' is on plane " + waypoints.get(0)[2]
+				+ " but its walker stands on plane " + anchor[2]);
+		}
+
 		for (int i = 0; i < waypoints.size(); i++)
 		{
 			int[] waypoint = waypoints.get(i);
@@ -251,26 +330,42 @@ public class ShippedRouteLintTest
 		}
 	}
 
-	/** The waypoints that are tiles, as {x, y, plane, pauseTicks}; anything else is skipped. */
-	private static List<int[]> waypoints(JsonElement element)
+	/**
+	 * Reads a route's waypoints into {@code out}, as {x, y, plane, pauseTicks}, and
+	 * reports each one that is not a tile.
+	 *
+	 * @return true if every waypoint was a tile
+	 */
+	private static boolean waypoints(String label, JsonElement element, List<int[]> out, List<String> violations)
 	{
-		List<int[]> out = new ArrayList<>();
 		if (element == null || !element.isJsonArray())
 		{
-			return out;
+			return true;
 		}
-		for (JsonElement waypoint : element.getAsJsonArray())
+		boolean allTiles = true;
+		JsonArray array = element.getAsJsonArray();
+		for (int i = 0; i < array.size(); i++)
 		{
-			int[] tile = tile(waypoint);
-			if (tile != null)
+			int[] tile = tile(array.get(i));
+			if (tile == null)
+			{
+				violations.add(label + ": waypoint " + i + " is not a tile (x and y above 0, plane 0..3), "
+					+ "and the loader drops the whole route over it");
+				allTiles = false;
+			}
+			else
 			{
 				out.add(tile);
 			}
 		}
-		return out;
+		return allTiles;
 	}
 
-	/** {x, y, plane, pauseTicks} of a point object, or null if it is not one. */
+	/**
+	 * {x, y, plane, pauseTicks} of a point object, or null if it is not a tile — by the
+	 * same standard as {@link EntityDefinition#toWorldPoint}, which is what the loader
+	 * holds both a waypoint and a {@code worldLocation} to.
+	 */
 	private static int[] tile(JsonElement element)
 	{
 		if (element == null || !element.isJsonObject())
@@ -283,6 +378,10 @@ public class ShippedRouteLintTest
 		Integer plane = integer(point.get("plane"));
 		Integer pause = integer(point.get("pauseTicks"));
 		if (x == null || y == null || plane == null)
+		{
+			return null;
+		}
+		if (x <= 0 || y <= 0 || plane < 0 || plane > 3)
 		{
 			return null;
 		}

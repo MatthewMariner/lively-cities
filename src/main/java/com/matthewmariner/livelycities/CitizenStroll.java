@@ -25,8 +25,9 @@ import net.runelite.api.coords.WorldPoint;
  * -1 or +1 is drawn {@link #LANE_OFFSET} local units to the left or right of that
  * path, measured perpendicular to the way it is walking, so two walkers sharing a
  * route and a phase in lanes -1 and +1 walk side by side down one tile's corridor.
- * Where the route turns, the offset turns with it over the frames of the turning step
- * rather than snapping, by the same fraction.
+ * Where the route turns, the offset rotates with it over the frames of the turning
+ * step rather than snapping, by the same fraction and at the same length — see
+ * {@link #turningOffset}.
  *
  * <p><b>Client-thread-free</b>, like {@link CitizenWalk}: nothing here touches the
  * client, and {@link #localPoint} only reads the world view's scene rectangle.
@@ -38,6 +39,10 @@ final class CitizenStroll
 	 * of a 128-unit tile. Less than half a tile, so a walker in a lane is always drawn
 	 * inside the tile it is on, and two walkers in opposite lanes are 80 units apart —
 	 * close enough to read as a couple, far enough apart not to stand inside one another.
+	 * That holds at every frame, corners and reversals included, because a turning lane
+	 * rotates at this length instead of sliding across ({@link #turningOffset}); the
+	 * drawn positions are whole local units, so part-way round a turn it can read as
+	 * little as 78.7.
 	 */
 	static final int LANE_OFFSET = 40;
 
@@ -169,9 +174,10 @@ final class CitizenStroll
 			// direction it arrived at its last tile in to the side of the one it is
 			// leaving in. At fraction 0 this is exactly where the previous tick's fraction
 			// 1 left it, so a corner is a curve and not a sideways jump.
-			double[] fromOffset = laneOffset(lane, route.dxAt(previous), route.dyAt(previous));
-			lx += (int) Math.round(fromOffset[0] + (toOffset[0] - fromOffset[0]) * clamped);
-			ly += (int) Math.round(fromOffset[1] + (toOffset[1] - fromOffset[1]) * clamped);
+			double[] offset = turningOffset(lane,
+				route.dxAt(previous), route.dyAt(previous), route.dxAt(index), route.dyAt(index), clamped);
+			lx += (int) Math.round(offset[0]);
+			ly += (int) Math.round(offset[1]);
 		}
 
 		// Same constructor as CitizenWalk.localPoint, for the same reason: a point whose
@@ -198,6 +204,60 @@ final class CitizenStroll
 
 		double scale = lane * LANE_OFFSET / Math.sqrt(dx * dx + dy * dy);
 		return new double[]{dy * scale, -dx * scale};
+	}
+
+	/**
+	 * The lane offset part-way through a step that may turn: the offset for the
+	 * direction it arrived in, {@code (fromDx, fromDy)}, rotated towards the one for the
+	 * direction it is leaving in, {@code (toDx, toDy)}, by {@code fraction} of the angle
+	 * between them.
+	 *
+	 * <p><b>Rotated, never slid.</b> The offset stays {@link #LANE_OFFSET} long at every
+	 * frame of the turn, and turns the short way round. Sliding it in a straight line
+	 * from the old side to the new one instead cuts the corner: at a 90-degree turn the
+	 * two lanes of a couple come within 56 units of each other, at 135 degrees about 30,
+	 * and where the route doubles back on itself both lanes pass through the centre of
+	 * the path at mid-step and the couple walk through one another.
+	 *
+	 * <p>A reversal has no short way round, so it always turns anticlockwise. That is
+	 * the same rule for every walker, and it is applied to the right-hand side before the
+	 * lane's sign is: lanes -1 and +1 are mirror images through the path at every frame,
+	 * {@code 2 * LANE_OFFSET} apart, and change sides by swinging round each other.
+	 *
+	 * @return {@code {x, y}}; both zero for lane 0, which stays exactly on the path
+	 */
+	static double[] turningOffset(int lane, int fromDx, int fromDy, int toDx, int toDy, float fraction)
+	{
+		if (lane == 0)
+		{
+			return new double[]{0d, 0d};
+		}
+
+		boolean fromStill = fromDx == 0 && fromDy == 0;
+		boolean toStill = toDx == 0 && toDy == 0;
+		if (fromStill || toStill || (fromDx == toDx && fromDy == toDy) || fraction >= 1f)
+		{
+			// Not a turn, or the end of one — or a direction is missing, which a
+			// validated route never has (every entry carries the step it was arrived by).
+			// Whichever side is known, exactly, so the end of a step and the start of the
+			// next agree to the unit.
+			return toStill ? laneOffset(lane, fromDx, fromDy) : laneOffset(lane, toDx, toDy);
+		}
+		if (fraction <= 0f)
+		{
+			return laneOffset(lane, fromDx, fromDy);
+		}
+
+		// The right-hand side (dy, -dx) turns through the same angle as the direction
+		// of travel does.
+		double from = Math.atan2(-fromDx, fromDy);
+		int cross = fromDx * toDy - fromDy * toDx;
+		int dot = fromDx * toDx + fromDy * toDy;
+		// Exactly back the way it came: atan2 would pick the side from the sign of a zero.
+		double turn = cross == 0 ? Math.PI : Math.atan2(cross, dot);
+		double angle = from + turn * fraction;
+		double length = lane * LANE_OFFSET;
+		return new double[]{Math.cos(angle) * length, Math.sin(angle) * length};
 	}
 
 	private static LocalPoint shifted(LocalPoint point, double[] offset, WorldView worldView)

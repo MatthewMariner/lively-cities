@@ -196,6 +196,51 @@ public class StrollingCitizenTest
 	}
 
 	/**
+	 * <b>The lanes are exactly -1, 0 and 1</b>: each of those is kept as authored and
+	 * without a word, and the first value out on either side, -2 and 2, walks down the
+	 * middle with a warning. "Wide" in the fixture is lane 3, which a bound loosened by
+	 * one still refuses; this is the test that pins where the bound is.
+	 *
+	 * <p>Lane 2 matters because a lane is {@link CitizenStroll#LANE_OFFSET} units per
+	 * step out: lane 2 is drawn 80 units from the path, more than half a tile, standing
+	 * on the neighbouring tile — in a wall, a stall or the person beside it.
+	 *
+	 * <p>Mutations, each watched red: {@code raw > 1} loosened to {@code raw > 2} (lane 2
+	 * kept); {@code raw < -1} loosened to {@code raw < -2} (lane -2 kept); either
+	 * tightened by one, to {@code raw > 0} or {@code raw < 0} (lane 1 or -1 refused).
+	 */
+	@Test
+	public void aLaneIsMinusOneZeroOrOneAndNothingOneStepPastEither()
+	{
+		CitizenRoute route = Strollers.route("lanes",
+			Strollers.waypoint(3000, 3000, 0), Strollers.waypoint(3004, 3000, 0));
+
+		int[] authored = {-2, -1, 0, 1, 2};
+		int[] kept = {0, -1, 0, 1, 0};
+		for (int i = 0; i < authored.length; i++)
+		{
+			try (CapturedLog log = CapturedLog.of(EntityDefinition.class))
+			{
+				EntityDefinition walker = Strollers.define(new WorldPoint(3002, 3000, 0).getRegionID(),
+					Strollers.record(3002, 3000, 0, "lanes", 0, authored[i]), route);
+				String lane = "lane " + authored[i];
+
+				assertSame(lane + " still walks", route, walker.getRoute());
+				assertEquals(lane, kept[i], walker.getRouteLane());
+				if (kept[i] == authored[i])
+				{
+					assertEquals(lane + " is said nothing about", new ArrayList<String>(), log.warnings());
+				}
+				else
+				{
+					assertTrue(lane + " is warned about: " + log.warnings(),
+						log.warned("routeLane " + authored[i] + " is not -1, 0 or 1 — walking it down the middle"));
+				}
+			}
+		}
+	}
+
+	/**
 	 * <b>A coordinate that would overflow the loop costs that route and nothing
 	 * else.</b> A waypoint at {@code x = 2000000000} — {@code 2000} with six zeros too
 	 * many — is a legal tile as far as the per-waypoint check is concerned, and a lap
