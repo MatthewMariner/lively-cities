@@ -43,13 +43,22 @@ import net.runelite.api.coords.WorldPoint;
  * What is new is that all four are dials, that there is a cap at all, and that the
  * roll is a per-citizen chance rather than a certainty.
  *
- * <p><b>The pass order is deliberate.</b> Expire, then count, then roll, then
- * admit nearest-first up to the cap. Expiring first means a citizen whose remark
- * ends on the same tick another wants to start does not block it; admitting
- * nearest-first means the cap sheds the far edge of a crowd rather than whichever
- * citizen the region file happened to list last — the same rule
- * {@link EntityScene#updateVisibility} uses for the object cap, for the same
- * reason.
+ * <p><b>The pass order is deliberate.</b> Expire, then count, then place any
+ * conversation lines due this tick, then roll, then admit nearest-first up to the
+ * cap. Expiring first means a citizen whose remark ends on the same tick another
+ * wants to start does not block it; placing scripted lines before the roll means a
+ * set piece's dialogue is not starved by random chatter, while still counting
+ * against the same cap; admitting nearest-first means the cap sheds the far edge
+ * of a crowd rather than whichever citizen the region file happened to list last —
+ * the same rule {@link EntityScene#updateVisibility} uses for the object cap, for
+ * the same reason.
+ *
+ * <p><b>Conversations</b> ({@link ConversationDefinition}) are the scripted half:
+ * which line is up is a pure function of this class's tick ({@link #lineIndexAt}),
+ * paced by the same interval dial as the random remarks
+ * ({@link #conversationStepTicks}), and every switch above applies to them — the
+ * hard off switch, the per-citizen mute, the radius and the cap. A line whose
+ * speaker may not speak is skipped and the script keeps time.
  *
  * <p><b>The clock is the game tick and nothing else.</b> {@link #onGameTick} is
  * called from {@link EntityScene#onGameTick} and from nowhere else;
@@ -207,6 +216,13 @@ final class CitizenChatter
 	 */
 	private final List<LivelyEntity> candidates = new ArrayList<>();
 
+	/**
+	 * The conversations with a speaker in this pass's entity list, each once.
+	 * Reused for the same reason as {@link #candidates}; a handful at most, so
+	 * {@code contains} is the cheapest dedupe there is.
+	 */
+	private final List<Conversation> scheduled = new ArrayList<>();
+
 	CitizenChatter(LivelyCitiesConfig config, CitizenOverrides overrides)
 	{
 		this.config = config;
@@ -243,7 +259,11 @@ final class CitizenChatter
 
 		int talking = 0;
 		candidates.clear();
+		scheduled.clear();
 
+		// Expire and count everybody first. A remark ending this tick must not hold a
+		// slot against a line or a remark starting this tick, and the conversation
+		// pass below needs the true count before it places anything.
 		for (int i = 0; i < entities.size(); i++)
 		{
 			LivelyEntity entity = entities.get(i);
@@ -261,13 +281,56 @@ final class CitizenChatter
 				continue;
 			}
 
-			// Expire before counting: a remark ending this tick must not hold a slot
-			// against a remark starting this tick.
 			remarks.expire(tick);
 
 			if (remarks.isTalking())
 			{
 				talking++;
+			}
+
+			// Each conversation once, however many of its speakers are in scope.
+			List<Conversation> parts = entity.getConversations();
+			for (int c = 0; c < parts.size(); c++)
+			{
+				Conversation conversation = parts.get(c);
+				if (!scheduled.contains(conversation))
+				{
+					scheduled.add(conversation);
+				}
+			}
+		}
+
+		// Scripted lines go first, so a dialogue is not starved by random chatter,
+		// and they count toward the same cap, so a set piece cannot turn the street
+		// into the wall of text the cap exists to prevent.
+		int lines = 0;
+		for (int i = 0; i < scheduled.size(); i++)
+		{
+			if (placeLine(scheduled.get(i), playerLocation, muted, radius, dwell, talking < cap))
+			{
+				talking++;
+				lines++;
+			}
+		}
+		scheduled.clear();
+
+		for (int i = 0; i < entities.size(); i++)
+		{
+			LivelyEntity entity = entities.get(i);
+			CitizenRemarks remarks = entity.getRemarks();
+			if (remarks == null || !entity.isActive())
+			{
+				continue;
+			}
+
+			if (remarks.isTalking())
+			{
+				continue;
+			}
+
+			if (remarks.size() == 0)
+			{
+				// A conversation speaker with nothing of its own to say at random.
 				continue;
 			}
 
@@ -281,14 +344,7 @@ final class CitizenChatter
 				continue;
 			}
 
-			// Measured from the tile the cull check uses, so "near enough to talk" and
-			// "near enough to render" are the same kind of question. That is the
-			// authored tile for everything but a stroller: a wandering citizen can be up
-			// to RenderPolicy.DATASET_OVERHANG_ALLOWANCE tiles from it, and deriving this
-			// from its live position instead would make it start and stop being eligible
-			// mid-stride. A stroller is judged where its route has it, as it is for
-			// rendering — see LivelyEntity.currentTile().
-			if (RenderPolicy.tileDistance(playerLocation, entity.currentTile()) > radius)
+			if (distanceFromPlayer(playerLocation, entity) > radius)
 			{
 				continue;
 			}
@@ -301,14 +357,19 @@ final class CitizenChatter
 			}
 		}
 
+		if (lines > 0 && log.isDebugEnabled())
+		{
+			log.debug("chatter: {} conversation line(s) started, {} on screen of at most {}",
+				lines, talking, cap);
+		}
+
 		if (candidates.isEmpty() || talking >= cap)
 		{
 			return talking;
 		}
 
 		// Nearest first, so the cap sheds the far edge of the crowd.
-		candidates.sort(Comparator.comparingInt(
-			e -> RenderPolicy.tileDistance(playerLocation, e.getDefinition().getWorldLocation())));
+		candidates.sort(Comparator.comparingInt(e -> distanceFromPlayer(playerLocation, e)));
 
 		int started = 0;
 		for (int i = 0; i < candidates.size() && talking < cap; i++)
@@ -330,6 +391,88 @@ final class CitizenChatter
 		}
 
 		return talking;
+	}
+
+	/**
+	 * Says a conversation's line on the tick its slot begins, if its speaker may.
+	 *
+	 * <p>The line is a pure function of the tick ({@link #lineIndexAt}); nothing here
+	 * remembers what was said last. So a line that is skipped — the speaker muted,
+	 * off screen, too far away, or the cap full — is simply not shown, and the next
+	 * slot still goes to the next line. The script keeps time whoever is listening.
+	 *
+	 * @param roomForOneMore whether the cap has a slot free; a speaker already
+	 *                       talking takes none, because replacing its bubble does
+	 *                       not add one
+	 * @return true if this put a new bubble on screen
+	 */
+	private boolean placeLine(
+		Conversation conversation,
+		WorldPoint playerLocation,
+		Set<UUID> muted,
+		int radius,
+		int dwell,
+		boolean roomForOneMore)
+	{
+		int step = conversationStepTicks(
+			conversation.getDefinition().getEveryTicks(), config.remarkIntervalTicks());
+		if (Math.floorMod(tick, step) != 0)
+		{
+			return false;
+		}
+
+		int line = lineIndexAt(tick, step, conversation.size());
+		LivelyEntity speaker = conversation.speakerOf(line);
+		if (speaker == null)
+		{
+			return false;
+		}
+
+		CitizenRemarks remarks = speaker.getRemarks();
+		if (remarks == null || !speaker.isActive())
+		{
+			return false;
+		}
+
+		if (muted.contains(speaker.getDefinition().getUuid()))
+		{
+			return false;
+		}
+
+		if (distanceFromPlayer(playerLocation, speaker) > radius)
+		{
+			return false;
+		}
+
+		boolean already = remarks.isTalking();
+		if (!already && !roomForOneMore)
+		{
+			return false;
+		}
+
+		remarks.sayLine(conversation.textOf(line), tick, conversationDwellTicks(dwell, step));
+		return !already;
+	}
+
+	/**
+	 * How far a citizen is from the player, for the chatter radius and for the
+	 * nearest-first order.
+	 *
+	 * <p>Measured from the tile the cull check uses, so "near enough to talk" and
+	 * "near enough to render" are the same kind of question. That is the authored
+	 * tile for everything but a stroller: a wandering citizen can be up to
+	 * {@link RenderPolicy#DATASET_OVERHANG_ALLOWANCE} tiles from it, and deriving
+	 * this from its live position instead would make it start and stop being
+	 * eligible mid-stride. A stroller is judged where its route has it, as it is
+	 * for rendering — see {@link LivelyEntity#currentTile()}.
+	 *
+	 * <p><b>The one place chatter measures distance.</b> Random remarks and
+	 * conversation lines both ask it, and so does the nearest-first order, so a
+	 * stroller's live tile reaches all three at once.
+	 */
+	private static int distanceFromPlayer(WorldPoint playerLocation, LivelyEntity entity)
+	{
+		return RenderPolicy.tileDistance(playerLocation, entity.currentTile());
 	}
 
 	/**
@@ -358,6 +501,7 @@ final class CitizenChatter
 	{
 		tick = 0;
 		candidates.clear();
+		scheduled.clear();
 	}
 
 	/** @return the chatter clock, for tests and log lines */
@@ -409,6 +553,55 @@ final class CitizenChatter
 		int interval = effectiveIntervalTicks(requestedInterval);
 		int dwell = clamp(requestedDwell, MIN_DWELL_TICKS, MAX_DWELL_TICKS);
 		return Math.min(dwell, interval - 1);
+	}
+
+	/**
+	 * Ticks between a conversation's lines, scaled by the user's chatter dial.
+	 *
+	 * <p>A script is authored at the default interval. A user who has asked for
+	 * chatter twice as often gets the script at twice the pace, and one who asked for
+	 * half as often gets it at half — the dial means "how chatty is this place", and
+	 * a protest that ignored it would be the one thing on screen the user could not
+	 * slow down. The interval goes through {@link #effectiveIntervalTicks} first, so
+	 * a hand-edited profile cannot reach a zero; the floor of
+	 * {@link ConversationDefinition#MIN_EVERY_TICKS} keeps a line readable at the
+	 * chattiest end.
+	 *
+	 * @param everyTicks        the conversation's own cadence, already 3..100
+	 * @param requestedInterval whatever the config holds for the remark interval
+	 * @return {@code max(3, round(everyTicks * interval / 100))}
+	 */
+	static int conversationStepTicks(int everyTicks, int requestedInterval)
+	{
+		int interval = effectiveIntervalTicks(requestedInterval);
+		int scaled = Math.round((float) everyTicks * interval / DEFAULT_ROLL_INTERVAL_TICKS);
+		return Math.max(ConversationDefinition.MIN_EVERY_TICKS, scaled);
+	}
+
+	/**
+	 * How long a conversation line stays up: the user's dwell, but never more than
+	 * two slots, so a fast script shows at most the line just said and the one
+	 * before it rather than a stack of the whole exchange.
+	 *
+	 * @param dwell the dwell from {@link #effectiveDwellTicks}
+	 * @param step  the slot length from {@link #conversationStepTicks}
+	 */
+	static int conversationDwellTicks(int dwell, int step)
+	{
+		return Math.min(dwell, 2 * step);
+	}
+
+	/**
+	 * Which line of a script is up at a chatter tick: {@code floorMod(tick / step, n)}.
+	 *
+	 * <p>A pure function of the tick, and that is the design rather than a
+	 * convenience. A stored cursor would have to be advanced by somebody, and every
+	 * reason a line can be skipped — a mute, a despawn, a full cap, a speaker out of
+	 * range — would be a reason for that cursor to drift; this cannot drift.
+	 */
+	static int lineIndexAt(int tick, int step, int lines)
+	{
+		return Math.floorMod(Math.floorDiv(tick, step), lines);
 	}
 
 	private static void silence(List<LivelyEntity> entities)

@@ -5,6 +5,7 @@ import com.matthewmariner.livelycities.data.MergedObjectRecord;
 import com.matthewmariner.livelycities.data.PointRecord;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -63,6 +64,32 @@ final class FakeRegions extends RegionDataLoader
 	FakeRegions file(int fileRegionId, EntityDefinition... entities)
 	{
 		return file(fileRegionId, new ArrayList<>(Arrays.asList(entities)));
+	}
+
+	/**
+	 * Files entities and the conversations they speak into one region file, the
+	 * shape a set piece is authored in. The conversations are taken as already
+	 * valid: what the loader drops is {@code ConversationDefinitionTest}'s subject,
+	 * not the scene's.
+	 */
+	FakeRegions file(
+		int fileRegionId, List<EntityDefinition> entities, List<ConversationDefinition> conversations)
+	{
+		regions.put(fileRegionId, new RegionDefinition(
+			fileRegionId, RegionDataLoader.EXPECTED_VERSION, entities, 0, Collections.emptyMap(), conversations));
+		return this;
+	}
+
+	/** A script whose lines are said in the order given, one every {@code everyTicks}. */
+	static ConversationDefinition conversation(String id, int everyTicks, ConversationDefinition.Line... lines)
+	{
+		return new ConversationDefinition(id, everyTicks, Arrays.asList(lines));
+	}
+
+	/** One line of a script. */
+	static ConversationDefinition.Line line(EntityDefinition speaker, String text)
+	{
+		return new ConversationDefinition.Line(speaker.getUuid(), text);
 	}
 
 	/**

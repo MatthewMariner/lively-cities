@@ -1,6 +1,7 @@
 package com.matthewmariner.livelycities;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import javax.annotation.Nullable;
 import lombok.extern.slf4j.Slf4j;
@@ -162,8 +163,20 @@ final class LivelyEntity
 	 * {@link CitizenRemarks}. The consequence that matters is one line down in
 	 * {@link #despawn()}: a citizen that leaves the screen stops talking as part of
 	 * leaving, so there is no list an orphaned bubble could survive in.
+	 *
+	 * <p>Not final for one reason: a citizen with no remarks of its own that speaks
+	 * a line of a region's conversation gets a holder from
+	 * {@link #joinConversation}, which runs once, while the region is being built,
+	 * before anything can read this field.
 	 */
-	private final CitizenRemarks remarks;
+	private CitizenRemarks remarks;
+
+	/**
+	 * The scripted exchanges this citizen has a line in; empty for every shipped
+	 * entity today. Read by {@link CitizenChatter}, which is how a conversation is
+	 * found without the scene keeping a second list of them.
+	 */
+	private List<Conversation> conversations = Collections.emptyList();
 
 	private RuneLiteObject object;
 	private Model model;
@@ -332,6 +345,36 @@ final class LivelyEntity
 	CitizenRemarks getRemarks()
 	{
 		return remarks;
+	}
+
+	/** @return the conversations this citizen has a line in, never null */
+	List<Conversation> getConversations()
+	{
+		return conversations;
+	}
+
+	/**
+	 * Gives this citizen a part in a conversation. Called by
+	 * {@link Conversation#wire} while the region is built, and from nowhere else.
+	 *
+	 * <p>A speaker with no {@code remarks} of its own gets a holder with nothing to
+	 * say at random, so that the overlay can draw its lines and {@link CitizenMenu}
+	 * offers it Mute — an entry that silences what the citizen actually says.
+	 */
+	void joinConversation(Conversation conversation)
+	{
+		if (conversations.isEmpty())
+		{
+			conversations = new ArrayList<>(1);
+		}
+		if (!conversations.contains(conversation))
+		{
+			conversations.add(conversation);
+		}
+		if (remarks == null)
+		{
+			remarks = CitizenRemarks.forSpeaker(definition);
+		}
 	}
 
 	boolean isWanted()

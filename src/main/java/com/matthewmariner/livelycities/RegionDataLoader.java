@@ -135,7 +135,12 @@ public class RegionDataLoader
 		skipped += readRoster(root, "citizenRoster", regionId, routes, entities, seen);
 		skipped += readRoster(root, "sceneryRoster", regionId, routes, entities, seen);
 
-		RegionDefinition region = new RegionDefinition(regionId, version, entities, skipped, routes);
+		// After both rosters, because a line's speaker has to be a citizen this file
+		// actually loaded.
+		List<ConversationDefinition> conversations =
+			ConversationDefinition.readAll(root.get("conversations"), regionId, entities);
+
+		RegionDefinition region = new RegionDefinition(regionId, version, entities, skipped, routes, conversations);
 		if (skipped > 0)
 		{
 			log.warn("region {}: {} record(s) skipped, {} loaded", regionId, skipped, entities.size());
