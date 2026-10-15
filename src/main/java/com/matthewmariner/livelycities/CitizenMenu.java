@@ -498,8 +498,9 @@ class CitizenMenu
 				continue;
 			}
 
-			int distance = RenderPolicy.tileDistance(
-				playerLocation, entity.getDefinition().getWorldLocation());
+			// The authored tile for everything but a stroller, which is measured from
+			// where its route has it — see LivelyEntity.currentTile().
+			int distance = RenderPolicy.tileDistance(playerLocation, entity.currentTile());
 			if (distance > CLICKBOX_RADIUS_TILES || distance >= bestDistance)
 			{
 				// Too far to be clickable, or further than something already hit —

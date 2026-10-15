@@ -258,7 +258,10 @@ public final class RenderPolicy
 	 * <p>The cull check uses {@link EntityDefinition#getWorldLocation()} — the
 	 * authored tile, which never moves — because culling on a wandering citizen's
 	 * live position would make it pop in and out as it paced across the radius.
-	 * Two things then sit outside that anchor tile:
+	 * (The one exception is a {@code StrollingCitizen}, judged on its live route
+	 * tile — see {@link #isCandidateAt} — so nothing here bounds it; its own bound
+	 * is {@link CitizenRoute#ROUTE_REACH}.) Two things then sit outside that anchor
+	 * tile:
 	 *
 	 * <ul>
 	 *   <li><b>Wandering.</b> A citizen walks anywhere in its authored box. The
@@ -367,17 +370,47 @@ public final class RenderPolicy
 		EntityDefinition definition,
 		int cullRadius)
 	{
-		if (playerLocation == null || definition == null)
+		if (definition == null)
 		{
 			return false;
 		}
 
-		if (definition.getPlane() != viewPlane)
+		return isCandidateAt(playerLocation, viewPlane, definition.getWorldLocation(), cullRadius);
+	}
+
+	/**
+	 * {@link #isCandidate} for an entity judged on a tile other than its authored one —
+	 * which is what the scene asks for every entity, through
+	 * {@code LivelyEntity.currentTile()}: the authored tile for everything but a
+	 * {@code StrollingCitizen}, and the tile on its route for a stroller.
+	 *
+	 * <p>A stroller is the one entity the anchor rule in
+	 * {@link #DATASET_OVERHANG_ALLOWANCE} does not apply to, and on purpose. That rule
+	 * keeps a wanderer from popping in and out as it paces across the radius, which is
+	 * worth a mismatch of up to eighteen tiles. A stroller's loop reaches
+	 * {@link CitizenRoute#ROUTE_REACH} from its anchor, so the mismatch would be twice
+	 * that, and the walker is going somewhere: it walks out of range and back in as a
+	 * passer-by does.
+	 *
+	 * @param tile the tile to judge the entity on; its plane is the entity's
+	 */
+	public static boolean isCandidateAt(
+		WorldPoint playerLocation,
+		int viewPlane,
+		WorldPoint tile,
+		int cullRadius)
+	{
+		if (playerLocation == null || tile == null)
 		{
 			return false;
 		}
 
-		return tileDistance(playerLocation, definition.getWorldLocation()) <= cullRadius;
+		if (tile.getPlane() != viewPlane)
+		{
+			return false;
+		}
+
+		return tileDistance(playerLocation, tile) <= cullRadius;
 	}
 
 	/**

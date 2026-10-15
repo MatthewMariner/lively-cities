@@ -281,13 +281,14 @@ final class CitizenChatter
 				continue;
 			}
 
-			// Measured from the authored tile, the same anchor the cull check uses,
-			// so "near enough to talk" and "near enough to render" are the same kind
-			// of question. A wandering citizen can be up to
-			// RenderPolicy.DATASET_OVERHANG_ALLOWANCE tiles from it; deriving this
-			// from the live position instead would make a citizen start and stop
-			// being eligible mid-stride.
-			if (RenderPolicy.tileDistance(playerLocation, entity.getDefinition().getWorldLocation()) > radius)
+			// Measured from the tile the cull check uses, so "near enough to talk" and
+			// "near enough to render" are the same kind of question. That is the
+			// authored tile for everything but a stroller: a wandering citizen can be up
+			// to RenderPolicy.DATASET_OVERHANG_ALLOWANCE tiles from it, and deriving this
+			// from its live position instead would make it start and stop being eligible
+			// mid-stride. A stroller is judged where its route has it, as it is for
+			// rendering — see LivelyEntity.currentTile().
+			if (RenderPolicy.tileDistance(playerLocation, entity.currentTile()) > radius)
 			{
 				continue;
 			}

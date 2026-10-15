@@ -2,6 +2,7 @@ package com.matthewmariner.livelycities;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.coords.WorldPoint;
 import org.junit.Before;
 import org.junit.Test;
@@ -1134,6 +1135,17 @@ public class EntitySceneTest
 			0, scene.getWalkerCount());
 	}
 
+	/**
+	 * A wanderer the player walks away from freezes, and comes back on the tile it
+	 * froze on.
+	 *
+	 * <p>The last assertion, on where the object is placed, was added on 2026-10-14
+	 * because of a mutation test: spawning a wanderer at {@code LocalPoint.fromWorld} of
+	 * its authored tile instead of at its walk's tile left this test — and the suite —
+	 * green. The comment above the last block said "not from its authored one" and
+	 * nothing asserted it. Found re-running the neighbouring guards after the spawn
+	 * position learned about strolling citizens.
+	 */
 	@Test
 	public void aDeactivatedWandererStopsWalkingAndComesBackWhereItLeftOff()
 	{
@@ -1170,9 +1182,13 @@ public class EntitySceneTest
 
 		// Back in range: it picks up from the tile it was on, not from its
 		// authored one.
+		assertTrue("the fixture has to have walked off its authored tile for that to mean anything",
+			!whereItStopped.equals(walker.getWorldLocation()));
 		scene.onGameTick(PLAYER, view);
 		assertEquals(1, client.registeredCount());
 		assertEquals(1, scene.getWalkerCount());
+		assertEquals("placed on the tile it froze on — no frame has run since the spawn to move it",
+			LocalPoint.fromWorld(view, whereItStopped), scene.wrapperFor(walker).getRenderLocation());
 	}
 
 	@Test

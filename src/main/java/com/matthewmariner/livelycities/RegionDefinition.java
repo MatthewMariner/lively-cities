@@ -1,7 +1,9 @@
 package com.matthewmariner.livelycities;
 
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * One parsed {@code RegionData/<regionId>.json}: what loaded, and what did not.
@@ -16,13 +18,25 @@ public final class RegionDefinition
 	private final float version;
 	private final List<EntityDefinition> entities;
 	private final int skippedRecords;
+	private final Map<String, CitizenRoute> routes;
 
 	RegionDefinition(int regionId, float version, List<EntityDefinition> entities, int skippedRecords)
+	{
+		this(regionId, version, entities, skippedRecords, Collections.emptyMap());
+	}
+
+	RegionDefinition(
+		int regionId,
+		float version,
+		List<EntityDefinition> entities,
+		int skippedRecords,
+		Map<String, CitizenRoute> routes)
 	{
 		this.regionId = regionId;
 		this.version = version;
 		this.entities = Collections.unmodifiableList(entities);
 		this.skippedRecords = skippedRecords;
+		this.routes = Collections.unmodifiableMap(new LinkedHashMap<>(routes));
 	}
 
 	public int getRegionId()
@@ -43,6 +57,16 @@ public final class RegionDefinition
 	public int getSkippedRecords()
 	{
 		return skippedRecords;
+	}
+
+	/**
+	 * @return the file's usable {@code routes} by id, in file order — the loops its
+	 * {@code StrollingCitizen}s walk. A route that did not validate is not here; see
+	 * {@code RegionDataLoader}.
+	 */
+	public Map<String, CitizenRoute> getRoutes()
+	{
+		return routes;
 	}
 
 	public int getEntityCount()
