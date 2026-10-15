@@ -76,8 +76,13 @@ public class ShippedRouteLintTest
 	 *
 	 * <p>Two routes and six walkers since the Falador set pieces, all in
 	 * {@code 11828.json}; four and twelve since Varrock's, which add the palace road
-	 * and the bank loop and their six walkers in {@code 12853.json}. Mutation: moving Sabine's anchor 30 tiles east, out of reach of
-	 * the west loop's first waypoint, turned this red on that data (2026-10-14).
+	 * and the bank loop and their six walkers in {@code 12853.json}; six and eighteen since
+	 * the Grand Exchange was re-staged (2026-10-15), which adds the ring outside its arches
+	 * and the east road in from the Varrock gate, and six of its own townsfolk to walk them,
+	 * in {@code 12598.json}. Mutation: moving Sabine's anchor 30 tiles east, out of reach of
+	 * the west loop's first waypoint, turned this red on that data (2026-10-14); moving
+	 * Deverell's anchor from 3160,3502 to 3130,3502, 47 tiles from the ring's east side, did
+	 * the same on the Grand Exchange's (2026-10-15).
 	 */
 	@Test
 	public void everyShippedRouteIsAWalkableLoopNearTheWalkersThatUseIt() throws IOException
@@ -94,8 +99,8 @@ public class ShippedRouteLintTest
 
 		assertTrue(checked[0] + " shipped route(s) and " + checked[1] + " walker(s) checked; broken: "
 			+ violations, violations.isEmpty());
-		assertEquals("shipped routes checked", 4, checked[0]);
-		assertEquals("shipped walkers checked", 12, checked[1]);
+		assertEquals("shipped routes checked", 6, checked[0]);
+		assertEquals("shipped walkers checked", 18, checked[1]);
 	}
 
 	/**

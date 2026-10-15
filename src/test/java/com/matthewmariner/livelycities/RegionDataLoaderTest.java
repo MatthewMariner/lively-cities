@@ -281,7 +281,7 @@ public class RegionDataLoaderTest
 	 * nowhere (see {@code ShippedSourceTest.noShippedClassReadsTheStartScriptField}), so
 	 * the five {@code ScriptedCitizen}s stand as still as the stationary ones. The row
 	 * read "63 wander, 6 stroll, 225 stand still" when Falador's set pieces landed (233 and
-	 * 12 stroll after Varrock's, and 63, 12 and 269 now, below), with the five named as a
+	 * 12 stroll after Varrock's, and 62, 18 and 264 now, below), with the five named as a
 	 * limitation, and this is what stops the numbers behind it drifting again. It is also
 	 * the count that would notice a {@code ScriptedCitizen} quietly becoming something
 	 * else, which the 344 total would not.
@@ -293,7 +293,9 @@ public class RegionDataLoaderTest
 	 * strolling. Draynor's, the same day, added twelve standing figures and nothing that
 	 * walks: 240 standing, 245 with the five scripted ones. The four other water queues
 	 * (2026-10-15) added twenty-four more standing figures: 264 standing, 269 with the
-	 * five scripted ones.
+	 * five scripted ones. The Grand Exchange's re-staging (same day) added nobody and set
+	 * six of its townsfolk walking two loops of its own, five who stood and Deverell, who
+	 * wandered: 62 wander, 18 stroll, 259 standing and 264 with the scripted five.
 	 */
 	@Test
 	public void theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes()
@@ -316,17 +318,17 @@ public class RegionDataLoaderTest
 			}
 		}
 
-		assertEquals("wandering citizens", 63, (int) byType.get(EntityType.WanderingCitizen));
-		assertEquals("strolling citizens", 12, (int) byType.get(EntityType.StrollingCitizen));
-		assertEquals("stationary citizens", 264, (int) byType.get(EntityType.StationaryCitizen));
+		assertEquals("wandering citizens", 62, (int) byType.get(EntityType.WanderingCitizen));
+		assertEquals("strolling citizens", 18, (int) byType.get(EntityType.StrollingCitizen));
+		assertEquals("stationary citizens", 259, (int) byType.get(EntityType.StationaryCitizen));
 		assertEquals("scripted citizens, which behave exactly like stationary ones because "
 			+ "nothing runs their script", 5, (int) byType.get(EntityType.ScriptedCitizen));
 		assertEquals("scenery", 44, (int) byType.get(EntityType.Scenery));
 
 		assertEquals("the five flavours have to be the whole dataset", 388,
 			byType.values().stream().mapToInt(Integer::intValue).sum());
-		assertEquals("and the README's \"269 stand still\" is the two motionless flavours "
-				+ "added together", 269,
+		assertEquals("and the README's \"264 stand still\" is the two motionless flavours "
+				+ "added together", 264,
 			byType.get(EntityType.StationaryCitizen) + byType.get(EntityType.ScriptedCitizen));
 	}
 

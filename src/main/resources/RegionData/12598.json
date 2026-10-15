@@ -1,6 +1,79 @@
 {
     "version": 0.8,
     "regionId": 12598,
+    "routes": [
+        {
+            "id": "ge-ring",
+            "waypoints": [
+                {
+                    "x": 3158,
+                    "y": 3502,
+                    "plane": 0
+                },
+                {
+                    "x": 3171,
+                    "y": 3502,
+                    "plane": 0
+                },
+                {
+                    "x": 3177,
+                    "y": 3496,
+                    "plane": 0
+                },
+                {
+                    "x": 3177,
+                    "y": 3483,
+                    "plane": 0
+                },
+                {
+                    "x": 3171,
+                    "y": 3477,
+                    "plane": 0
+                },
+                {
+                    "x": 3158,
+                    "y": 3477,
+                    "plane": 0
+                },
+                {
+                    "x": 3152,
+                    "y": 3483,
+                    "plane": 0
+                },
+                {
+                    "x": 3152,
+                    "y": 3496,
+                    "plane": 0
+                }
+            ]
+        },
+        {
+            "id": "ge-east-road",
+            "waypoints": [
+                {
+                    "x": 3193,
+                    "y": 3490,
+                    "plane": 0
+                },
+                {
+                    "x": 3172,
+                    "y": 3490,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3172,
+                    "y": 3489,
+                    "plane": 0
+                },
+                {
+                    "x": 3193,
+                    "y": 3489,
+                    "plane": 0
+                }
+            ]
+        }
+    ],
     "citizenRoster": [
         {
             "name": "Walt",
@@ -238,8 +311,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3166,
-                "y": 3487,
+                "x": 3165,
+                "y": 3494,
                 "plane": 0
             },
             "modelIds": [
@@ -275,11 +348,14 @@
             "moveAnimation": "HumanWalk",
             "uuid": "add20020-a2bc-4aff-8870-de1e4d90aa48",
             "regionId": 12598,
-            "entityType": "StationaryCitizen",
+            "entityType": "StrollingCitizen",
+            "route": "ge-east-road",
+            "routePhaseTicks": 0,
+            "routeLane": -1,
             "noEcho": true,
             "worldLocation": {
                 "x": 3172,
-                "y": 3491,
+                "y": 3490,
                 "plane": 0
             },
             "modelIds": [
@@ -291,7 +367,7 @@
                 14395,
                 185
             ],
-            "baseOrientation": 1536,
+            "baseOrientation": 512,
             "modelRecolorFind": [
                 25238,
                 5532,
@@ -316,8 +392,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3167,
-                "y": 3492,
+                "x": 3171,
+                "y": 3485,
                 "plane": 0
             },
             "modelIds": [
@@ -331,7 +407,7 @@
                 194,
                 185
             ],
-            "baseOrientation": 1024,
+            "baseOrientation": 0,
             "modelRecolorFind": [
                 25238,
                 8741,
@@ -353,11 +429,14 @@
             "moveAnimation": "HumanWalk",
             "uuid": "add20022-d15e-40b3-a2f4-691485d7d75b",
             "regionId": 12598,
-            "entityType": "StationaryCitizen",
+            "entityType": "StrollingCitizen",
+            "route": "ge-east-road",
+            "routePhaseTicks": 0,
+            "routeLane": 1,
             "noEcho": true,
             "worldLocation": {
-                "x": 3173,
-                "y": 3486,
+                "x": 3174,
+                "y": 3490,
                 "plane": 0
             },
             "modelIds": [
@@ -370,7 +449,7 @@
                 4226,
                 4218
             ],
-            "baseOrientation": 1536,
+            "baseOrientation": 512,
             "modelRecolorFind": [
                 6798,
                 43072,
@@ -399,7 +478,7 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3165,
+                "x": 3170,
                 "y": 3484,
                 "plane": 0
             },
@@ -415,7 +494,7 @@
                 317,
                 185
             ],
-            "baseOrientation": 512,
+            "baseOrientation": 1536,
             "modelRecolorFind": [
                 8741,
                 25238,
@@ -440,8 +519,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3161,
-                "y": 3490,
+                "x": 3165,
+                "y": 3493,
                 "plane": 0
             },
             "modelIds": [
@@ -480,11 +559,14 @@
             "moveAnimation": "HumanWalk",
             "uuid": "add20025-ca7f-4299-9c79-67c6820752d1",
             "regionId": 12598,
-            "entityType": "StationaryCitizen",
+            "entityType": "StrollingCitizen",
+            "route": "ge-ring",
+            "routePhaseTicks": 0,
+            "routeLane": -1,
             "noEcho": true,
             "worldLocation": {
-                "x": 3157,
-                "y": 3491,
+                "x": 3152,
+                "y": 3490,
                 "plane": 0
             },
             "modelIds": [
@@ -497,7 +579,7 @@
                 26630,
                 176
             ],
-            "baseOrientation": 512,
+            "baseOrientation": 1024,
             "modelRecolorFind": [
                 25238,
                 8741,
@@ -528,8 +610,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3156,
-                "y": 3497,
+                "x": 3165,
+                "y": 3495,
                 "plane": 0
             },
             "modelIds": [
@@ -542,7 +624,7 @@
                 26630,
                 176
             ],
-            "baseOrientation": 1024,
+            "baseOrientation": 0,
             "modelRecolorFind": [
                 25238,
                 8741,
@@ -566,23 +648,16 @@
             "examineText": "Walking the arches because standing still is worse.",
             "remarks": [],
             "moveAnimation": "HumanWalk",
-            "wanderBoxBL": {
-                "x": 3158,
-                "y": 3501,
-                "plane": 0
-            },
-            "wanderBoxTR": {
-                "x": 3163,
-                "y": 3503,
-                "plane": 0
-            },
             "uuid": "add20027-e10e-45b4-b78a-b71a247b3227",
             "regionId": 12598,
-            "entityType": "WanderingCitizen",
+            "entityType": "StrollingCitizen",
+            "route": "ge-ring",
+            "routePhaseTicks": 38,
+            "routeLane": 0,
             "noEcho": true,
             "worldLocation": {
                 "x": 3160,
-                "y": 3501,
+                "y": 3502,
                 "plane": 0
             },
             "modelIds": [
@@ -597,7 +672,7 @@
                 5433,
                 317
             ],
-            "baseOrientation": 512,
+            "baseOrientation": 1536,
             "modelRecolorFind": [
                 8741,
                 25238,
@@ -622,8 +697,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3164,
-                "y": 3499,
+                "x": 3172,
+                "y": 3484,
                 "plane": 0
             },
             "modelIds": [
@@ -638,7 +713,7 @@
                 5233,
                 185
             ],
-            "baseOrientation": 1536,
+            "baseOrientation": 512,
             "modelRecolorFind": [
                 8741,
                 7281,
@@ -662,11 +737,14 @@
             "moveAnimation": "HumanWalk",
             "uuid": "add20029-d9c3-446b-9010-753446c2527f",
             "regionId": 12598,
-            "entityType": "StationaryCitizen",
+            "entityType": "StrollingCitizen",
+            "route": "ge-ring",
+            "routePhaseTicks": 0,
+            "routeLane": 1,
             "noEcho": true,
             "worldLocation": {
-                "x": 3170,
-                "y": 3496,
+                "x": 3152,
+                "y": 3488,
                 "plane": 0
             },
             "modelIds": [
@@ -704,11 +782,14 @@
             "moveAnimation": "HumanWalk",
             "uuid": "add20030-b908-4b76-a615-baa963c4c4e2",
             "regionId": 12598,
-            "entityType": "StationaryCitizen",
+            "entityType": "StrollingCitizen",
+            "route": "ge-east-road",
+            "routePhaseTicks": 24,
+            "routeLane": 0,
             "noEcho": true,
             "worldLocation": {
                 "x": 3176,
-                "y": 3494,
+                "y": 3489,
                 "plane": 0
             },
             "modelIds": [
@@ -748,8 +829,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3178,
-                "y": 3503,
+                "x": 3170,
+                "y": 3495,
                 "plane": 0
             },
             "modelIds": [
@@ -762,7 +843,7 @@
                 26630,
                 185
             ],
-            "baseOrientation": 0,
+            "baseOrientation": 1536,
             "modelRecolorFind": [
                 8741,
                 8860,
@@ -791,8 +872,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3183,
-                "y": 3509,
+                "x": 3165,
+                "y": 3496,
                 "plane": 0
             },
             "modelIds": [
@@ -805,7 +886,7 @@
                 182,
                 9763
             ],
-            "baseOrientation": 1536,
+            "baseOrientation": 0,
             "modelRecolorFind": [
                 8741,
                 25238,
@@ -832,8 +913,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3175,
-                "y": 3463,
+                "x": 3172,
+                "y": 3495,
                 "plane": 0
             },
             "modelIds": [
@@ -885,6 +966,210 @@
             "modelRecolorFind": [],
             "modelRecolorReplace": [],
             "idleAnimation": "FireIdle"
+        }
+    ],
+    "conversations": [
+        {
+            "id": "ge-booth-queue",
+            "everyTicks": 11,
+            "lines": [
+                {
+                    "speaker": "add20024-0d4d-43bb-83d5-0f7d8476e860",
+                    "text": "Somebody is at the booth. They have been for a while."
+                },
+                {
+                    "speaker": "add20019-4755-43d9-b281-ffcf429495c6",
+                    "text": "Setting up forty offers at once. I know the type."
+                },
+                {
+                    "speaker": "add20026-587c-49f3-a4c4-c64292e47b08",
+                    "text": "Two hundred and twelve. No, eleven. Hold on."
+                },
+                {
+                    "speaker": "add20032-9589-44fd-8f8b-869497d04aea",
+                    "text": "I am not queueing. I am minding the arch."
+                },
+                {
+                    "speaker": "add20024-0d4d-43bb-83d5-0f7d8476e860",
+                    "text": "Then why are you standing behind me?"
+                },
+                {
+                    "speaker": "add20032-9589-44fd-8f8b-869497d04aea",
+                    "text": "The arch is behind you as well."
+                },
+                {
+                    "speaker": "add20019-4755-43d9-b281-ffcf429495c6",
+                    "text": "I work here, you know. I could have gone round the back."
+                },
+                {
+                    "speaker": "add20024-0d4d-43bb-83d5-0f7d8476e860",
+                    "text": "Why didn\u0027t you?"
+                },
+                {
+                    "speaker": "add20019-4755-43d9-b281-ffcf429495c6",
+                    "text": "Because round the back, somebody would hand me a ledger."
+                },
+                {
+                    "speaker": "add20026-587c-49f3-a4c4-c64292e47b08",
+                    "text": "Two hundred and eleven. Somebody has had a coin off me."
+                },
+                {
+                    "speaker": "add20032-9589-44fd-8f8b-869497d04aea",
+                    "text": "Man out there is still shouting buying gf."
+                },
+                {
+                    "speaker": "add20024-0d4d-43bb-83d5-0f7d8476e860",
+                    "text": "At that price it will not fill either."
+                }
+            ]
+        },
+        {
+            "id": "ge-market-talk",
+            "everyTicks": 13,
+            "lines": [
+                {
+                    "speaker": "add20028-6e12-40c9-81c9-1f6b5dac2596",
+                    "text": "The thing about the market is that it always comes back."
+                },
+                {
+                    "speaker": "add20023-3509-413d-b5e8-ea1b684ed9fb",
+                    "text": "To the price you paid, or somewhere near it?"
+                },
+                {
+                    "speaker": "add20028-6e12-40c9-81c9-1f6b5dac2596",
+                    "text": "Somewhere. Eventually. Broadly."
+                },
+                {
+                    "speaker": "add20021-0ed0-4875-9853-89e40059c48e",
+                    "text": "Is there still a queue for the clerk, does anyone know?"
+                },
+                {
+                    "speaker": "add20023-3509-413d-b5e8-ea1b684ed9fb",
+                    "text": "A new one. You lost your place an hour ago."
+                },
+                {
+                    "speaker": "add20021-0ed0-4875-9853-89e40059c48e",
+                    "text": "It was a very good place."
+                },
+                {
+                    "speaker": "add20028-6e12-40c9-81c9-1f6b5dac2596",
+                    "text": "Flipping is only buying and selling with confidence."
+                },
+                {
+                    "speaker": "add20023-3509-413d-b5e8-ea1b684ed9fb",
+                    "text": "And merching is flipping with a longer face."
+                },
+                {
+                    "speaker": "add20028-6e12-40c9-81c9-1f6b5dac2596",
+                    "text": "Buy low, sell high. That is the whole of it."
+                },
+                {
+                    "speaker": "add20023-3509-413d-b5e8-ea1b684ed9fb",
+                    "text": "And when is low?"
+                },
+                {
+                    "speaker": "add20028-6e12-40c9-81c9-1f6b5dac2596",
+                    "text": "Afterwards. You can always tell afterwards."
+                },
+                {
+                    "speaker": "add20021-0ed0-4875-9853-89e40059c48e",
+                    "text": "I am still listening, if that helps."
+                }
+            ]
+        },
+        {
+            "id": "ge-pillar-pair",
+            "everyTicks": 15,
+            "lines": [
+                {
+                    "speaker": "add20031-3289-4154-bef3-554fccbdea03",
+                    "text": "Rune is up, coal is down, and nobody can say why."
+                },
+                {
+                    "speaker": "add20033-77d0-4080-9866-28e4150264dc",
+                    "text": "Somebody can. They are just not standing here."
+                },
+                {
+                    "speaker": "add20031-3289-4154-bef3-554fccbdea03",
+                    "text": "I have read the whole board twice. Starting again."
+                },
+                {
+                    "speaker": "add20033-77d0-4080-9866-28e4150264dc",
+                    "text": "That is why I stand by the pillar. Nobody asks me prices."
+                },
+                {
+                    "speaker": "add20031-3289-4154-bef3-554fccbdea03",
+                    "text": "What do you reckon lobsters will do?"
+                },
+                {
+                    "speaker": "add20033-77d0-4080-9866-28e4150264dc",
+                    "text": "Exactly what they did yesterday. Ask me tomorrow."
+                }
+            ]
+        },
+        {
+            "id": "ge-stroll-ring",
+            "everyTicks": 17,
+            "lines": [
+                {
+                    "speaker": "add20025-ca7f-4299-9c79-67c6820752d1",
+                    "text": "I came in for one feather. I have four of something else."
+                },
+                {
+                    "speaker": "add20029-d9c3-446b-9010-753446c2527f",
+                    "text": "What is it?"
+                },
+                {
+                    "speaker": "add20025-ca7f-4299-9c79-67c6820752d1",
+                    "text": "No idea. The price was good, which is the main thing."
+                },
+                {
+                    "speaker": "add20029-d9c3-446b-9010-753446c2527f",
+                    "text": "I said that about the last thing I bought."
+                },
+                {
+                    "speaker": "add20025-ca7f-4299-9c79-67c6820752d1",
+                    "text": "And how did that go?"
+                },
+                {
+                    "speaker": "add20029-d9c3-446b-9010-753446c2527f",
+                    "text": "It is worth half now. I keep it as a reminder."
+                },
+                {
+                    "speaker": "add20025-ca7f-4299-9c79-67c6820752d1",
+                    "text": "One more lap, then home."
+                }
+            ]
+        },
+        {
+            "id": "ge-stroll-road",
+            "everyTicks": 19,
+            "lines": [
+                {
+                    "speaker": "add20020-a2bc-4aff-8870-de1e4d90aa48",
+                    "text": "He quoted me a price. I am still thinking about it."
+                },
+                {
+                    "speaker": "add20022-d15e-40b3-a2f4-691485d7d75b",
+                    "text": "I ran the figures. They all agree but one."
+                },
+                {
+                    "speaker": "add20020-a2bc-4aff-8870-de1e4d90aa48",
+                    "text": "Which one?"
+                },
+                {
+                    "speaker": "add20022-d15e-40b3-a2f4-691485d7d75b",
+                    "text": "Yours. It is either a bargain or a mistake."
+                },
+                {
+                    "speaker": "add20020-a2bc-4aff-8870-de1e4d90aa48",
+                    "text": "Then we walk in and have another look."
+                },
+                {
+                    "speaker": "add20022-d15e-40b3-a2f4-691485d7d75b",
+                    "text": "And walk out again, like last time."
+                }
+            ]
         }
     ]
 }

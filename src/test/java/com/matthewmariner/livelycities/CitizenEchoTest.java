@@ -1631,9 +1631,10 @@ public class CitizenEchoTest
 		}
 
 		// 0 until the Falador set pieces (NOTICE item 14): three couples on two loops; 6 until
-		// Varrock's (same day), three more couples on two more.
+		// Varrock's (same day), three more couples on two more; 12 until the Grand Exchange's
+		// re-staging (2026-10-15) put six of its own townsfolk on two loops of its own.
 		assertEquals("strollers, refused by type before anything else is asked",
-			12, strollers);
+			18, strollers);
 		assertEquals("cameos, refused before anything else is asked", 6, cameos);
 		assertEquals("dressed from a composition, so there is no palette to re-deal",
 			1, dressedFromAnNpc);
@@ -1642,10 +1643,13 @@ public class CitizenEchoTest
 		// Varrock's queue (same day): eight more standing figures with "noEcho", and the
 		// six strollers it adds are refused by type too. 154 until Draynor's (same day):
 		// twelve standing figures, every one "noEcho". 166 until the four other water queues
-		// (2026-10-15): 24 more standing figures, every one "noEcho".
+		// (2026-10-15): 24 more standing figures, every one "noEcho". 190 until the Grand
+		// Exchange's re-staging (same day) put six of the liveried townsfolk on routes: they
+		// still carry the flag, but the stroller gate above refuses them first.
 		assertEquals("records that refuse the derivation outright, which is the 127 "
 				+ "liveried townsfolk of 2026-09-01 and the set pieces' standing figures, "
-				+ "and nothing else — see EntityRecord.noEcho", 190, refusedByTheirOwnRecord);
+				+ "less the six of those who now walk, and nothing else — see "
+				+ "EntityRecord.noEcho", 184, refusedByTheirOwnRecord);
 		assertEquals("sitting on something, miming a tool, welded to a bench, scaled or "
 				+ "nudged — a body an anonymous passer-by cannot have", 48, bodyIsDoingSomething);
 		assertEquals("citizens that get as far as the palette check", 87, reachThePaletteCheck);
@@ -1666,7 +1670,7 @@ public class CitizenEchoTest
 				+ "test exists to catch",
 			344, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
 				+ reachThePaletteCheck);
-		assertEquals("citizens that seed nothing", 12 + 22 + 1 + 36 + 48 + 6 + 1 + 190, 344 - seeds);
+		assertEquals("citizens that seed nothing", 18 + 22 + 1 + 36 + 48 + 6 + 1 + 184, 344 - seeds);
 	}
 
 	/**
@@ -1702,11 +1706,13 @@ public class CitizenEchoTest
 		// 269 and 206 until the Falador set pieces (NOTICE item 14) added 25 citizens,
 		// none of them with a wander box; 294 and 231 until Varrock's added 14 more, the
 		// same; 308 and 245 until Draynor's added 12 more, the same again; 320 and 257 until
-		// the four other water queues (2026-10-15) added 24 more, the same once more.
+		// the four other water queues (2026-10-15) added 24 more, the same once more. 281 and
+		// 63 until the Grand Exchange's re-staging (same day) put Deverell, who paced a box
+		// along the outside of the arches, on the ring round them instead.
 		assertEquals("the authored citizen roster", 344, citizens);
 		assertEquals("citizens with no authored box, for whom the ring is the only source "
-				+ "of candidate ground", 281, withNoBox);
-		assertEquals("the rest carry one", 63, citizens - withNoBox);
+				+ "of candidate ground", 282, withNoBox);
+		assertEquals("the rest carry one", 62, citizens - withNoBox);
 
 		int toppedUpFromTheRing = 0;
 		int echoesPushedOffABox = 0;
@@ -1847,11 +1853,12 @@ public class CitizenEchoTest
 	 * somebody has to decide what to do about it, which is the right outcome for a
 	 * problem the derivation cannot see.
 	 *
-	 * <p><b>Authored against authored is excluded, and counted instead.</b> 117 pairs
+	 * <p><b>Authored against authored is excluded, and counted instead.</b> 122 pairs
 	 * of hand-placed entities are closer than the minimum (42 before the Falador set
 	 * pieces stood a queue and a protest shoulder to shoulder, 70 after them, 112 once
-	 * Varrock, Draynor and the four other water queues had stood theirs, and 117 once the
-	 * Grand Exchange cameos stood as a crew) and eight of those
+	 * Varrock, Draynor and the four other water queues had stood theirs, 117 once the
+	 * Grand Exchange cameos stood as a crew, and 122 once the rest of the Grand Exchange
+	 * stood in groups) and eight of those
 	 * share a tile exactly: seven pairs of upstream's scenery props on five tiles in Varrock
 	 * (one tile holds three) and two citizens, Elara and Rufus, on one. A human chose those
 	 * and this feature has no vote on them; what it must not do is add to them. The
@@ -1923,8 +1930,13 @@ public class CitizenEchoTest
 		// 112 until the Grand Exchange cameos (2026-10-15) closed up from a loose arc into a
 		// wedge and added 5: the king and his two shoulders, those two to each other, and
 		// each shoulder to the man behind him (CameoPlacementTest holds them to the shape).
+		// 117 until the rest of the Grand Exchange (same day) was re-staged into groups and
+		// added 5: the queue at the north booth is four in a line, three adjacent pairs, and
+		// the three round the south-west pillar stand two tiles apart with the third on the
+		// diagonal between them, two pairs. Its other pair faces across a gap and its six
+		// walkers are anchored two tiles from anyone (GrandExchangeStagingTest).
 		assertEquals("hand-placed entities closer than the minimum to each other, which is "
-				+ "authored content and none of this feature's business", 117, authoredPairs);
+				+ "authored content and none of this feature's business", 122, authoredPairs);
 		assertEquals("of which this many share a tile exactly", 8, authoredCollisions);
 	}
 

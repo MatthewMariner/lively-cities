@@ -908,7 +908,9 @@ public class EntitySceneTest
 			}
 		}
 
-		assertEquals("the shipped wander boxes", 63, wanderers);
+		// 63 until the Grand Exchange's re-staging (2026-10-15) put Deverell on a route; his
+		// box was inside region 12598 and crossed nothing, so the three below are unchanged.
+		assertEquals("the shipped wander boxes", 62, wanderers);
 		assertEquals("wanderers pacing across a region border", 3, crossing.size());
 		assertTrue("and they are the three the comments name: " + crossing,
 			crossing.contains("Ava") && crossing.contains("Dark wizard")

@@ -1,7 +1,8 @@
 # Set-piece check
 
 **Status: 77 figures to walk, none walked yet: 27 in Falador, 14 in Varrock, 12 in Draynor and 24 at
-the water queues of Lumbridge, Al Kharid, Edgeville and Ardougne.** This file says how the
+the water queues of Lumbridge, Al Kharid, Edgeville and Ardougne; and the Grand Exchange's
+fifteen townsfolk, re-staged into groups and routes on 2026-10-15, at the end.** This file says how the
 tiles were checked before they were shipped, what that check cannot tell you, and
 then lists every set-piece figure with its tile. Each commit that adds `add3` records
 adds one entry per record in the same commit, and `SetPieceCheckTest` turns the build
@@ -985,3 +986,147 @@ it. The child, Perkin, stands south of the line at `2609, 3253`. They talk in
       Part: conversation `ard-well-queue`, line 6 of 10
       Walk: `ct walk 2609,3253,0` STANDABLE open=NESW walls=---- (2026-10-15)
       Look: kit-built, idle `ChildStarJump`
+
+### The Grand Exchange: groups and routes (region 12598)
+
+**This one adds nobody.** On 2026-10-15 the plugin author asked for the crowds at the
+Grand Exchange to stand in formations or walk paths, "because them standing there
+awkwardly kinda just sucks". The fifteen townsfolk there are NOTICE item 12's (`add2`) records,
+placed on 2026-09-01 one to a tile across the compound, each facing nothing in
+particular. They are re-staged in place: same uuids, names, kits, colours, poses, examine
+text and remarks, new tiles, facings and, for six of them, a route. The six cameos
+(`3159..3161, 3494..3496`, behind their own setting), Walt the cook at `3169, 3489`, his
+brazier, the Squirrel and the Child are upstream's or the crew's and did not move.
+
+Because they are not `add3` records they are not entries in the format above, and
+`SetPieceCheckTest` does not read them. The table at the end of this section is read
+instead, by `GrandExchangeStagingTest`, which checks every row's tile, facing,
+conversation and route against the data, and holds the staging itself to its rules:
+everybody standing is in a group that talks together, each group faces its own centre or
+the booth it queues for, every walker is on a route, and no route comes within two tiles
+of the cameo crew or touches the desk.
+
+The floor, one character per tile, north up (`.` standable, `#` blocked, `X` an Exchange
+booth's player tile, `B` a bank booth's, `C` the cameo crew, `W` Walt, `f` his brazier,
+`Q` the queue, `T` the three, `P` the pair, `r` and `e` the two routes with `+` where
+they cross, `R` and `E` the walkers' anchors):
+
+```
+      5         6         7         8         9     
+     90123456789012345678901234567890123456789012345
+3504 ..................................##.......##..
+3503 ..................................##...##.....#
+3502 .........rrRrrrrrrrrrrr................##.....#
+3501 ........r..............r.....................##
+3500 .......r...##......##...r.............##....###
+3499 ......r....##......##....r............##...###.
+3498 .....r....##.........#....r...............###..
+3497 ....r......................r.............###...
+3496 ...r......C.C...Q...........r............##....
+3495 ...r...#....C...Q....P.P#...r............#.....
+3494 ...r.##...CCC...Q........##.r............#...##
+3493 ...r.#..........Q........##.r...........###..##
+3492 ...r...........XX...........r............#.....
+3491 ...r..........####..........r..................
+3490 ...R..........####B....EeEee+eeeeeeeeeeeeeeee..
+3489 ...r.........B####B.W..eeeeE+eeeeeeeeeeeeeeee..
+3488 ...R..........####..f.......r..................
+3487 ...r...........XX...........r............#.....
+3486 ...r.#....................#.r........##.###....
+3485 ...r.##...............T..##.r........##..#..##.
+3484 ...r...#.............T.T#...r............#..##.
+3483 ...r........................r............#.....
+3482 ....r......................r.............#.....
+3481 .....r....#..........#....r.............###....
+3480 ......r....#........#....r........#.....##.....
+3479 .......r...##......##...r........#....####.....
+3478 ........r..............r........#.....####....#
+3477 .........rrrrrrrrrrrrrr.........#...#..###....#
+3476 .................................#..#.###......
+3475 .................................#....##.......
+```
+
+**The groups.** Nine stand, in three groups, all inside the ring of arches.
+
+- **The queue at the north Exchange booth** (`ge-booth-queue`, twelve lines, every 11
+  ticks): four in a line along `x = 3165` from `3165, 3493` to `3165, 3496`, all facing
+  south at the booth. The front stands on the tile behind the booth's own, so
+  `3165, 3492`, where a player stands to use the clerk, stays free, and whoever is
+  there is who the queue is waiting for. Rowe, at the back, is two tiles short of the
+  north arch and says he is minding it. The cameo crew is four columns west, so the
+  queue reads as its own group and not as the crew's tail.
+- **Three by the south-east pillar** (`ge-market-talk`, twelve lines, every 13 ticks):
+  Marchant leans on the pillar's inner face at `3172, 3484` (its wall is on his east
+  edge), Tallow faces him from `3170, 3484` across one empty tile, and Merribold stands
+  on `3171, 3485` between them, facing the gap. Marchant explains the market; Merribold
+  is still listening.
+- **Two by the north-east pillar** (`ge-pillar-pair`, six lines, every 15 ticks):
+  Pettigrew leans on that pillar's inner face at `3172, 3495`, Thackeray faces him from
+  `3170, 3495`. The bank deposit box is at `3174, 3493`, two tiles from Pettigrew, and
+  nobody stands beside it.
+
+**The routes.** Six walk, stepped with `ct walk --path --loop` on 2026-10-15.
+
+- `ge-ring`: `3158,3502 3171,3502 3177,3496 3177,3483 3171,3477 3158,3477 3152,3483
+  3152,3496`, an octagon two tiles outside the arches, clockwise. `PASS total steps=76
+  maxChebyshevFromStart(path)=25 tightSteps=0`. Bosley and Ottoline walk it as a couple
+  (phase 0, lanes -1 and +1) and talk in `ge-stroll-ring` (seven lines, every 17 ticks);
+  Deverell walks it alone at phase 38, half a lap behind them. Nearest it comes to the
+  cameo crew is four tiles, outside the north-west arch, with the arch between.
+- `ge-east-road`: `3193,3490 3172,3490 (pause 4) 3172,3489 3193,3489`, in through the
+  compound's east gate from the Varrock road along `y = 3490`, through the east gap
+  between the arches to the floor, a look round, and back out along `y = 3489`. `PASS
+  total steps=44 maxChebyshevFromStart(path)=21 tightSteps=0`, a lap of 48 ticks with
+  the pause. The gate is four tiles wide (`3190, 3488..3491`) and the loop uses its two
+  middle rows, so no lane brushes its walls. Prudence and Quill walk it as a couple
+  (phase 0) and talk in `ge-stroll-road` (six lines, every 19 ticks); Fitch, the
+  runner, walks it alone at phase 24. Its inner turn is three tiles from Walt and his
+  brazier and clear of the east bank booth (`3167, 3489..3490`).
+
+The two routes cross at `3177, 3489` and `3177, 3490`, where the ring's east side meets
+the road. Walkers on different routes can be on one of those tiles on one tick and pass
+through each other there, the way players do; the build only rules out two walkers of
+one route meeting (`SetPiecePlacementTest`).
+
+**What the offline check covered.** Every standing tile and every anchor is STANDABLE in
+`ct walk` (the table has each one's line). No standing figure is on a route's path, on
+another figure's tile, on a booth tile, in one of the four gaps in the ring of arches or
+beside the deposit box; every route tile is three or more tiles from every cameo and off
+the desk. Each figure is within eight tiles of upstream's or the crew's ground (Walt, or
+a cameo), so none of them is in `docs/CITY-LIVERY-CHECK.md`'s reach table, and Thackeray,
+who was, is off it. The game's own Grand Exchange NPCs (the clerks and bankers stand
+inside the desk; the tutor and the specialist traders stand around the compound) are not
+in the cache's map data, so whether one of them is standing on a tile here is a thing
+only a walk can say.
+
+**`Crowded` does not change here.** All fifteen carry `"noEcho": true` and six are
+strollers, which never seed one, so the Grand Exchange still derives exactly two figures
+at that density, both echoes of the Squirrel at `3179, 3457` and `3179, 3459`, outside the
+south wall and nowhere near the groups; the dataset still derives 51.
+
+**What to look for.** The queue facing the booth in a straight line with a player at the
+booth in front of it; the three by the south-east pillar and the two by the north-east
+one facing each other rather than past each other, and the two leaners against stone and
+not against air; the ring couple abreast round the outside of the arches with Deverell
+opposite them, and nobody walking through an arch pillar; the road couple coming in
+through the east gate side by side, pausing on the floor and going back out on the next
+row, with Fitch passing them going the other way; and nobody standing in the line
+between the south arch and the south booth, which is where players walk.
+
+| Figure | Tile | Facing | Talks in | Walks | Walk |
+|---|---|---|---|---|---|
+| **Winnifred** | `3165, 3493, 0` | south | `ge-booth-queue` | stands | `ct walk 3165,3493,0` STANDABLE open=NESW walls=---- |
+| **Havelock** | `3165, 3494, 0` | south | `ge-booth-queue` | stands | `ct walk 3165,3494,0` STANDABLE open=NESW walls=---- |
+| **Crispin** | `3165, 3495, 0` | south | `ge-booth-queue` | stands | `ct walk 3165,3495,0` STANDABLE open=NESW walls=---- |
+| **Rowe** | `3165, 3496, 0` | south | `ge-booth-queue` | stands | `ct walk 3165,3496,0` STANDABLE open=NESW walls=---- |
+| **Merribold** | `3171, 3485, 0` | south | `ge-market-talk` | stands | `ct walk 3171,3485,0` STANDABLE open=NESW walls=---- |
+| **Tallow** | `3170, 3484, 0` | east | `ge-market-talk` | stands | `ct walk 3170,3484,0` STANDABLE open=NESW walls=---- |
+| **Marchant** | `3172, 3484, 0` | west | `ge-market-talk` | stands | `ct walk 3172,3484,0` STANDABLE open=N-SW walls=-E-- |
+| **Thackeray** | `3170, 3495, 0` | east | `ge-pillar-pair` | stands | `ct walk 3170,3495,0` STANDABLE open=NESW walls=---- |
+| **Pettigrew** | `3172, 3495, 0` | west | `ge-pillar-pair` | stands | `ct walk 3172,3495,0` STANDABLE open=N-SW walls=-E-- |
+| **Bosley** | `3152, 3490, 0` | north | `ge-stroll-ring` | `ge-ring`, phase 0, lane -1 | `ct walk 3152,3490,0` STANDABLE open=NESW walls=---- |
+| **Ottoline** | `3152, 3488, 0` | north | `ge-stroll-ring` | `ge-ring`, phase 0, lane 1 | `ct walk 3152,3488,0` STANDABLE open=NESW walls=---- |
+| **Prudence** | `3172, 3490, 0` | west | `ge-stroll-road` | `ge-east-road`, phase 0, lane -1 | `ct walk 3172,3490,0` STANDABLE open=NESW walls=---- |
+| **Quill** | `3174, 3490, 0` | west | `ge-stroll-road` | `ge-east-road`, phase 0, lane 1 | `ct walk 3174,3490,0` STANDABLE open=NESW walls=---- |
+| **Fitch** | `3176, 3489, 0` | east | none | `ge-east-road`, phase 24, lane 0 | `ct walk 3176,3489,0` STANDABLE open=NESW walls=---- |
+| **Deverell** | `3160, 3502, 0` | east | none | `ge-ring`, phase 38, lane 0 | `ct walk 3160,3502,0` STANDABLE open=NESW walls=---- |

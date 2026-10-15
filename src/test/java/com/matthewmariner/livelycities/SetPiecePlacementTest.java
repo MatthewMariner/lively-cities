@@ -82,6 +82,10 @@ public class SetPiecePlacementTest
 		// tiles, 102 steps), the palace road lost the hairpin into the corner pocket at its
 		// seam (85, 96 steps) and the bank loop's return leg moved to its own row (83, since
 		// it is no longer the outward leg's tiles walked backwards). The west loop is as it was.
+		// The Grand Exchange's re-staging (2026-10-15) added two routes and no set piece: the
+		// ring outside the arches (76 steps, all distinct) and the east road in from the
+		// Varrock gate, out along one row and back along the next (44 distinct tiles, a lap
+		// of 48 with its pause).
 		int setPieces = 0;
 		for (Placed record : shipped.records)
 		{
@@ -92,13 +96,13 @@ public class SetPiecePlacementTest
 		}
 		assertEquals("set-piece records checked for a shared tile", 77, setPieces);
 		assertEquals("records checked against the routes", 388, shipped.records.size());
-		assertEquals("routes walked", 4, shipped.routes.size());
+		assertEquals("routes walked", 6, shipped.routes.size());
 		int tiles = 0;
 		for (TreeSet<String> path : shipped.routes.values())
 		{
 			tiles += path.size();
 		}
-		assertEquals("distinct tiles across all four loops", 88 + 81 + 85 + 83, tiles);
+		assertEquals("distinct tiles across all six loops", 88 + 81 + 85 + 83 + 76 + 44, tiles);
 	}
 
 	@Test
@@ -169,6 +173,11 @@ public class SetPiecePlacementTest
 	 * a stationary record put on the park loop's new stop ({@code 3004,3379}) and another on
 	 * the bank loop's new return row ({@code 3240,3430}) each turn
 	 * {@link #noSetPieceSharesATileAndNothingStandsOnARoute} red.
+	 *
+	 * <p>The Grand Exchange's two routes (2026-10-15) were broken the same way: walking its
+	 * east road out and back along one row, {@code y = 3490}, puts Fitch (phase 24) on the
+	 * road couple's tile twice a lap and fails this test; and Marchant moved onto the road
+	 * at {@code 3180,3489} fails {@link #noSetPieceSharesATileAndNothingStandsOnARoute}.
 	 */
 	@Test
 	public void twoCouplesOnOneRouteNeverShareATileOrTradeTiles()
@@ -210,10 +219,13 @@ public class SetPiecePlacementTest
 		}
 
 		assertTrue("couples that meet on one tile: " + problems, problems.isEmpty());
-		// Falador's park loop (phases 0 and 53) and Varrock's bank loop (0 and 48) are the
+		// Falador's park loop (phases 0 and 53) and Varrock's bank loop (0 and 48) were the
 		// only two routes with two couples on them: the west loop and the palace road carry
-		// one each, and walkers in one phase are a couple, not a collision.
-		assertEquals("pairs of couples checked on a shared route", 2, pairs);
+		// one each, and walkers in one phase are a couple, not a collision. The Grand
+		// Exchange's two (2026-10-15) each carry a couple and a solo walker half a lap behind
+		// it, the ring at phases 0 and 38 and the east road at 0 and 24, which the rule
+		// treats the same way: two phases on one loop.
+		assertEquals("pairs of phases checked on a shared route", 4, pairs);
 	}
 
 	/**

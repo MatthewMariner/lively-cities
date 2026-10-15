@@ -724,7 +724,9 @@ public class RenderPolicyTest
 		}
 
 		assertEquals("the shipped dataset has exactly one misfiled entity", 1, misfiled);
-		assertEquals("the shipped dataset has 63 wandering citizens", 63, boxes.size());
+		// 63 until the Grand Exchange's re-staging (2026-10-15) turned Deverell from a
+		// wanderer into a walker on the ring round its arches.
+		assertEquals("the shipped dataset has 62 wandering citizens", 62, boxes.size());
 
 		assertTrue("worst misfiling " + worstMisfiling + " (" + misfiledWhere
 				+ ") exceeds the " + allowance + "-tile overhang allowance",

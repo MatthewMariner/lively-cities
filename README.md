@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.13.2-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-693-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-696-brightgreen)](#development)
 
 </div>
 
@@ -41,7 +41,7 @@ load, and **nothing another player can see**.
 | | |
 |---|---|
 | **388 entities** | 344 citizens + 44 pieces of scenery |
-| **63 wander**, 12 stroll, 269 stand still | the twelve walk four fixed loops in couples, two through Falador and two through Varrock; 5 of the 269 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
+| **62 wander**, 18 stroll, 264 stand still | the eighteen walk six fixed loops, two through Falador, two through Varrock and two round the Grand Exchange, most of them in couples; 5 of the 264 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
 | **9 places** | Varrock (119), Lumbridge (41), Falador (53), Al Kharid (30), Ardougne (30), Catherby (24), Draynor (37), the Grand Exchange (25), Edgeville (29) |
 | **A colour per city** | Varrock's gold, Falador's white, Lumbridge's blue, Ardougne's red — measured off the game's own banners and armour. The other four liveried cities have no heraldry of their own, so their colours are named choices instead, and Edgeville has no livery at all |
 | **395 at Crowded** | an optional density that adds 51 derived extras on top |
@@ -219,7 +219,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **693 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **696 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -271,6 +271,9 @@ Stated plainly, because you will find them anyway.
   wall, a bookcase, a tree, a fence or on a crate were moved a tile or two. Later the same
   day every other tile the two passes placed was checked the same way, and the thirty that
   stood inside a tree, a wall, a statue, a pew or the river were moved a few tiles too.
+  The Grand Exchange's fifteen were then re-staged, also on 2026-10-15, from one figure to
+  a tile into a queue at the north booth, two groups by the pillars and six walkers on two
+  loops; those tiles were checked the same way and have not been walked in game either.
 
   Fifteen thinner places were removed outright on 2026-08-24 rather than shipped as they
   were: thirteen of the original twenty-four held one or two figures, and ticking "Canifis"
@@ -285,7 +288,7 @@ Stated plainly, because you will find them anyway.
   executes nothing. There is no script engine here and none is planned. The five records
   (Eugene in Edgeville, the Assistant Apothecary and the Gardener in Varrock, Mike in
   Lumbridge, Emme in Varrock) therefore stand exactly where they were placed, playing their
-  idle animation, indistinguishable in behaviour from the 264 `StationaryCitizen`s. The field
+  idle animation, indistinguishable in behaviour from the 259 `StationaryCitizen`s. The field
   is carried through the loader rather than dropped so that the shipped files stay a faithful
   copy of the format they came from — see `EntityRecord`, which says the same thing at the
   field. Anything a reader might think those five do, they do not.
@@ -407,7 +410,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 693 tests
+./gradlew build            # compile and run the 696 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)

@@ -65,7 +65,7 @@ tasks.named('test') {
 	//                              CityLiveryCheckTest
 	//   docs/CITY-TOP-UP-CHECK.md  CityTopUpCheckTest
 	//   docs/CITY-LIVERY-CHECK.md  CityLiveryCheckTest
-	//   docs/SET-PIECE-CHECK.md    SetPieceCheckTest
+	//   docs/SET-PIECE-CHECK.md    SetPieceCheckTest, GrandExchangeStagingTest
 	//   docs/SEATING-CHECK.md      RegionDataLoaderTest
 	//   README.md                  RegionDataLoaderTest
 	//   docs/SUBMISSION.md         RegionDataLoaderTest
