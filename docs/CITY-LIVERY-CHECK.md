@@ -948,13 +948,13 @@ edit.
       **Face repainted 2026-10-14.** Her skin slot was `916`, a dark crimson. Now
       `4541`, a warm tan. **What to look for:** arms and face the same believable
       colour.
-      Placed near: Hollis (unwalked), 2 tiles
+      Placed near: Hollis (unwalked), 6 tiles
 
 - [ ] **Corbin** — `3095, 3253, 0`, stationary, facing north
       Examine: "He is the third person today to ask where the bank is."
       Kit: "Bram" (12338) · `NervousIdle` / `HumanWalk`
       Livery: Draynor cut 1 — torso `23363`, legs `23346`
-      Placed near: Hollis (unwalked), 5 tiles
+      Placed near: Hollis (unwalked), 8 tiles
 
 - [ ] **Wilda** — `3092, 3256, 0`, stationary, facing south
       Examine: "Out where she can see who is coming up the road."

@@ -259,8 +259,8 @@
             "regionId": 12338,
             "entityType": "StationaryCitizen",
             "worldLocation": {
-                "x": 3099,
-                "y": 3258,
+                "x": 3103,
+                "y": 3254,
                 "plane": 0
             },
             "modelIds": [
