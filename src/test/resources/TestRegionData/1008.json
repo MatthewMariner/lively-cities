@@ -1,0 +1,88 @@
+{
+  "version": 0.8,
+  "regionId": 1008,
+  "citizenRoster": [
+    {
+      "name": "Ada in the queue",
+      "examineText": "Waiting for water.",
+      "uuid": "a0000000-0000-4000-8000-000000000001",
+      "regionId": 1008,
+      "entityType": "StationaryCitizen",
+      "worldLocation": {"x": 3210, "y": 3430, "plane": 0},
+      "modelIds": [235]
+    },
+    {
+      "name": "Bo in the queue",
+      "examineText": "Also waiting for water.",
+      "uuid": "a0000000-0000-4000-8000-000000000002",
+      "regionId": 1008,
+      "entityType": "StationaryCitizen",
+      "worldLocation": {"x": 3211, "y": 3430, "plane": 0},
+      "modelIds": [235]
+    }
+  ],
+  "sceneryRoster": [
+    {
+      "uuid": "a0000000-0000-4000-8000-000000000003",
+      "regionId": 1008,
+      "entityType": "Scenery",
+      "worldLocation": {"x": 3212, "y": 3430, "plane": 0},
+      "modelIds": [1569]
+    }
+  ],
+  "conversations": [
+    {
+      "id": "queue",
+      "everyTicks": 6,
+      "lines": [
+        {"speaker": "a0000000-0000-4000-8000-000000000001", "text": " Is it moving? "},
+        {"speaker": "a0000000-0000-4000-8000-000000000002", "text": "Not since Tuesday."},
+        {"speaker": "a0000000-0000-4000-8000-0000000000ff", "text": "Nobody in this file says this."},
+        {"speaker": "a0000000-0000-4000-8000-000000000003", "text": "Scenery does not talk."},
+        {"speaker": "a0000000-0000-4000-8000-000000000001", "text": "   "},
+        {"speaker": "not-a-uuid", "text": "Neither does a typo."},
+        {"text": "Or nobody at all."},
+        {"speaker": "a0000000-0000-4000-8000-000000000002", "text": "I have been standing in this queue since before the well was dug."},
+        null
+      ]
+    },
+    {
+      "id": "queue",
+      "everyTicks": 1,
+      "lines": [
+        {"speaker": "a0000000-0000-4000-8000-000000000002", "text": "Same id, different script."}
+      ]
+    },
+    {
+      "id": "slow",
+      "everyTicks": 500,
+      "lines": [
+        {"speaker": "a0000000-0000-4000-8000-000000000001", "text": "Slowly."}
+      ]
+    },
+    {
+      "id": "default-pace",
+      "lines": [
+        {"speaker": "a0000000-0000-4000-8000-000000000001", "text": "At whatever pace."}
+      ]
+    },
+    {
+      "id": "nothing-usable",
+      "everyTicks": 6,
+      "lines": [
+        {"speaker": "a0000000-0000-4000-8000-0000000000ff", "text": "Unknown."},
+        {"speaker": "a0000000-0000-4000-8000-000000000001", "text": ""}
+      ]
+    },
+    {
+      "id": "no-lines",
+      "everyTicks": 6
+    },
+    {
+      "id": "not-a-number",
+      "everyTicks": "fast",
+      "lines": "Is this a line?"
+    },
+    42
+  ]
+}

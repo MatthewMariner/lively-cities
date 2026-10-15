@@ -415,6 +415,54 @@ public class CitizenMenuTest
 		}
 	}
 
+	/**
+	 * A citizen whose only lines are a conversation's is offered Mute like any
+	 * talker, and muting it silences those lines — so the menu does not lie in the
+	 * other direction either, by hiding the one control that works.
+	 *
+	 * <p>Mutation: deleting the {@code CitizenRemarks.forSpeaker} call from
+	 * {@code LivelyEntity.joinConversation} left such a citizen with no holder, so no
+	 * Mute entry, and this went red. Deleting the mute check from
+	 * {@code CitizenChatter.placeLine} let the muted speaker say its line, and this went
+	 * red too.
+	 */
+	@Test
+	public void aConversationSpeakerWithNoRemarksIsOfferedMuteAndMutingSilencesItsLines()
+	{
+		EntityDefinition speaker = regions.citizen(VARROCK_NORTH, 3220, 3421, 0);
+		EntityDefinition other = regions.citizen(VARROCK_NORTH, 3221, 3421, 0);
+		regions.file(VARROCK_NORTH, new ArrayList<>(java.util.Arrays.asList(speaker, other)),
+			java.util.Arrays.asList(FakeRegions.conversation("pair", 3,
+				FakeRegions.line(speaker, "After you."),
+				FakeRegions.line(other, "No, after you."))));
+		scene.syncRegions(view);
+		VisibilityPasses.settle(scene, PLAYER, view);
+
+		menu.onMenuOpened(client.menuOpened());
+		List<MenuEntry> created = client.menu().created();
+		assertEquals("Examine, Hide and Mute", 3, created.size());
+		boolean offered = false;
+		for (MenuEntry entry : created)
+		{
+			offered |= CitizenMenu.OPTION_MUTE.equals(entry.getOption());
+		}
+		assertTrue("Mute is one of the three", offered);
+
+		menu.onMenuOptionClicked(click(CitizenMenu.OPTION_MUTE, speaker));
+		assertEquals(speaker.getUuid().toString(), config.stored(CitizenOverrides.MUTED_KEY));
+
+		CitizenRemarks muted = scene.wrapperFor(speaker).getRemarks();
+		CitizenRemarks unmuted = scene.wrapperFor(other).getRemarks();
+		boolean otherSpoke = false;
+		for (int tick = 0; tick < 60; tick++)
+		{
+			scene.onGameTick(PLAYER, view);
+			assertFalse("a muted speaker's line is skipped", muted.isTalking());
+			otherSpoke |= unmuted.isTalking();
+		}
+		assertTrue("and its partner's lines are not", otherSpoke);
+	}
+
 	// --- fake is unmistakable from real ---------------------------------------
 
 	@Test

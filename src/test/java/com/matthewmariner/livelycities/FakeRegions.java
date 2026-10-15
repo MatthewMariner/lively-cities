@@ -66,6 +66,32 @@ final class FakeRegions extends RegionDataLoader
 	}
 
 	/**
+	 * Files entities and the conversations they speak into one region file, the
+	 * shape a set piece is authored in. The conversations are taken as already
+	 * valid: what the loader drops is {@code ConversationDefinitionTest}'s subject,
+	 * not the scene's.
+	 */
+	FakeRegions file(
+		int fileRegionId, List<EntityDefinition> entities, List<ConversationDefinition> conversations)
+	{
+		regions.put(fileRegionId, new RegionDefinition(
+			fileRegionId, RegionDataLoader.EXPECTED_VERSION, entities, 0, conversations));
+		return this;
+	}
+
+	/** A script whose lines are said in the order given, one every {@code everyTicks}. */
+	static ConversationDefinition conversation(String id, int everyTicks, ConversationDefinition.Line... lines)
+	{
+		return new ConversationDefinition(id, everyTicks, Arrays.asList(lines));
+	}
+
+	/** One line of a script. */
+	static ConversationDefinition.Line line(EntityDefinition speaker, String text)
+	{
+		return new ConversationDefinition.Line(speaker.getUuid(), text);
+	}
+
+	/**
 	 * One citizen, filed under {@code fileRegionId}, standing on the given tile.
 	 */
 	EntityDefinition citizen(int fileRegionId, int x, int y, int plane, int... modelIds)

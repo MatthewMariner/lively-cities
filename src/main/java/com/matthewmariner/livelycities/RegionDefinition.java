@@ -16,13 +16,25 @@ public final class RegionDefinition
 	private final float version;
 	private final List<EntityDefinition> entities;
 	private final int skippedRecords;
+	private final List<ConversationDefinition> conversations;
 
 	RegionDefinition(int regionId, float version, List<EntityDefinition> entities, int skippedRecords)
+	{
+		this(regionId, version, entities, skippedRecords, Collections.emptyList());
+	}
+
+	RegionDefinition(
+		int regionId,
+		float version,
+		List<EntityDefinition> entities,
+		int skippedRecords,
+		List<ConversationDefinition> conversations)
 	{
 		this.regionId = regionId;
 		this.version = version;
 		this.entities = Collections.unmodifiableList(entities);
 		this.skippedRecords = skippedRecords;
+		this.conversations = Collections.unmodifiableList(conversations);
 	}
 
 	public int getRegionId()
@@ -38,6 +50,15 @@ public final class RegionDefinition
 	public List<EntityDefinition> getEntities()
 	{
 		return entities;
+	}
+
+	/**
+	 * @return the file's scripted exchanges, already validated against
+	 * {@link #getEntities()}; empty for every shipped file today
+	 */
+	public List<ConversationDefinition> getConversations()
+	{
+		return conversations;
 	}
 
 	public int getSkippedRecords()

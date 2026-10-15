@@ -86,6 +86,17 @@ final class CitizenRemarks
 		return remarks.length == 0 ? null : new CitizenRemarks(definition, remarks);
 	}
 
+	/**
+	 * A holder for a citizen that has no remarks of its own but speaks a line of a
+	 * region conversation. {@link #size()} is 0, so the random pass never rolls for
+	 * it; {@link #sayLine} is the only way it ever talks.
+	 */
+	static CitizenRemarks forSpeaker(EntityDefinition definition)
+	{
+		CitizenRemarks own = forDefinition(definition);
+		return own != null ? own : new CitizenRemarks(definition, new String[0]);
+	}
+
 	/** @return true while a remark is on screen */
 	boolean isTalking()
 	{
@@ -171,7 +182,23 @@ final class CitizenRemarks
 		expiresAtTick = tick + dwellTicks;
 	}
 
-	/** @return how many different things this citizen can say */
+	/**
+	 * Says a given line — a conversation's — and starts its dwell. Replaces
+	 * whatever this citizen was saying: a script line is what the scene is waiting
+	 * for, and the random remark it cuts short was only ever ambience. Draws nothing
+	 * from the random sequence, so a citizen's own remarks come out in the same
+	 * order whether or not it is in a conversation.
+	 */
+	void sayLine(String line, int tick, int dwellTicks)
+	{
+		current = line;
+		expiresAtTick = tick + dwellTicks;
+	}
+
+	/**
+	 * @return how many different things this citizen can say at random; 0 for a
+	 * conversation speaker with no remarks of its own
+	 */
 	int size()
 	{
 		return remarks.length;

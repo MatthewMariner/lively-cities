@@ -88,6 +88,39 @@ public class ChatterOverlayTest
 	}
 
 	/**
+	 * A citizen with no remarks of its own, whose only lines are a conversation's, is
+	 * drawn by this same overlay when its line comes round — the overlay knows nothing
+	 * about conversations and does not need to.
+	 *
+	 * <p>Mutation: deleting the {@code CitizenRemarks.forSpeaker} call from
+	 * {@code LivelyEntity.joinConversation} left the speaker with no holder for the
+	 * line to go in, nothing was drawn, and this went red.
+	 */
+	@Test
+	public void aConversationLineIsDrawnOverASpeakerWithNoRemarksOfItsOwn()
+	{
+		EntityDefinition speaker = regions.citizen(VARROCK_NORTH, 3220, 3421, 0);
+		EntityDefinition partner = regions.citizen(VARROCK_NORTH, 3221, 3421, 0);
+		regions.file(VARROCK_NORTH, new ArrayList<>(java.util.Arrays.asList(speaker, partner)),
+			java.util.Arrays.asList(FakeRegions.conversation("pair", 3,
+				FakeRegions.line(speaker, "After you."),
+				FakeRegions.line(partner, "No, after you."))));
+		scene.syncRegions(view);
+		VisibilityPasses.settle(scene, PLAYER, view);
+
+		// Tick 3 is slot 1, the partner's; tick 6 is slot 2, which wraps to line 0.
+		for (int tick = 0; tick < 6; tick++)
+		{
+			scene.onGameTick(PLAYER, view);
+		}
+
+		RecordingOverlay overlay = new RecordingOverlay();
+		overlay.render(graphics);
+
+		assertTrue("the speaker's line is drawn: " + overlay.drawn, overlay.drawn.contains("After you."));
+	}
+
+	/**
 	 * The hard off switch, upstream issue #35, on the frame path.
 	 *
 	 * <p>Checked here as well as in {@link CitizenChatter} so that unticking the box

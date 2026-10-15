@@ -1405,6 +1405,12 @@ class EntityScene
 			entities.add(new LivelyEntity(client, definition));
 		}
 
+		// Before the echoes go in: a conversation's speakers are the file's own
+		// citizens, never derived ones. Each speaker keeps the reference, which is
+		// how the chatter finds it — so a conversation is evicted and rebuilt with
+		// its region and needs no list of its own here.
+		Conversation.wire(region.getConversations(), entities);
+
 		// Echoes are built whatever the density dial says, and gated in
 		// allowedByConfig instead. That is not laziness: it means an echo enters
 		// and leaves scope, is evicted, is torn down, and is despawned by exactly
