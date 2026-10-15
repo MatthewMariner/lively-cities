@@ -6,6 +6,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.matthewmariner.livelycities.data.EntityRecord;
+import com.matthewmariner.livelycities.data.RouteRecord;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -14,7 +15,9 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -121,14 +124,18 @@ public class RegionDataLoader
 		float version = readVersion(root, regionId);
 		checkDeclaredRegionId(root, regionId);
 
+		// Before the rosters, because a StrollingCitizen resolves its route by id while
+		// it is being validated.
+		Map<String, CitizenRoute> routes = readRoutes(root, regionId);
+
 		List<EntityDefinition> entities = new ArrayList<>();
 		Set<UUID> seen = new HashSet<>();
 		int skipped = 0;
 
-		skipped += readRoster(root, "citizenRoster", regionId, entities, seen);
-		skipped += readRoster(root, "sceneryRoster", regionId, entities, seen);
+		skipped += readRoster(root, "citizenRoster", regionId, routes, entities, seen);
+		skipped += readRoster(root, "sceneryRoster", regionId, routes, entities, seen);
 
-		RegionDefinition region = new RegionDefinition(regionId, version, entities, skipped);
+		RegionDefinition region = new RegionDefinition(regionId, version, entities, skipped, routes);
 		if (skipped > 0)
 		{
 			log.warn("region {}: {} record(s) skipped, {} loaded", regionId, skipped, entities.size());
@@ -190,12 +197,80 @@ public class RegionDataLoader
 	}
 
 	/**
+	 * Reads the file's top-level {@code routes}: the closed loops its
+	 * {@code StrollingCitizen}s walk.
+	 *
+	 * <p>Per entry, like the rosters, so one bad route costs that route. A route that
+	 * does not validate is dropped (see {@link CitizenRoute#fromRecord}), and so is
+	 * every route sharing an id with another — which of two loops a walker meant is not
+	 * a question this can answer, and a walker standing still is a better outcome than
+	 * one walking the wrong loop. Either way the walkers that name it stand on their
+	 * authored tiles. Neither is counted as a skipped record: no citizen is lost.
+	 *
+	 * @return the usable routes by id, in file order; empty for a file with none
+	 */
+	private Map<String, CitizenRoute> readRoutes(JsonObject root, int regionId)
+	{
+		Map<String, CitizenRoute> routes = new LinkedHashMap<>();
+		JsonElement el = root.get("routes");
+		if (el == null || el.isJsonNull())
+		{
+			return routes;
+		}
+
+		if (!el.isJsonArray())
+		{
+			log.warn("region {}: routes is not an array, ignored", regionId);
+			return routes;
+		}
+
+		Set<String> declaredTwice = new HashSet<>();
+		for (JsonElement element : el.getAsJsonArray())
+		{
+			RouteRecord record;
+			try
+			{
+				record = gson.fromJson(element, RouteRecord.class);
+			}
+			catch (JsonParseException e)
+			{
+				log.warn("region {}: unparseable routes entry dropped ({})", regionId, e.getMessage());
+				continue;
+			}
+
+			CitizenRoute route = CitizenRoute.fromRecord(record, regionId);
+			if (route == null)
+			{
+				continue;
+			}
+
+			if (routes.containsKey(route.getId()) || declaredTwice.contains(route.getId()))
+			{
+				declaredTwice.add(route.getId());
+				continue;
+			}
+
+			routes.put(route.getId(), route);
+		}
+
+		for (String id : declaredTwice)
+		{
+			routes.remove(id);
+			log.warn("region {}: route id '{}' is declared more than once — every route with that "
+				+ "id is dropped", regionId, id);
+		}
+
+		return routes;
+	}
+
+	/**
 	 * @return the number of records skipped in this roster
 	 */
 	private int readRoster(
 		JsonObject root,
 		String key,
 		int regionId,
+		Map<String, CitizenRoute> routes,
 		List<EntityDefinition> out,
 		Set<UUID> seen)
 	{
@@ -228,7 +303,7 @@ public class RegionDataLoader
 				continue;
 			}
 
-			EntityDefinition definition = EntityDefinition.fromRecord(record, regionId);
+			EntityDefinition definition = EntityDefinition.fromRecord(record, regionId, routes);
 			if (definition == null)
 			{
 				skipped++;

@@ -71,6 +71,14 @@ public class EntityRecord
 	// L3 — scripted
 	public String startScript;
 
+	// Strolling — read for a StrollingCitizen only. {@code route} names an entry in
+	// the same file's top-level {@code routes}; {@code routePhaseTicks} is how many
+	// ticks into that loop this walker is (default 0); {@code routeLane} is -1, 0 or
+	// +1, which side of the path it walks on (default 0, the centre of the tile).
+	public String route;
+	public Integer routePhaseTicks;
+	public Integer routeLane;
+
 	/**
 	 * Whether this record is a <b>cameo</b>: a named, player-shaped likeness of a
 	 * real person, which the {@code cameos} config item switches on and which is

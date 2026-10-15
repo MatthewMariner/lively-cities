@@ -11,12 +11,18 @@ import javax.annotation.Nullable;
  * at {@code worldLocation}, playing {@code idleAnimation}. Wandering and
  * scripted behaviour arrives in L3; the type is carried through so nothing has
  * to be re-parsed then.
+ *
+ * <p>{@link #StrollingCitizen} walks a fixed closed loop named in its region file's
+ * {@code routes} — see {@link CitizenRoute} and {@link CitizenStroll}. It is a type of
+ * its own rather than a {@code WanderingCitizen} with a different field set, so that
+ * no wander-box rule, clamp or test has to learn an exception for it.
  */
 public enum EntityType
 {
 	StationaryCitizen(true),
 	WanderingCitizen(true),
 	ScriptedCitizen(true),
+	StrollingCitizen(true),
 	Scenery(false);
 
 	private static final Map<String, EntityType> BY_NAME = new HashMap<>();
@@ -59,7 +65,7 @@ public enum EntityType
 	}
 
 	/**
-	 * @return true for the three citizen flavours, false for scenery.
+	 * @return true for the four citizen flavours, false for scenery.
 	 */
 	public boolean isCitizen()
 	{

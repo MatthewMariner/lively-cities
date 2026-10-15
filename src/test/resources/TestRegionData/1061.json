@@ -1,0 +1,144 @@
+{
+  "version": 0.8,
+  "regionId": 1061,
+  "routes": [
+    {
+      "id": "square",
+      "waypoints": [
+        {"x": 3000, "y": 3000, "plane": 0, "pauseTicks": 4},
+        {"x": 3010, "y": 3000, "plane": 0},
+        {"x": 3010, "y": 3010, "plane": 0, "pauseTicks": 2},
+        {"x": 3000, "y": 3010, "plane": 0}
+      ]
+    },
+    {
+      "id": "dawdle",
+      "waypoints": [
+        {"x": 3000, "y": 3000, "plane": 0, "pauseTicks": 80},
+        {"x": 3003, "y": 3000, "plane": 0}
+      ]
+    },
+    {
+      "id": "twice",
+      "waypoints": [
+        {"x": 3000, "y": 3000, "plane": 0},
+        {"x": 3001, "y": 3000, "plane": 0}
+      ]
+    },
+    {
+      "id": "twice",
+      "waypoints": [
+        {"x": 3002, "y": 3000, "plane": 0},
+        {"x": 3003, "y": 3000, "plane": 0}
+      ]
+    },
+    {
+      "id": "stairs",
+      "waypoints": [
+        {"x": 3000, "y": 3000, "plane": 0},
+        {"x": 3005, "y": 3000, "plane": 1}
+      ]
+    },
+    42,
+    {"id": "bad-waypoint", "waypoints": ["north"]}
+  ],
+  "citizenRoster": [
+    {
+      "name": "Walker left",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000001061",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3000, "y": 3000, "plane": 0},
+      "modelIds": [100],
+      "idleAnimation": "HumanIdle",
+      "moveAnimation": "HumanWalk",
+      "route": "square",
+      "routePhaseTicks": 45,
+      "routeLane": -1
+    },
+    {
+      "name": "Walker right",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000002061",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3000, "y": 3000, "plane": 0},
+      "modelIds": [100],
+      "idleAnimation": "HumanIdle",
+      "moveAnimation": "HumanWalk",
+      "route": "square",
+      "routePhaseTicks": -1,
+      "routeLane": 1
+    },
+    {
+      "name": "Lost",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000003061",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3001, "y": 3001, "plane": 0},
+      "modelIds": [100],
+      "route": "nowhere"
+    },
+    {
+      "name": "Twice",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000004061",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3002, "y": 3002, "plane": 0},
+      "modelIds": [100],
+      "route": "twice"
+    },
+    {
+      "name": "Stairs",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000005061",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3003, "y": 3003, "plane": 0},
+      "modelIds": [100],
+      "route": "stairs"
+    },
+    {
+      "name": "Wide",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000006061",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3004, "y": 3004, "plane": 0},
+      "modelIds": [100],
+      "route": "square",
+      "routeLane": 3
+    },
+    {
+      "name": "Far",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000007061",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3000, "y": 2977, "plane": 0},
+      "modelIds": [100],
+      "route": "square"
+    },
+    {
+      "name": "Edge",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000008061",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3000, "y": 2978, "plane": 0},
+      "modelIds": [100],
+      "route": "square"
+    },
+    {
+      "name": "Upstairs",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000009061",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3000, "y": 3000, "plane": 1},
+      "modelIds": [100],
+      "route": "square"
+    },
+    {
+      "name": "No route",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000010061",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3005, "y": 3005, "plane": 0},
+      "modelIds": [100]
+    },
+    {
+      "name": "Stander",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000011061",
+      "entityType": "StationaryCitizen",
+      "worldLocation": {"x": 3006, "y": 3006, "plane": 0},
+      "modelIds": [100],
+      "route": "square",
+      "routeLane": 1
+    }
+  ]
+}

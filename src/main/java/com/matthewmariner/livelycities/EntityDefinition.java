@@ -6,6 +6,7 @@ import com.matthewmariner.livelycities.data.PointRecord;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import lombok.extern.slf4j.Slf4j;
@@ -77,6 +78,16 @@ public final class EntityDefinition
 	private final LivelyAnimation moveAnimation;
 	private final WanderBox wanderBox;
 
+	/** See {@link #getRoute()}; {@code null} for everything but a working stroller. */
+	@Nullable
+	private final CitizenRoute route;
+
+	/** See {@link #getRoutePhaseTicks()}. Always inside {@code 0 .. route.length() - 1}. */
+	private final int routePhaseTicks;
+
+	/** See {@link #getRouteLane()}. Always -1, 0 or +1. */
+	private final int routeLane;
+
 	/**
 	 * The uuid of the authored citizen this one was derived from, or {@code null}
 	 * for an authored entity — which is what {@link #isEcho()} reads.
@@ -121,6 +132,9 @@ public final class EntityDefinition
 		@Nullable LivelyAnimation idleAnimation,
 		@Nullable LivelyAnimation moveAnimation,
 		@Nullable WanderBox wanderBox,
+		@Nullable CitizenRoute route,
+		int routePhaseTicks,
+		int routeLane,
 		@Nullable UUID echoSourceUuid,
 		boolean echoOnAuthoredGround)
 	{
@@ -148,6 +162,9 @@ public final class EntityDefinition
 		this.idleAnimation = idleAnimation;
 		this.moveAnimation = moveAnimation;
 		this.wanderBox = wanderBox;
+		this.route = route;
+		this.routePhaseTicks = routePhaseTicks;
+		this.routeLane = routeLane;
 	}
 
 	/**
@@ -164,6 +181,24 @@ public final class EntityDefinition
 	 */
 	@Nullable
 	public static EntityDefinition fromRecord(@Nullable EntityRecord record, int fileRegionId)
+	{
+		return fromRecord(record, fileRegionId, Collections.emptyMap());
+	}
+
+	/**
+	 * {@link #fromRecord(EntityRecord, int)} for a record whose file declares
+	 * {@code routes}: a {@code StrollingCitizen} looks its {@code route} up in
+	 * {@code routes}, and nothing else reads it.
+	 *
+	 * @param routes the containing file's usable routes, by id — already validated by
+	 *               {@link CitizenRoute#fromRecord}. A route is only ever resolved
+	 *               within the file that declares it.
+	 */
+	@Nullable
+	public static EntityDefinition fromRecord(
+		@Nullable EntityRecord record,
+		int fileRegionId,
+		Map<String, CitizenRoute> routes)
 	{
 		if (record == null)
 		{
@@ -245,6 +280,8 @@ public final class EntityDefinition
 		LivelyAnimation idle = animation(record.idleAnimation, "idleAnimation", label);
 		LivelyAnimation move = animation(record.moveAnimation, "moveAnimation", label);
 
+		CitizenRoute route = route(record, type, location, routes, label);
+
 		return new EntityDefinition(
 			uuid,
 			fileRegionId,
@@ -270,6 +307,9 @@ public final class EntityDefinition
 			idle,
 			move,
 			wanderBox(record, type, location, label),
+			route,
+			route == null ? 0 : routePhaseTicks(record.routePhaseTicks, route),
+			route == null ? 0 : routeLane(record.routeLane, label),
 			null,
 			false);
 	}
@@ -358,6 +398,11 @@ public final class EntityDefinition
 			source.idleAnimation,
 			null,
 			null,
+			// Never a route either: an echo stands still, and CitizenEcho refuses to
+			// derive anything from a StrollingCitizen in the first place.
+			null,
+			0,
+			0,
 			source.uuid,
 			onAuthoredGround);
 	}
@@ -455,13 +500,117 @@ public final class EntityDefinition
 		return new WanderBox(clampedMinX, clampedMinY, clampedMaxX, clampedMaxY, base.getPlane());
 	}
 
+	/**
+	 * Resolves and validates a strolling citizen's route.
+	 *
+	 * <p>Degrades to {@code null} — the citizen spawns and stands still on its authored
+	 * tile — for every failure, exactly as {@link #wanderBox} does, and for the same
+	 * reason. The failures: no {@code route} field; an id the file does not define
+	 * usably (which includes one {@link CitizenRoute#fromRecord} dropped for mixing
+	 * planes, and one {@code RegionDataLoader} dropped for being declared twice); a
+	 * route on another plane from the citizen; and a route with a waypoint more than
+	 * {@link CitizenRoute#ROUTE_REACH} tiles from the citizen's own tile, which is the
+	 * tile its region scope is keyed on.
+	 *
+	 * <p>A record of any other type carrying route fields is warned about and the
+	 * fields ignored: it is an authoring mistake, and silently standing still a citizen
+	 * its author meant to walk would hide it.
+	 *
+	 * @return the route, or {@code null} for a non-stroller or an unusable route
+	 */
+	@Nullable
+	private static CitizenRoute route(
+		EntityRecord record,
+		EntityType type,
+		WorldPoint base,
+		Map<String, CitizenRoute> routes,
+		String label)
+	{
+		if (type != EntityType.StrollingCitizen)
+		{
+			if (record.route != null || record.routePhaseTicks != null || record.routeLane != null)
+			{
+				log.warn("{}: is a {} but carries route fields — only a StrollingCitizen walks a "
+					+ "route, so they are ignored", label, type);
+			}
+			return null;
+		}
+
+		if (record.route == null || record.route.trim().isEmpty())
+		{
+			log.warn("{}: StrollingCitizen with no route — spawning it stationary", label);
+			return null;
+		}
+
+		CitizenRoute route = routes.get(record.route.trim());
+		if (route == null)
+		{
+			log.warn("{}: no usable route '{}' in this file — spawning it stationary",
+				label, record.route.trim());
+			return null;
+		}
+
+		if (route.getPlane() != base.getPlane())
+		{
+			log.warn("{}: route '{}' is on plane {} but the citizen stands on {} — spawning it "
+				+ "stationary", label, route.getId(), route.getPlane(), base.getPlane());
+			return null;
+		}
+
+		int reach = route.reachFrom(base);
+		if (reach > CitizenRoute.ROUTE_REACH)
+		{
+			log.warn("{}: route '{}' reaches {} tiles from the citizen's own tile, more than "
+					+ "the {} a route may — spawning it stationary",
+				label, route.getId(), reach, CitizenRoute.ROUTE_REACH);
+			return null;
+		}
+
+		return route;
+	}
+
+	/**
+	 * @return the phase, wrapped into one lap of the route. Any integer means something
+	 * — one lap plus three is three — so nothing here is warned about.
+	 */
+	private static int routePhaseTicks(@Nullable Integer raw, CitizenRoute route)
+	{
+		return raw == null ? 0 : route.indexAt(raw);
+	}
+
+	/**
+	 * @return the lane, or 0 (the centre of the path, with a warning) for anything
+	 * outside -1..1. The citizen keeps walking rather than standing still: a lane is a
+	 * cosmetic offset, and a walker on the wrong side of its path is still on it.
+	 */
+	private static int routeLane(@Nullable Integer raw, String label)
+	{
+		if (raw == null)
+		{
+			return 0;
+		}
+
+		if (raw < -1 || raw > 1)
+		{
+			log.warn("{}: routeLane {} is not -1, 0 or 1 — walking it down the middle", label, raw);
+			return 0;
+		}
+
+		return raw;
+	}
+
 	private static boolean samePlane(PointRecord corner, WorldPoint base)
 	{
 		return corner.plane != null && corner.plane == base.getPlane();
 	}
 
+	/**
+	 * @return the point as a tile, or {@code null} if any coordinate is missing or out
+	 * of range. Also what validates a {@link CitizenRoute}'s waypoints, so a waypoint and
+	 * a {@code worldLocation} are held to one standard.
+	 */
 	@Nullable
-	private static WorldPoint toWorldPoint(@Nullable PointRecord point)
+	static WorldPoint toWorldPoint(@Nullable PointRecord point)
 	{
 		if (point == null || point.x == null || point.y == null || point.plane == null)
 		{
@@ -964,6 +1113,36 @@ public final class EntityDefinition
 	public WanderBox getWanderBox()
 	{
 		return wanderBox;
+	}
+
+	/**
+	 * @return the loop a {@code StrollingCitizen} walks, or {@code null} for anything
+	 * that does not stroll — which includes a {@code StrollingCitizen} whose route did
+	 * not validate, and which then stands on its authored tile
+	 */
+	@Nullable
+	public CitizenRoute getRoute()
+	{
+		return route;
+	}
+
+	/**
+	 * @return how many ticks into its loop this walker is at scene tick 0, already
+	 * wrapped into one lap; 0 for a non-stroller. Two walkers with the same route and
+	 * the same phase are on the same tile every tick.
+	 */
+	public int getRoutePhaseTicks()
+	{
+		return routePhaseTicks;
+	}
+
+	/**
+	 * @return -1 (left of the path), 0 (on it) or +1 (right of it); 0 for a
+	 * non-stroller. See {@link CitizenStroll#LANE_OFFSET}.
+	 */
+	public int getRouteLane()
+	{
+		return routeLane;
 	}
 
 	/**

@@ -247,7 +247,8 @@ class EntityScene
 	private final List<Integer> scopeRegions = new ArrayList<>();
 
 	/**
-	 * The active wandering citizens, rebuilt at the end of every visibility pass.
+	 * The active wandering and strolling citizens, rebuilt at the end of every
+	 * visibility pass.
 	 *
 	 * <p>The per-frame pass walks this and nothing else. It is always a subset of
 	 * {@link #inScope}, so it can never keep an evicted wrapper alive, and it is
@@ -260,6 +261,19 @@ class EntityScene
 
 	/** Bumped once per scope change; drives eviction. */
 	private long scopeGeneration;
+
+	/**
+	 * Game ticks stepped since this scene was built — the clock every
+	 * {@code StrollingCitizen} reads its place on its route off (see
+	 * {@link CitizenStroll}).
+	 *
+	 * <p>Advanced in {@link #onGameTick} and nowhere else, between the visibility pass
+	 * and the step, for the reason {@link #stepWalkers()} is private: a second thing
+	 * that advanced it would be a second definition of how fast a citizen walks. It is
+	 * never reset, by a scope change or anything else; only its differences matter, and
+	 * a walker's phase is relative to it.
+	 */
+	private long sceneTick;
 
 	private boolean reportNextPass;
 	private boolean instanceReported;
@@ -410,14 +424,19 @@ class EntityScene
 	 * its walk left off on, so stepping it afterwards is one clean step from a
 	 * position the player can already see.
 	 *
-	 * <p><b>The only caller of {@link #stepWalkers()}.</b> Movement is the game's
-	 * clock and nothing else may advance it — see {@link #onSettingsChanged}.
+	 * <p><b>The only caller of {@link #stepWalkers()}</b>, and the only thing that
+	 * advances {@link #sceneTick}. Movement is the game's clock and nothing else may
+	 * advance it — see {@link #onSettingsChanged}. The clock moves between the two
+	 * halves on purpose: the visibility pass judges and places a stroller on the tile
+	 * the last step left it on, as it does a wanderer, and the step then takes it one
+	 * tile on from there.
 	 *
 	 * @param playerLocation the local player's world location, never null
 	 */
 	void onGameTick(WorldPoint playerLocation, WorldView worldView)
 	{
 		updateVisibility(playerLocation, worldView);
+		sceneTick++;
 		stepWalkers();
 
 		// Last, and after the walk: the visibility pass has decided who is on screen,
@@ -546,6 +565,13 @@ class EntityScene
 		for (LivelyEntity entity : inScope)
 		{
 			entity.setWanted(false);
+
+			// Before anything reads where it is. A stroller nobody could see has not been
+			// stepped, and this is what makes it be where the clock says rather than where
+			// it was culled — the same tile its partner, who stayed on screen, is on. A
+			// no-op for everything else, and for a stroller already on this tick.
+			entity.followSceneClock(sceneTick);
+
 			if (entity.isBroken())
 			{
 				continue;
@@ -559,7 +585,9 @@ class EntityScene
 				offByConfig++;
 				continue;
 			}
-			if (RenderPolicy.isCandidate(playerLocation, viewPlane, entity.getDefinition(), cullRadius))
+			// currentTile() is the authored tile for everything but a stroller, which is
+			// judged on the tile its route has it on — see LivelyEntity.currentTile().
+			if (RenderPolicy.isCandidateAt(playerLocation, viewPlane, entity.currentTile(), cullRadius))
 			{
 				// The placement gate, and it is deliberately here rather than in
 				// allowedByConfig: it reads the live collision map, so it is the one
@@ -973,6 +1001,12 @@ class EntityScene
 		return chatter.getTick();
 	}
 
+	/** @return the strollers' clock, so a test can say where a walker should be */
+	long getSceneTick()
+	{
+		return sceneTick;
+	}
+
 	/**
 	 * @return how many objects the client currently reports as registered, out of the
 	 * wrappers this scene is still driving. Deliberately not counting {@link #retained}:
@@ -1075,8 +1109,8 @@ class EntityScene
 	}
 
 	/**
-	 * @return how many wandering citizens the per-frame pass is currently
-	 * interpolating
+	 * @return how many wandering and strolling citizens the per-frame pass is
+	 * currently interpolating
 	 */
 	int getWalkerCount()
 	{
@@ -1250,7 +1284,7 @@ class EntityScene
 		walkers.clear();
 		for (LivelyEntity entity : inScope)
 		{
-			if (entity.getWalk() != null && entity.isActive())
+			if (entity.moves() && entity.isActive())
 			{
 				walkers.add(entity);
 			}
@@ -1561,6 +1595,9 @@ class EntityScene
 	{
 		try
 		{
+			// A stroller's step is the clock's: this is what moves it, and advanceTick
+			// then faces it and picks its animation. A no-op for a wanderer.
+			entity.followSceneClock(sceneTick);
 			entity.advanceTick();
 		}
 		catch (RuntimeException e)

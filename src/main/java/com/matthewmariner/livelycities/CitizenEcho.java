@@ -430,6 +430,21 @@ final class CitizenEcho
 			return NONE;
 		}
 
+		if (source.getType() == EntityType.StrollingCitizen)
+		{
+			// A walker on a route. An echo is placed around its source's authored tile
+			// and stands still there, so an echo of a stroller would be a figure dressed
+			// like somebody who is walking a loop — one that half the time is thirty
+			// tiles away — planted beside the spot that loop is anchored to. And a
+			// couple's two walkers would each seed a stationary double, which is a
+			// couple's worth of strangers waiting where the couple was authored.
+			//
+			// By type rather than by whether the route validated: a stroller whose route
+			// was refused stands still only because it was degraded, and its author still
+			// meant it to walk.
+			return NONE;
+		}
+
 		if (source.isCameo())
 		{
 			// A cameo is opt-in content behind its own checkbox, and an echo is not:

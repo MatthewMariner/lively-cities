@@ -11,6 +11,7 @@ import net.runelite.api.ModelData;
 import net.runelite.api.RuneLiteObject;
 import net.runelite.api.WorldView;
 import net.runelite.api.coords.LocalPoint;
+import net.runelite.api.coords.WorldPoint;
 
 /**
  * One {@link EntityDefinition} bound to one {@link RuneLiteObject}.
@@ -147,6 +148,13 @@ final class LivelyEntity
 	private final CitizenWalk walk;
 
 	/**
+	 * The place on its route, for a strolling citizen; {@code null} for everything
+	 * else. Never set together with {@link #walk} — a wander box is only read for a
+	 * {@code WanderingCitizen} and a route only for a {@code StrollingCitizen}.
+	 */
+	private final CitizenStroll stroll;
+
+	/**
 	 * What this citizen can say and what it is saying; {@code null} for the 257 of
 	 * 311 shipped entities with nothing authored.
 	 *
@@ -238,6 +246,7 @@ final class LivelyEntity
 		this.client = client;
 		this.definition = definition;
 		this.walk = CitizenWalk.forDefinition(definition);
+		this.stroll = CitizenStroll.forDefinition(definition);
 		this.remarks = CitizenRemarks.forDefinition(definition);
 	}
 
@@ -250,12 +259,69 @@ final class LivelyEntity
 	 * @return this entity's walk, or {@code null} if it stands still — which is
 	 * every {@code Scenery}, every {@code StationaryCitizen}, every
 	 * {@code ScriptedCitizen}, and any {@code WanderingCitizen} whose box did not
-	 * validate
+	 * validate — or if it strolls a route instead, see {@link #getStroll()}
 	 */
 	@Nullable
 	CitizenWalk getWalk()
 	{
 		return walk;
+	}
+
+	/**
+	 * @return this citizen's place on its route, or {@code null} unless it is a
+	 * {@code StrollingCitizen} whose route validated
+	 */
+	@Nullable
+	CitizenStroll getStroll()
+	{
+		return stroll;
+	}
+
+	/**
+	 * @return true if this entity moves at all — a wanderer or a stroller — which is
+	 * what puts it on the scene's per-frame list while it is active
+	 */
+	boolean moves()
+	{
+		return walk != null || stroll != null;
+	}
+
+	/**
+	 * The tile this entity is at now, as far as the distance checks are concerned —
+	 * the one helper the cull check, the chatter radius and the menu's click distance
+	 * all measure from.
+	 *
+	 * <p>For a {@code StrollingCitizen} it is the tile on its route the scene's clock
+	 * has put it on: a stroller's loop can reach {@link CitizenRoute#ROUTE_REACH} tiles
+	 * from its authored tile, so measuring from that tile would draw it, let it talk and
+	 * let it be clicked by where it was authored rather than by where it is.
+	 *
+	 * <p>For everything else it is the authored tile, deliberately and unchanged —
+	 * including a wanderer, whose checks are anchored on the tile they always were so
+	 * that it does not pop in and out as it paces across a radius (see
+	 * {@link RenderPolicy#DATASET_OVERHANG_ALLOWANCE}).
+	 */
+	WorldPoint currentTile()
+	{
+		return stroll != null ? stroll.currentTile() : definition.getWorldLocation();
+	}
+
+	/**
+	 * Moves a stroller to where the scene's clock says it is; a no-op for everything
+	 * else. Pure — calling it twice with the same tick changes nothing — so the scene
+	 * calls it for every in-scope entity on every visibility pass, and a stroller the
+	 * player could not see comes back where it should be rather than where it froze.
+	 *
+	 * <p>Touches no client state, so it is safe on any pass, including the ones a
+	 * settings change runs: a setting cannot move a stroller, because it does not move
+	 * the clock.
+	 */
+	void followSceneClock(long sceneTick)
+	{
+		if (stroll != null)
+		{
+			stroll.seek(sceneTick);
+		}
 	}
 
 	/**
@@ -412,10 +478,22 @@ final class LivelyEntity
 
 		// A wanderer comes back where it left off, not where it was authored: it
 		// does not walk while deactivated, so its walk still holds the tile it was
-		// standing on when the player walked away from it.
-		LocalPoint location = walk == null
-			? LocalPoint.fromWorld(worldView, definition.getWorldLocation())
-			: walk.localPoint(worldView, 1f);
+		// standing on when the player walked away from it. A stroller comes back on
+		// the tile the scene's clock has it on, which the visibility pass seeked it to
+		// before asking for it.
+		LocalPoint location;
+		if (walk != null)
+		{
+			location = walk.localPoint(worldView, 1f);
+		}
+		else if (stroll != null)
+		{
+			location = stroll.localPoint(worldView, 1f);
+		}
+		else
+		{
+			location = LocalPoint.fromWorld(worldView, definition.getWorldLocation());
+		}
 		if (location == null)
 		{
 			// Outside the loaded scene, or the view moved plane between the
@@ -479,7 +557,9 @@ final class LivelyEntity
 
 	/**
 	 * One game tick of walking, for a wandering citizen: take a step, face the way
-	 * it is going, and switch between the idle and move animations.
+	 * it is going, and switch between the idle and move animations. For a strolling
+	 * citizen the step has already been taken by {@link #followSceneClock}, and this
+	 * does the rest.
 	 *
 	 * <p>Client thread only. Does nothing for anything that stands still, and
 	 * nothing while deactivated — a citizen the player cannot see does not need to
@@ -488,22 +568,28 @@ final class LivelyEntity
 	 */
 	void advanceTick()
 	{
-		if (walk == null || broken || !isActive())
+		if (!moves() || broken || !isActive())
 		{
 			return;
 		}
 
-		walk.tick();
+		// A stroller is not stepped here. The scene's clock moved it, through
+		// followSceneClock, before this was called; what is left is to show the step
+		// it is on.
+		if (walk != null)
+		{
+			walk.tick();
+		}
 
 		// Idle ↔ move. select() compares controllers by identity, so a citizen
 		// mid-walk re-selects the one it already has and the object is left
 		// alone — which is what keeps the animation's frame counter intact.
-		select(walk.isMoving() ? moveControllerOrNull() : idleControllerOrNull());
+		select(isMovingNow() ? moveControllerOrNull() : idleControllerOrNull());
 
 		// Facing the direction of travel while moving, back to the authored
 		// baseOrientation once it stops. CitizenWalk decides which; this only
-		// writes it.
-		object.setOrientation(walk.getOrientation());
+		// writes it. A stroller keeps facing the way it was going while it pauses.
+		object.setOrientation(walk != null ? walk.getOrientation() : stroll.getOrientation());
 
 		// This tick may have moved the citizen — including onto the tile it was
 		// heading for, which is the case where it stops — so the frame pass has to
@@ -512,7 +598,7 @@ final class LivelyEntity
 	}
 
 	/**
-	 * One frame of visual interpolation, for a wandering citizen.
+	 * One frame of visual interpolation, for a wandering or strolling citizen.
 	 *
 	 * <p>Client thread only. This is the part that has to happen per frame rather
 	 * than per game tick: {@code RuneLiteObject} has no walk API at all, so
@@ -527,7 +613,7 @@ final class LivelyEntity
 	 */
 	void advanceFrame(WorldView worldView, float fraction)
 	{
-		if (walk == null || broken || !isActive())
+		if (!moves() || broken || !isActive())
 		{
 			return;
 		}
@@ -538,7 +624,9 @@ final class LivelyEntity
 			return;
 		}
 
-		LocalPoint location = walk.localPoint(worldView, fraction);
+		LocalPoint location = walk != null
+			? walk.localPoint(worldView, fraction)
+			: stroll.localPoint(worldView, fraction);
 		if (location == null)
 		{
 			// Walked to a tile the client has not loaded. Leaving the object where
@@ -547,7 +635,13 @@ final class LivelyEntity
 		}
 
 		object.setLocation(location, definition.getPlane());
-		positionSettled = !walk.isMoving();
+		positionSettled = !isMovingNow();
+	}
+
+	/** @return true while a wanderer or a stroller is part-way through a step */
+	private boolean isMovingNow()
+	{
+		return (walk != null && walk.isMoving()) || (stroll != null && stroll.isMoving());
 	}
 
 	/**
@@ -771,7 +865,7 @@ final class LivelyEntity
 			return;
 		}
 
-		select(walk != null && walk.isMoving() ? moveControllerOrNull() : idleControllerOrNull());
+		select(isMovingNow() ? moveControllerOrNull() : idleControllerOrNull());
 	}
 
 	/**

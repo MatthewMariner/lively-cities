@@ -1435,6 +1435,7 @@ public class CitizenEchoTest
 	@Test
 	public void everyCitizenTheDerivationRefusesIsRefusedAtExactlyOneGate()
 	{
+		int strollers = 0;
 		int cameos = 0;
 		int dressedFromAnNpc = 0;
 		int refusedByTheirOwnRecord = 0;
@@ -1449,6 +1450,12 @@ public class CitizenEchoTest
 		{
 			if (!citizen.getType().isCitizen())
 			{
+				continue;
+			}
+
+			if (citizen.getType() == EntityType.StrollingCitizen)
+			{
+				strollers++;
 				continue;
 			}
 
@@ -1500,6 +1507,8 @@ public class CitizenEchoTest
 			seeds++;
 		}
 
+		assertEquals("strollers, refused by type before anything else is asked — none ship yet, "
+			+ "and the set pieces that add them move this", 0, strollers);
 		assertEquals("cameos, refused before anything else is asked", 6, cameos);
 		assertEquals("dressed from a composition, so there is no palette to re-deal",
 			1, dressedFromAnNpc);
@@ -1522,9 +1531,9 @@ public class CitizenEchoTest
 		assertEquals("and the gates between them account for every citizen in the dataset "
 				+ "exactly once — a set of counts that does not add up is the drift this "
 				+ "test exists to catch",
-			269, cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
+			269, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
 				+ reachThePaletteCheck);
-		assertEquals("citizens that seed nothing", 22 + 1 + 36 + 48 + 6 + 1 + 127, 269 - seeds);
+		assertEquals("citizens that seed nothing", 0 + 22 + 1 + 36 + 48 + 6 + 1 + 127, 269 - seeds);
 	}
 
 	/**

@@ -324,6 +324,19 @@ final class CitizenWalk
 		return box;
 	}
 
+	/**
+	 * The facing for one step, from the same table this class walks by — so a
+	 * {@link CitizenStroll} turns exactly the way a wanderer does, and there is one
+	 * table for {@code CitizenWalkTest} to defend rather than two.
+	 *
+	 * @param dx the step's x component, -1..1
+	 * @param dy the step's y component, -1..1; not both zero
+	 */
+	static int orientationOf(int dx, int dy)
+	{
+		return STEP_ORIENTATION[dx + 1][dy + 1];
+	}
+
 	private void chooseDestination()
 	{
 		destinationX = box.getMinX() + random.nextInt(box.getWidth());
