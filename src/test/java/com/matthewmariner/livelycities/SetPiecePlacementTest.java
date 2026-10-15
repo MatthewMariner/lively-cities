@@ -62,7 +62,11 @@ public class SetPiecePlacementTest
 		// set pieces (NOTICE item 14); the two routes are its two loops, 103 and 89 steps
 		// a lap, each of which walks some of its tiles twice (in and out of the park
 		// through one gap, up and back down the west street), so 81 distinct tiles apiece;
-		// and 338 is the whole shipped roster.
+		// and 338 is the whole shipped roster. Varrock's (same day) moved them: 41 set
+		// pieces and 352 records; four routes, adding the palace road (97 steps a lap, 86
+		// distinct tiles, since the approach is walked up one column and down the next but
+		// the main road is walked out and back) and the bank loop (93 steps, 52 distinct,
+		// most of it a street walked out and back along the same row).
 		int setPieces = 0;
 		for (Placed record : shipped.records)
 		{
@@ -71,15 +75,15 @@ public class SetPiecePlacementTest
 				setPieces++;
 			}
 		}
-		assertEquals("set-piece records checked for a shared tile", 27, setPieces);
-		assertEquals("records checked against the routes", 338, shipped.records.size());
-		assertEquals("routes walked", 2, shipped.routes.size());
+		assertEquals("set-piece records checked for a shared tile", 41, setPieces);
+		assertEquals("records checked against the routes", 352, shipped.records.size());
+		assertEquals("routes walked", 4, shipped.routes.size());
 		int tiles = 0;
 		for (TreeSet<String> path : shipped.routes.values())
 		{
 			tiles += path.size();
 		}
-		assertEquals("distinct tiles across both loops", 81 + 81, tiles);
+		assertEquals("distinct tiles across all four loops", 81 + 81 + 86 + 52, tiles);
 	}
 
 	@Test

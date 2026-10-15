@@ -113,8 +113,10 @@ public class BodySlotLintTest
 		// The sample guard: the rule is inside the loop, so a predicate that had
 		// stopped matching anything would pass this test having asked nothing at all.
 		// 225 until the Falador set pieces (NOTICE item 14) added twelve kit-built humans:
-		// six at the water queue and six walking the two loops.
-		assertEquals("kit-built human citizens the rule was asked about", 237, checked);
+		// six at the water queue and six walking the two loops. 237 until Varrock's (same
+		// day) added twelve more: the fountain queue's six adults and the six who walk the
+		// palace road and the bank loop.
+		assertEquals("kit-built human citizens the rule was asked about", 249, checked);
 	}
 
 	/**
@@ -201,7 +203,8 @@ public class BodySlotLintTest
 		// slots where her old one aimed two (the hood-wearing "Jo" kit had only legs and
 		// torso); "Odell"'s new kit aims the same three his old one did. 534 until the
 		// Falador set pieces (NOTICE item 14): their twelve kit-built humans aim 30 more.
-		assertEquals("kit-base recolour slots the rule was asked about", 564, slotsAsked);
+		// 564 until Varrock's (same day): its twelve aim 29 more.
+		assertEquals("kit-base recolour slots the rule was asked about", 593, slotsAsked);
 	}
 
 	/**
@@ -323,8 +326,9 @@ public class BodySlotLintTest
 		// The sample guard, same as the rule above carries: the check is inside a loop
 		// over slots, so a dataset that had stopped aiming at the legs base would pass
 		// this having asked nothing at all. 196 until the Falador set pieces (NOTICE item
-		// 14): each of their twelve kit-built humans aims one legs-base slot.
-		assertEquals("legs-base recolour slots the rule was asked about", 208, slotsAsked);
+		// 14): each of their twelve kit-built humans aims one legs-base slot. 208 until
+		// Varrock's twelve (same day), which aim one apiece too.
+		assertEquals("legs-base recolour slots the rule was asked about", 220, slotsAsked);
 	}
 
 	/**
@@ -388,7 +392,7 @@ public class BodySlotLintTest
 	 * <p>It cannot re-derive the decode: a test that read a cache would pass or fail
 	 * depending on whose machine it ran on, which is the argument {@link BodySlots}'s own
 	 * javadoc makes. So it pins the <b>population</b> the decode was performed over — the
-	 * count, the per-city split and the eight Lumbridge names. A 53rd record, or a
+	 * count, the per-city split and the eight Lumbridge names. A 55th record, or a
 	 * different eight in Lumbridge, fails here and is a decode somebody has to do rather
 	 * than a number to bump.
 	 *
@@ -405,6 +409,14 @@ public class BodySlotLintTest
 	 * faces are the skin base, unrepainted, and they are the model's own: the same eight
 	 * render on "Liam", whose kit this is and whose pairs do not touch {@code 4550}
 	 * either. No leg on him is painted a complexion by anything this project wrote.
+	 *
+	 * <h2>The 54th, decoded</h2>
+	 *
+	 * <p>Varrock's set pieces (same day) added <b>"Tamsin"</b>, the child beside the
+	 * fountain queue: the same kit as "Emmot" and "Liam", so the same {@code 56179} legs
+	 * model, the same four colours and the same eight unrepainted {@code 4550} faces, and
+	 * the same two pairs ({@code 11162} to {@code 39326}, {@code 22424} to {@code 30}).
+	 * Nothing about the decode differs, which is why she is counted here and not argued.
 	 */
 	@Test
 	public void theRecordsWithLegsAndNoLegsSlotAreCountedAndNoneOfThemIsBare()
@@ -442,11 +454,14 @@ public class BodySlotLintTest
 		expected.put("Falador", 4);
 		expected.put("Grand Exchange", 1);
 		expected.put("Lumbridge", 8);
-		expected.put("Varrock", 25);
+		// 25 until Varrock's set pieces (same day) added "Tamsin", a whole copy of the same
+		// child kit as "Emmot" and "Liam".
+		expected.put("Varrock", 26);
 
-		// 52 until the Falador set pieces (NOTICE item 14) added "Emmot", decoded above.
+		// 52 until the Falador set pieces (NOTICE item 14) added "Emmot", decoded above;
+		// 53 until Varrock's added "Tamsin", who wears the same kit.
 		assertEquals("citizens carrying a leg model that no recolour pair aims at, so "
-			+ "neither rule above has an opinion about their colour", 53, blind);
+			+ "neither rule above has an opinion about their colour", 54, blind);
 		assertEquals("and the city they are in, because Lumbridge's eight are the ones "
 			+ "the 2026-08-31 report was about", expected, byCity);
 		assertEquals("the Lumbridge eight, each of them decoded in this test's javadoc",
@@ -789,11 +804,14 @@ public class BodySlotLintTest
 		// children on the small-humanoid rig and twelve kit-built humans.
 		assertEquals("scenery", 44, scenery);
 		assertEquals("citizens dressed from an NPC composition", 18, dressedFromAnNpc);
-		assertEquals("citizens that are not on the human skeleton", 34, notOnTheHumanRig);
+		// ... and then Varrock's (same day): the queue's two children are two more on the
+		// small-humanoid rig (36), and its twelve adults and strollers are twelve more
+		// kit-built humans the rule is asked about (249 of the 352).
+		assertEquals("citizens that are not on the human skeleton", 36, notOnTheHumanRig);
 		assertEquals("citizens that are one whole-body mesh rather than a kit", 5, wholeFigure);
-		assertEquals("leaving the citizens the rule is asked about", 237, checked);
+		assertEquals("leaving the citizens the rule is asked about", 249, checked);
 		assertEquals("and the five have to be the whole shipped dataset",
-			338, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
+			352, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
 	}
 
 	/**
@@ -1029,8 +1047,9 @@ public class BodySlotLintTest
 
 		// The sample guard: the rule is inside a loop, so a predicate that stopped matching
 		// would pass this having asked nothing. 225 until the Falador set pieces (NOTICE
-		// item 14) added twelve kit-built humans, each with one head.
-		assertEquals("kit-built human citizens the rule was asked about", 237, checked);
+		// item 14) added twelve kit-built humans, each with one head; 237 until Varrock's
+		// twelve (same day), each with one head too.
+		assertEquals("kit-built human citizens the rule was asked about", 249, checked);
 	}
 
 	/**
@@ -1216,8 +1235,9 @@ public class BodySlotLintTest
 		// The sample guard: the rule is inside a loop over slots. 75 until "Berta" was
 		// re-based on a kit that has no skin slot at all, so her face is the game's own.
 		// 74 until the Falador set pieces (NOTICE item 14): six of their twelve kit-built
-		// humans re-deal the face, each inside the gamut and above the floor.
-		assertEquals("face slots the rule was asked about", 80, slotsAsked);
+		// humans re-deal the face, each inside the gamut and above the floor. 80 until
+		// Varrock's (same day): four of its twelve do the same (84).
+		assertEquals("face slots the rule was asked about", 84, slotsAsked);
 
 		// The measurement the floor rests on, taken from the data on every run so that it
 		// cannot be a number in a javadoc that stopped being true. See
@@ -1581,8 +1601,9 @@ public class BodySlotLintTest
 			out.addAll(loader.loadRegion(regionId).getEntities());
 		}
 
-		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props.
-		assertEquals("the whole shipped roster", 338, out.size());
+		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
+		// 338 until Varrock's added 14 more citizens.
+		assertEquals("the whole shipped roster", 352, out.size());
 		return out;
 	}
 }

@@ -615,8 +615,8 @@ class EntityScene
 		// crowd rather than whatever the region files happened to list last. The
 		// authored/echo half is what makes CROWDED safe to hit the cap with — and it
 		// will hit it, because the densest neighbourhood in the shipped data already
-		// holds 76 authored entities at the widest render distance against a cap of
-		// 80. Sorting every authored entity ahead of every echo means the cap is
+		// holds 89 authored entities at the widest render distance against a cap of
+		// 97. Sorting every authored entity ahead of every echo means the cap is
 		// spent on echoes and only then on authored citizens, so turning the dial up
 		// can never take away somebody a human placed. A single distance comparator
 		// would let an echo two tiles away displace an authored citizen ten tiles

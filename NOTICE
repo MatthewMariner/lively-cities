@@ -896,11 +896,13 @@ They are no longer byte-identical to upstream, in fourteen ways.
      (this item, the test, the checklist in docs/SET-PIECE-CHECK.md and the animation
      constants below) goes in first, so that the first record to carry the marker is
      already being checked by it. Each commit that adds records fills the table and the
-     count in the same commit; the Falador records filled the first row.
+     count in the same commit; the Falador records filled the first row and the
+     Varrock records the second.
 
      Where they went:
 
        11828   27   Falador square          Hodge, Margery, Walter, Cecily, Piers, Avice, Tibb, Emmot, Ivo, Rohese, Osmund, Felice, Warin, Wymond, Lambert, Clement, Old protester, Benedict, Mabel, Gilbert, Hawise, Reynold, Matilda, Elias, Sabine, add30020, add30021
+       12853   14   Varrock square          Odo, Edith, Berenger, Hilda, Colm, Wystan, Pip, Tamsin, Ansel, Linnet, Hamo, Beatrix, Rafe, Cicely
 
      Falador, 2026-10-14: a queue of six at the Waterpump with two children beside
      it, eleven at the protest south of the statue with a dwarf multicannon (add30020)
@@ -911,6 +913,15 @@ They are no longer byte-identical to upstream, in fourteen ways.
      twice), placard and all, and the "Old protester" as the Port Phasmatys ghost
      protester (2987); none of those is on the deny list below. The protest's 31 lines
      are the list the owner approved, used unedited and in that order.
+
+     Varrock, 2026-10-14: a queue of six at the square fountain, along x 3210 south of
+     its south-west piece, with two children beside it ("var-fountain-queue"), and three
+     couples on two loops, "var-palace-road" (one couple, up the palace approach on one
+     lane of its two-tile width and back down the other) and "var-square-bank" (two
+     couples, half a lap apart). All fourteen are kit-built, whole copies of shipped
+     kits with a palette of their own; the buckets are the same two models as
+     Falador's, so Varrock brings no model id and no animation name that the dataset
+     did not already hold, and the 328 and 78 given below stand.
 
      What these records may be, as rules the build holds them to. They are citizens or
      scenery and nothing else: an "add3" record in citizenRoster is a citizen type, and

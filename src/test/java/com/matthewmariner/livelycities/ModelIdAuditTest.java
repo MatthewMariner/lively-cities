@@ -109,7 +109,8 @@ public class ModelIdAuditTest
 		// Both halves have to be non-empty or this test is only checking one rule.
 		// 304 and 7 until the Falador set pieces (NOTICE item 14): fourteen kit-built
 		// citizens and two props from model ids, eleven protesters from a composition.
-		assertEquals("entities dressed from raw model ids", 320, fromModelIds);
+		// 320 until Varrock's set pieces (same day): fourteen more kit-built citizens.
+		assertEquals("entities dressed from raw model ids", 334, fromModelIds);
 		assertEquals("entities dressed from an NPC appearance", 18, fromNpcAppearance);
 	}
 

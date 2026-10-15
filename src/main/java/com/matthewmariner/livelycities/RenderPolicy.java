@@ -16,8 +16,8 @@ public final class RenderPolicy
 	 * Hard ceiling on simultaneously active {@code RuneLiteObject}s.
 	 *
 	 * <p>The densest neighbourhood in the shipped dataset is in Varrock (regions
-	 * 12852/12853, which hold 81 of the 338 entities between them): 59 entities
-	 * inside a 25-tile square, 76 inside a {@link #MAX_CULL_RADIUS}-tile one. So
+	 * 12852/12853, which hold 95 of the 352 entities between them): 71 entities
+	 * inside a 25-tile square, 89 inside a {@link #MAX_CULL_RADIUS}-tile one. So
 	 * this is headroom rather than a routine constraint — it exists so a future
 	 * region file cannot make the client build hundreds of models in one tick.
 	 * {@code RenderPolicyTest} recomputes that density from the shipped files
@@ -33,12 +33,12 @@ public final class RenderPolicy
 	 * <p>Not a config dial: its job is to stop a future region file asking the
 	 * client to build hundreds of models in one tick, which is a guard rather than
 	 * a preference. Do not mistake it for slack — the densest neighbourhood in the
-	 * shipped data holds 76 entities at {@link #MAX_CULL_RADIUS}, four short of
+	 * shipped data holds 89 entities at {@link #MAX_CULL_RADIUS}, eight short of
 	 * this. An earlier version of this comment justified the constant by claiming
 	 * field runs "peaked at 16 active"; that figure was never recorded and is not
 	 * evidence of anything.
 	 */
-	public static final int MAX_ACTIVE_OBJECTS = 80;
+	public static final int MAX_ACTIVE_OBJECTS = 97;
 
 	/**
 	 * What one region-crossing tick is allowed to cost, in microseconds: 16667, one
@@ -160,8 +160,8 @@ public final class RenderPolicy
 	 * Varrock.
 	 *
 	 * <p><b>What it costs, and why three was too tight.</b> A cold walk into the densest
-	 * shipped neighbourhood — 76 entities inside {@link #MAX_CULL_RADIUS} — fills over
-	 * {@code ceil(76 / 9)} = 9 passes, about five seconds. At three it was 26 passes,
+	 * shipped neighbourhood — 89 entities inside {@link #MAX_CULL_RADIUS} — fills over
+	 * {@code ceil(89 / 9)} = 10 passes, about six seconds. At three it was 26 passes,
 	 * and the field measurement bears that out exactly: walking into Varrock square on
 	 * 2026-08-29 held 72 builds over on the first pass and drained them three at a time
 	 * over 24 further passes, so the crowd took <b>fourteen seconds</b> to finish

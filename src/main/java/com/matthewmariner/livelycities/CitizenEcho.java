@@ -84,9 +84,9 @@ import net.runelite.api.coords.WorldPoint;
  *       supports only one — 22 of them ask for two and 6 for one, so <b>50</b> echoes
  *       are asked for and all 50 find somewhere legal to stand (see below).</li>
  * </ul>
- * That comes to <b>50 echoes against 294 authored citizens — 344 in total,
- * 1.17×</b> (269, 319 and 1.19× until the Falador set pieces of 2026-10-14 added 25
- * citizens that seed nothing). {@code CitizenEchoTest} recomputes all of those numbers from the
+ * That comes to <b>50 echoes against 308 authored citizens — 358 in total,
+ * 1.16×</b> (269, 319 and 1.19× until the Falador set pieces of 2026-10-14 added 25
+ * citizens that seed nothing, and 294, 344 and 1.17× until Varrock's added 14 more). {@code CitizenEchoTest} recomputes all of those numbers from the
  * shipped files rather than trusting this paragraph.
  *
  * <p><b>The multiplier fell to 1.19× on 2026-09-01 without a single echo being
@@ -274,10 +274,10 @@ final class CitizenEcho
 	 * copies of one body in one doorway.
 	 *
 	 * <p>It is <b>not</b> the number that produces a doubling, and this javadoc said it
-	 * was until the 2026-08-30 pass: two per citizen would turn 294 into 882 only if
+	 * was until the 2026-08-30 pass: two per citizen would turn 308 into 924 only if
 	 * every citizen seeded two, and after the record, flesh and body rules 28 of them
 	 * seed at all. The figure it actually produces is the one in this class's javadoc —
-	 * 50 echoes, 344 in total, 1.17× — and this constant is only its ceiling. A cap and a
+	 * 50 echoes, 358 in total, 1.16× — and this constant is only its ceiling. A cap and a
 	 * total are different claims, and stating the cap as though it were the total is
 	 * how "roughly twice as many" outlived the arithmetic that supported it.
 	 */
@@ -667,7 +667,7 @@ final class CitizenEcho
 			// ModelData.scale, so the no-op is {-1,-1,-1} and {0,0,0} would collapse the
 			// figure to a point. Rather than guess at an identity no shipped record uses,
 			// any authored scale at all is refused — a record that does not want to be
-			// resized simply has no scale field, which is what 329 of the 338 shipped
+			// resized simply has no scale field, which is what 343 of the 352 shipped
 			// records do — only 9 carry one, and 2 of those are citizens.
 			return false;
 		}

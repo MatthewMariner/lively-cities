@@ -59,7 +59,8 @@ public class ShippedRouteLintTest
 	 * Every route and walker in every shipped region file obeys the rules.
 	 *
 	 * <p>Two routes and six walkers since the Falador set pieces, all in
-	 * {@code 11828.json}. Mutation: moving Sabine's anchor 30 tiles east, out of reach of
+	 * {@code 11828.json}; four and twelve since Varrock's, which add the palace road
+	 * and the bank loop and their six walkers in {@code 12853.json}. Mutation: moving Sabine's anchor 30 tiles east, out of reach of
 	 * the west loop's first waypoint, turned this red on that data (2026-10-14).
 	 */
 	@Test
@@ -77,8 +78,8 @@ public class ShippedRouteLintTest
 
 		assertTrue(checked[0] + " shipped route(s) and " + checked[1] + " walker(s) checked; broken: "
 			+ violations, violations.isEmpty());
-		assertEquals("shipped routes checked", 2, checked[0]);
-		assertEquals("shipped walkers checked", 6, checked[1]);
+		assertEquals("shipped routes checked", 4, checked[0]);
+		assertEquals("shipped walkers checked", 12, checked[1]);
 	}
 
 	/**

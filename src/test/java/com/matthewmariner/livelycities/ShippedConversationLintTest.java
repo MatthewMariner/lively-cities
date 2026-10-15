@@ -56,8 +56,9 @@ public class ShippedConversationLintTest
 	 * <p>The count is in the message so that a reader of a green run can see how much it
 	 * checked, and pinned so that a red one says when that changed: five, all in
 	 * {@code 11828.json} (the water queue, the protest and three couples), since the
-	 * Falador set pieces. Mutation: an over-long line in {@code fal-pump-queue} turned
-	 * this red on that data (2026-10-14).
+	 * Falador set pieces, and nine since Varrock's, which add four to {@code 12853.json}
+	 * (the fountain queue and three couples). Mutation: an over-long line in
+	 * {@code fal-pump-queue} turned this red on that data (2026-10-14).
 	 */
 	@Test
 	public void everyShippedConversationIsShortSpokenByItsOwnCitizensAndUniquelyNamed() throws IOException
@@ -72,7 +73,7 @@ public class ShippedConversationLintTest
 
 		assertTrue(conversations + " shipped conversation(s) checked; broken: " + violations,
 			violations.isEmpty());
-		assertEquals("shipped conversations checked", 5, conversations);
+		assertEquals("shipped conversations checked", 9, conversations);
 	}
 
 	/**

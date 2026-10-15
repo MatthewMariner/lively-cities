@@ -1,6 +1,6 @@
 # Set-piece check
 
-**Status: 27 figures in Falador to walk, none walked yet.** This file says how the
+**Status: 41 figures to walk, none walked yet: 27 in Falador and 14 in Varrock.** This file says how the
 tiles were checked before they were shipped, what that check cannot tell you, and
 then lists every set-piece figure with its tile. Each commit that adds `add3` records
 adds one entry per record in the same commit, and `SetPieceCheckTest` turns the build
@@ -374,3 +374,165 @@ they are still in earshot.
       Walk: `ct walk 2960,3364,0` STANDABLE open=NE-W walls=---- (2026-10-14)
       Route: `fal-square-west`, phase 0, lane 1 (right); this tile is its anchor, a
       waypoint of the loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`
+
+### Varrock: the queue at the square fountain (region 12853)
+
+The square's fountain (object 7143) is four 2x2 corner pieces at `3210..3211, 3426..3427`,
+`3214..3215, 3426..3427`, `3210..3211, 3430..3431` and `3214..3215, 3430..3431`, with a
+standable plus-shaped walkway between them. The queue stands at the south-west piece and
+runs south along `x = 3210` from `3210, 3425` (the tile touching the piece, whose north edge
+is the fountain) down to `3210, 3420`, six adults facing north at the water: FACTS section A
+lists exactly this line (`3210,3425 .. 3210,3419`, room 14/14) and it is trimmed here to six
+tiles. The other three pieces were ruled out for the neighbours: the south-east piece's line
+runs east along `y = 3427`, which the bank loop `var-square-bank` crosses at `3218..3219`; the
+two north pieces' lines run up the north road, where the palace-road loop climbs.
+
+What the line has to avoid, and does: Emme (the scripted H.A.M. protester, `3209, 3425`) is
+beside the front of the line, not in it; the pigeon prop (`3212, 3426`) is in the walkway beside the piece, two
+columns east of the line; the rat (`3214, 3420`) and Nightfire the cat (`3215, 3419`) are four
+and five tiles east of the line and the cat is who the queue talks about; neither
+loop passes within two tiles of the line (the bank loop's nearest tile is `3218, 3423`, eight
+columns east, and the palace road stays at `y >= 3429`); and the
+Silver merchant's wander box (`3207..3209, 3425..3433`) stops one column short of it. Each
+adult carries a bucket, 543 in the right hand or 17371 in the left, as in Falador's queue,
+and they have different idles: `HumanIdle`, `SuzieIdle`, `Think`, `NervousIdle`,
+`HumanSmugIdle`. Two children play beside the line on the small-humanoid rig, one on each
+side of it (`ChildPlay2` and `ChildStarJump`, the two rigs Oliver and Emmot use). They
+talk in `var-fountain-queue`, fourteen lines, one every 10 ticks. Look for: everyone facing
+north at the fountain and not at the cat, the buckets hanging at the hand, the line not
+fighting the pigeon or Emme for the same square of ground, and the children clear of it.
+
+- [ ] **Odo** — `3210, 3425, 0` facing north
+      uuid `add30028-54fa-4bab-9d9e-d871eaca8d62`
+      Examine: "He reached the front an hour ago and is in no hurry to use it."
+      Part: conversation `var-fountain-queue`, lines 2 and 10 of 14
+      Walk: `ct walk 3210,3425,0` STANDABLE open=-ESW walls=---- (2026-10-14)
+      Look: kit-built, a bucket in the right hand, idle `HumanIdle`
+
+- [ ] **Edith** — `3210, 3424, 0` facing north
+      uuid `add30029-a63c-4301-a8c3-dc2448b1b416`
+      Examine: "She asked three people which queue this was and was given three answers."
+      Part: conversation `var-fountain-queue`, lines 1 and 14 of 14
+      Walk: `ct walk 3210,3424,0` STANDABLE open=NESW walls=---- (2026-10-14)
+      Look: kit-built, a bucket in the left hand, idle `SuzieIdle`
+
+- [ ] **Berenger** — `3210, 3423, 0` facing north
+      uuid `add30030-0900-482b-b3b0-803f06056a7b`
+      Examine: "He brings up the palace whenever water comes up, and sometimes when it does not."
+      Part: conversation `var-fountain-queue`, lines 3 and 5 of 14
+      Walk: `ct walk 3210,3423,0` STANDABLE open=NESW walls=---- (2026-10-14)
+      Look: kit-built, a bucket in the right hand, idle `Think`
+
+- [ ] **Hilda** — `3210, 3422, 0` facing north
+      uuid `add30031-9064-4367-86b8-46400effe0fe`
+      Examine: "Her bucket is the only thing in the queue that has been told to wait quietly."
+      Part: conversation `var-fountain-queue`, lines 4 and 12 of 14
+      Walk: `ct walk 3210,3422,0` STANDABLE open=NESW walls=---- (2026-10-14)
+      Look: kit-built, a bucket in the left hand, idle `NervousIdle`
+
+- [ ] **Colm** — `3210, 3421, 0` facing north
+      uuid `add30032-9879-42cf-ab4d-df9ffc7cd9bc`
+      Examine: "He suspects the cat on the crates of keeping a tally."
+      Part: conversation `var-fountain-queue`, lines 6 and 8 of 14
+      Walk: `ct walk 3210,3421,0` STANDABLE open=NESW walls=---- (2026-10-14)
+      Look: kit-built, a bucket in the right hand, idle `HumanSmugIdle`
+
+- [ ] **Wystan** — `3210, 3420, 0` facing north
+      uuid `add30033-37e5-46c1-9ba8-f7dc2a3c1045`
+      Examine: "Last in line, and already explaining why it was not his fault."
+      Part: conversation `var-fountain-queue`, lines 7 and 13 of 14
+      Walk: `ct walk 3210,3420,0` STANDABLE open=NESW walls=---- (2026-10-14)
+      Look: kit-built, a bucket in the left hand, idle `HumanIdle`
+
+- [ ] **Pip** — `3211, 3423, 0` facing west
+      uuid `add30034-d997-4ae3-a7eb-526b306e73be`
+      Examine: "He has been told to stand still and is reading the instruction generously."
+      Part: conversation `var-fountain-queue`, line 9 of 14
+      Walk: `ct walk 3211,3423,0` STANDABLE open=NESW walls=---- (2026-10-14)
+      Look: kit-built, idle `ChildPlay2`
+
+- [ ] **Tamsin** — `3209, 3421, 0` facing north
+      uuid `add30035-5a5d-4683-85da-3d9135c13edb`
+      Examine: "She is practising for the moment the queue finally moves."
+      Part: conversation `var-fountain-queue`, line 11 of 14
+      Walk: `ct walk 3209,3421,0` STANDABLE open=NESW walls=---- (2026-10-14)
+      Look: kit-built, idle `ChildStarJump`
+
+### Varrock: couples on two loops (region 12853)
+
+Two `routes` in `12853.json`, each a closed loop that a pair walks side by side, one on lane
+-1 and one on lane +1, stepped as authored with `ct walk --path --loop` on 2026-10-14:
+
+- `var-palace-road`: `3205,3440 3205,3439 3211,3437 3212,3456 (pause 5) 3213,3438 3200,3429
+  3183,3431 3194,3431 3200,3438 3204,3439`, from the corner west of the square's north end up the palace
+  approach and back, then west along the main road to the west bank's door and home. The approach
+  between the two garden fences is two tiles wide, so the loop walks up `x = 3212` and back down
+  `x = 3213`, one lane each way, and the couple takes the pause at the gate. `PASS total steps=97
+  maxChebyshevFromStart(path)=22 tightSteps=35`; 24 of those 35 are the approach itself
+  (geometry, not a routing flaw) and the rest are corners at the square's north-west and the west road. One couple walks it.
+- `var-square-bank`: `3233,3429 3220,3429 3216,3433 3218,3423 3218,3426 3250,3429 3253,3422
+  (pause 4) 3253,3426`, from the road east of the square through it, past the fountain's east side, east along `y = 3426..3429` to the east bank's door and back. `PASS total steps=93
+  maxChebyshevFromStart(path)=20 tightSteps=6`, all at the bank's doorway (`3253, 3423 .. 3426`)
+  and the pinch at `3219, 3427`. Two couples walk it half a lap apart (phases 0 and 48 of a
+  97-tick lap).
+
+Anchors: a stroller's `worldLocation` has to be within 32 tiles of every waypoint of its
+route. The palace road's are waypoints; the bank loop spans `3216..3253`, so only a tile in
+`3221..3248` is in reach of both ends, and its four figures are anchored on its own straight along
+`y = 3429` (`3233` is a waypoint, the other three are tiles of the same leg). The anchor is only where the
+record starts being counted; the figure is drawn wherever its phase puts it.
+
+The three couples talk in their own conversations, one line every 14 ticks: `var-stroll-palace`
+(Ansel and Linnet), `var-stroll-bank` (Hamo and Beatrix) and `var-stroll-fountain` (Rafe and
+Cicely, who talk about the queue they are passing). Look for: the palace couple climbing and descending the approach
+on separate lanes and pausing at the gate, the bank couples half a lap apart, nobody cutting a corner
+at the bank door, and the wanderers (Ambatu, Elara, Rufus) who share these streets crossing the
+couples without a fuss.
+
+- [ ] **Ansel** — `3200, 3429, 0` facing west
+      uuid `add30036-52c3-48e7-a855-71327bbfcaf1`
+      Examine: "He is walking to the palace to be waved at, and has his doubts."
+      Part: conversation `var-stroll-palace`, lines 2 and 4 of 5
+      Walk: `ct walk 3200,3429,0` STANDABLE open=NESW walls=---- (2026-10-14)
+      Route: `var-palace-road`, phase 0, lane -1 (left); this tile is its anchor, a tile of the
+      loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`
+
+- [ ] **Linnet** — `3200, 3438, 0` facing east
+      uuid `add30037-1e06-45aa-bd25-710cee947b56`
+      Examine: "She counts any twitch of the palace guard as a wave."
+      Part: conversation `var-stroll-palace`, lines 1, 3 and 5 of 5
+      Walk: `ct walk 3200,3438,0` STANDABLE open=NESW walls=---- (2026-10-14)
+      Route: `var-palace-road`, phase 0, lane 1 (right); this tile is its anchor, a tile of the
+      loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`
+
+- [ ] **Hamo** — `3233, 3429, 0` facing west
+      uuid `add30038-4c35-4375-958e-21c5c5f21be8`
+      Examine: "He likes the bank for the hush, a view the bank would dispute."
+      Part: conversation `var-stroll-bank`, lines 2, 4 and 6 of 6
+      Walk: `ct walk 3233,3429,0` STANDABLE open=NESW walls=---- (2026-10-14)
+      Route: `var-square-bank`, phase 0, lane -1 (left); this tile is its anchor, a tile of the
+      loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`
+
+- [ ] **Beatrix** — `3235, 3429, 0` facing west
+      uuid `add30039-8a5f-4eb1-a81c-1a8930f4a820`
+      Examine: "She is a step ahead of him so that she is right on arrival."
+      Part: conversation `var-stroll-bank`, lines 1, 3 and 5 of 6
+      Walk: `ct walk 3235,3429,0` STANDABLE open=NESW walls=---- (2026-10-14)
+      Route: `var-square-bank`, phase 0, lane 1 (right); this tile is its anchor, a tile of the
+      loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`
+
+- [ ] **Rafe** — `3237, 3429, 0` facing west
+      uuid `add30040-cd49-454e-910a-d9c20dcb2ea2`
+      Examine: "He remembered that there was a thing and is walking as if that were it."
+      Part: conversation `var-stroll-fountain`, lines 2, 4 and 6 of 6
+      Walk: `ct walk 3237,3429,0` STANDABLE open=NESW walls=---- (2026-10-14)
+      Route: `var-square-bank`, phase 48, lane -1 (left); this tile is its anchor, a tile of the
+      loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`
+
+- [ ] **Cicely** — `3239, 3429, 0` facing west
+      uuid `add30041-3a46-4cb7-826b-e7dcea28a019`
+      Examine: "She is composing a list in her head, and he is on it."
+      Part: conversation `var-stroll-fountain`, lines 1, 3 and 5 of 6
+      Walk: `ct walk 3239,3429,0` STANDABLE open=NESW walls=---- (2026-10-14)
+      Route: `var-square-bank`, phase 48, lane 1 (right); this tile is its anchor, a tile of the
+      loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`

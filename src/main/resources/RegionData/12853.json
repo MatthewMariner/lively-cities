@@ -1,6 +1,110 @@
 {
     "version": 0.8,
     "regionId": 12853,
+    "routes": [
+        {
+            "id": "var-palace-road",
+            "waypoints": [
+                {
+                    "x": 3205,
+                    "y": 3440,
+                    "plane": 0
+                },
+                {
+                    "x": 3205,
+                    "y": 3439,
+                    "plane": 0
+                },
+                {
+                    "x": 3211,
+                    "y": 3437,
+                    "plane": 0
+                },
+                {
+                    "x": 3212,
+                    "y": 3456,
+                    "plane": 0,
+                    "pauseTicks": 5
+                },
+                {
+                    "x": 3213,
+                    "y": 3438,
+                    "plane": 0
+                },
+                {
+                    "x": 3200,
+                    "y": 3429,
+                    "plane": 0
+                },
+                {
+                    "x": 3183,
+                    "y": 3431,
+                    "plane": 0
+                },
+                {
+                    "x": 3194,
+                    "y": 3431,
+                    "plane": 0
+                },
+                {
+                    "x": 3200,
+                    "y": 3438,
+                    "plane": 0
+                },
+                {
+                    "x": 3204,
+                    "y": 3439,
+                    "plane": 0
+                }
+            ]
+        },
+        {
+            "id": "var-square-bank",
+            "waypoints": [
+                {
+                    "x": 3233,
+                    "y": 3429,
+                    "plane": 0
+                },
+                {
+                    "x": 3220,
+                    "y": 3429,
+                    "plane": 0
+                },
+                {
+                    "x": 3216,
+                    "y": 3433,
+                    "plane": 0
+                },
+                {
+                    "x": 3218,
+                    "y": 3423,
+                    "plane": 0
+                },
+                {
+                    "x": 3218,
+                    "y": 3426,
+                    "plane": 0
+                },
+                {
+                    "x": 3250,
+                    "y": 3429,
+                    "plane": 0
+                },
+                {
+                    "x": 3253,
+                    "y": 3422,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3253,
+                    "y": 3426,
+                    "plane": 0
+                }
+            ]
+        }
+    ],
     "citizenRoster": [
         {
             "name": "Fletching apprentice",
@@ -1573,6 +1677,564 @@
                 5557
             ],
             "idleAnimation": "DwarfIdle"
+        },
+        {
+            "name": "Odo",
+            "examineText": "He reached the front an hour ago and is in no hurry to use it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30028-54fa-4bab-9d9e-d871eaca8d62",
+            "regionId": 12853,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3210,
+                "y": 3425,
+                "plane": 0
+            },
+            "modelIds": [
+                391,
+                246,
+                28515,
+                26632,
+                28285,
+                185,
+                26630,
+                176,
+                543
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                8741,
+                25238
+            ],
+            "modelRecolorReplace": [
+                37418,
+                9498
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Edith",
+            "examineText": "She asked three people which queue this was and was given three answers.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30029-a63c-4301-a8c3-dc2448b1b416",
+            "regionId": 12853,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3210,
+                "y": 3424,
+                "plane": 0
+            },
+            "modelIds": [
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185,
+                17371
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                5532,
+                4550,
+                8741
+            ],
+            "modelRecolorReplace": [
+                9630,
+                13894,
+                4562,
+                27180
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Berenger",
+            "examineText": "He brings up the palace whenever water comes up, and sometimes when it does not.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30030-0900-482b-b3b0-803f06056a7b",
+            "regionId": 12853,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3210,
+                "y": 3423,
+                "plane": 0
+            },
+            "modelIds": [
+                391,
+                249,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176,
+                543
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                42398,
+                14906,
+                8481,
+                8472,
+                35908,
+                11146
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Hilda",
+            "examineText": "Her bucket is the only thing in the queue that has been told to wait quietly.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30031-9064-4367-86b8-46400effe0fe",
+            "regionId": 12853,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3210,
+                "y": 3422,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                17371
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                22946,
+                9790,
+                12876,
+                6817,
+                10308,
+                10279
+            ],
+            "idleAnimation": "NervousIdle"
+        },
+        {
+            "name": "Colm",
+            "examineText": "He suspects the cat on the crates of keeping a tally.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30032-9879-42cf-ab4d-df9ffc7cd9bc",
+            "regionId": 12853,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3210,
+                "y": 3421,
+                "plane": 0
+            },
+            "modelIds": [
+                230,
+                246,
+                28515,
+                26619,
+                176,
+                256,
+                543
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798
+            ],
+            "modelRecolorReplace": [
+                8484,
+                53672,
+                8736
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Wystan",
+            "examineText": "Last in line, and already explaining why it was not his fault.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30033-37e5-46c1-9ba8-f7dc2a3c1045",
+            "regionId": 12853,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3210,
+                "y": 3420,
+                "plane": 0
+            },
+            "modelIds": [
+                6086,
+                249,
+                28515,
+                26619,
+                28285,
+                185,
+                176,
+                17371
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                4550
+            ],
+            "modelRecolorReplace": [
+                31276,
+                10652,
+                4645
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Pip",
+            "examineText": "He has been told to stand still and is reading the instruction generously.",
+            "remarks": [],
+            "uuid": "add30034-d997-4ae3-a7eb-526b306e73be",
+            "regionId": 12853,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3211,
+                "y": 3423,
+                "plane": 0
+            },
+            "modelIds": [
+                56095,
+                56187,
+                56139,
+                56217
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                22426,
+                22294,
+                6550,
+                8893
+            ],
+            "modelRecolorReplace": [
+                29232,
+                41374,
+                6686,
+                9788
+            ],
+            "idleAnimation": "ChildPlay2"
+        },
+        {
+            "name": "Tamsin",
+            "examineText": "She is practising for the moment the queue finally moves.",
+            "remarks": [],
+            "uuid": "add30035-5a5d-4683-85da-3d9135c13edb",
+            "regionId": 12853,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3209,
+                "y": 3421,
+                "plane": 0
+            },
+            "modelIds": [
+                56138,
+                56179,
+                56164
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                22426,
+                22424,
+                11162,
+                6550
+            ],
+            "modelRecolorReplace": [
+                3764,
+                30,
+                39326,
+                14908
+            ],
+            "idleAnimation": "ChildStarJump"
+        },
+        {
+            "name": "Ansel",
+            "examineText": "He is walking to the palace to be waved at, and has his doubts.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30036-52c3-48e7-a855-71327bbfcaf1",
+            "regionId": 12853,
+            "entityType": "StrollingCitizen",
+            "route": "var-palace-road",
+            "routePhaseTicks": 0,
+            "routeLane": -1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3200,
+                "y": 3429,
+                "plane": 0
+            },
+            "modelIds": [
+                223,
+                26630,
+                246,
+                299,
+                26619,
+                176,
+                260,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741
+            ],
+            "modelRecolorReplace": [
+                39324,
+                49582
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Linnet",
+            "examineText": "She counts any twitch of the palace guard as a wave.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30037-1e06-45aa-bd25-710cee947b56",
+            "regionId": 12853,
+            "entityType": "StrollingCitizen",
+            "route": "var-palace-road",
+            "routePhaseTicks": 0,
+            "routeLane": 1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3200,
+                "y": 3438,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                11822,
+                9439,
+                9439,
+                4558,
+                22
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Hamo",
+            "examineText": "He likes the bank for the hush, a view the bank would dispute.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30038-4c35-4375-958e-21c5c5f21be8",
+            "regionId": 12853,
+            "entityType": "StrollingCitizen",
+            "route": "var-square-bank",
+            "routePhaseTicks": 0,
+            "routeLane": -1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3233,
+                "y": 3429,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                9506,
+                25128,
+                8744,
+                20,
+                10,
+                11048
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Beatrix",
+            "examineText": "She is a step ahead of him so that she is right on arrival.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30039-8a5f-4eb1-a81c-1a8930f4a820",
+            "regionId": 12853,
+            "entityType": "StrollingCitizen",
+            "route": "var-square-bank",
+            "routePhaseTicks": 0,
+            "routeLane": 1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3235,
+                "y": 3429,
+                "plane": 0
+            },
+            "modelIds": [
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                5532,
+                4550,
+                8741
+            ],
+            "modelRecolorReplace": [
+                46496,
+                6808,
+                4565,
+                562
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Rafe",
+            "examineText": "He remembered that there was a thing and is walking as if that were it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30040-cd49-454e-910a-d9c20dcb2ea2",
+            "regionId": 12853,
+            "entityType": "StrollingCitizen",
+            "route": "var-square-bank",
+            "routePhaseTicks": 48,
+            "routeLane": -1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3237,
+                "y": 3429,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                41254,
+                14008,
+                43565,
+                9626
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Cicely",
+            "examineText": "She is composing a list in her head, and he is on it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30041-3a46-4cb7-826b-e7dcea28a019",
+            "regionId": 12853,
+            "entityType": "StrollingCitizen",
+            "route": "var-square-bank",
+            "routePhaseTicks": 48,
+            "routeLane": 1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3239,
+                "y": 3429,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                45476,
+                33332,
+                8598,
+                6817,
+                10308,
+                10279
+            ],
+            "idleAnimation": "HumanIdle"
         }
     ],
     "sceneryRoster": [
@@ -1963,6 +2625,156 @@
                 127
             ],
             "idleAnimation": "KittenSleep"
+        }
+    ],
+    "conversations": [
+        {
+            "id": "var-fountain-queue",
+            "everyTicks": 10,
+            "lines": [
+                {
+                    "speaker": "add30029-a63c-4301-a8c3-dc2448b1b416",
+                    "text": "Is this the queue for the fountain or the museum?"
+                },
+                {
+                    "speaker": "add30028-54fa-4bab-9d9e-d871eaca8d62",
+                    "text": "Fountain. The museum queue is the one that moves."
+                },
+                {
+                    "speaker": "add30030-0900-482b-b3b0-803f06056a7b",
+                    "text": "The palace has taps, you know. Taps. Indoors."
+                },
+                {
+                    "speaker": "add30031-9064-4367-86b8-46400effe0fe",
+                    "text": "Then why are you not in the palace, Berenger?"
+                },
+                {
+                    "speaker": "add30030-0900-482b-b3b0-803f06056a7b",
+                    "text": "They asked me to leave. Over a bucket, I think."
+                },
+                {
+                    "speaker": "add30032-9879-42cf-ab4d-df9ffc7cd9bc",
+                    "text": "I was at the Grand Exchange this morning. Lovely."
+                },
+                {
+                    "speaker": "add30033-37e5-46c1-9ba8-f7dc2a3c1045",
+                    "text": "It is full of people shouting numbers at each other."
+                },
+                {
+                    "speaker": "add30032-9879-42cf-ab4d-df9ffc7cd9bc",
+                    "text": "That is what I said. Lovely."
+                },
+                {
+                    "speaker": "add30034-d997-4ae3-a7eb-526b306e73be",
+                    "text": "Can I put my hand in the fountain?"
+                },
+                {
+                    "speaker": "add30028-54fa-4bab-9d9e-d871eaca8d62",
+                    "text": "When we get to the front. Not before."
+                },
+                {
+                    "speaker": "add30035-5a5d-4683-85da-3d9135c13edb",
+                    "text": "We are never going to get to the front."
+                },
+                {
+                    "speaker": "add30031-9064-4367-86b8-46400effe0fe",
+                    "text": "We will, love. It is only forty buckets away."
+                },
+                {
+                    "speaker": "add30033-37e5-46c1-9ba8-f7dc2a3c1045",
+                    "text": "That cat has been watching us since breakfast."
+                },
+                {
+                    "speaker": "add30029-a63c-4301-a8c3-dc2448b1b416",
+                    "text": "She is counting. She will say when it is our turn."
+                }
+            ]
+        },
+        {
+            "id": "var-stroll-palace",
+            "everyTicks": 14,
+            "lines": [
+                {
+                    "speaker": "add30037-1e06-45aa-bd25-710cee947b56",
+                    "text": "Shall we walk up and wave at the palace?"
+                },
+                {
+                    "speaker": "add30036-52c3-48e7-a855-71327bbfcaf1",
+                    "text": "The palace does not wave back."
+                },
+                {
+                    "speaker": "add30037-1e06-45aa-bd25-710cee947b56",
+                    "text": "The guard at the gate does. Sometimes."
+                },
+                {
+                    "speaker": "add30036-52c3-48e7-a855-71327bbfcaf1",
+                    "text": "That is not waving. That is a man being tired at us."
+                },
+                {
+                    "speaker": "add30037-1e06-45aa-bd25-710cee947b56",
+                    "text": "I will take it. Nobody waves at me in the Exchange."
+                }
+            ]
+        },
+        {
+            "id": "var-stroll-bank",
+            "everyTicks": 14,
+            "lines": [
+                {
+                    "speaker": "add30039-8a5f-4eb1-a81c-1a8930f4a820",
+                    "text": "What are we putting in the bank today?"
+                },
+                {
+                    "speaker": "add30038-4c35-4375-958e-21c5c5f21be8",
+                    "text": "Nothing. I like how quiet it is in there."
+                },
+                {
+                    "speaker": "add30039-8a5f-4eb1-a81c-1a8930f4a820",
+                    "text": "It is loud. Everyone is shouting prices."
+                },
+                {
+                    "speaker": "add30038-4c35-4375-958e-21c5c5f21be8",
+                    "text": "Quietly. They are very polite about it."
+                },
+                {
+                    "speaker": "add30039-8a5f-4eb1-a81c-1a8930f4a820",
+                    "text": "You cannot win this by being clever."
+                },
+                {
+                    "speaker": "add30038-4c35-4375-958e-21c5c5f21be8",
+                    "text": "I am not being clever. I am being right."
+                }
+            ]
+        },
+        {
+            "id": "var-stroll-fountain",
+            "everyTicks": 14,
+            "lines": [
+                {
+                    "speaker": "add30041-3a46-4cb7-826b-e7dcea28a019",
+                    "text": "There is a queue at the fountain again."
+                },
+                {
+                    "speaker": "add30040-cd49-454e-910a-d9c20dcb2ea2",
+                    "text": "There is always a queue at the fountain."
+                },
+                {
+                    "speaker": "add30041-3a46-4cb7-826b-e7dcea28a019",
+                    "text": "I think it has become a hobby for them."
+                },
+                {
+                    "speaker": "add30040-cd49-454e-910a-d9c20dcb2ea2",
+                    "text": "We should start one of our own."
+                },
+                {
+                    "speaker": "add30041-3a46-4cb7-826b-e7dcea28a019",
+                    "text": "What would we queue for?"
+                },
+                {
+                    "speaker": "add30040-cd49-454e-910a-d9c20dcb2ea2",
+                    "text": "Does it matter? Somebody will join the back."
+                }
+            ]
         }
     ]
 }

@@ -61,9 +61,11 @@ public class SetPieceCheckTest
 	 * How many {@code add3} records ship, and so how many entries the checklist holds.
 	 * Moves with {@code AuthoredRecordsTest.SET_PIECES}. Zero in the scaffolding; 27 since
 	 * the Falador set pieces (NOTICE item 14): the water queue's eight, the protest's
-	 * eleven and its two props, and the six who walk the two loops.
+	 * eleven and its two props, and the six who walk the two loops. 41 since Varrock's
+	 * (same day): the square fountain queue's eight and the six who walk the palace road
+	 * and the bank loop.
 	 */
-	private static final int FIGURES = 27;
+	private static final int FIGURES = 41;
 
 	/** A fenced block, which is where the format's worked example lives. */
 	private static final Pattern FENCE = Pattern.compile("```.*?```", Pattern.DOTALL);

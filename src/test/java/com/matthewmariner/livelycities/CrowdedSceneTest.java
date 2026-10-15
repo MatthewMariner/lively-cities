@@ -306,13 +306,14 @@ public class CrowdedSceneTest
 	/**
 	 * The same claim against the real dataset, in the place it actually happens.
 	 *
-	 * <p>72 is the densest window <b>centred on an entity's own tile</b>, which is what
+	 * <p>85 is the densest window <b>centred on an entity's own tile</b>, which is what
 	 * this test can position itself on. It is not the figure the cap is sized against:
 	 * a player may stand anywhere, and the densest window from an arbitrary tile holds
-	 * <b>76</b> (see {@link RenderPolicy#MAX_ACTIVE_OBJECTS}). Both are correct answers
+	 * <b>89</b> (see {@link RenderPolicy#MAX_ACTIVE_OBJECTS}). Both are correct answers
 	 * to different questions, and conflating them is how "55/59/72/76" ended up in four
-	 * places meaning three things. Either way {@code CROWDED} is over the cap of 80
-	 * before it has spawned a dozen echoes — which is what the cap is for. Nothing is
+	 * places meaning three things. (72 and 76 until Varrock's set pieces added 13 figures
+	 * to the square; the cap went from 80 to 97 with them, eight above the new 89.) Either
+	 * way {@code CROWDED} is over the cap of 97 before it has spawned a dozen echoes — which is what the cap is for. Nothing is
 	 * hardcoded except the spot: the authored count is measured by running the same
 	 * pass at {@code FULL} first, so a data change moves both numbers together.
 	 */
@@ -322,9 +323,11 @@ public class CrowdedSceneTest
 		EntityScene real = new EntityScene(
 			client, new RegionDataLoader(TestGson.injected()), config, config.overrides());
 
-		// (3228, 3407) is the densest point in the dataset at the widest cull radius,
-		// on the Varrock side of the wall; 12597 contributes from the north.
-		WorldPoint spot = new WorldPoint(3228, 3407, 0);
+		// (3226, 3411) is the densest point in the dataset at the widest cull radius
+		// (it was (3228, 3407) until Varrock's set pieces added the fountain queue and
+		// the couples to the square, 2026-10-14), on the Varrock side of the wall;
+		// 12597 contributes from the north.
+		WorldPoint spot = new WorldPoint(3226, 3411, 0);
 		config.setCullRadius(RenderPolicy.MAX_CULL_RADIUS);
 
 		FakeWorldView view = FakeWorldView.around(spot, VARROCK_NORTH, VARROCK_SOUTH, 12597);

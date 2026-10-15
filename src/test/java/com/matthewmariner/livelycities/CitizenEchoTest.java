@@ -250,8 +250,9 @@ public class CitizenEchoTest
 			}
 		}
 
-		// 269 until the Falador set pieces (NOTICE item 14) added 25 citizens.
-		assertEquals("the citizen roster", 294, citizens);
+		// 269 until the Falador set pieces (NOTICE item 14) added 25 citizens; 294 until
+		// Varrock's added 14 more.
+		assertEquals("the citizen roster", 308, citizens);
 		assertEquals("citizens whose body is doing something", 48, refusedCount);
 	}
 
@@ -451,11 +452,16 @@ public class CitizenEchoTest
 		// to 895, and the rule refuses 21 of them, 459 to 480. None of it is a cost: every
 		// one of those records is "noEcho" or a stroller, so nothing is derived from them.
 		// Six of the fourteen have every rotation refused, which is the 100 to 106.
+		// Moved again by Varrock's set pieces (same day): their fourteen palettes (twelve
+		// kit-built humans and two children) admit 45 more rotations, 895 to 940, and the
+		// rule refuses 28 of them, 480 to 508. Again none of it is a cost, since all
+		// fourteen are "noEcho" or strollers. Eight of the fourteen have every rotation
+		// refused, which is the 106 to 114.
 		assertEquals("distinct re-deals the palette rule refuses across the dataset — "
-				+ "480 of the 895 the shipped citizen palettes admit",
-			480, refused);
+				+ "508 of the 940 the shipped citizen palettes admit",
+			508, refused);
 		assertEquals("citizens whose whole wardrobe is refused by it",
-			106, citizensLeftWithNothing);
+			114, citizensLeftWithNothing);
 
 		assertNotNull("the worked example has to still be in the dataset", mary);
 		assertArray("Mary's authored find slots",
@@ -570,7 +576,9 @@ public class CitizenEchoTest
 		// of his. +7 - 2 = +5. "Nadir" and "Alwin" gained deals too but aim no legs slot.
 		// 340 until the Falador set pieces (NOTICE item 14): their palettes' surviving
 		// deals add 17 legs slots, every one of them asked and none painted a complexion.
-		assertEquals("legs slots across every surviving deal", 357, legsSlotsChecked);
+		// 357 until Varrock's (same day): their palettes' surviving deals add 17 more legs
+		// slots, again all asked and none painted a complexion.
+		assertEquals("legs slots across every surviving deal", 374, legsSlotsChecked);
 		assertEquals("and the whole shipped echo roster has to have been asked",
 			50, echoesChecked);
 	}
@@ -1363,8 +1371,9 @@ public class CitizenEchoTest
 		}
 
 		// 269 until the Falador set pieces (NOTICE item 14) added 25 citizens, every one
-		// of them "noEcho" or a stroller, so the seeds and echoes below did not move.
-		assertEquals("the authored citizen roster", 294, citizens);
+		// of them "noEcho" or a stroller, so the seeds and echoes below did not move; 294
+		// until Varrock's 14 (same day), which are the same.
+		assertEquals("the authored citizen roster", 308, citizens);
 		assertEquals("citizens that seeded at least one echo", 28, seeds.size());
 		assertEquals("echoes derived from them", 50, echoes);
 		// 49, 27 and 22 before the follow-up repainted the faces. "Tarik" stopped seeding
@@ -1551,17 +1560,20 @@ public class CitizenEchoTest
 			seeds++;
 		}
 
-		// 0 until the Falador set pieces (NOTICE item 14): three couples on two loops.
+		// 0 until the Falador set pieces (NOTICE item 14): three couples on two loops; 6 until
+		// Varrock's (same day), three more couples on two more.
 		assertEquals("strollers, refused by type before anything else is asked",
-			6, strollers);
+			12, strollers);
 		assertEquals("cameos, refused before anything else is asked", 6, cameos);
 		assertEquals("dressed from a composition, so there is no palette to re-deal",
 			1, dressedFromAnNpc);
 		// 127 until the Falador set pieces (NOTICE item 14), whose 19 standing figures all
-		// carry "noEcho": true (their six strollers are refused by type, above).
+		// carry "noEcho": true (their six strollers are refused by type, above). 146 until
+		// Varrock's queue (same day): eight more standing figures with "noEcho", and the
+		// six strollers it adds are refused by type too.
 		assertEquals("records that refuse the derivation outright, which is the 127 "
 				+ "liveried townsfolk of 2026-09-01 and the set pieces' standing figures, "
-				+ "and nothing else — see EntityRecord.noEcho", 146, refusedByTheirOwnRecord);
+				+ "and nothing else — see EntityRecord.noEcho", 154, refusedByTheirOwnRecord);
 		assertEquals("sitting on something, miming a tool, welded to a bench, scaled or "
 				+ "nudged — a body an anonymous passer-by cannot have", 48, bodyIsDoingSomething);
 		assertEquals("citizens that get as far as the palette check", 87, reachThePaletteCheck);
@@ -1580,9 +1592,9 @@ public class CitizenEchoTest
 		assertEquals("and the gates between them account for every citizen in the dataset "
 				+ "exactly once — a set of counts that does not add up is the drift this "
 				+ "test exists to catch",
-			294, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
+			308, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
 				+ reachThePaletteCheck);
-		assertEquals("citizens that seed nothing", 6 + 22 + 1 + 36 + 48 + 6 + 1 + 146, 294 - seeds);
+		assertEquals("citizens that seed nothing", 12 + 22 + 1 + 36 + 48 + 6 + 1 + 154, 308 - seeds);
 	}
 
 	/**
@@ -1616,10 +1628,11 @@ public class CitizenEchoTest
 		}
 
 		// 269 and 206 until the Falador set pieces (NOTICE item 14) added 25 citizens,
-		// none of them with a wander box.
-		assertEquals("the authored citizen roster", 294, citizens);
+		// none of them with a wander box; 294 and 231 until Varrock's added 14 more, the
+		// same.
+		assertEquals("the authored citizen roster", 308, citizens);
 		assertEquals("citizens with no authored box, for whom the ring is the only source "
-				+ "of candidate ground", 231, withNoBox);
+				+ "of candidate ground", 245, withNoBox);
 		assertEquals("the rest carry one", 63, citizens - withNoBox);
 
 		int toppedUpFromTheRing = 0;
@@ -1722,8 +1735,9 @@ public class CitizenEchoTest
 		}
 
 		assertTrue("uuid collision(s): " + clashes, clashes.isEmpty());
-		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props.
-		assertEquals("338 authored entities plus 50 echoes", 388, seen.size());
+		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
+		// 338 until Varrock's added 14 more citizens.
+		assertEquals("352 authored entities plus 50 echoes", 402, seen.size());
 	}
 
 	/**
@@ -1804,15 +1818,18 @@ public class CitizenEchoTest
 			}
 		}
 
-		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props.
-		assertEquals("the fixture has to be the whole authored roster", 338, authoredCount);
+		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
+		// 338 until Varrock's added 14 more citizens.
+		assertEquals("the fixture has to be the whole authored roster", 352, authoredCount);
 		assertTrue("separation violation(s) involving a derived citizen: " + violations,
 			violations.isEmpty());
 		// 42 until the Falador set pieces (NOTICE item 14): a queue and a protest are people
 		// standing next to each other on purpose, which adds 28 adjacent pairs and no
-		// shared tile (SetPiecePlacementTest holds the set pieces to that).
+		// shared tile (SetPiecePlacementTest holds the set pieces to that). 70 until Varrock's
+		// (same day) added 13 more: the fountain queue is six adults in a line with two
+		// children beside it, and Emme, who was already there, now stands next to its front.
 		assertEquals("hand-placed entities closer than the minimum to each other, which is "
-				+ "authored content and none of this feature's business", 70, authoredPairs);
+				+ "authored content and none of this feature's business", 83, authoredPairs);
 		assertEquals("of which this many share a tile exactly", 8, authoredCollisions);
 	}
 
@@ -2116,8 +2133,9 @@ public class CitizenEchoTest
 			out.addAll(roster);
 		}
 
-		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props.
-		assertEquals("the whole shipped roster", 338, out.size());
+		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
+		// 338 until Varrock's added 14 more citizens.
+		assertEquals("the whole shipped roster", 352, out.size());
 		return out;
 	}
 

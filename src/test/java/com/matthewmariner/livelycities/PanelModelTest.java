@@ -109,7 +109,7 @@ public class PanelModelTest
 		PanelModel model = model(config, IN_VARROCK,
 			new SceneCensus(41, 190, 12, 2, active), directory());
 
-		assertEquals("Varrock's roster", 71, row(model, City.VARROCK).getCitizens());
+		assertEquals("Varrock's roster", 85, row(model, City.VARROCK).getCitizens());
 		assertEquals("and what is on screen of it", 34, row(model, City.VARROCK).getActive());
 
 		// The Grand Exchange is a region away, so it is not where the player is and its
@@ -141,7 +141,7 @@ public class PanelModelTest
 		assertEquals(0, model.getRegionId());
 		assertEquals(City.values().length, model.getCities().size());
 		assertEquals("the roster is a fact about the jar, not the session",
-			71, row(model, City.VARROCK).getCitizens());
+			85, row(model, City.VARROCK).getCitizens());
 		assertEquals("what is on screen is a fact about the session",
 			0, row(model, City.VARROCK).getActive());
 		assertTrue("and nobody is overridden by default", model.getOverrides().isEmpty());

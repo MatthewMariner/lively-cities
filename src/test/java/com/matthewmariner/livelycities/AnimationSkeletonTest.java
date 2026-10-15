@@ -72,7 +72,7 @@ public class AnimationSkeletonTest
 	 * <p>Pinned, and load-bearing. The comparison below skips a record with only one
 	 * animation, so a bug that made {@link EntityDefinition} drop move animations
 	 * entirely would empty the sample and turn every assertion green. This is the
-	 * number that stops that: 256 of the 294 shipped citizens have both.
+	 * number that stops that: 268 of the 308 shipped citizens have both.
 	 *
 	 * <p>It was 73 of 109 before the top-up pass on 2026-08-29 added 33 citizens to the
 	 * five thin cities, and 106 of 142 before the livery pass on 2026-09-01 added 127
@@ -85,8 +85,11 @@ public class AnimationSkeletonTest
 	 * citizens: 23 carry both, and the two children at the water queue (on the
 	 * small-humanoid rig, and standing still) carry an idle only, as the shipped child
 	 * kits they copy do.
+	 *
+	 * <p>256 of 294 until Varrock's (same day) added 14 more: twelve carry both, and the
+	 * two children at the fountain queue carry an idle only, as Falador's do.
 	 */
-	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 256;
+	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 268;
 
 	/**
 	 * The one that would have caught all thirteen.
@@ -137,9 +140,12 @@ public class AnimationSkeletonTest
 	 * skips a record whose models nothing in the cache is built out of, so a bug that
 	 * emptied {@link ModelSkeletons} would turn every assertion green.
 	 *
-	 * <p>The arithmetic: 338 shipped records, 16 of them carrying no animation at all,
-	 * leaves 322 this rule could apply to. 297 of those have a body the cache can put a
+	 * <p>The arithmetic: 352 shipped records, 16 of them carrying no animation at all,
+	 * leaves 336 this rule could apply to. 311 of those have a body the cache can put a
 	 * rig on and 25 do not — see {@link #RECORDS_WITH_NO_RIG_EVIDENCE}.
+	 *
+	 * <p>It read 297 of 322 until Varrock's set pieces (same day): their 14 citizens wear
+	 * shipped kits and the child kits, so all 14 landed in the traceable bucket.
 	 *
 	 * <p>It read 272 of 297 until the Falador set pieces (NOTICE item 14) on 2026-10-14.
 	 * Their 25 citizens all wear a body this table can rig (a shipped kit, a child kit
@@ -151,7 +157,7 @@ public class AnimationSkeletonTest
 	 * added wears a body already in this table, so all 160 landed in the traceable
 	 * bucket and the other side of the split did not move at all.
 	 */
-	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 297;
+	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 311;
 
 	/**
 	 * The other side of that split, pinned so it cannot quietly grow.

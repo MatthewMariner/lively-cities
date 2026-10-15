@@ -58,12 +58,12 @@ import net.runelite.client.config.Units;
  *
  * <p><b>What is deliberately absent.</b>
  * <ul>
- *   <li><b>The object cap.</b> {@link RenderPolicy#MAX_ACTIVE_OBJECTS} is 80. It
+ *   <li><b>The object cap.</b> {@link RenderPolicy#MAX_ACTIVE_OBJECTS} is 97. It
  *       is not exposed because its job is to stop a future region file asking the
  *       client to build hundreds of models in one tick — a guard, not a
  *       preference. The margin is thinner than it looks: the densest
- *       neighbourhood in the shipped data holds 76 entities at the widest render
- *       distance, four slots spare.</li>
+ *       neighbourhood in the shipped data holds 89 entities at the widest render
+ *       distance, eight slots spare.</li>
  *   <li><b>A master on/off.</b> That is the plugin's own toggle in the
  *       plugin list. A second one would only be a way for the two to disagree.</li>
  *   <li><b>A density <i>count</i>.</b> The dataset has no density field, so

@@ -123,8 +123,12 @@ public class AuthoredRecordsTest
 	 * <p>Falador, 2026-10-14: 25 citizens (the water queue's eight, the protest's eleven
 	 * and three strolling couples) and 2 props (a dwarf multicannon and the Asgarnia
 	 * flagpole), all in {@code 11828.json}.
+	 *
+	 * <p>Varrock, 2026-10-14: 14 more citizens, all in {@code 12853.json} (the water
+	 * queue at the square fountain's eight, and three strolling couples on two routes:
+	 * one on the palace road, two on the bank loop). No props.
 	 */
-	private static final int SET_PIECE_CITIZENS = 25;
+	private static final int SET_PIECE_CITIZENS = 39;
 
 	/** @see #SET_PIECE_CITIZENS */
 	private static final int SET_PIECE_SCENERY = 2;
@@ -1240,8 +1244,9 @@ public class AuthoredRecordsTest
 		{
 			entities.addAll(loader.loadRegion(regionId).getEntities());
 		}
-		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props.
-		assertEquals("the whole shipped roster", 338, entities.size());
+		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
+		// 338 until Varrock's added 14 more citizens.
+		assertEquals("the whole shipped roster", 352, entities.size());
 
 		for (EntityDefinition entity : entities)
 		{
