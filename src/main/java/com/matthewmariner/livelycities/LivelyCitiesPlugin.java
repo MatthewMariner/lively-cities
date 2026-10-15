@@ -129,6 +129,9 @@ public class LivelyCitiesPlugin extends Plugin
 	ChatterOverlay chatterOverlay;
 
 	@Inject
+	OverheadPrayerOverlay prayerOverlay;
+
+	@Inject
 	CitizenMenu citizenMenu;
 
 	@Inject
@@ -206,6 +209,7 @@ public class LivelyCitiesPlugin extends Plugin
 			RenderPolicy.DEFAULT_CULL_RADIUS, RenderPolicy.MAX_CULL_RADIUS, RenderPolicy.MAX_ACTIVE_OBJECTS);
 
 		overlayRegistry.add(chatterOverlay);
+		overlayRegistry.add(prayerOverlay);
 
 		// The button, unconditionally. It is the only affordance this plugin has that
 		// announces itself — everything else is a right-click nobody has been told about
@@ -265,6 +269,7 @@ public class LivelyCitiesPlugin extends Plugin
 		// in the OverlayManager keeps drawing, and it would be drawing from a scene
 		// that is being emptied underneath it.
 		overlayRegistry.remove(chatterOverlay);
+		overlayRegistry.remove(prayerOverlay);
 
 		// And the sidebar. Same class of leak as an overlay left in the manager: a
 		// NavigationButton left in the toolbar is a button that opens a panel whose

@@ -256,6 +256,21 @@ class EntityScene
 	 */
 	private final List<LivelyEntity> walkers = new ArrayList<>();
 
+	/**
+	 * The active citizens carrying an {@code overheadPrayer}, rebuilt with {@link #walkers}
+	 * at the end of every visibility pass and cleared everywhere it is.
+	 *
+	 * <p>What {@link OverheadPrayerOverlay} walks, once a frame, instead of the whole scope:
+	 * none of the shipped citizens carries an icon today, so this is empty and the overlay
+	 * costs a size check. Like {@link #walkers} it is a subset of what was active when the
+	 * pass ended, so the overlay still asks each entry whether the client has it — a
+	 * despawn between two passes must not leave an icon over empty ground.
+	 */
+	private final List<LivelyEntity> prayerCarriers = new ArrayList<>();
+
+	/** {@link #prayerCarriers}, read-only, wrapped once — see {@link #inScopeView}. */
+	private final List<LivelyEntity> prayerCarriersView = Collections.unmodifiableList(prayerCarriers);
+
 	/** Region ids no {@link City} claims, so the warning is written once each. */
 	private final Set<Integer> unmappedReported = new HashSet<>();
 
@@ -351,6 +366,7 @@ class EntityScene
 		scopeRegions.clear();
 		inScope.clear();
 		walkers.clear();
+		prayerCarriers.clear();
 
 		Set<Integer> scope = new HashSet<>();
 		int withData = 0;
@@ -528,6 +544,7 @@ class EntityScene
 			// scattered through a raid.
 			int cleared = deactivateAll();
 			walkers.clear();
+			prayerCarriers.clear();
 			if (!instanceReported)
 			{
 				log.info("Lively Cities: instanced region — holding off ({} entity(ies) deactivated)", cleared);
@@ -850,6 +867,7 @@ class EntityScene
 		scopeRegions.clear();
 		inScope.clear();
 		walkers.clear();
+		prayerCarriers.clear();
 		instanceReported = false;
 
 		// A fresh scene gets a fresh cadence phase rather than inheriting one from
@@ -909,6 +927,7 @@ class EntityScene
 		scopeRegions.clear();
 		inScope.clear();
 		walkers.clear();
+		prayerCarriers.clear();
 		unmappedReported.clear();
 		chatter.reset();
 		scopeGeneration = 0;
@@ -929,6 +948,15 @@ class EntityScene
 	List<LivelyEntity> inScopeEntities()
 	{
 		return inScopeView;
+	}
+
+	/**
+	 * The citizens with an overhead prayer icon that were active at the end of the last
+	 * visibility pass, live and read-only — what {@link OverheadPrayerOverlay} draws from.
+	 */
+	List<LivelyEntity> prayerCarriers()
+	{
+		return prayerCarriersView;
 	}
 
 	/**
@@ -1301,15 +1329,27 @@ class EntityScene
 	 * for half a dozen reasons (cull radius, cap, city toggle, eviction, a
 	 * structural failure). One loop over {@link #inScope} once a game tick is
 	 * cheaper than being wrong.
+	 *
+	 * <p>The same loop rebuilds {@link #prayerCarriers}, the other per-frame list, for the
+	 * same reason.
 	 */
 	private void rebuildWalkers()
 	{
 		walkers.clear();
+		prayerCarriers.clear();
 		for (LivelyEntity entity : inScope)
 		{
-			if (entity.moves() && entity.isActive())
+			if (!entity.isActive())
+			{
+				continue;
+			}
+			if (entity.moves())
 			{
 				walkers.add(entity);
+			}
+			if (entity.getDefinition().getOverheadPrayer() != null)
+			{
+				prayerCarriers.add(entity);
 			}
 		}
 	}

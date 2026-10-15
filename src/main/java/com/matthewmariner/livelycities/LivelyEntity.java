@@ -3,8 +3,10 @@ package com.matthewmariner.livelycities;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.api.Animation;
 import net.runelite.api.AnimationController;
 import net.runelite.api.Client;
 import net.runelite.api.Model;
@@ -218,6 +220,27 @@ final class LivelyEntity
 
 	/** The controller currently handed to the object, for the identity compare. */
 	private AnimationController installed;
+
+	/**
+	 * For a record with an {@link EntityDefinition#getAnimationCycle() animationCycle}: every
+	 * entry, loaded, in order — {@code null} until all of them have loaded at once, and for
+	 * every other record. The controller that plays it is {@link #idleController}, since a
+	 * cycle is what such a record does instead of idling.
+	 */
+	private Animation[] cycle;
+
+	/** Which entry of {@link #cycle} the idle controller is playing. */
+	private int cyclePosition;
+
+	/**
+	 * Hands the idle controller the next entry of {@link #cycle} when the current one ends.
+	 *
+	 * <p>Built once per wrapper rather than per switch, so the hand-over allocates nothing:
+	 * {@code AnimationController.tick} calls it from inside the client's own per-frame
+	 * {@code RuneLiteObject.tick}, which is the only thing that ever advances an animation
+	 * here.
+	 */
+	private final Consumer<AnimationController> onCycleEntryFinished = this::advanceCycle;
 
 	/**
 	 * True once the object sits at a position that cannot change again before the
@@ -807,6 +830,15 @@ final class LivelyEntity
 	@Nullable
 	private AnimationController idleControllerOrNull()
 	{
+		if (!definition.getAnimationCycle().isEmpty())
+		{
+			if (idleController == null)
+			{
+				idleController = cycling(definition.getAnimationCycle());
+			}
+			return idleController;
+		}
+
 		LivelyAnimation animation = definition.getIdleAnimation();
 		if (animation == null)
 		{
@@ -899,6 +931,76 @@ final class LivelyEntity
 	}
 
 	/**
+	 * Builds the controller for an {@code animationCycle}: the first entry, set to hand
+	 * over to the next whenever it finishes. {@code null}, caching nothing, unless every
+	 * entry loads — a cycle with a hole in it is a different motion, the same reasoning as
+	 * {@code EntityDefinition}'s all-or-nothing validation — and charged against the same
+	 * {@link #MAX_ANIMATION_ATTEMPTS} budget as a single idle, because it is the same miss.
+	 *
+	 * <p><b>"Finishes" is the client's own judgement.</b> {@code AnimationController.tick}
+	 * walks the sequence's real frame lengths and calls {@code onFinished} once the last
+	 * frame has run out (1.13.2 bytecode); {@link #advanceCycle} then swaps the next
+	 * sequence in with {@code setAnimation}, which starts it at frame 0. Nothing here keeps
+	 * a clock of its own, so an entry can neither be cut short nor overstay.
+	 */
+	@Nullable
+	private AnimationController cycling(List<LivelyAnimation> entries)
+	{
+		if (animationMisses >= MAX_ANIMATION_ATTEMPTS)
+		{
+			return null;
+		}
+
+		if (animationMisses > 0 && ++passesSinceAnimationMiss < RETRY_BACKOFF_PASSES)
+		{
+			return null;
+		}
+
+		Animation[] loaded = new Animation[entries.size()];
+		for (int i = 0; i < loaded.length; i++)
+		{
+			LivelyAnimation entry = entries.get(i);
+			loaded[i] = client.loadAnimation(entry.getId());
+			if (loaded[i] == null)
+			{
+				animationMisses++;
+				passesSinceAnimationMiss = 0;
+
+				if (animationMisses == 1)
+				{
+					log.warn("{}: animationCycle entry {} (id {}) did not load — spawning it static for now; "
+							+ "it will be retried up to {} time(s) per scene load",
+						definition.label(), entry, entry.getId(), MAX_ANIMATION_ATTEMPTS);
+				}
+				else
+				{
+					log.debug("{}: animationCycle entry {} (id {}) still not loading (attempt {} of {})",
+						definition.label(), entry, entry.getId(), animationMisses, MAX_ANIMATION_ATTEMPTS);
+				}
+
+				return null;
+			}
+		}
+
+		cycle = loaded;
+		cyclePosition = 0;
+
+		AnimationController controller = new AnimationController(client, loaded[0]);
+		controller.setOnFinished(onCycleEntryFinished);
+		return controller;
+	}
+
+	/**
+	 * The {@code onFinished} of a cycle's controller: on to the next entry, wrapping to the
+	 * first. Runs on the client thread, inside the client's tick of the object.
+	 */
+	private void advanceCycle(AnimationController controller)
+	{
+		cyclePosition = (cyclePosition + 1) % cycle.length;
+		controller.setAnimation(cycle[cyclePosition]);
+	}
+
+	/**
 	 * Asks again for an animation that did not load, for an entity that is already
 	 * on screen.
 	 *
@@ -920,7 +1022,8 @@ final class LivelyEntity
 			return;
 		}
 
-		if (definition.getIdleAnimation() == null && definition.getMoveAnimation() == null)
+		if (definition.getIdleAnimation() == null && definition.getMoveAnimation() == null
+			&& definition.getAnimationCycle().isEmpty())
 		{
 			// Static by design: every Scenery record, and any citizen whose
 			// animation name this build does not know. Not a cache miss, so not

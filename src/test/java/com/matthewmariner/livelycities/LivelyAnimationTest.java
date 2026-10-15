@@ -98,6 +98,44 @@ public class LivelyAnimationTest
 		}
 	}
 
+	/**
+	 * The eight multicannon turns, each pinned to its gameval {@code AnimationID} constant,
+	 * to the id {@code ct seq} read off the cache, and to framemap 759, listed in compass
+	 * order — the order an {@code animationCycle} has to name them in for the barrel to
+	 * turn continuously (see the comment above them in {@link LivelyAnimation} for the
+	 * frame decode behind that).
+	 *
+	 * <p>Mutation: setting {@code McannonETurn} to 517 turned the id assertions red;
+	 * deleting its {@code AnimationSkeletons} row turned the framemap assertion and
+	 * {@code everyAnimationConstantHasAFramemap} red; giving it 244, which is on the
+	 * denylist, turned {@link #noShippedAnimationIsOnTheSmoothingDenylist} red.
+	 */
+	@Test
+	public void theCannonTurnsAreTheirGamevalIdsOnTheCannonSkeleton()
+	{
+		Object[][] expected = {
+			{"McannonNTurn", net.runelite.api.gameval.AnimationID.MCANNON_N_TURN, 514},
+			{"McannonNeTurn", net.runelite.api.gameval.AnimationID.MCANNON_NE_TURN, 515},
+			{"McannonETurn", net.runelite.api.gameval.AnimationID.MCANNON_E_TURN, 516},
+			{"McannonSeTurn", net.runelite.api.gameval.AnimationID.MCANNON_SE_TURN, 517},
+			{"McannonSTurn", net.runelite.api.gameval.AnimationID.MCANNON_S_TURN, 518},
+			{"McannonSwTurn", net.runelite.api.gameval.AnimationID.MCANNON_SW_TURN, 519},
+			{"McannonWTurn", net.runelite.api.gameval.AnimationID.MCANNON_W_TURN, 520},
+			{"McannonNwTurn", net.runelite.api.gameval.AnimationID.MCANNON_NW_TURN, 521},
+		};
+
+		for (Object[] row : expected)
+		{
+			LivelyAnimation animation = LivelyAnimation.fromName((String) row[0]);
+			assertNotNull(row[0] + " is not in the enum", animation);
+			assertEquals(row[0] + " is its gameval constant", (int) (Integer) row[1], animation.getId());
+			assertEquals(row[0] + " is the id `ct seq` read", (int) (Integer) row[2], animation.getId());
+			assertEquals(row[0] + " framemap", (Integer) AnimationSkeletons.MULTICANNON,
+				AnimationSkeletons.framemapOf(animation));
+			assertEquals(row[0] + " shares its id with another constant", animation, byId(animation.getId()));
+		}
+	}
+
 	private static LivelyAnimation byId(int id)
 	{
 		for (LivelyAnimation animation : LivelyAnimation.values())
@@ -157,6 +195,10 @@ public class LivelyAnimationTest
 				if (entity.getMoveAnimation() != null)
 				{
 					seen.add(entity.getMoveAnimation().name());
+				}
+				for (LivelyAnimation entry : entity.getAnimationCycle())
+				{
+					seen.add(entry.name());
 				}
 			}
 		}

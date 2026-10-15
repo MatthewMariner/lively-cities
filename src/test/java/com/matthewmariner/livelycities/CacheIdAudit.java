@@ -126,6 +126,10 @@ final class CacheIdAudit
 
 				addIfPresent(entity.getIdleAnimation(), animationIdsByName);
 				addIfPresent(entity.getMoveAnimation(), animationIdsByName);
+				for (LivelyAnimation entry : entity.getAnimationCycle())
+				{
+					addIfPresent(entry, animationIdsByName);
+				}
 			}
 
 			regionSummaries.add(String.format(

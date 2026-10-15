@@ -63,6 +63,9 @@ final class FakeClient extends StubClient
 	 */
 	private final Set<Integer> unloadableAnimations = new HashSet<>();
 
+	/** Animation ids with frame lengths of their own; everything else is a {@link FakeAnimation#FRAMES}-frame default. */
+	private final Map<Integer, int[]> animationFrameLengths = new HashMap<>();
+
 	/**
 	 * NPC compositions this client knows about, keyed by NPC id.
 	 *
@@ -231,7 +234,15 @@ final class FakeClient extends StubClient
 		// A real (if short) animation, not null: AnimationController.tick returns
 		// immediately when its animation is null, so a null here would make every
 		// assertion about frames advancing pass for the wrong reason.
-		return new FakeAnimation(id);
+		int[] frameLengths = animationFrameLengths.get(id);
+		return frameLengths == null ? new FakeAnimation(id) : new FakeAnimation(id, frameLengths);
+	}
+
+	/** Makes {@code id} load as an animation with these frame lengths, in client ticks. */
+	FakeClient withAnimationFrames(int id, int... frameLengths)
+	{
+		animationFrameLengths.put(id, frameLengths.clone());
+		return this;
 	}
 
 	/**

@@ -32,14 +32,14 @@ against your pushed HEAD and shows the plugin as **outdated** the moment they di
 
 | Check | Command | Expected |
 |---|---|---|
-| Tests | `./gradlew clean test` | all green (669) |
+| Tests | `./gradlew clean test` | all green (690) |
 | Every new placement walked in game | `docs/CITY-TOP-UP-CHECK.md` · `docs/CITY-LIVERY-CHECK.md` · `docs/SET-PIECE-CHECK.md` | 57 + 151 markers imported, all 33 + 127 + 77 boxes ticked (the 77 set-piece tiles and routes have been walked offline only) — **still outstanding** |
 | Offline dataset audit | *(part of the above)* | green |
 | No filesystem API in `src/main` | *(part of the above — `ShippedSourceTest`)* | green; see [below](#no-filesystem-writes-in-the-shipped-jar) |
 | Cache ids still resolve | `./run-windows.sh --audit` | no failing ids outside the known-permanent-null section |
 | Frame cost still inside its thresholds | `./run-windows.sh --timings`, then play for a few minutes | measured 2026-08-29 at 184 entities: per-frame p99 **8µs**, per-tick p99 **5.50ms**. The dataset is now 388 entities (311 after the 2026-09-01 livery pass, 27 more from the Falador set pieces of 2026-10-14, 14 more from Varrock's, 12 more from Draynor's, 24 more from the four other water queues of 2026-10-15) — **re-measure outstanding, needs a live client** |
 | Hub file-level preflight | `yarn workspace @toolchain/server osrs:preflight "/path/to/lively-cities"` | `Result: PASS` |
-| Compiles under the hub's own build | see [Verifying the hub build](#verifying-the-hub-build) | `BUILD SUCCESSFUL`, 71 classes — re-run 2026-10-15 |
+| Compiles under the hub's own build | see [Verifying the hub build](#verifying-the-hub-build) | `BUILD SUCCESSFUL`, 73 classes — re-run 2026-10-15 |
 | Side panel driven in a live client | open the sidebar button, walk between two cities, toggle a card, move the density dial, hide somebody and restore them from the row | **still outstanding** — the panel's live counts and every colour on it need a running client |
 | Side panel opened at the login screen | hide somebody, restart the client, and open the sidebar button before logging in | **still outstanding** — nine named cards with their rosters, a density chip lit, and the hidden-and-muted section carrying the real count. It was blank here until 2026-09-05 |
 | Screenshots in the README | — | *deliberately deferred (2026-08-24) — the page ships with placeholders* |
@@ -76,7 +76,11 @@ cp -r gradle gradlew "$S/"
 ( cd "$S" && ./gradlew compileJava )
 ```
 
-Last verified **2026-10-15 against the set-pieces engine (strolling routes and scripted
+Re-run **2026-10-15 over the overhead prayer icons and animation cycles (`src/main` from the
+`feat/overheads-and-cycles` working tree): BUILD SUCCESSFUL, 73 classes** — the two added
+are named in the 71 → 73 entry below.
+
+Before that, verified **2026-10-15 against the set-pieces engine (strolling routes and scripted
 conversations, `src/main` as of commit `1bf2b04`): BUILD SUCCESSFUL, 71 classes**, by
 running the recipe above as written, standard build file fetched fresh. The same recipe run
 over `main` (`b8f30c3`) gave 64, and the two class lists differ by exactly the seven named
@@ -87,7 +91,7 @@ import.** The side panel added a batch of them (`javax.swing`, `java.awt`,
 `net.runelite.client.ui`), which is exactly the case that sentence is about: they are JDK and
 client, and the hub's own build agrees.
 
-The 63 → 67 → 66 → 63 → 48 → 64 → 71 accounting, since a class count that cannot be explained is
+The 63 → 67 → 66 → 63 → 48 → 64 → 71 → 73 accounting, since a class count that cannot be explained is
 not evidence of anything:
 
 - **63 → 67.** `NpcAppearance` arrived with the cameos; `FrameTimings` and its two nested
@@ -131,6 +135,18 @@ not evidence of anything:
   | 2 | `CitizenRoute`, a validated loop expanded into one tile per tick, and `CitizenStroll`, one walker's place on it |
   | 3 | `ConversationDefinition`, its `Line`, and `Conversation`, a definition bound to the wrappers that speak it |
   | 2 | `data/RouteRecord` and `data/WaypointRecord`, the wire shapes of a region file's `routes` |
+
+- **71 → 73 (2026-10-15, `feat/overheads-and-cycles`).** Overhead prayer icons and animation
+  cycles. Two classes added, none removed. `OverheadPrayer` is an enum whose constants have no
+  bodies, so it is one class file and not seven; the cycle's hand-over in `LivelyEntity` is a
+  method reference held in a field, which javac compiles to an `invokedynamic`, not a class.
+  Counted by running the recipe above over this change's `src/main`, copied from the working
+  tree, with the standard build file fetched fresh: `BUILD SUCCESSFUL`, 73 classes.
+
+  | Classes | What |
+  |---:|---|
+  | 1 | `OverheadPrayer`, the six icon names and the frame of sprite archive 440 each one is |
+  | 1 | `OverheadPrayerOverlay`, the second overlay, which draws them |
 
 Landing back on 63 before the nine-city cut was a coincidence worth stating rather than a
 target: the jar was the size it was before any of the developer tooling existed, and it

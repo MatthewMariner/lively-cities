@@ -6,18 +6,20 @@
  * plugin (BSD 2-Clause, see NOTICE), because the region dataset this plugin
  * loads stores animations by those exact names.
  *
- * Sixteen constants are not theirs: HumanLeanReady, ArmsCrossedReady, MageReady,
+ * Twenty-four constants are not theirs: HumanLeanReady, ArmsCrossedReady, MageReady,
  * HumanSmugIdle, DrunkPlayerReady, VarrockTrampReady, NervousIdle,
  * GnomeChildReady and GnomeChildWalk, added here for records this project
- * authored, re-posed or moved onto the skeleton their models are rigged to, and
+ * authored, re-posed or moved onto the skeleton their models are rigged to,
  * ProtestReady, ProtesterReady, ProtesterWalk, CheerLoop, AngryLoop, WaveLoop and
- * HumanPumpSink, added for the set pieces. See their javadoc.
+ * HumanPumpSink, added for the set pieces, and the eight McannonTurn constants, added
+ * for a turning multicannon. See their javadoc.
  */
 package com.matthewmariner.livelycities;
 
 import java.util.HashMap;
 import java.util.Map;
 import javax.annotation.Nullable;
+import net.runelite.api.gameval.AnimationID;
 
 /**
  * Symbolic animation names as they appear in {@code RegionData/*.json}.
@@ -208,6 +210,49 @@ public enum LivelyAnimation
 	 * nothing because the real pumper does, not because the animation would strip a bucket.
 	 */
 	HumanPumpSink(3624),
+
+	// --- The dwarf multicannon's eight turns, framemap 759 ------------------
+	//
+	// Not from the predecessor plugin's table. Each is the gameval AnimationID constant
+	// of the same name, read off OpenRS2 cache #2740 with `ct seq 514-521`: framemap 759
+	// (the skeleton model 2328, the multicannon, is labelled for), frame step 1, no hand
+	// items, 11 or 12 frames over 23 or 25 client ticks. None is on RuneLite's Animation
+	// Smoothing denylist.
+	//
+	// They are meant to be played as an animationCycle, in this order. Decoding their
+	// frames shows why that order and no other: each turn rotates the barrel through one
+	// eighth of a circle and *ends* facing the octant it is named for, starting where the
+	// previous one in compass order ended. In the frame files' yaw units (256 to a full
+	// turn) N runs 224 -> 256, NE 0 -> 32, E 32 -> 64, SE 64 -> 96, S 96 -> 128,
+	// SW 128 -> 160, W 160 -> 191 and NW 192 -> 223, and 256 is 0. So N, NE, ... NW, N is
+	// one continuous turn with no snap: each junction lands on the same pose or one unit
+	// (1.4 degrees) apart. What it does have is a short dwell at each octant, because a
+	// turn's first frame repeats the previous turn's last pose — the game's own cannon
+	// pauses there too, which is where it fires.
+
+	/** {@code AnimationID.MCANNON_N_TURN}: from north-west round to north. */
+	McannonNTurn(AnimationID.MCANNON_N_TURN),
+
+	/** {@code AnimationID.MCANNON_NE_TURN}: from north round to north-east. */
+	McannonNeTurn(AnimationID.MCANNON_NE_TURN),
+
+	/** {@code AnimationID.MCANNON_E_TURN}: from north-east round to east. */
+	McannonETurn(AnimationID.MCANNON_E_TURN),
+
+	/** {@code AnimationID.MCANNON_SE_TURN}: from east round to south-east. */
+	McannonSeTurn(AnimationID.MCANNON_SE_TURN),
+
+	/** {@code AnimationID.MCANNON_S_TURN}: from south-east round to south. */
+	McannonSTurn(AnimationID.MCANNON_S_TURN),
+
+	/** {@code AnimationID.MCANNON_SW_TURN}: from south round to south-west. */
+	McannonSwTurn(AnimationID.MCANNON_SW_TURN),
+
+	/** {@code AnimationID.MCANNON_W_TURN}: from south-west round to west. */
+	McannonWTurn(AnimationID.MCANNON_W_TURN),
+
+	/** {@code AnimationID.MCANNON_NW_TURN}: from west round to north-west. */
+	McannonNwTurn(AnimationID.MCANNON_NW_TURN),
 
 	// Actions
 	Grabbing(551),

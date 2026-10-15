@@ -208,17 +208,9 @@ public class AnimationSkeletonTest
 
 		for (EntityDefinition entity : shippedEntities())
 		{
-			List<LivelyAnimation> animations = new ArrayList<>();
-			if (entity.getIdleAnimation() != null)
-			{
-				animations.add(entity.getIdleAnimation());
-			}
-			if (entity.getMoveAnimation() != null)
-			{
-				animations.add(entity.getMoveAnimation());
-			}
+			violations.addAll(cycleViolations(entity));
 
-			if (animations.isEmpty())
+			if (animationsOf(entity).isEmpty())
 			{
 				continue;
 			}
@@ -231,18 +223,7 @@ public class AnimationSkeletonTest
 			}
 
 			checked++;
-
-			for (LivelyAnimation animation : animations)
-			{
-				Integer framemap = AnimationSkeletons.framemapOf(animation);
-				assertNotNull(animation + " has no framemap in the table", framemap);
-
-				if (!rig.contains(framemap))
-				{
-					violations.add(entity.label() + " in " + entity.getRegionId() + ".json plays "
-						+ animation + " (framemap " + framemap + ") on a body rigged to " + rig);
-				}
-			}
+			violations.addAll(rigViolations(entity, rig));
 		}
 
 		// The rule first, then the two guards on the sample. That order is deliberate:
@@ -256,6 +237,135 @@ public class AnimationSkeletonTest
 			RECORDS_WITH_A_TRACEABLE_RIG, checked);
 		assertEquals("records animated on models no NPC is built out of, so nothing can be "
 				+ "inferred: " + noEvidence, RECORDS_WITH_NO_RIG_EVIDENCE, noEvidence.size());
+	}
+
+	/**
+	 * An {@code animationCycle} is held to both rules above, entry by entry: every entry
+	 * drives the same skeleton as every other, and every entry drives the skeleton the
+	 * record's own body is rigged to.
+	 *
+	 * <p>No shipped record carries a cycle yet, so the shipped sweep cannot show this on its
+	 * own; these are the records it will meet. A multicannon (model 2328, rigged to 759 by
+	 * the object evidence in {@link ModelSkeletons#OBJECT_RIGS}) turning through the eight
+	 * {@code McannonTurn} entries passes. The same turns on a human body fail, and so does a
+	 * cannon whose cycle slips one human pose in among the turns.
+	 *
+	 * <p>Mutations: leaving the cycle out of {@code animationsOf} — the human-bodied
+	 * cannon-turner passed and this went red; removing the
+	 * {@code ModelSkeletons.OBJECT_RIGS} fallback — the cannon had no rig evidence and the
+	 * "is checked" assertion went red; making {@code cycleViolations} return nothing —
+	 * the mixed cycle passed the one-skeleton assertion and it went red.
+	 */
+	@Test
+	public void everyAnimationCycleEntryIsOnTheRecordsOwnRig()
+	{
+		EntityDefinition cannon = cycler("Scenery", 2328, TURNS);
+		assertEquals("the cannon's rig comes from the objects built out of model 2328",
+			Collections.singleton(AnimationSkeletons.MULTICANNON), ModelSkeletons.impliedRig(cannon));
+		assertTrue("eight turns on a cannon are on the cannon's rig: " + rigViolations(cannon,
+			ModelSkeletons.impliedRig(cannon)), rigViolations(cannon, ModelSkeletons.impliedRig(cannon)).isEmpty());
+		assertTrue(cycleViolations(cannon).isEmpty());
+
+		// Model 217 is on framemap 0 and nothing else — a human body.
+		EntityDefinition humanTurner = cycler("StationaryCitizen", 217, TURNS);
+		assertEquals(Collections.singleton(AnimationSkeletons.HUMAN), ModelSkeletons.impliedRig(humanTurner));
+		assertEquals("all eight turns are on the wrong body", 8,
+			rigViolations(humanTurner, ModelSkeletons.impliedRig(humanTurner)).size());
+
+		String[] mixed = TURNS.clone();
+		mixed[3] = "HumanIdle";
+		EntityDefinition mixedCannon = cycler("Scenery", 2328, mixed);
+		assertEquals("one human pose among the turns is off the cannon's rig", 1,
+			rigViolations(mixedCannon, ModelSkeletons.impliedRig(mixedCannon)).size());
+		assertEquals("and off the rig the other seven agree on", 1, cycleViolations(mixedCannon).size());
+	}
+
+	/** The eight turns in compass order, as a cycle names them. */
+	private static final String[] TURNS = {
+		"McannonNTurn", "McannonNeTurn", "McannonETurn", "McannonSeTurn",
+		"McannonSTurn", "McannonSwTurn", "McannonWTurn", "McannonNwTurn",
+	};
+
+	private static EntityDefinition cycler(String type, int modelId, String[] cycle)
+	{
+		com.matthewmariner.livelycities.data.EntityRecord record = new com.matthewmariner.livelycities.data.EntityRecord();
+		record.entityType = type;
+		record.uuid = "77777777-7777-4777-8777-777777777777";
+		record.name = "Cycler";
+		com.matthewmariner.livelycities.data.PointRecord at = new com.matthewmariner.livelycities.data.PointRecord();
+		at.x = 2965;
+		at.y = 3380;
+		at.plane = 0;
+		record.worldLocation = at;
+		record.modelIds = new int[]{modelId};
+		record.animationCycle = cycle;
+		EntityDefinition definition = EntityDefinition.fromRecord(record, 11828);
+		assertNotNull(definition);
+		assertEquals("the fixture's cycle has to survive validation", cycle.length,
+			definition.getAnimationCycle().size());
+		return definition;
+	}
+
+	/** Every animation a record can play: its idle, its move and each entry of its cycle. */
+	private static List<LivelyAnimation> animationsOf(EntityDefinition entity)
+	{
+		List<LivelyAnimation> animations = new ArrayList<>();
+		if (entity.getIdleAnimation() != null)
+		{
+			animations.add(entity.getIdleAnimation());
+		}
+		if (entity.getMoveAnimation() != null)
+		{
+			animations.add(entity.getMoveAnimation());
+		}
+		animations.addAll(entity.getAnimationCycle());
+		return animations;
+	}
+
+	/** The body rule for one record: each of its animations against the rig its body implies. */
+	private static List<String> rigViolations(EntityDefinition entity, Set<Integer> rig)
+	{
+		List<String> violations = new ArrayList<>();
+		for (LivelyAnimation animation : animationsOf(entity))
+		{
+			Integer framemap = AnimationSkeletons.framemapOf(animation);
+			assertNotNull(animation + " has no framemap in the table", framemap);
+
+			if (!rig.contains(framemap))
+			{
+				violations.add(entity.label() + " in " + entity.getRegionId() + ".json plays "
+					+ animation + " (framemap " + framemap + ") on a body rigged to " + rig);
+			}
+		}
+		return violations;
+	}
+
+	/**
+	 * The pair rule for a cycle: every entry on the skeleton its first entry drives. Asked of
+	 * every record, rig evidence or not, because it needs none — the same reason the pair
+	 * rule above exists.
+	 */
+	private static List<String> cycleViolations(EntityDefinition entity)
+	{
+		List<String> violations = new ArrayList<>();
+		List<LivelyAnimation> cycle = entity.getAnimationCycle();
+		if (cycle.isEmpty())
+		{
+			return violations;
+		}
+
+		Integer first = AnimationSkeletons.framemapOf(cycle.get(0));
+		for (LivelyAnimation entry : cycle)
+		{
+			Integer framemap = AnimationSkeletons.framemapOf(entry);
+			assertNotNull(entry + " has no framemap in the table", framemap);
+			if (!framemap.equals(first))
+			{
+				violations.add(entity.label() + " in " + entity.getRegionId() + ".json cycles through "
+					+ entry + " (framemap " + framemap + ") after " + cycle.get(0) + " (framemap " + first + ")");
+			}
+		}
+		return violations;
 	}
 
 	/**
@@ -440,9 +550,10 @@ public class AnimationSkeletonTest
 		assertEquals("the seven named skeletons must be seven different numbers", 7, named.size());
 
 		// And the whole table, so a wholesale flattening cannot hide behind the seven
-		// spot-checks above.
+		// spot-checks above. 33 until the eight multicannon turns (2026-10-15) brought
+		// framemap 759 into the table; they share it, so the count moved by one.
 		assertEquals("distinct framemaps across the animation table",
-			33, new TreeSet<>(AnimationSkeletons.all().values()).size());
+			34, new TreeSet<>(AnimationSkeletons.all().values()).size());
 	}
 
 	/**

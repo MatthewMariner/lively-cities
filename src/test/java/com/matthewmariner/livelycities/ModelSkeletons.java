@@ -110,6 +110,22 @@ final class ModelSkeletons
 			// multicannon 2328 and the Asgarnia flagpole 2281 are object models only.
 			543, 2281, 2328, 17371)));
 
+	/**
+	 * Rigs read off <i>object</i> evidence, for model ids on {@link #NO_NPC_EVIDENCE} that
+	 * nonetheless have exactly one skeleton the game animates them on. Kept apart from the
+	 * NPC rows, and the model stays on {@link #NO_NPC_EVIDENCE}, because it is a different
+	 * inference and that list's name is a statement of fact.
+	 *
+	 * <p>One row. Model 2328 is the dwarf multicannon, used by the four multicannon objects
+	 * (6, 5975, 11868, 35885) and by nothing else ({@code ct whois 2328}). Its vertex labels
+	 * are 0 to 3 (and 255, unlabelled), which are exactly the labels framemap 759's six
+	 * transform groups address ({@code ct model 2328}, {@code ct framemap 759}), and every
+	 * {@code mcannon_*} sequence — fire, turn and turn-back, 24 of them — drives 759 and only
+	 * 759 ({@code ct seqfind --framemap 759}). Read against OpenRS2 cache #2740 on
+	 * 2026-10-15, for the {@code animationCycle} a turning cannon plays.
+	 */
+	static final Map<Integer, Integer> OBJECT_RIGS = Collections.singletonMap(2328, 759);
+
 	static
 	{
 		// framemap 0 (human) — 255 model ids
@@ -356,7 +372,8 @@ final class ModelSkeletons
 
 	/**
 	 * The rig a record's own appearance implies: the NPC body it wears if it has one,
-	 * otherwise every framemap its raw model ids were seen on.
+	 * otherwise every framemap its raw model ids were seen on — by an NPC, or, for the one
+	 * model in {@link #OBJECT_RIGS}, by the objects built out of it.
 	 *
 	 * <p>The precedence is not a convenience — it mirrors the runtime.
 	 * {@code LivelyEntity.loadParts()} sources the parts and the recolours from the
@@ -380,6 +397,11 @@ final class ModelSkeletons
 		for (int modelId : entity.getModelIds())
 		{
 			framemaps.addAll(framemapsOf(modelId));
+			Integer objectRig = OBJECT_RIGS.get(modelId);
+			if (objectRig != null)
+			{
+				framemaps.add(objectRig);
+			}
 		}
 		return framemaps;
 	}

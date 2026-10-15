@@ -76,6 +76,14 @@ public final class EntityDefinition
 	private final List<MergedObject> mergedObjects;
 	private final LivelyAnimation idleAnimation;
 	private final LivelyAnimation moveAnimation;
+
+	/** See {@link #getAnimationCycle()}. Never null; empty for a record without one. */
+	private final List<LivelyAnimation> animationCycle;
+
+	/** See {@link #getOverheadPrayer()}. */
+	@Nullable
+	private final OverheadPrayer overheadPrayer;
+
 	private final WanderBox wanderBox;
 
 	/** See {@link #getRoute()}; {@code null} for everything but a working stroller. */
@@ -131,6 +139,8 @@ public final class EntityDefinition
 		List<MergedObject> mergedObjects,
 		@Nullable LivelyAnimation idleAnimation,
 		@Nullable LivelyAnimation moveAnimation,
+		List<LivelyAnimation> animationCycle,
+		@Nullable OverheadPrayer overheadPrayer,
 		@Nullable WanderBox wanderBox,
 		@Nullable CitizenRoute route,
 		int routePhaseTicks,
@@ -161,6 +171,8 @@ public final class EntityDefinition
 		this.mergedObjects = mergedObjects;
 		this.idleAnimation = idleAnimation;
 		this.moveAnimation = moveAnimation;
+		this.animationCycle = animationCycle;
+		this.overheadPrayer = overheadPrayer;
 		this.wanderBox = wanderBox;
 		this.route = route;
 		this.routePhaseTicks = routePhaseTicks;
@@ -280,6 +292,16 @@ public final class EntityDefinition
 		LivelyAnimation idle = animation(record.idleAnimation, "idleAnimation", label);
 		LivelyAnimation move = animation(record.moveAnimation, "moveAnimation", label);
 
+		List<LivelyAnimation> cycle = animationCycle(record.animationCycle, label);
+		if (!cycle.isEmpty() && record.idleAnimation != null && !record.idleAnimation.trim().isEmpty())
+		{
+			// Both. The cycle is what the author added on top, so it wins — but loudly,
+			// because the idle that is being ignored is one a human typed.
+			log.warn("{}: carries both animationCycle and idleAnimation '{}' — the cycle wins and "
+				+ "the idleAnimation is ignored", label, record.idleAnimation.trim());
+			idle = null;
+		}
+
 		CitizenRoute route = route(record, type, location, routes, label);
 
 		return new EntityDefinition(
@@ -306,6 +328,8 @@ public final class EntityDefinition
 			mergedObjects(record.mergedObjects, label),
 			idle,
 			move,
+			cycle,
+			overheadPrayer(record.overheadPrayer, type, label),
 			wanderBox(record, type, location, label),
 			route,
 			route == null ? 0 : routePhaseTicks(record.routePhaseTicks, route),
@@ -396,6 +420,12 @@ public final class EntityDefinition
 			source.translate == null ? null : source.translate.clone(),
 			source.mergedObjects,
 			source.idleAnimation,
+			null,
+			// The cycle is inherited with the idle it replaces: both are how the body
+			// stands, and an echo is the body.
+			source.animationCycle,
+			// The prayer is not. An overhead icon belongs to the figure an author
+			// dressed, and an echo is a stranger — see CitizenEcho.
 			null,
 			null,
 			// Never a route either: an echo stands still, and CitizenEcho refuses to
@@ -848,6 +878,83 @@ public final class EntityDefinition
 		return resolved;
 	}
 
+	/**
+	 * Validates the optional {@code animationCycle}.
+	 *
+	 * <p>All or nothing, unlike {@code modelIds}: a cycle with one entry dropped is a
+	 * different motion — a cannon that skips an octant snaps a quarter turn — so one blank
+	 * or unknown name refuses the whole cycle, with a warning naming it, and the record
+	 * falls back to its {@code idleAnimation}. Scenery may carry one; a turning multicannon
+	 * is what it is for. Which skeleton each entry drives is a question for the offline
+	 * tables ({@code AnimationSkeletonTest}), since nothing here may read the cache.
+	 *
+	 * @return the cycle in authored order, unmodifiable; empty when absent or unusable
+	 */
+	private static List<LivelyAnimation> animationCycle(@Nullable String[] raw, String label)
+	{
+		if (raw == null)
+		{
+			return Collections.emptyList();
+		}
+
+		if (raw.length == 0)
+		{
+			log.warn("{}: animationCycle is empty — ignoring it", label);
+			return Collections.emptyList();
+		}
+
+		List<LivelyAnimation> cycle = new ArrayList<>(raw.length);
+		List<String> unusable = new ArrayList<>();
+		for (String name : raw)
+		{
+			LivelyAnimation resolved = LivelyAnimation.fromName(name);
+			if (resolved == null)
+			{
+				unusable.add(name == null ? "null" : "'" + name + "'");
+				continue;
+			}
+			cycle.add(resolved);
+		}
+
+		if (!unusable.isEmpty())
+		{
+			log.warn("{}: animationCycle entry(ies) {} are blank or unknown — ignoring the whole cycle, "
+				+ "since one with a gap in it is a different motion", label, unusable);
+			return Collections.emptyList();
+		}
+
+		return Collections.unmodifiableList(cycle);
+	}
+
+	/**
+	 * Validates the optional {@code overheadPrayer}: a known name on a citizen, or nothing.
+	 * An unknown name and a scenery record are both warned about here, once, at load, and
+	 * the field ignored — the figure itself is unaffected.
+	 */
+	@Nullable
+	private static OverheadPrayer overheadPrayer(@Nullable String raw, EntityType type, String label)
+	{
+		if (raw == null || raw.trim().isEmpty())
+		{
+			return null;
+		}
+
+		if (!type.isCitizen())
+		{
+			log.warn("{}: {} is not a citizen but carries overheadPrayer '{}' — ignoring it",
+				label, type, raw.trim());
+			return null;
+		}
+
+		OverheadPrayer prayer = OverheadPrayer.fromName(raw);
+		if (prayer == null)
+		{
+			log.warn("{}: unknown overheadPrayer '{}' — known names are {}; drawing no icon",
+				label, raw.trim(), java.util.Arrays.toString(OverheadPrayer.values()));
+		}
+		return prayer;
+	}
+
 	@Nullable
 	private static float[] vector3(@Nullable float[] raw, String field, String label)
 	{
@@ -1102,6 +1209,26 @@ public final class EntityDefinition
 	public LivelyAnimation getMoveAnimation()
 	{
 		return moveAnimation;
+	}
+
+	/**
+	 * @return the animations this record plays in turn while standing, each once to its
+	 * end, looping back to the first — in place of {@link #getIdleAnimation()}, which is
+	 * always {@code null} when this is not empty. Never null; unmodifiable.
+	 */
+	public List<LivelyAnimation> getAnimationCycle()
+	{
+		return animationCycle;
+	}
+
+	/**
+	 * @return the overhead prayer icon drawn above this citizen, or {@code null} for none —
+	 * which is every scenery record, every echo and any unknown name
+	 */
+	@Nullable
+	public OverheadPrayer getOverheadPrayer()
+	{
+		return overheadPrayer;
 	}
 
 	/**

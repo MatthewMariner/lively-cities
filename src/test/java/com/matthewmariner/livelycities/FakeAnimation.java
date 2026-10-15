@@ -49,6 +49,17 @@ final class FakeAnimation implements Animation
 		}
 	}
 
+	/**
+	 * An animation with frame lengths of its own, for the {@code animationCycle} tests:
+	 * a cycle whose entries all lasted the same time could not tell "advanced when this
+	 * one ended" from "advanced on a timer", or one entry from the next.
+	 */
+	FakeAnimation(int id, int[] frameLengths)
+	{
+		this.id = id;
+		this.frameLengths = frameLengths.clone();
+	}
+
 	@Override
 	public int getId()
 	{
@@ -64,7 +75,7 @@ final class FakeAnimation implements Animation
 	@Override
 	public int getNumFrames()
 	{
-		return FRAMES;
+		return frameLengths.length;
 	}
 
 	@Override
@@ -82,13 +93,13 @@ final class FakeAnimation implements Animation
 	@Override
 	public int getDuration()
 	{
-		return FRAMES;
+		return frameLengths.length;
 	}
 
 	@Override
 	public int getFrameStep()
 	{
-		return FRAMES;
+		return frameLengths.length;
 	}
 
 	@Override

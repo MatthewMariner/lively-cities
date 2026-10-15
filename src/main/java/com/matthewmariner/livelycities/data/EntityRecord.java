@@ -64,6 +64,21 @@ public class EntityRecord
 	public String idleAnimation;
 	public String moveAnimation;
 
+	/**
+	 * Animations played in order, each once to its end, then the next, looping back to
+	 * the first — in place of {@link #idleAnimation} for this record, which is ignored
+	 * with a warning when both are present. Allowed on scenery: a turning multicannon is
+	 * the reason it exists. Validated in {@code EntityDefinition.fromRecord}.
+	 */
+	public String[] animationCycle;
+
+	/**
+	 * One of the game's overhead prayer icons, by name ({@code "Redemption"},
+	 * {@code "ProtectMelee"} ...), drawn above the figure where the game draws a
+	 * player's. Citizens only; see {@code OverheadPrayer}.
+	 */
+	public String overheadPrayer;
+
 	// L3 — wandering
 	public PointRecord wanderBoxBL;
 	public PointRecord wanderBoxTR;

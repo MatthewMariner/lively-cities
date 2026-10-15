@@ -13,8 +13,8 @@ the hub disabled the plugin over the resulting "who is this man with no legs"
 confusion, and — although a contributor quietly fixed the ids over a year
 later — the hub listing was never revived. The dataset here addresses game
 content the same way theirs did: by raw numeric cache id (`modelIds`) and by
-animation name resolved to a numeric id (`idleAnimation`/`moveAnimation` via
-`LivelyAnimation`). **Run this after every OSRS update that could renumber
+animation name resolved to a numeric id (`idleAnimation`/`moveAnimation`, and each
+entry of an `animationCycle`, via `LivelyAnimation`). **Run this after every OSRS update that could renumber
 cache content** — new NPC/model/animation releases, and especially anything
 described as reworking existing models.
 

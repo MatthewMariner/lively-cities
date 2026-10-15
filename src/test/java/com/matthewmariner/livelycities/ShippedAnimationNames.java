@@ -78,6 +78,19 @@ final class ShippedAnimationNames
 			JsonObject record = element.getAsJsonObject();
 			addIfPresent(record, "idleAnimation", into);
 			addIfPresent(record, "moveAnimation", into);
+
+			// Every entry of an animationCycle is a name the enum has to resolve too.
+			JsonElement cycle = record.get("animationCycle");
+			if (cycle != null && cycle.isJsonArray())
+			{
+				for (JsonElement entry : cycle.getAsJsonArray())
+				{
+					if (entry.isJsonPrimitive())
+					{
+						into.add(entry.getAsString());
+					}
+				}
+			}
 		}
 	}
 

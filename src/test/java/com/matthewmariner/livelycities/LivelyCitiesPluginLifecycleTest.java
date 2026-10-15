@@ -496,25 +496,32 @@ public class LivelyCitiesPluginLifecycleTest
 	}
 
 	/**
-	 * The overhead-text overlay is registered on startup and gone after shutdown.
+	 * The two overlays — overhead text and overhead prayer icons — are registered on
+	 * startup and gone after shutdown.
 	 *
 	 * <p>Same class of leak as a {@code RuneLiteObject} left active: an overlay left
 	 * in the {@code OverlayManager} keeps drawing, and it would be drawing from a
 	 * scene that has just been emptied underneath it. The whole reason
 	 * {@link OverlayRegistry} is an interface is so this is an assertion rather than
 	 * a reading of the source.
+	 *
+	 * <p>Mutation (2026-10-15, with the prayer overlay): deleting
+	 * {@code overlayRegistry.remove(prayerOverlay)} from {@code shutDown()} left one
+	 * overlay registered and the last assertion went red; deleting the {@code add} made
+	 * the count 1 and the first one did.
 	 */
 	@Test
-	public void theOverlayIsRegisteredOnStartUpAndGoneAfterShutDown()
+	public void theOverlaysAreRegisteredOnStartUpAndGoneAfterShutDown()
 	{
 		RecordingScene scene = new RecordingScene();
 		client.setGameState(GameState.LOGIN_SCREEN);
 		LivelyCitiesPlugin plugin = plugin(scene);
 
 		plugin.startUp();
-		assertEquals("exactly one overlay, and it is the chatter one",
-			1, overlays.live().size());
+		assertEquals("exactly two overlays, the chatter and the prayer icons",
+			2, overlays.live().size());
 		assertTrue(overlays.live().contains(plugin.chatterOverlay));
+		assertTrue(overlays.live().contains(plugin.prayerOverlay));
 
 		plugin.shutDown();
 		assertTrue("shutdown must leave nothing registered", overlays.live().isEmpty());
@@ -1123,6 +1130,8 @@ public class LivelyCitiesPluginLifecycleTest
 		plugin.scene = scene;
 		plugin.overlayRegistry = overlays;
 		plugin.chatterOverlay = new ChatterOverlay(plugin, client, scene, config);
+		// No SpriteManager: its constructor is private, and nothing here renders a frame.
+		plugin.prayerOverlay = new OverheadPrayerOverlay(plugin, client, scene, null);
 		plugin.citizenMenu = new CitizenMenu(client, scene, config.overrides());
 		plugin.overrides = config.overrides();
 		plugin.configWriter = config.writer();

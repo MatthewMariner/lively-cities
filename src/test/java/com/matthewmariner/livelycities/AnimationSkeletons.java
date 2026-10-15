@@ -63,6 +63,13 @@ final class AnimationSkeletons
 	/** The swarm framemap. */
 	static final int SWARM = 344;
 
+	/**
+	 * The dwarf multicannon's framemap: six transform groups over vertex labels 0 to 3,
+	 * which are exactly the labels model 2328 (the cannon) carries ({@code ct model 2328},
+	 * {@code ct framemap 759}).
+	 */
+	static final int MULTICANNON = 759;
+
 	private static final Map<LivelyAnimation, Integer> BY_ANIMATION =
 		new EnumMap<>(LivelyAnimation.class);
 
@@ -190,6 +197,17 @@ final class AnimationSkeletons
 
 		// framemap 728
 		put(LivelyAnimation.FireIdle, 728); // FIRE
+
+		// framemap 759 — the dwarf multicannon, read with `ct seq 514-521` against
+		// OpenRS2 cache #2740 rather than the 1.12.36 decode the rest came from
+		put(LivelyAnimation.McannonNTurn, MULTICANNON); // MCANNON_N_TURN
+		put(LivelyAnimation.McannonNeTurn, MULTICANNON); // MCANNON_NE_TURN
+		put(LivelyAnimation.McannonETurn, MULTICANNON); // MCANNON_E_TURN
+		put(LivelyAnimation.McannonSeTurn, MULTICANNON); // MCANNON_SE_TURN
+		put(LivelyAnimation.McannonSTurn, MULTICANNON); // MCANNON_S_TURN
+		put(LivelyAnimation.McannonSwTurn, MULTICANNON); // MCANNON_SW_TURN
+		put(LivelyAnimation.McannonWTurn, MULTICANNON); // MCANNON_W_TURN
+		put(LivelyAnimation.McannonNwTurn, MULTICANNON); // MCANNON_NW_TURN
 
 		// framemap 790
 		put(LivelyAnimation.PigletWalk, 790); // FARMING_PIG_WALK

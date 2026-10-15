@@ -260,6 +260,46 @@ public class ChatterOverlayTest
 		assertTrue(overlay.drawn.isEmpty());
 	}
 
+	/**
+	 * A citizen with an overhead prayer icon has its text lifted clear of the icon, which
+	 * stands on the very point the text is projected to; everyone else's text is where it
+	 * always was.
+	 *
+	 * <p>Mutation: deleting the lift drew the carrier's line across its icon and the
+	 * second assertion went red; applying it to every talker turned the first red.
+	 */
+	@Test
+	public void aCarriersTextIsLiftedAboveItsPrayerIcon()
+	{
+		EntityDefinition plain = regions.talker(VARROCK_NORTH, 3220, 3421, "Busy today.");
+		com.matthewmariner.livelycities.data.EntityRecord record = new com.matthewmariner.livelycities.data.EntityRecord();
+		record.entityType = "StationaryCitizen";
+		record.name = "Pilgrim";
+		record.uuid = "00000000-0000-4000-8000-000000000999";
+		record.remarks = new String[]{"Pray with me."};
+		record.overheadPrayer = "Redemption";
+		com.matthewmariner.livelycities.data.PointRecord at = new com.matthewmariner.livelycities.data.PointRecord();
+		at.x = 3221;
+		at.y = 3421;
+		at.plane = 0;
+		record.worldLocation = at;
+		record.modelIds = new int[]{100};
+		EntityDefinition pilgrim = EntityDefinition.fromRecord(record, VARROCK_NORTH);
+		assertNotNull(pilgrim);
+		spawn(plain, pilgrim);
+		say(plain, "Busy today.");
+		say(pilgrim, "Pray with me.");
+
+		RecordingOverlay overlay = new RecordingOverlay();
+		overlay.render(graphics);
+
+		assertEquals("a citizen with no icon is drawn where it was projected",
+			new Point(100, 200), overlay.drawnAt.get(overlay.drawn.indexOf("Busy today.")));
+		assertEquals("a carrier's text goes up by the icon's height and a gap",
+			new Point(100, 200 - OverheadPrayerOverlay.TEXT_LIFT),
+			overlay.drawnAt.get(overlay.drawn.indexOf("Pray with me.")));
+	}
+
 	// --- helpers ------------------------------------------------------------
 
 	private void spawn(EntityDefinition... entities)
@@ -293,6 +333,7 @@ public class ChatterOverlayTest
 	private final class RecordingOverlay extends ChatterOverlay
 	{
 		private final List<String> drawn = new ArrayList<>();
+		private final List<Point> drawnAt = new ArrayList<>();
 		private final List<LocalPoint> projectedAt = new ArrayList<>();
 		private int projections;
 
@@ -314,6 +355,7 @@ public class ChatterOverlayTest
 		void drawRemark(Graphics2D graphics, Point at, String text)
 		{
 			drawn.add(text);
+			drawnAt.add(at);
 		}
 	}
 

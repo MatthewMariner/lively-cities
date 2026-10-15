@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.13.2-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-669-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-690-brightgreen)](#development)
 
 </div>
 
@@ -217,7 +217,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **669 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **690 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -404,7 +404,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 669 tests
+./gradlew build            # compile and run the 690 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)
@@ -418,8 +418,9 @@ audit](docs/MAINTENANCE.md).
 - **What it touches.** `RuneLiteObject`s built from cache model data (`loadModelData`,
   `mergeModels`, `loadAnimation`, `getNpcDefinition`); right-click entries created
   through `client.getMenu().createMenuEntry`, typed `MenuAction.RUNELITE`,
-  deprioritised, and only while a menu is being opened over a citizen; one `Overlay`;
-  one `NavigationButton` with a `PluginPanel`; settings through `ConfigManager`; a
+  deprioritised, and only while a menu is being opened over a citizen; two `Overlay`s,
+  one for overhead text and one for the overhead prayer icons a few citizens wear (the
+  game's own headicon sprites, through `SpriteManager`); one `NavigationButton` with a `PluginPanel`; settings through `ConfigManager`; a
   local `GAMEMESSAGE` through `addChatMessage` for what a citizen's own right-click
   options print.
 - **What it does not do.** No network access; no file I/O in the shipped jar (a test
@@ -427,7 +428,7 @@ audit](docs/MAINTENANCE.md).
   reflection; no threads of its own; no input events; no interaction with real NPCs,
   objects or tiles — the test client throws on any real-action call. Nothing is read
   about other players.
-- **Shutdown** deactivates every object and removes the overlay and the sidebar
+- **Shutdown** deactivates every object and removes both overlays and the sidebar
   button. Objects the client still reports as registered are retained and retried
   rather than dropped.
 - **Config group** `livelycities`. Keys have moved into named constants with their string

@@ -145,6 +145,14 @@ class ChatterOverlay extends Overlay
 				continue;
 			}
 
+			if (entity.getDefinition().getOverheadPrayer() != null)
+			{
+				// The prayer icon stands on the point this text was projected to, so the
+				// text goes up by the icon's height rather than being drawn across it —
+				// see OverheadPrayerOverlay. In pixels, so the two never meet at any zoom.
+				on = new Point(on.getX(), on.getY() - OverheadPrayerOverlay.TEXT_LIFT);
+			}
+
 			drawRemark(graphics, on, text);
 		}
 
