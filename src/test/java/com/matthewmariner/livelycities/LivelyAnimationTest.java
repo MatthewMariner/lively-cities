@@ -235,10 +235,10 @@ public class LivelyAnimationTest
 		assertTrue("animation names used by the dataset but absent from the enum: " + missing,
 			missing.isEmpty());
 
-		// Sanity: 62 distinct idleAnimation names and 19 distinct moveAnimation
-		// names across the 27 files, overlapping on BeeIdle alone -> 80 distinct
-		// (54 idles and 72 before the set pieces, 60 and 78 before Draynor's, 61 and 79
-		// before the cameo crew, below).
+		// Sanity: 62 distinct idleAnimation names, 19 distinct moveAnimation names and 8
+		// animationCycle entries across the 27 files, overlapping on BeeIdle alone -> 88
+		// distinct (54 idles and 72 before the set pieces, 60 and 78 before Draynor's, 61
+		// and 79 before the cameo crew, 62 and 80 before the cannon turned, below).
 		// A drop here means definitions stopped resolving names.
 		//
 		// The history, because a number that only ever moves without explanation is
@@ -277,8 +277,14 @@ public class LivelyAnimationTest
 		// Knight's own TwoHandedReady, added to the enum for him. The crew's other moves
 		// change nothing here — MrCream left HumanLeanReady and Sludgellama NervousIdle,
 		// and both are still the idle of townsfolk elsewhere.
-		assertEquals("distinct animation names in the dataset", 80, ShippedAnimationNames.all().size());
-		assertEquals("distinct animations resolved onto definitions", 80, seen.size());
+		//
+		// 80 -> 88 is the Falador protest's multicannon (2026-10-15), the first record to
+		// carry an animationCycle: the eight McannonTurn names, in compass order, which
+		// nothing had used. Both counts read the cycle, the raw JSON one through
+		// ShippedAnimationNames and the resolved one through getAnimationCycle; mutation,
+		// red when it was written: dropping the cycle from either left that count at 80.
+		assertEquals("distinct animation names in the dataset", 88, ShippedAnimationNames.all().size());
+		assertEquals("distinct animations resolved onto definitions", 88, seen.size());
 	}
 
 	/**

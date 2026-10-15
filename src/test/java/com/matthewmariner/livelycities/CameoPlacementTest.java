@@ -94,17 +94,23 @@ public class CameoPlacementTest
 	private static final String KING = "MrCream";
 
 	/**
-	 * Where the other five stand, relative to the king and to the way he faces — the
-	 * five-figure "Wedge behind" of the sister plugin Entourage
+	 * Where the other five stand, relative to the king and to the way he faces — after
+	 * the five-figure "Wedge behind" of the sister plugin Entourage
 	 * ({@code EntourageFormation.WEDGE}), written in that plugin's own terms: a compass
 	 * turn clockwise from the heading, in eighths, and a rank out from the king.
 	 *
 	 * <p>Behind-left and behind-right at one tile, the same again at two, and the fifth
-	 * straight behind at two, filling the mouth of the V. With the crew facing south-east
-	 * that puts the arms along the king's north and west sides and the fifth on the
-	 * diagonal behind him. Rank and turn rather than raw offsets, so that turning the
-	 * whole crew to face another way is a change to one orientation and not to five
-	 * hand-rotated tiles — and so the test, not the author, does the rotating.
+	 * straight behind at one, inside the V. With the crew facing south-east that puts the
+	 * arms along the king's north and west sides and the fifth on the diagonal directly
+	 * behind him, so all six stand on one solid triangle of tiles. Rank and turn rather
+	 * than raw offsets, so that turning the whole crew to face another way is a change to
+	 * one orientation and not to five hand-rotated tiles — and so the test, not the
+	 * author, does the rotating.
+	 *
+	 * <p>The fifth stood straight behind at <i>two</i> until 2026-10-15, Entourage's own
+	 * station, in the mouth of the V. On these tiles that is two tiles from every other
+	 * member of the crew, so he read as a man standing near them rather than one of them,
+	 * and the review of the crew's first pass said so; he moved in to rank one.
 	 */
 	private static final Map<String, Station> WEDGE = wedge();
 
@@ -115,7 +121,7 @@ public class CameoPlacementTest
 		stations.put("Rob", new Station(3, 1));         // behind-right, the other shoulder
 		stations.put("Cazh", new Station(5, 2));        // behind-left, end of that arm
 		stations.put("Gunnar", new Station(3, 2));      // behind-right, end of that arm
-		stations.put("Sludgellama", new Station(4, 2)); // straight behind, in the mouth
+		stations.put("Sludgellama", new Station(4, 1)); // straight behind, inside the V
 		return Collections.unmodifiableMap(stations);
 	}
 
@@ -164,6 +170,8 @@ public class CameoPlacementTest
 		// Every tile below is the crew's wedge facing south-east (1792) with the king at
 		// 3161,3494; see WEDGE. Moved 2026-10-15 from a loose arc on 3158..3164 x
 		// 3493..3496, each new tile STANDABLE open=NESW walls=---- by `ct walk`.
+		// Sludgellama moved again the same day, from 3159,3496 to 3160,3495, the tile
+		// straight behind the king (`ct walk 3160,3495,0` STANDABLE open=NESW walls=----).
 
 		// 1798 = NpcID.WHITE_KNIGHT. Full plate and a two-handed sword. He stood on
 		// HumanIdle because no loopable human block pose exists — HUMAN_UNARMEDBLOCK (424)
@@ -202,7 +210,7 @@ public class CameoPlacementTest
 		// skeleton frame data, and HUMAN_CRATE_SQUAT (9406) is prop-specific and not a
 		// _READY pose. HumanLook (2713 = READY_PLAYING_CARDS) is framemap 0 but "holding
 		// cards" is not the brief.
-		new Cameo("Sludgellama", "0ca20004-5e2f-4c81-9d38-4a7b0916e5c2", 3159, 3496, 526, 1792, "HumanSmugIdle"),
+		new Cameo("Sludgellama", "0ca20004-5e2f-4c81-9d38-4a7b0916e5c2", 3160, 3495, 526, 1792, "HumanSmugIdle"),
 
 		// 7987 = NpcID.CORSCURS_LORD_MARSHAL, "Lord Marshal Brogan" — full Shayzien
 		// plate (models 34272-34284), so imposing without any bare skin, and sharing
@@ -608,6 +616,9 @@ public class CameoPlacementTest
 	 * <p>Mutations, each of which goes red here: move Gunnar one tile west (3158,3494);
 	 * swap MrCream's and Peter's tiles, so the point of the wedge is a soldier; put Cazh
 	 * on Peter's tile; turn the king alone to face south (0), which re-aims every station.
+	 * Added when Sludgellama moved in (2026-10-15), each red: putting him back on his old
+	 * tile, 3159,3496, two from everybody; and leaving his station at rank two while the
+	 * data moved, which is the guard describing the old formation.
 	 */
 	@Test
 	public void theCrewStandsInAWedgeWithTheKingAtItsPoint()
@@ -667,7 +678,10 @@ public class CameoPlacementTest
 	 * <p>The half of the old spacing rule that survived the crew, unchanged in substance:
 	 * every cameo is at least {@link #MIN_SEPARATION_TILES} from every other record in the
 	 * Grand Exchange's file, upstream or ours. Mutation: move "Crispin" from 3156,3497 to
-	 * 3158,3497, one tile from Sludgellama, and this goes red while the wedge stays green.
+	 * 3158,3495, one tile from Gunnar, and this goes red while the wedge stays green.
+	 * (Until Sludgellama moved in on 2026-10-15 the mutation was 3158,3497, one tile from
+	 * him; that tile is now two from the nearest of the crew and the move stays green, so
+	 * it was re-chosen and re-run.)
 	 */
 	@Test
 	public void theCrewKeepsItsDistanceFromEverybodyElse()

@@ -163,8 +163,8 @@
             "entityType": "StationaryCitizen",
             "cameo": true,
             "worldLocation": {
-                "x": 3159,
-                "y": 3496,
+                "x": 3160,
+                "y": 3495,
                 "plane": 0
             },
             "npcAppearanceId": 526,

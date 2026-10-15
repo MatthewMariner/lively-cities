@@ -1131,7 +1131,8 @@ public class LivelyCitiesPluginLifecycleTest
 		plugin.overlayRegistry = overlays;
 		plugin.chatterOverlay = new ChatterOverlay(plugin, client, scene, config);
 		// No SpriteManager: its constructor is private, and nothing here renders a frame.
-		plugin.prayerOverlay = new OverheadPrayerOverlay(plugin, client, scene, null);
+		// The lookup stands in for it and answers as a client with no sprites loaded would.
+		plugin.prayerOverlay = new OverheadPrayerOverlay(plugin, client, scene, (archive, frame) -> null);
 		plugin.citizenMenu = new CitizenMenu(client, scene, config.overrides());
 		plugin.overrides = config.overrides();
 		plugin.configWriter = config.writer();

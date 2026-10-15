@@ -147,9 +147,18 @@ public class AnimationSkeletonTest
 	 * skips a record whose models nothing in the cache is built out of, so a bug that
 	 * emptied {@link ModelSkeletons} would turn every assertion green.
 	 *
-	 * <p>The arithmetic: 388 shipped records, 16 of them carrying no animation at all,
-	 * leaves 372 this rule could apply to. 347 of those have a body the cache can put a
+	 * <p>The arithmetic: 388 shipped records, 15 of them carrying no animation at all,
+	 * leaves 373 this rule could apply to. 348 of those have a body the cache can put a
 	 * rig on and 25 do not — see {@link #RECORDS_WITH_NO_RIG_EVIDENCE}.
+	 *
+	 * <p>It read 347 of 372 until the Falador protest's multicannon (2026-10-15) carried
+	 * the first shipped {@code animationCycle}. A prop with no animation is not in the
+	 * population; the cannon now has eight, and its model 2328 is rigged by the object
+	 * evidence in {@link ModelSkeletons#OBJECT_RIGS}, so it moved from the 16 with
+	 * nothing to play into the traceable bucket. Mutation, red when it was written:
+	 * taking the cycle off the shipped cannon put this back at 347; and slipping
+	 * {@code HumanIdle} into the shipped cycle turned the rule itself red, naming the
+	 * cannon, which is the shipped sweep asking the question of a real cycle.
 	 *
 	 * <p>It read 323 of 348 until the four other water queues (2026-10-15): their 24
 	 * citizens wear shipped kits and the child kits, so all 24 landed in the traceable
@@ -171,7 +180,7 @@ public class AnimationSkeletonTest
 	 * added wears a body already in this table, so all 160 landed in the traceable
 	 * bucket and the other side of the split did not move at all.
 	 */
-	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 347;
+	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 348;
 
 	/**
 	 * The other side of that split, pinned so it cannot quietly grow.
@@ -244,8 +253,9 @@ public class AnimationSkeletonTest
 	 * drives the same skeleton as every other, and every entry drives the skeleton the
 	 * record's own body is rigged to.
 	 *
-	 * <p>No shipped record carries a cycle yet, so the shipped sweep cannot show this on its
-	 * own; these are the records it will meet. A multicannon (model 2328, rigged to 759 by
+	 * <p>One shipped record carries a cycle, the Falador protest's multicannon (since
+	 * 2026-10-15), and the shipped sweep above asks this of it; these fixtures cover the
+	 * ways a cycle can be wrong that the shipped one is not. A multicannon (model 2328, rigged to 759 by
 	 * the object evidence in {@link ModelSkeletons#OBJECT_RIGS}) turning through the eight
 	 * {@code McannonTurn} entries passes. The same turns on a human body fail, and so does a
 	 * cannon whose cycle slips one human pose in among the turns.

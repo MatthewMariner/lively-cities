@@ -6,12 +6,16 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeSet;
+import java.util.function.BiFunction;
 import javax.annotation.Nullable;
 import net.runelite.api.Point;
 import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.coords.WorldPoint;
+import net.runelite.api.gameval.SpriteID;
 import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
@@ -29,7 +33,10 @@ import static org.junit.Assert.assertTrue;
  * <p>The sprite, the projection and the draw are seams, as {@link ChatterOverlayTest}'s are:
  * {@code SpriteManager} has a private constructor and {@code Perspective} reads the live
  * camera, and this repo has no mocking framework and no reflection. The one test that keeps
- * the real projection is {@link #aProjectionThatFailsDrawsNothingRatherThanThrowing}.
+ * the real projection is {@link #aProjectionThatFailsDrawsNothingRatherThanThrowing}, and
+ * the one that keeps the real {@code sprite()}, standing in only for the
+ * {@code SpriteManager} lookup underneath it, is
+ * {@link #eachPrayerIsDrawnFromItsOwnFrameOfTheHeadiconArchive}.
  */
 public class OverheadPrayerOverlayTest
 {
@@ -240,6 +247,65 @@ public class OverheadPrayerOverlayTest
 		assertEquals("and asked for once more, then kept", 3, overlay.spriteRequests);
 	}
 
+	/**
+	 * Each prayer is drawn from its own frame of the headicon archive, through the real
+	 * {@code sprite()}: only the {@code SpriteManager} lookup under it is stood in for, and
+	 * it records what it was asked. Six carriers, one per prayer, and the Redemption one
+	 * named outright, because that is the icon the shipped data uses.
+	 *
+	 * <p>Written after a review of the overlay's first pass (2026-10-15) found
+	 * {@code sprite()} itself untested: every other test here overrides it, so making it
+	 * ask for frame 0 whatever the prayer left the suite green. Mutations, each red here:
+	 * asking for frame 0 every time (every carrier draws the sword, and frames 1 to 5 are
+	 * never asked for); asking archive 0 instead of {@link OverheadPrayer#SPRITE_ARCHIVE};
+	 * and passing the frame plus one.
+	 */
+	@Test
+	public void eachPrayerIsDrawnFromItsOwnFrameOfTheHeadiconArchive()
+	{
+		Map<OverheadPrayer, EntityDefinition> carriers = new EnumMap<>(OverheadPrayer.class);
+		int x = 3216;
+		for (OverheadPrayer prayer : OverheadPrayer.values())
+		{
+			carriers.put(prayer, citizen(x++, 3421, prayer.name()));
+		}
+		spawn(carriers.values().toArray(new EntityDefinition[0]));
+
+		// One distinct image per frame of the real archive, nothing for any other archive.
+		Map<Integer, BufferedImage> frames = new HashMap<>();
+		List<String> asked = new ArrayList<>();
+		BiFunction<Integer, Integer, BufferedImage> lookup = (archive, frame) ->
+		{
+			asked.add(archive + "/" + frame);
+			return archive == SpriteID.HEADICONS_PRAYER
+				? frames.computeIfAbsent(frame, f -> new BufferedImage(25, 25, BufferedImage.TYPE_INT_ARGB))
+				: null;
+		};
+
+		LookupOverlay overlay = new LookupOverlay(lookup);
+		overlay.render(graphics);
+
+		TreeSet<String> expected = new TreeSet<>();
+		for (int frame = 0; frame <= 5; frame++)
+		{
+			expected.add(SpriteID.HEADICONS_PRAYER + "/" + frame);
+		}
+		assertEquals("one ask per prayer, each for its own frame of the headicon archive",
+			expected, new TreeSet<>(asked));
+		assertEquals("and each asked once", 6, asked.size());
+
+		for (Map.Entry<OverheadPrayer, EntityDefinition> carrier : carriers.entrySet())
+		{
+			LocalPoint at = scene.wrapperFor(carrier.getValue()).getRenderLocation();
+			assertSame(carrier.getKey() + " draws its own frame",
+				frames.get(carrier.getKey().getSpriteFrame()), overlay.drawnAt.get(at));
+		}
+		LocalPoint redeemer = scene.wrapperFor(carriers.get(OverheadPrayer.Redemption)).getRenderLocation();
+		assertNotNull("the heart has to have been asked for", frames.get(5));
+		assertSame("Redemption is frame 5 of the headicon archive, the heart", frames.get(5),
+			overlay.drawnAt.get(redeemer));
+	}
+
 	// --- helpers ------------------------------------------------------------
 
 	private EntityDefinition citizen(int x, int y, @Nullable String prayer)
@@ -289,7 +355,7 @@ public class OverheadPrayerOverlayTest
 
 		private RecordingOverlay()
 		{
-			super(null, client, scene, null);
+			super(null, client, scene, (archive, frame) -> null);
 		}
 
 		@Override
@@ -316,6 +382,36 @@ public class OverheadPrayerOverlayTest
 		}
 	}
 
+	/**
+	 * The real {@code sprite()} over a stand-in lookup. The projection is the identity on
+	 * the render location, so each draw can be traced back to the carrier it is for.
+	 */
+	private final class LookupOverlay extends OverheadPrayerOverlay
+	{
+		private final Map<LocalPoint, BufferedImage> drawnAt = new HashMap<>();
+		private final Map<String, LocalPoint> anchors = new HashMap<>();
+
+		private LookupOverlay(BiFunction<Integer, Integer, BufferedImage> lookup)
+		{
+			super(null, client, scene, lookup);
+		}
+
+		@Override
+		@Nullable
+		Point iconAnchor(LocalPoint at)
+		{
+			anchors.put(at.getX() + "," + at.getY(), at);
+			return new Point(at.getX(), at.getY());
+		}
+
+		@Override
+		void drawIcon(Graphics2D graphics, BufferedImage icon, int x, int y)
+		{
+			// Undo the centring and the lift to find the anchor this icon stood on.
+			drawnAt.put(anchors.get((x + icon.getWidth() / 2) + "," + (y + icon.getHeight())), icon);
+		}
+	}
+
 	/** The real projection; only the sprite and the draw are stood in for. */
 	private final class DrawRecordingOverlay extends OverheadPrayerOverlay
 	{
@@ -323,7 +419,7 @@ public class OverheadPrayerOverlayTest
 
 		private DrawRecordingOverlay()
 		{
-			super(null, client, scene, null);
+			super(null, client, scene, (archive, frame) -> null);
 		}
 
 		@Override

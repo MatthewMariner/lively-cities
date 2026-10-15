@@ -14,7 +14,7 @@ The files under src/main/resources/RegionData/ are derived from that project's
 region data (format version 0.8). Redistribution of those files retains the
 copyright notice above as the BSD 2-Clause License requires.
 
-They are no longer byte-identical to upstream, in fifteen ways.
+They are no longer byte-identical to upstream, in sixteen ways.
 
   1. Only a subset ships. This plugin carried 45 of their region files; as of
      2026-08-24 it carries 27, covering nine places. The other eighteen files —
@@ -51,7 +51,9 @@ They are no longer byte-identical to upstream, in fifteen ways.
      by default. They are identifiable in the data by "cameo": true. Adding them
      touched nothing upstream authored. On 2026-10-15 they were re-posed as one crew
      in a wedge, and "MrCream" was re-dressed from NPC 4214 (Hobbes, a butler) to
-     NPC 9005 (King Lathas); that too touched only our own six records.
+     NPC 9005 (King Lathas); that too touched only our own six records. The same day
+     "Sludgellama" moved from two tiles behind the king to the tile directly behind
+     him, inside the V, so that each of the six stands next to another.
 
   3. One vendored citizen, "Rufus" (12853), was re-dressed. His record carried
      twelve "modelIds" and six recolour pairs, none of which was footwear, and a
@@ -931,6 +933,21 @@ They are no longer byte-identical to upstream, in fifteen ways.
      protester (2987); none of those is on the deny list below. The protest's 31 lines
      are the list the owner approved, used unedited and in that order.
 
+     Falador again, 2026-10-15, after the owner's first walk in game: the protest
+     moved north from the patch south of the statue into a ring round it, every
+     protester facing the statue, with the south side left open so that where the
+     Falador teleport lands (about 2965,3378, and the tiles round it, 2964..2966 x
+     3377..3379) stays clear. The flagpole stands in the ring's back rank and the
+     multicannon at its south-east edge, at 2967,3375. Four protesters (Felice,
+     Benedict, Rohese and Warin) carry "overheadPrayer": "Redemption", and the cannon
+     carries an "animationCycle" of the eight multicannon turns, so it turns. Their
+     names, uuids, dress, idles, examine text and lines are unchanged; what changed
+     is tiles, orientations and those two keys. Three park figures were in the way.
+     "Amice" (item 12) and "Dunstan" (item 8) moved a tile or two, and their wander
+     boxes moved off the crowd; they stay items 12 and 8 records. "Sir Wendes", who
+     is upstream's, kept his tile and lost the two southern rows of his wander box,
+     which is item 16. docs/SET-PIECE-CHECK.md has the new tiles.
+
      Varrock, 2026-10-14: a queue of six at the square fountain, along x 3210 south of
      its south-west piece, with two children beside it ("var-fountain-queue"), and three
      couples on two loops, "var-palace-road" (one couple, up the palace approach on one
@@ -1057,10 +1074,14 @@ They are no longer byte-identical to upstream, in fifteen ways.
      "StrollingCitizen" walks, and a top-level "conversations" array, each conversation
      a list of lines with the uuid of the citizen who says each. Neither key appears in
      their format 0.8, and "version" stays at 0.8. Neither changes a vendored record.
+     Two optional record keys followed on 2026-10-15, on the same terms: "overheadPrayer"
+     names one of six prayer headicons to draw over a citizen, and "animationCycle"
+     lists animation names to play in turn. Only records of this item carry either.
 
-     Seven animation constants were added to LivelyAnimation.java for these figures, and
-     are listed with the others that are not theirs, below: six with the scaffolding,
-     and HumanPumpSink with the Falador water queue. Until the Falador records the
+     Fifteen animation constants were added to LivelyAnimation.java for these figures,
+     and are listed with the others that are not theirs, below: six with the
+     scaffolding, HumanPumpSink with the Falador water queue, and the eight McannonTurn
+     constants for the protest's cannon. Until the Falador records the
      dataset held exactly 324 distinct model ids and 72 distinct animation names. They
      brought four new model ids (the buckets 543 and 17371, the dwarf multicannon 2328
      and the Asgarnia flagpole 2281) and six animation names new to the data
@@ -1068,8 +1089,10 @@ They are no longer byte-identical to upstream, in fifteen ways.
      ChildStarJump), so it held 328 and 78; and nine NPC ids to dress from, which
      takes the distinct "npcAppearanceId" count from 7 to 16. Draynor's tour guide is
      the first record to use WaveLoop, so it held 328 and 79; the Grand Exchange cameos'
-     re-pose on 2026-10-15 (item 2) stood Rob on TwoHandedReady, so it now holds 328
-     and 80. A record that brings
+     re-pose on 2026-10-15 (item 2) stood Rob on TwoHandedReady, so it held 328 and
+     80; and the protest's multicannon turning through the eight McannonTurn
+     constants (same day) brings eight more, so it now holds 328 and 88. A record
+     that brings
      a new model id or a new animation name moves those figures, and the commit that
      adds it restates them here.
 
@@ -1097,7 +1120,15 @@ They are no longer byte-identical to upstream, in fifteen ways.
      remark are untouched, and a player who had hidden or muted him keeps that,
      because those settings are keyed by uuid rather than by name.
 
-BSD-2 permits all fifteen modifications, the subsetting at item 1 included — this
+ 16. One vendored citizen's wander box was made smaller on 2026-10-15. "Sir Wendes"
+     in 11828.json (Falador) wandered 2962,3382 .. 2970,3390, the park north of the
+     statue, and the Falador protest at item 14 now stands in a ring round that statue
+     on rows 3382 and 3383. His box is now 2962,3384 .. 2970,3390, the same box less
+     its two southern rows, so his walk does not go through the crowd. His tile
+     (2970,3390, inside the new box), uuid, name, models, animations, examine text and
+     remarks are untouched.
+
+BSD-2 permits all sixteen modifications, the subsetting at item 1 included — this
 note exists so nobody assumes the vendored data still matches the source it came
 from, or that what ships here is all of what they published.
 
@@ -1105,7 +1136,7 @@ The animation name -> id table in
 src/main/java/com/matthewmariner/livelycities/LivelyAnimation.java is likewise
 derived from that project (its AnimationID enum), because the region data
 addresses animations by those exact names — the names are part of the data
-format, not an implementation choice. Seventeen constants in it are not theirs, each
+format, not an implementation choice. Twenty-five constants in it are not theirs, each
 added because their table had no name for something a record here needed:
 
   HumanLeanReady    916    AnimationID.HUMAN_LEAN_READY
@@ -1125,6 +1156,14 @@ added because their table had no name for something a record here needed:
   WaveLoop          197    AnimationID.EMOTE_WAVE_LOOP
   HumanPumpSink     3624   AnimationID.HUMAN_PUMP_SINK
   TwoHandedReady    2561   AnimationID.HUMAN_DH_WEAPON_READY
+  McannonNTurn      514    AnimationID.MCANNON_N_TURN
+  McannonNeTurn     515    AnimationID.MCANNON_NE_TURN
+  McannonETurn      516    AnimationID.MCANNON_E_TURN
+  McannonSeTurn     517    AnimationID.MCANNON_SE_TURN
+  McannonSTurn      518    AnimationID.MCANNON_S_TURN
+  McannonSwTurn     519    AnimationID.MCANNON_SW_TURN
+  McannonWTurn      520    AnimationID.MCANNON_W_TURN
+  McannonNwTurn     521    AnimationID.MCANNON_NW_TURN
 
 The first four were added as standing poses for the cameo records above (MrCream
 no longer leans, and HumanLeanReady is now the townsfolk's); the next three are
@@ -1134,8 +1173,11 @@ still used by a record that ships. The seven after them are the set pieces' pose
 and gaits, for modification 14: two ways of standing with a placard and a march,
 three human emotes, and a hand on a pump. They are all on the player skeleton. The
 Falador records use five of them and Draynor's tour guide uses WaveLoop;
-ProtesterWalk is not used by a record yet. The last, TwoHandedReady, is the White
-Knight's own stand, added on 2026-10-15 for the cameo Rob, who wears that knight.
+ProtesterWalk is not used by a record yet. TwoHandedReady is the White Knight's own
+stand, added on 2026-10-15 for the cameo Rob, who wears that knight. The last eight are
+the dwarf multicannon's turns, one per eighth of a circle, on the cannon's own skeleton
+rather than the player's; the Falador protest's cannon plays them in that order as its
+"animationCycle" (modification 14), and so turns.
 
 Nothing was removed from that table when the eighteen region files went. It is a
 name -> id mapping transcribed from theirs, and a name means what it meant whether

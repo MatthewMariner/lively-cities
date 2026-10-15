@@ -81,7 +81,12 @@ public class SetPieceCheckTest
 		Pattern.MULTILINE | Pattern.DOTALL);
 
 	private static final Pattern TILE = Pattern.compile("^`(\\d+), (\\d+), (\\d+)`");
-	private static final Pattern FACING = Pattern.compile("facing (north|south|east|west)");
+	/**
+	 * The eight compass words. The two-part ones come first so that "facing north-east"
+	 * is read whole and not as "north" with a tail the rest of the line ignores.
+	 */
+	private static final Pattern FACING = Pattern.compile(
+		"facing (north-east|north-west|south-east|south-west|north|south|east|west)");
 	private static final Pattern UUID = Pattern.compile(
 		"uuid `(add3\\d{4}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})`");
 	private static final Pattern EXAMINE = Pattern.compile(
@@ -139,6 +144,13 @@ public class SetPieceCheckTest
 	 * {@code Part:} comparison fails all three part cases; and formatting a two-line part
 	 * as "lines 2, 12" rather than "lines 2 and 12" fails
 	 * {@link #aPartIsWrittenTheWayTheChecklistWritesIt}.
+	 *
+	 * <p>The four diagonal facings were added on 2026-10-15, when the Falador protest moved
+	 * into a ring round the statue and every protester turned to face it. Mutations run
+	 * then, each red here and in {@link #theChecklistNamesEveryAuthoredFigureExactlyOnce}:
+	 * taking the four two-part words out of {@link #FACING} (so "facing north-east" reads
+	 * as "north"); putting {@code north} before {@code north-east} in the alternation,
+	 * which reads the same way; and returning "north" for 1280 in {@link #compass}.
 	 */
 	@Test
 	public void theCheckCatchesEachWayAChecklistCanBeWrong()
@@ -168,6 +180,20 @@ public class SetPieceCheckTest
 			+ bucket, figures, "tile");
 		assertProblem("a wrong facing", HEADER + alwin.replace("south", "north") + bucket,
 			figures, "facing");
+
+		// The diagonals, which the protest's ring round the Falador statue needs: a
+		// figure north-east of something faces it south-west.
+		List<Figure> diagonal = Arrays.asList(
+			new Figure("add30001-1a2b-4c3d-8e4f-0123456789ab", "Alwin", 2965, 3376, 0, 1280,
+				"Waiting for a bucket he has been told is coming.", "none"),
+			figures.get(1));
+		assertEquals("a figure oriented 1280 and listed facing north-east has no problems",
+			new ArrayList<String>(), problems(HEADER
+				+ alwin.replace("facing south", "facing north-east") + bucket, diagonal));
+		assertProblem("a north-east figure listed as plain north", HEADER
+			+ alwin.replace("facing south", "facing north") + bucket, diagonal, "facing");
+		assertProblem("a north-east figure listed as north-west", HEADER
+			+ alwin.replace("facing south", "facing north-west") + bucket, diagonal, "facing");
 		assertProblem("a wrong name", HEADER + alwin.replace("**Alwin**", "**Alwyn**") + bucket,
 			figures, "name");
 		assertProblem("a wrong examine line", HEADER
@@ -433,12 +459,20 @@ public class SetPieceCheckTest
 		{
 			case 0:
 				return "south";
+			case 256:
+				return "south-west";
 			case 512:
 				return "west";
+			case 768:
+				return "north-west";
 			case 1024:
 				return "north";
+			case 1280:
+				return "north-east";
 			case 1536:
 				return "east";
+			case 1792:
+				return "south-east";
 			default:
 				return "orientation " + orientation;
 		}

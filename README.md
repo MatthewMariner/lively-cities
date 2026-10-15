@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.13.2-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-693-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-698-brightgreen)](#development)
 
 </div>
 
@@ -140,7 +140,7 @@ standing as one crew on the north-west side of the Grand Exchange: caricatures o
 friends, posted up in a wedge facing the courtyard. A king in a crown and crimson plate stands
 at the point with his arms folded; a White Knight with his sword on his shoulder and a Shayzien
 soldier with folded arms are at his shoulders, a wizard and a sailor finish the two arms, and a
-hooded rogue looking pleased with himself fills the gap behind. Everything else in this plugin is a townsperson; a cluster of named humans at the
+hooded rogue looking pleased with himself stands right behind the king, inside the V. Everything else in this plugin is a townsperson; a cluster of named humans at the
 busiest bank in the game is the one thing here that could be mistaken for real players, so nobody
 sees them unless they tick the box. They obey the Grand Exchange checkbox too, Examine says
 outright that each is a likeness and not a player, and any of them can be hidden or muted
@@ -194,7 +194,7 @@ revived. The demand outlived the maintenance by well over a year.
 retained — that data is hundreds of hours of walking around Gielinor deciding where a person
 should stand, and throwing it away would have been vandalism. See [NOTICE](NOTICE) for exactly
 what is derived: the dataset, the animation-name table, the model lighting constants, and the
-fifteen modifications we have made to their data.
+sixteen modifications we have made to their data.
 
 What is new is everything that stops it dying the same way:
 
@@ -219,7 +219,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **693 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **698 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -407,7 +407,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 693 tests
+./gradlew build            # compile and run the 698 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)

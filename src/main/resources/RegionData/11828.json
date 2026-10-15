@@ -131,7 +131,7 @@
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
                 "x": 2962,
-                "y": 3382,
+                "y": 3384,
                 "plane": 0
             },
             "wanderBoxTR": {
@@ -273,7 +273,7 @@
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
                 "x": 2963,
-                "y": 3382,
+                "y": 3384,
                 "plane": 0
             },
             "wanderBoxTR": {
@@ -286,7 +286,7 @@
             "entityType": "WanderingCitizen",
             "worldLocation": {
                 "x": 2967,
-                "y": 3383,
+                "y": 3384,
                 "plane": 0
             },
             "modelIds": [
@@ -608,13 +608,13 @@
             "remarks": [],
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
-                "x": 2963,
+                "x": 2961,
                 "y": 3379,
                 "plane": 0
             },
             "wanderBoxTR": {
-                "x": 2964,
-                "y": 3383,
+                "x": 2962,
+                "y": 3382,
                 "plane": 0
             },
             "uuid": "add20096-c01e-4d2e-851d-5a5551f3cd6a",
@@ -622,7 +622,7 @@
             "entityType": "WanderingCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2964,
+                "x": 2962,
                 "y": 3381,
                 "plane": 0
             },
@@ -1114,7 +1114,7 @@
             "noEcho": true,
             "worldLocation": {
                 "x": 2965,
-                "y": 3378,
+                "y": 3382,
                 "plane": 0
             },
             "npcAppearanceId": 10897,
@@ -1131,13 +1131,14 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2967,
+                "x": 2963,
                 "y": 3378,
                 "plane": 0
             },
             "npcAppearanceId": 10902,
-            "baseOrientation": 0,
-            "idleAnimation": "ProtestReady"
+            "baseOrientation": 1280,
+            "idleAnimation": "ProtestReady",
+            "overheadPrayer": "Redemption"
         },
         {
             "name": "Osmund",
@@ -1149,12 +1150,12 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2966,
-                "y": 3377,
+                "x": 2964,
+                "y": 3381,
                 "plane": 0
             },
             "npcAppearanceId": 10901,
-            "baseOrientation": 1024,
+            "baseOrientation": 1536,
             "idleAnimation": "ProtesterReady"
         },
         {
@@ -1168,12 +1169,13 @@
             "noEcho": true,
             "worldLocation": {
                 "x": 2964,
-                "y": 3377,
+                "y": 3382,
                 "plane": 0
             },
             "npcAppearanceId": 10902,
-            "baseOrientation": 1024,
-            "idleAnimation": "CheerLoop"
+            "baseOrientation": 1792,
+            "idleAnimation": "CheerLoop",
+            "overheadPrayer": "Redemption"
         },
         {
             "name": "Warin",
@@ -1185,13 +1187,14 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2963,
-                "y": 3377,
+                "x": 2967,
+                "y": 3378,
                 "plane": 0
             },
             "npcAppearanceId": 10906,
-            "baseOrientation": 1024,
-            "idleAnimation": "ProtesterReady"
+            "baseOrientation": 768,
+            "idleAnimation": "ProtesterReady",
+            "overheadPrayer": "Redemption"
         },
         {
             "name": "Wymond",
@@ -1203,12 +1206,12 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2965,
-                "y": 3376,
+                "x": 2966,
+                "y": 3382,
                 "plane": 0
             },
             "npcAppearanceId": 11011,
-            "baseOrientation": 1024,
+            "baseOrientation": 256,
             "idleAnimation": "AngryLoop"
         },
         {
@@ -1221,12 +1224,12 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2968,
-                "y": 3377,
+                "x": 2966,
+                "y": 3381,
                 "plane": 0
             },
             "npcAppearanceId": 11011,
-            "baseOrientation": 1024,
+            "baseOrientation": 512,
             "idleAnimation": "ProtesterReady"
         },
         {
@@ -1239,12 +1242,12 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2967,
-                "y": 3376,
+                "x": 2963,
+                "y": 3380,
                 "plane": 0
             },
             "npcAppearanceId": 11004,
-            "baseOrientation": 1024,
+            "baseOrientation": 1280,
             "idleAnimation": "ProtesterReady"
         },
         {
@@ -1257,12 +1260,12 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2966,
-                "y": 3375,
+                "x": 2964,
+                "y": 3383,
                 "plane": 0
             },
             "npcAppearanceId": 2987,
-            "baseOrientation": 1024,
+            "baseOrientation": 1792,
             "idleAnimation": "ProtestReady"
         },
         {
@@ -1275,13 +1278,14 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2968,
-                "y": 3375,
+                "x": 2966,
+                "y": 3383,
                 "plane": 0
             },
             "npcAppearanceId": 11007,
-            "baseOrientation": 1024,
-            "idleAnimation": "ProtestReady"
+            "baseOrientation": 256,
+            "idleAnimation": "ProtestReady",
+            "overheadPrayer": "Redemption"
         },
         {
             "name": "Mabel",
@@ -1293,12 +1297,12 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2964,
-                "y": 3376,
+                "x": 2967,
+                "y": 3380,
                 "plane": 0
             },
             "npcAppearanceId": 11008,
-            "baseOrientation": 1024,
+            "baseOrientation": 768,
             "idleAnimation": "ProtesterReady"
         },
         {
@@ -1568,14 +1572,24 @@
             "entityType": "Scenery",
             "noEcho": true,
             "worldLocation": {
-                "x": 2966,
-                "y": 3372,
+                "x": 2967,
+                "y": 3375,
                 "plane": 0
             },
             "modelIds": [
                 2328
             ],
             "baseOrientation": 1536,
+            "animationCycle": [
+                "McannonNTurn",
+                "McannonNeTurn",
+                "McannonETurn",
+                "McannonSeTurn",
+                "McannonSTurn",
+                "McannonSwTurn",
+                "McannonWTurn",
+                "McannonNwTurn"
+            ],
             "modelRecolorFind": [],
             "modelRecolorReplace": []
         },
@@ -1586,8 +1600,8 @@
             "entityType": "Scenery",
             "noEcho": true,
             "worldLocation": {
-                "x": 2963,
-                "y": 3378,
+                "x": 2965,
+                "y": 3383,
                 "plane": 0
             },
             "modelIds": [

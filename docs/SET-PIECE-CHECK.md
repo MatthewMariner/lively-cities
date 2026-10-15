@@ -47,7 +47,9 @@ against the shipped data: `SetPiecePlacementTest` fails if a set-piece record sh
 tile with any other record in the dataset, or if any record that is not itself a
 stroller stands on a tile a route passes through (the engine's own step-by-step
 expansion of the loop, not just its waypoints); `ShippedRouteLintTest` fails if a
-waypoint is out of a walker's reach. The other two, blocked tiles and doorways, need
+waypoint is out of a walker's reach. Since 2026-10-15 `SetPiecePlacementTest` also fails
+if a wanderer's box takes in a set piece's tile, and `ProtestPlacementTest` holds the
+Falador protest to facing its statue and the Falador teleport spot to staying clear. The other two, blocked tiles and doorways, need
 the collision map, which the build does not carry, so they rest on the `Walk:` line in
 each entry and on whoever walks this list.
 
@@ -112,8 +114,9 @@ contract and not a style:
 
 - the bold name is the record's `name`; a scenery record has no name, so its bold
   label is a short description and the test checks the uuid instead;
-- the tile and facing word (`north`, `south`, `east`, `west`: 1024, 0, 1536, 512)
-  have to be the record's;
+- the tile and facing word (`north`, `south`, `east`, `west`: 1024, 0, 1536, 512, and
+  the diagonals `north-east`, `north-west`, `south-east`, `south-west`: 1280, 768, 1792,
+  256) have to be the record's;
 - the uuid is how the record is found, and it has to be listed exactly once;
 - `Examine:` quotes the record's `examineText`, with line wrapping collapsed;
 - `Part:` names every line the record speaks, by conversation id, 1-based line number
@@ -199,116 +202,196 @@ rather than floating or buried in a leg, and the children clear of the line.
       Walk: `ct walk 2953,3381,0` STANDABLE open=NESW walls=---- (2026-10-14)
       Look: kit-built, idle `ChildStarJump`
 
-### Falador: the protest south of the statue (region 11828)
+### Falador: the protest round the statue (region 11828)
 
-On the patch `2963..2968, 3375..3379`, directly south of the Statue of Saradomin
-(`2965, 3381`). Every protester is dressed as one of the game's own protesters through
+**Moved 2026-10-15, after the first walk in game.** The owner teleported in, liked it, and
+asked for the protest to come "down towards the main square a bit". It used to stand on
+`2963..2968, 3375..3379`, south of the Statue of Saradomin (`2965, 3381`), on and around
+the tile the Falador teleport puts you on. It now stands in a ring round the statue,
+chanting at it: five on the tiles touching the statue on its west, north and east
+sides, two more and the flagpole in a rank behind the north side, one on each diagonal
+south-west and south-east of it, and one on each side of the teleport spot. The south
+is left open. Nothing stands on `2964..2966, 3377..3379`, where the teleport lands you
+(at about `2965, 3378`), so you arrive in the mouth of the horseshoe with the crowd in
+front of you and on both sides. Every protester faces the statue, to the nearest eighth
+of a turn, which is why this section uses the diagonal facings as well (`south-west`
+256, `north-west` 768, `north-east` 1280, `south-east` 1792).
+
+```
+          2963  2964  2965  2966  2967
+   3383     .   Old   flag  Bene    .
+   3382     .   Feli  Ivo   Wymo    .
+   3381     .   Osmu  STAT  Lamb    .
+   3380   Clem    .     .     .   Mabe
+   3379     .    [  teleport  ]     .
+   3378   Rohe   [    gap     ]   Wari
+   3377     .    [            ]     .
+   3376              cannon 2966..2968, 3374..3376
+```
+
+Every protester is dressed as one of the game's own protesters through
 `npcAppearanceId`, placard and all: the Kourend Protesters 10897, 10901, 10902, 10906,
 11004, 11007, 11008 and 11011 (10902 and 11011 twice each), and an old ghost dressed as
-NPC 2987. Ivo and Rohese at the front face south, addressing the crowd; everyone else
-faces north at the statue. The idles mix `ProtesterReady` (the Kourend protesters' own
-stand), `ProtestReady`, `CheerLoop` and `AngryLoop`. They speak `fal-protest`: the 31
-lines the owner approved, unedited and in that order, one every 8 ticks, dealt
-round-robin across the eleven. Look for: the placards held, not through a head; the
-crowd reading as a crowd from the statue's side; the two props.
+NPC 2987, who stands in the back rank. The idles mix `ProtesterReady` (the Kourend
+protesters' own stand), `ProtestReady`, `CheerLoop` and `AngryLoop`. They speak
+`fal-protest`: the 31 lines the owner approved, unedited and in that order, one every 8
+ticks, dealt round-robin across the eleven. Nobody's lines moved with them.
 
-- [ ] **Ivo** — `2965, 3378, 0` facing south
+**Redemption.** Four of them, one at each diagonal of the ring, carry
+`"overheadPrayer": "Redemption"`: Felice (north-west, front rank), Benedict
+(north-east, back rank), Rohese (the south-west flank) and Warin (the south-east flank).
+The icon is the game's own Redemption headicon, the heart, drawn above the head where a
+player's prayer icon goes, with any overhead line they say lifted above it.
+
+**The cannon turns.** It carries `"animationCycle"` with the eight multicannon turns in
+compass order, `McannonNTurn` through `McannonNwTurn`, so it turns a full circle without
+stopping and pauses briefly at each eighth, as the game's own cannon does. It moved
+too, from `2966, 3372` to `2967, 3375`, the edge of the crowd south-east of the teleport
+spot.
+
+**Who moved to make room.** Three park figures were in the way, and each moved the
+shortest distance that kept it where it made sense. Amice, who paces the flowerbed,
+now paces its west side (`2961..2962, 3379..3382`) instead of the strip between the
+statue and the crowd, and her entry in `docs/CITY-LIVERY-CHECK.md` says so. Dunstan's
+box lost its two southern rows (`2963..2970, 3384..3387`) and he starts a tile north,
+on `2967, 3384`, which `docs/CITY-TOP-UP-CHECK.md` records. And Sir Wendes, an upstream
+record, keeps his tile, but his box lost the same two rows (`2962..2970, 3384..3390`) so
+that his walk no longer goes through the crowd; `NOTICE` item 16 discloses it. No box
+now overlaps a protester, the statue, the teleport gap or the cannon.
+
+Look for: every face turned to the statue; the placards held, not through a head; the
+four hearts, one on each corner of the ring, and the lines above them rather than on
+them; the cannon turning steadily round, with no snap between one turn and the next;
+and the teleport spot clear, so you land beside the crowd and not inside it.
+
+- [ ] **Ivo** — `2965, 3382, 0` facing south
       uuid `add30009-4fdc-4b8e-a836-8fd53f9e9aad`
       Examine: "He started the chant and has since lost control of it."
       Part: conversation `fal-protest`, lines 1, 12 and 23 of 31
-      Walk: `ct walk 2965,3378,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: dressed as NPC 10897 (Protester), placard 42324 in the right hand, idle `ProtesterReady`
+      Walk: `ct walk 2965,3382,0` STANDABLE open=NE-W walls=---- (2026-10-15)
+      Look: front and centre on the statue's north side, its back to the park.
+      Dressed as NPC 10897 (Protester), placard 42324 in the right hand, idle
+      `ProtesterReady`. The closed south edge is the statue.
 
-- [ ] **Rohese** — `2967, 3378, 0` facing south
+- [ ] **Rohese** — `2963, 3378, 0` facing north-east
       uuid `add30010-8f91-45a4-aa43-b80b348a0f3c`
       Examine: "She keeps the list of demands, which has grown since breakfast."
       Part: conversation `fal-protest`, lines 2, 13 and 24 of 31
-      Walk: `ct walk 2967,3378,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: dressed as NPC 10902 (Protester), placard 42324 in the right hand, idle `ProtestReady`
+      Walk: `ct walk 2963,3378,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: the south-west flank, two tiles west of the teleport spot. Dressed as NPC
+      10902 (Protester), placard 42324 in the right hand, idle `ProtestReady`.
+      **Redemption** overhead: a heart above her head.
 
-- [ ] **Osmund** — `2966, 3377, 0` facing north
+- [ ] **Osmund** — `2964, 3381, 0` facing east
       uuid `add30011-44d0-4c6d-9260-fbb5a3688868`
       Examine: "He is not sure what his sign says, but he agrees with it."
       Part: conversation `fal-protest`, lines 3, 14 and 25 of 31
-      Walk: `ct walk 2966,3377,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: dressed as NPC 10901 (Protester), placard 42324 in the right hand, idle `ProtesterReady`
+      Walk: `ct walk 2964,3381,0` STANDABLE open=N-SW walls=---- (2026-10-15)
+      Look: against the statue's west side. Dressed as NPC 10901 (Protester), placard
+      42324 in the right hand, idle `ProtesterReady`. The closed east edge is the statue.
 
-- [ ] **Lambert** — `2968, 3377, 0` facing north
+- [ ] **Lambert** — `2966, 3381, 0` facing west
       uuid `add30012-2131-4d9e-acba-25861f4a964a`
       Examine: "His sign has been corrected twice and is still wrong."
       Part: conversation `fal-protest`, lines 7, 18 and 29 of 31
-      Walk: `ct walk 2968,3377,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: dressed as NPC 11011 (Protester), placard 42324 in the right hand, idle `ProtesterReady`
+      Walk: `ct walk 2966,3381,0` STANDABLE open=NES- walls=---- (2026-10-15)
+      Look: against the statue's east side. Dressed as NPC 11011 (Protester), placard
+      42324 in the right hand, idle `ProtesterReady`. The closed west edge is the statue.
 
-- [ ] **Felice** — `2964, 3377, 0` facing north
+- [ ] **Felice** — `2964, 3382, 0` facing south-east
       uuid `add30013-4781-4a43-be75-4f9953524ff2`
       Examine: "She came for the cheering and has stayed for the cheering."
       Part: conversation `fal-protest`, lines 4, 15 and 26 of 31
-      Walk: `ct walk 2964,3377,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: dressed as NPC 10902 (Protester), placard 42324 in the right hand, idle `CheerLoop`; the placard held, and not
-      floating while the arms move
+      Walk: `ct walk 2964,3382,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: the statue's north-west corner. Dressed as NPC 10902 (Protester), placard
+      42324 in the right hand, idle `CheerLoop`; the placard held, and not floating while
+      the arms move. **Redemption** overhead: a heart that stays over her head while she
+      cheers.
 
-- [ ] **Warin** — `2963, 3377, 0` facing north
+- [ ] **Warin** — `2967, 3378, 0` facing north-west
       uuid `add30014-cf12-4358-971e-8237d4984270`
       Examine: "He has been on this protest longer than he has been on anything."
       Part: conversation `fal-protest`, lines 5, 16 and 27 of 31
-      Walk: `ct walk 2963,3377,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: dressed as NPC 10906 (Protester), placard 42324 in the right hand, idle `ProtesterReady`
+      Walk: `ct walk 2967,3378,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: the south-east flank, two tiles east of the teleport spot, with the cannon
+      behind him. Dressed as NPC 10906 (Protester), placard 42324 in the right hand, idle
+      `ProtesterReady`. **Redemption** overhead: a heart above his head.
 
-- [ ] **Wymond** — `2965, 3376, 0` facing north
+- [ ] **Wymond** — `2966, 3382, 0` facing south-west
       uuid `add30015-b52d-4400-91e4-88313575959c`
       Examine: "Furious, in a general way, about several things at once."
       Part: conversation `fal-protest`, lines 6, 17 and 28 of 31
-      Walk: `ct walk 2965,3376,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: dressed as NPC 11011 (Protester), placard 42324 in the right hand, idle `AngryLoop`; the placard held, and not
-      floating while the arms move
+      Walk: `ct walk 2966,3382,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: the statue's north-east corner. Dressed as NPC 11011 (Protester), placard
+      42324 in the right hand, idle `AngryLoop`; the placard held, and not floating while
+      the arms move
 
-- [ ] **Clement** — `2967, 3376, 0` facing north
+- [ ] **Clement** — `2963, 3380, 0` facing north-east
       uuid `add30016-ae28-4b9f-a461-9c14227f9ea2`
       Examine: "He brought his own sign and his own grievance, and keeps them apart."
       Part: conversation `fal-protest`, lines 8, 19 and 30 of 31
-      Walk: `ct walk 2967,3376,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: dressed as NPC 11004 (Protester), placard 42324 in the right hand, idle `ProtesterReady`
+      Walk: `ct walk 2963,3380,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: south-west of the statue, between Osmund and Rohese. Dressed as NPC 11004
+      (Protester), placard 42324 in the right hand, idle `ProtesterReady`
 
-- [ ] **Old protester** — `2966, 3375, 0` facing north
+- [ ] **Old protester** — `2964, 3383, 0` facing south-east
       uuid `add30017-ba40-4378-9821-ee5b3f2792b7`
       Examine: "He joined the protest some centuries ago and sees no reason to leave now."
       Part: conversation `fal-protest`, lines 9, 20 and 31 of 31
-      Walk: `ct walk 2966,3375,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: dressed as NPC 2987 (the Port Phasmatys ghost protester), placard 5399, idle `ProtestReady`
+      Walk: `ct walk 2964,3383,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: in the back rank, west of the flagpole, looking over Felice's shoulder.
+      Dressed as NPC 2987 (the Port Phasmatys ghost protester), placard 5399, idle
+      `ProtestReady`
 
-- [ ] **Benedict** — `2968, 3375, 0` facing north
+- [ ] **Benedict** — `2966, 3383, 0` facing south-west
       uuid `add30018-abf5-4d19-ad7f-ed3addbdc357`
       Examine: "He holds his sign at the angle that makes it hardest to read."
       Part: conversation `fal-protest`, lines 10 and 21 of 31
-      Walk: `ct walk 2968,3375,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: dressed as NPC 11007 (Protester), placard 42324 in the right hand, idle `ProtestReady`
+      Walk: `ct walk 2966,3383,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: in the back rank, east of the flagpole. Dressed as NPC 11007 (Protester),
+      placard 42324 in the right hand, idle `ProtestReady`. **Redemption** overhead: a
+      heart above his head, behind Wymond's.
 
-- [ ] **Mabel** — `2964, 3376, 0` facing north
+- [ ] **Mabel** — `2967, 3380, 0` facing north-west
       uuid `add30019-0fd6-474e-9c13-52223db83013`
       Examine: "She is here every day, for reasons that change by the hour."
       Part: conversation `fal-protest`, lines 11 and 22 of 31
-      Walk: `ct walk 2964,3376,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: dressed as NPC 11008 (Protester), placard 42324 in the right hand, idle `ProtesterReady`
+      Walk: `ct walk 2967,3380,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: south-east of the statue, between Lambert and Warin. Dressed as NPC 11008
+      (Protester), placard 42324 in the right hand, idle `ProtesterReady`
 
-- [ ] **Dwarf multicannon** — `2966, 3372, 0` facing east
+- [ ] **Dwarf multicannon** — `2967, 3375, 0` facing east
       uuid `add30020-af63-42d0-8657-9be149b21828`
       Examine: "A dwarf multicannon, brought along as an example of the problem."
       Part: none
-      Walk: `ct walk 2966,3372,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: model 2328
+      Walk: `ct walk 2967,3375,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: model 2328, turning: `animationCycle` is the eight turns from `McannonNTurn`
+      to `McannonNwTurn` in compass order. Facing east is where its first turn is
+      measured from; it does not stay there.
 
-- [ ] **Asgarnia flagpole** — `2963, 3378, 0` facing south
+- [ ] **Asgarnia flagpole** — `2965, 3383, 0` facing south
       uuid `add30021-bec5-4507-8684-27b69741f898`
       Examine: "The flag of Asgarnia, raised over the protest by somebody whose side it is on."
       Part: none
-      Walk: `ct walk 2963,3378,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: model 2281
+      Walk: `ct walk 2965,3383,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: model 2281, in the back rank directly behind Ivo, so from the teleport spot
+      it flies over the statue
 
 The multicannon is a 3x3 object drawn centred on its tile, so it covers
-`2965..2967, 3371..3373` in the grass strip south of the crowd; all nine of those tiles
-are standable (`ct walk`, 2026-10-14), and the west loop passes two tiles west of it at
-`x = 2963`.
+`2966..2968, 3374..3376`, the soil and grass south-east of the teleport spot. All nine
+tiles are standable and open on all four sides (`ct walk`, 2026-10-15). None is a
+protester's, a route's or the teleport gap's, the nearest protester (Warin) is two rows
+north of its top edge, and the house wall on the east side of `x = 2969` is a tile
+beyond its east edge, which leaves room for the barrel as it turns (the model reaches
+176 units, about 1.4 tiles, from its centre along either axis, and the wall is 2.5 tiles
+from it). The west loop passes three tiles west of it, at `x = 2963`.
+
+Both Falador loops were stepped again after the move, with the crowd, the cannon and the
+moved boxes as avoid boxes (`ct walk --path --loop`, 2026-10-15): `fal-square-park`
+with `--avoid 2961,3374,2969,3390` PASS, 102 steps, and `fal-square-west` with `--avoid
+2961,3377,2970,3390 --avoid 2966,3374,2968,3376` PASS, 89 steps, and neither enters an
+avoid box. The control, an avoid box on the west
+loop's own step at `2962,3375`, is reported.
 
 ### Falador: couples on two loops (region 11828)
 

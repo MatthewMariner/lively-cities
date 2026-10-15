@@ -38,7 +38,8 @@ import static org.junit.Assert.assertTrue;
  * </ul>
  *
  * <p>A third rule, {@link #twoCouplesOnOneRouteNeverShareATileOrTradeTiles}, is about the
- * walkers rather than the standing figures and is documented there.
+ * walkers rather than the standing figures and is documented there, and a fourth,
+ * {@link #noWanderBoxTakesInASetPieceTile}, keeps the wanderers' boxes off them.
  *
  * <p>The first two rules are proved by breaking the shipped data, in
  * {@link #eachRuleCatchesItsBreakInTheShippedData}: the clean data first, then one
@@ -136,6 +137,65 @@ public class SetPiecePlacementTest
 		assertTrue("there has to be an upstream Falador record to move", upstream != null);
 		assertProblem("an upstream record moved onto a step of the park loop",
 			moved(shipped, upstream.label, 2985, 3371, 0), shipped, "fal-square-park");
+	}
+
+	/**
+	 * <b>No wanderer's box takes in a set piece's tile.</b> A wandering citizen walks
+	 * anywhere in its box, through the fake figures as well as round the real ones, so a
+	 * box with a set piece in it is a townsperson walking through a protester or a queue
+	 * every so often. Checked dataset-wide, against the box the engine walks (the one
+	 * {@link EntityDefinition#getWanderBox} returns), on the same plane.
+	 *
+	 * <p>Added 2026-10-15, when the Falador protest moved into a ring round the statue and
+	 * the boxes of Amice, Dunstan and Sir Wendes had to give up the tiles it took. The rule
+	 * held before that move as well. Mutations, each red when it was written: Amice's box
+	 * and tile put back to {@code 2963..2964, 3379..3383} and {@code 2964, 3381}, what she
+	 * had before the move (four protesters' tiles in the box); Dunstan's put back to {@code 2963..2970, 3382..3387} (the ring's
+	 * north side and the flagpole); and the {@code add3} filter dropped, which reports the
+	 * ordinary citizens who stand inside wanderers' boxes all over the dataset.
+	 */
+	@Test
+	public void noWanderBoxTakesInASetPieceTile()
+	{
+		RegionDataLoader loader = new RegionDataLoader(TestGson.injected());
+		List<EntityDefinition> wanderers = new ArrayList<>();
+		List<EntityDefinition> setPieces = new ArrayList<>();
+		for (int regionId : ShippedRegions.ids())
+		{
+			RegionDefinition region = loader.loadRegion(regionId);
+			assertTrue("region " + regionId + " failed to load", region != null);
+			for (EntityDefinition entity : region.getEntities())
+			{
+				if (entity.getWanderBox() != null)
+				{
+					wanderers.add(entity);
+				}
+				if (entity.getUuid().toString().startsWith(MARKER))
+				{
+					setPieces.add(entity);
+				}
+			}
+		}
+
+		List<String> problems = new ArrayList<>();
+		for (EntityDefinition wanderer : wanderers)
+		{
+			EntityDefinition.WanderBox box = wanderer.getWanderBox();
+			for (EntityDefinition piece : setPieces)
+			{
+				WorldPoint at = piece.getWorldLocation();
+				if (at.getPlane() == box.getPlane() && box.contains(at.getX(), at.getY()))
+				{
+					problems.add(wanderer.label() + " wanders " + box + ", which takes in "
+						+ piece.label() + " at " + at.getX() + "," + at.getY());
+				}
+			}
+		}
+
+		assertTrue("wander boxes over a set piece: " + problems, problems.isEmpty());
+		// The sample, as in the test above: every box and every set piece was looked at.
+		assertEquals("wander boxes checked", 63, wanderers.size());
+		assertEquals("set pieces checked against them", 77, setPieces.size());
 	}
 
 	/**

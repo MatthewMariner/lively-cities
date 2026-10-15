@@ -6,6 +6,7 @@ import java.awt.image.BufferedImage;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiFunction;
 import javax.annotation.Nullable;
 import javax.inject.Inject;
 import net.runelite.api.Client;
@@ -41,7 +42,10 @@ import net.runelite.client.ui.overlay.OverlayPosition;
  *
  * <p><b>The sprite.</b> Fetched through RuneLite's {@link SpriteManager}, on the client
  * thread this overlay renders on, and kept per prayer once it has loaded; a null (sprites
- * not loaded yet) is not kept, so the next frame asks again.
+ * not loaded yet) is not kept, so the next frame asks again. The overlay holds
+ * {@code SpriteManager.getSprite} as a function of archive and frame rather than the
+ * manager itself, so that a test can stand in for the manager and see which frame was
+ * asked for: the manager's only constructor is private.
  */
 class OverheadPrayerOverlay extends Overlay
 {
@@ -61,7 +65,9 @@ class OverheadPrayerOverlay extends Overlay
 
 	private final Client client;
 	private final EntityScene scene;
-	private final SpriteManager spriteManager;
+
+	/** {@code SpriteManager.getSprite(archive, frame)}, or a test's stand-in for it. */
+	private final BiFunction<Integer, Integer, BufferedImage> sprites;
 
 	/** Loaded icons, by prayer. Only ever holds a non-null image. */
 	private final Map<OverheadPrayer, BufferedImage> icons = new EnumMap<>(OverheadPrayer.class);
@@ -69,10 +75,23 @@ class OverheadPrayerOverlay extends Overlay
 	@Inject
 	OverheadPrayerOverlay(LivelyCitiesPlugin plugin, Client client, EntityScene scene, SpriteManager spriteManager)
 	{
+		// A lambda rather than spriteManager::getSprite, which would dereference the
+		// manager here; a lambda reads it on the first frame that asks for an icon.
+		this(plugin, client, scene, (archive, frame) -> spriteManager.getSprite(archive, frame));
+	}
+
+	/**
+	 * @param sprites looks up one frame of one sprite archive, as
+	 * {@code SpriteManager.getSprite} does: the image, or {@code null} if the client has
+	 * not loaded its sprites yet
+	 */
+	OverheadPrayerOverlay(LivelyCitiesPlugin plugin, Client client, EntityScene scene,
+		BiFunction<Integer, Integer, BufferedImage> sprites)
+	{
 		super(plugin);
 		this.client = client;
 		this.scene = scene;
-		this.spriteManager = spriteManager;
+		this.sprites = sprites;
 
 		// The same placement as the text: over the world, under the interface, and below
 		// anything that is actually telling the user something.
@@ -139,16 +158,18 @@ class OverheadPrayerOverlay extends Overlay
 	}
 
 	/**
-	 * The headicon for one prayer. Package-private and non-final so a test can stand in
-	 * for it: {@code SpriteManager}'s only constructor is private (1.13.2), and this repo
-	 * has no mocking framework and does not use reflection.
+	 * The headicon for one prayer: its frame of {@link OverheadPrayer#SPRITE_ARCHIVE}.
+	 * Package-private and non-final so a test can stand in for it when the sprite is not
+	 * what it is testing; the test that is about the sprite stands in for the lookup below
+	 * it instead, because {@code SpriteManager}'s only constructor is private (1.13.2) and
+	 * this repo has no mocking framework and does not use reflection.
 	 *
 	 * @return the image, or {@code null} if the client has not loaded its sprites yet
 	 */
 	@Nullable
 	BufferedImage sprite(OverheadPrayer prayer)
 	{
-		return spriteManager.getSprite(OverheadPrayer.SPRITE_ARCHIVE, prayer.getSpriteFrame());
+		return sprites.apply(OverheadPrayer.SPRITE_ARCHIVE, prayer.getSpriteFrame());
 	}
 
 	/**
