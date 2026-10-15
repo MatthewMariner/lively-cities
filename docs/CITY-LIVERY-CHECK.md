@@ -189,8 +189,9 @@ distance** high enough that a figure is drawn before you arrive.
 
 **`Crowded` adds nothing to this walk and can be left alone.** Every one of these
 127 records carries `"noEcho": true`, so the setting derives nothing from any of
-them; it still adds the same 51 derived figures it added before this pass, all of
-them hanging off records `docs/CITY-TOP-UP-CHECK.md` already covers.
+them; it still adds the derived figures it added before this pass (51 when this pass
+landed, 50 since the 2026-10-14 face repaint), all of them hanging off records
+`docs/CITY-TOP-UP-CHECK.md` already covers.
 
 ## What a tick means
 
@@ -314,6 +315,9 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
       Livery: none — donor's own colours, darkened
       Placed near: Andre, 3 tiles
       Says: "Only as far as the ditch."
+      **Face repainted 2026-10-14.** The skin slot was `43030`, a flat grey, so the
+      face and hands rendered that colour. Now `4541`, a warm tan. **What to look
+      for:** a face and hands that are not grey.
 
 - [ ] **Vorn** — `3087, 3500, 0`, stationary, facing east
       Examine: "Reading the same notice board he read on the way out."
@@ -338,6 +342,9 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
       Kit: "Ilsa" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
       Placed near: Andre, 6 tiles
+      **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
+      face and hands rendered that colour. Now `5572`, a golden complexion. **What
+      to look for:** a face and hands that are not crimson.
 
 - [ ] **Brack** — `3103, 3495, 0`, stationary, facing north
       Examine: "Between the bank and the gate, as usual."
@@ -451,6 +458,9 @@ three figures in the busiest place in the game.
       Kit: "Ilsa" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: Grand Exchange cut 1 — torso `48707`, legs `48690`
       Placed near: Gunnar, 3 tiles
+      **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
+      face and hands rendered that colour. Now `4558`, a fair complexion. **What to
+      look for:** a face and hands that are not crimson.
 
 - [ ] **Bosley** — `3157, 3491, 0`, stationary, facing east
       Examine: "He came for one thing and is leaving with four."
@@ -476,6 +486,9 @@ three figures in the busiest place in the game.
       Kit: "Idris" (10804) · `HumanLeanReady` / `HumanWalk`
       Livery: Grand Exchange cut 1 — torso `48707`, legs `48690`
       Placed near: Peter, 4 tiles
+      **Face repainted 2026-10-14.** The skin slot was `43030`, a flat grey, so the
+      face and hands rendered that colour. Now `3507`, a ruddy tan. **What to look
+      for:** a face and hands that are not grey.
 
 - [ ] **Ottoline** — `3170, 3496, 0`, stationary, facing south
       Examine: "She has the look of somebody who bought at the top."
@@ -572,6 +585,9 @@ Exchange figure in one frame, this is the pair to report.
       Livery: Al Kharid cut 0 — torso `55085`, legs `55072`
       Placed near: Tarik (unwalked), 4 tiles
       Says: "Not until the shade moves."
+      **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
+      face and hands rendered that colour. Now `4645`, a dark brown. **What to look
+      for:** a face and hands that are not crimson.
 
 - [ ] **Karim** — `3318, 3140, 0`, stationary, facing west
       Examine: "Waiting for the herd to come back to him."
@@ -592,6 +608,9 @@ Exchange figure in one frame, this is the pair to report.
       Kit: "Idris" (10804) · `NervousIdle` / `HumanWalk`
       Livery: Al Kharid cut 0 — torso `55085`, legs `55072`
       Placed near: Ali the wanderer, 7 tiles
+      **Face repainted 2026-10-14.** The skin slot was `43030`, a flat grey, so the
+      face and hands rendered that colour. Now `6705`, a deep bronze. **What to look
+      for:** a face and hands that are not grey.
 
 - [ ] **Samira** — `3289, 3245, 0`, stationary, facing south
       Examine: "She has done this road often enough to know the shade."
@@ -724,6 +743,9 @@ exactly as empty as it was.
       Kit: "Ilsa" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: Ardougne cut 1 — torso `1977`, legs `1962`
       Placed near: Sela (unwalked), 4 tiles
+      **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
+      face and hands rendered that colour. Now `4564`, a pale complexion. **What to
+      look for:** a face and hands that are not crimson.
 
 - [ ] **Ferrand** — `2727, 3350, 0`, stationary, facing north
       Examine: "He has the letter. He is less sure about the seal."
@@ -774,6 +796,9 @@ Catherby and is flagged below.
       Kit: "Idris" (10804) · `NervousIdle` / `HumanWalk`
       Livery: Catherby cut 2 — torso `34480`, legs `34462`
       Placed near: Peri (unwalked), 3 tiles
+      **Face repainted 2026-10-14.** The skin slot was `43030`, a flat grey, so the
+      face and hands rendered that colour. Now `4541`, a warm tan. **What to look
+      for:** a face and hands that are not grey.
 
 - [ ] **Netta** — `2754, 3438, 0`, **wanders** `2754,3436 .. 2757,3440`, facing north
       Examine: "Gathering, mostly. Some of it on purpose."
@@ -813,6 +838,9 @@ Catherby and is flagged below.
       Kit: "Ilsa" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: Catherby cut 0 — torso `34490`, legs `34472`
       Placed near: Ilsa (unwalked), 4 tiles
+      **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
+      face and hands rendered that colour. Now `2524`, a rosy, fair complexion.
+      **What to look for:** a face and hands that are not crimson.
 
 - [ ] **Alric** — `2856, 3433, 0`, stationary, facing west
       Examine: "He has seen the boat and is not impressed by it."
@@ -992,6 +1020,9 @@ walk first.
       Kit: "Idris" (10804) · `HumanIdle` / `HumanWalk`
       Livery: Falador cut 1 — torso `119`, legs `102`
       Placed near: Alwin (unwalked), 3 tiles
+      **Face repainted 2026-10-14.** The skin slot was `43030`, a flat grey, so the
+      face and hands rendered that colour. Now `3507`, a ruddy tan. **What to look
+      for:** a face and hands that are not grey.
 
 - [ ] **Isolde** — `2961, 3387, 0`, stationary, facing east
       Examine: "She is waiting for the bell and pretending not to be."
@@ -1010,6 +1041,9 @@ walk first.
       Kit: "Ilsa" (11317) · `Think` / `HumanWalk`
       Livery: Falador cut 3 — torso `107`, legs `43818`
       Placed near: Berta (unwalked), 3 tiles
+      **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
+      face and hands rendered that colour. Now `4558`, a fair complexion. **What to
+      look for:** a face and hands that are not crimson.
 
 - [ ] **Osbert** — `2972, 3387, 0`, stationary, facing west
       Examine: "Explaining the rules of the park to nobody in particular."
@@ -1112,6 +1146,9 @@ is within seven tiles of a shipped one.*
       Livery: Lumbridge cut 1 — torso `40512`, legs `40496`
       Placed near: Mike, 4 tiles
       Says: "It is north. Keep going."
+      **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
+      face and hands rendered that colour. Now `4562`, a fair complexion. **What to
+      look for:** a face and hands that are not crimson.
 
 - [ ] **Roderick** — `3232, 3234, 0`, stationary, facing north
       Examine: "Between the shop and the castle, and stuck there."
@@ -1136,6 +1173,9 @@ is within seven tiles of a shipped one.*
       Kit: "Idris" (10804) · `HumanIdle` / `HumanWalk`
       Livery: Lumbridge cut 1 — torso `40512`, legs `40496`
       Placed near: Zack, 7 tiles
+      **Face repainted 2026-10-14.** The skin slot was `43030`, a flat grey, so the
+      face and hands rendered that colour. Now `5555`, a weathered tan. **What to
+      look for:** a face and hands that are not grey.
 
 - [ ] **Fenna** — `3218, 3253, 0`, stationary, facing north
       Examine: "She has crossed the bridge twice and is thinking about a third."

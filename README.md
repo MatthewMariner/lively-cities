@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.12.37-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-585-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-588-brightgreen)](#development)
 
 </div>
 
@@ -44,7 +44,7 @@ load, and **nothing another player can see**.
 | **63 wander**, 206 stand still | 5 of the 206 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
 | **9 places** | Varrock (105), Lumbridge (35), Falador (26), Al Kharid (24), Ardougne (24), Catherby (24), Draynor (25), the Grand Exchange (25), Edgeville (23) |
 | **A colour per city** | Varrock's gold, Falador's white, Lumbridge's blue, Ardougne's red — measured off the game's own banners and armour. The other four liveried cities have no heraldry of their own, so their colours are named choices instead, and Edgeville has no livery at all |
-| **318 at Crowded** | an optional density that adds 49 derived extras on top |
+| **319 at Crowded** | an optional density that adds 50 derived extras on top |
 
 <!-- SCREENSHOT: a close-up of two or three citizens with distinct appearances, ideally one
      mid-walk. Save as docs/img/citizens.png and replace with:
@@ -210,7 +210,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **585 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **588 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -331,9 +331,13 @@ Stated plainly, because you will find them anyway.
   head model is authored in one colour, four records painted it near-black, and no test
   knew that model was a face. `BodySlots` now carries a measured table of the 29 head
   models, and `BodySlotLintTest` asks that every kit-built human wears one head and that
-  its face slot is either untouched or a complexion. Six kits that wear two or more heads
-  and 24 faces painted outside the gamut remain (Marlow, in Draynor Manor, among them), and
-  are named in the test so the lists can only shrink.
+  its face slot is either untouched or a complexion that is not black (the gamut looks at
+  hue and saturation only, so the face rule adds a lightness floor of its own, measured
+  between the darkest complexion upstream ships and the black the farm shipped). Five
+  upstream kits that wear two or more heads remain, named in the test so the list can only
+  shrink. The 24 faces this project's own records had painted grey, crimson or white were
+  repainted in the commit after it, in a different complexion each where they could be, and
+  nothing of that kind is left.
 - **Distant figures pop in** past ~16 tiles. See Render distance above.
 - **Smoothing needs RuneLite's own Animation Smoothing plugin** turned on. With it off,
   nothing in the game interpolates — real NPCs included — so our figures look equally steppy.
@@ -388,7 +392,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 585 tests
+./gradlew build            # compile and run the 588 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)

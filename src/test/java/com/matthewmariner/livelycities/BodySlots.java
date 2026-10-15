@@ -252,12 +252,19 @@ final class BodySlots
 	 * faces, the same as {@code 208}, plus 88 of a brown-red hood. Worn beside any other
 	 * head it is a second face in the same space, which is what the two-heads rule in
 	 * {@link BodySlotLintTest} is about. The decoder is approximate on absolute bounds
-	 * (it is off by a few units on {@code 185} and {@code 16519}), and it has no bounds
-	 * for 38 shipped ids, mostly legs, boots and dwarf parts. For 37 of those the colours
-	 * do decode and none has a single face in either face colour, so the third criterion
-	 * rules them out regardless; the 38th, {@code 32204}, does not decode at all and is
-	 * the Rift guardian's whole body, already in {@link #LEGS}, {@link #FEET} and
-	 * {@link #HANDS}.
+	 * (it is off by a few units on {@code 185} and {@code 16519}). The first-pass table
+	 * those bounds were read from, {@code bounds.json}, has no usable entry for 38
+	 * shipped ids, mostly legs, boots and dwarf parts: 37 are absent from it and
+	 * {@code 32204} is recorded in it as a decode that did not fit. That is a statement
+	 * about the table and not about the decoder. The later decoder, {@code mb4.bounds},
+	 * returns a result for 323 of the 324 shipped ids and fails only on {@code 32204},
+	 * but several of the 37 results it adds are visibly rough (a bound of several
+	 * thousand units on a part that is a few dozen across), so the third criterion
+	 * carries the argument for them rather than the first two: for all 37 the colours
+	 * decode exactly and none has a single face in either face colour, which rules them
+	 * out regardless of where their vertices fall. {@code 32204} does not decode at
+	 * all; it is the Rift guardian's whole body, already in {@link #LEGS},
+	 * {@link #FEET} and {@link #HANDS}.
 	 */
 	static final Set<Integer> HEAD = set(
 		206, 207, 208, 211, 214, 217, 219, 220, 223, 228, 230, 231, 235, 378,
@@ -310,6 +317,65 @@ final class BodySlots
 	static int faceColourOf(int headModelId)
 	{
 		return headModelId == SINGLE_COLOUR_HEAD ? SINGLE_COLOUR_HEAD_BASE : SKIN_BASE;
+	}
+
+	/**
+	 * The lightness floor of a face: a colour painted onto a head's face slot has to be
+	 * inside {@link CitizenEcho#isFlesh}'s gamut <b>and</b> have a lightness of at least
+	 * this, on the game's 7-bit scale ({@code colour & 0x7F}).
+	 *
+	 * <h2>Why a floor, when the gamut deliberately has none</h2>
+	 *
+	 * <p>{@link CitizenEcho#isFlesh} is a test of hue and saturation, and says so: it is a
+	 * rule about where skin-coloured paint may go, not about how dark a complexion may be,
+	 * and the {@code Crowded} derivation relies on it staying that way. A rule about a
+	 * <i>face</i> is a different question. A face that is hue 4, saturation 3 and
+	 * lightness 5 passes the gamut and renders as a black head, which is the fault this
+	 * table's head rules exist to catch. It was demonstrated, not guessed: "Hesper"'s
+	 * face painted {@code 4485} (hue 4, saturation 3, lightness 5) kept every head test
+	 * green before the floor existed.
+	 *
+	 * <h2>How it was measured, 2026-10-14</h2>
+	 *
+	 * <p>Over the 74 face slots in the shipped dataset (every {@code find} slot aimed at
+	 * a head's face colour, see {@link #faceColourOf}):
+	 *
+	 * <ul>
+	 *   <li><b>The darkest face the gamut accepts is {@code 6806}: hue 6, saturation 5,
+	 *       lightness 22.</b> It is upstream's "Ambatu" in Al Kharid, a dark-skinned
+	 *       character and not a fault; the next darkest is this project's own "Merryn" at
+	 *       {@code 2714}, lightness 26, and every face added since is lightness 37 or
+	 *       more. A floor above 22 would refuse a face upstream ships on purpose.</li>
+	 *   <li><b>The lightest black face that ever shipped is {@code 10508}: hue 10,
+	 *       saturation 2, lightness 12.</b> It is the colour four farm and village records
+	 *       painted their head, under a hat of the same colour, and it is what a player
+	 *       called "no head". It is outside the gamut by hue, so the gamut caught it; the
+	 *       floor exists for the same colour moved one hue band to the left, where
+	 *       {@code 4485} (lightness 5) is the probe. No shipped face is in the hue band
+	 *       and black, so the floor has nothing to refuse today and is there for the next
+	 *       record that tries it.</li>
+	 *   <li>The other off-gamut faces that shipped were a dark crimson ({@code 916},
+	 *       lightness 20), a flat grey ({@code 43030}, lightness 22) and a dark blue
+	 *       ({@code 37394}, lightness 18). They are wrong by hue or saturation and are no
+	 *       evidence about lightness: a face is not refused for being dark, only for being
+	 *       black.</li>
+	 * </ul>
+	 *
+	 * <p>The floor is the midpoint of the gap between the two: 12 is the lightest black
+	 * ever shipped, 22 is the darkest complexion upstream ships, and 17 is five from each.
+	 * It is a judgement inside a measured gap and not a measurement, and the gap is
+	 * asserted by {@link BodySlotLintTest#theFaceLightnessFloorSitsInTheGapBetweenTheBlackHeadAndTheDarkestComplexion}
+	 * so that moving it out of the gap fails a test rather than a reviewer's memory.
+	 */
+	static final int FACE_MIN_LIGHTNESS = 17;
+
+	/**
+	 * @return whether {@code colour} is acceptable on a head's face slot: inside the flesh
+	 * gamut, and at least {@link #FACE_MIN_LIGHTNESS} light
+	 */
+	static boolean isAFace(short colour)
+	{
+		return CitizenEcho.isFlesh(colour) && (colour & 0x7F) >= FACE_MIN_LIGHTNESS;
 	}
 
 	/**

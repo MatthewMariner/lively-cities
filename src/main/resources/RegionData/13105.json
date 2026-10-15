@@ -125,7 +125,7 @@
             "modelRecolorReplace": [
                 10351,
                 10421,
-                10351
+                6705
             ],
             "idleAnimation": "HumanIdle"
         },
@@ -176,7 +176,7 @@
             "modelRecolorReplace": [
                 4537,
                 4525,
-                10353
+                4525
             ],
             "idleAnimation": "HumanIdle"
         },
@@ -211,7 +211,7 @@
                 59515
             ],
             "modelRecolorReplace": [
-                127,
+                6709,
                 127,
                 127,
                 6705
@@ -373,7 +373,7 @@
             ],
             "modelRecolorReplace": [
                 34213,
-                916,
+                4645,
                 55085,
                 55072,
                 4558,

@@ -286,6 +286,7 @@ public class AuthoredRecordsTest
 		TreeSet<String> repaletted = new TreeSet<>();
 		TreeSet<String> legsLifted = new TreeSet<>();
 		TreeSet<String> headLifted = new TreeSet<>();
+		TreeSet<String> complexionLifted = new TreeSet<>();
 		int checked = 0;
 
 		for (Record ours : all)
@@ -353,6 +354,10 @@ public class AuthoredRecordsTest
 			{
 				headLifted.add(ours.name);
 			}
+			if (lifted != null && lifted.complexion > 0)
+			{
+				complexionLifted.add(ours.name);
+			}
 
 			if (reDealtFrom == null)
 			{
@@ -403,7 +408,7 @@ public class AuthoredRecordsTest
 		assertEquals("authored records whose legs slot had to be lifted off the flesh "
 				+ "gamut the rotation dealt onto it: " + legsLifted,
 			new TreeSet<>(Arrays.asList(
-				"Berta", "Brother Edwy", "Marlow", "Nessa", "Osric", "Tarik", "Tobias")),
+				"Brother Edwy", "Marlow", "Nessa", "Osric", "Tarik", "Tobias")),
 			legsLifted);
 
 		// The third exception, added 2026-10-14 and bounded the same way: one slot, the
@@ -414,7 +419,18 @@ public class AuthoredRecordsTest
 			new TreeSet<>(Arrays.asList("Hesper")),
 			headLifted);
 
-		// The sample guard this file's siblings all carry: the three rules above are
+		// A further one, added 2026-10-14 in the follow-up to the head repair and bounded
+		// the same way: one slot, the face's, moved onto a complexion from a colour the
+		// rotation dealt it that is not one. See
+		// everyComplexionLiftIsTheFaceSlotAndNothingElse. Berta is not here: she was
+		// re-based on a kit with no skin slot, so her face is the game's own.
+		assertEquals("authored records whose face slot had to be lifted onto a complexion "
+				+ "because the rotation dealt it a colour that is not one: " + complexionLifted,
+			new TreeSet<>(Arrays.asList("Alwin", "Fahd", "Halima", "Idris", "Ilsa", "Marlow",
+				"Nadir", "Osric", "Tarik", "Tobias", "Yusra")),
+			complexionLifted);
+
+		// The sample guard this file's siblings all carry: the rules above are
 		// inside the loop, so a scan that found no marked records would pass having
 		// asked nothing at all.
 		assertEquals("every authored record has to have been put through the rule",
@@ -587,14 +603,216 @@ public class AuthoredRecordsTest
 	}
 
 	/**
-	 * <b>The seven legs lifts, and the honest reason each one is a lift rather than a
+	 * <b>The eleven complexion lifts: one slot, the face's, and nothing else.</b>
+	 *
+	 * <p>Twenty-four of this project's own records painted a head's face a colour that is
+	 * not a complexion (see {@link BodySlotLintTest#noHeadIsPaintedAComplexionOutOfTheFleshGamut}):
+	 * thirteen of the livery pass's, which author a palette outright and needed no
+	 * exception, and eleven of the top-up's, which are a donor's palette rotated and did.
+	 * A rotation deals whatever the donor wore on a trim, a robe or a sash onto the face
+	 * slot, and the rule that an authored palette is a rotation leaves no way to say "and
+	 * then give him a face". This is that way, and this test is what stops it being a
+	 * licence.
+	 *
+	 * <h2>What a complexion lift is allowed to be</h2>
+	 *
+	 * <p>Exactly one slot, it has to be the one aimed at {@link BodySlots#SKIN_BASE}, the
+	 * colour the rotation would have dealt there has to be one {@link BodySlots#isAFace}
+	 * refuses, and the colour put there has to be one it accepts. Every other slot is
+	 * held to the rotation, or to one of the three older exceptions. This asserts, for
+	 * each of the eleven, that the lift is one slot, that the record has exactly one
+	 * skin slot to lift, that the colour it was lifted to is a face, and that some
+	 * rotation of its donor did deal a refused colour there (without which "lift" would
+	 * be a word for a repaint).
+	 *
+	 * <h2>Forced, and not</h2>
+	 *
+	 * <p>{@link #noRotationOfThoseSixDonorsCouldHaveHeldTheFaceColourInPlace} makes the
+	 * demand that an exception be forced, and it is the right demand. It is met for six
+	 * of the eleven and not for five, and the split is pinned rather than argued:
+	 *
+	 * <ul>
+	 *   <li><b>"Idris", "Ilsa", "Alwin", "Tarik", "Halima" and "Fahd" are forced.</b> Their
+	 *       donors carry exactly one colour that is a face, and on the face slot, so every
+	 *       rotation but the identity moves it off. Counting only rotations that also keep
+	 *       the skin base off a garment and flesh off the legs
+	 *       ({@link #cleanRotationsKeepingTheFaceOf}), none exists.</li>
+	 *   <li><b>"Osric", "Tobias", "Marlow", "Nadir" and "Yusra" are not.</b> A rotation
+	 *       exists that keeps a face on the face slot and breaks no other rule. It was
+	 *       not taken, for the reason the legs lifts give for the same choice and with the
+	 *       same candour: a rotation repaints every slot in the record to fix one, and
+	 *       these five ship with tunics, hair and sashes somebody has looked at. For
+	 *       "Tobias" and "Marlow" there is the further point that the gardener palette
+	 *       admits exactly one such rotation and both are built from it, so taking it
+	 *       would have made them twins. For "Yusra" the one rotation puts a flesh colour
+	 *       on the torso, which moves a count pinned in {@link BodySlotLintTest}. That is
+	 *       this pass's judgement and not a rule, and it is written down as one.</li>
+	 * </ul>
+	 *
+	 * <h2>Mutation, and what it caught (2026-10-14)</h2>
+	 *
+	 * <ul>
+	 *   <li>Giving "Sancie" or any other livery record its crimson back is caught by
+	 *       {@link BodySlotLintTest}, not here, since a livery palette is free; giving
+	 *       "Idris" {@code 43030} back is caught by both, here as a drop in the set
+	 *       below.</li>
+	 *   <li>Painting a second slot of "Idris" a complexion, say his torso, fails the
+	 *       re-deal rule, because the exception names the skin-base slot and only it.
+	 *       Deleting the {@code find == SKIN_BASE} test from {@code reDealOf} makes that
+	 *       same edit pass the re-deal rule, which is what shows that test is what bounds
+	 *       the exception; it is then this test's one-lift and one-skin-slot assertions
+	 *       that go red, so the bound is held twice.</li>
+	 *   <li>Painting "Idris"'s face {@code 4485}, a black in the skin hue band, fails the
+	 *       re-deal rule: the colour put there must be one {@code isAFace} accepts, and
+	 *       with a bare {@code isFlesh} in its place it would have been lifted.</li>
+	 *   <li>Taking the exception out of {@code reDealOf} altogether fails the main
+	 *       re-deal test on the eleven names.</li>
+	 * </ul>
+	 */
+	@Test
+	public void everyComplexionLiftIsTheFaceSlotAndNothingElse()
+	{
+		List<Record> all = shippedRecords();
+		TreeSet<String> lifted = new TreeSet<>();
+		TreeSet<String> hadACleanRotationAvailable = new TreeSet<>();
+		TreeSet<Integer> complexions = new TreeSet<>();
+
+		for (Record ours : all)
+		{
+			if (!ours.isOurs())
+			{
+				continue;
+			}
+
+			for (Record donor : all)
+			{
+				if (donor.isOurs()
+					|| !Arrays.equals(donor.modelIds, ours.modelIds)
+					|| !Arrays.equals(donor.recolorFind, ours.recolorFind))
+				{
+					continue;
+				}
+
+				Lift lift = reDealOf(ours.recolorReplace, donor.recolorReplace, ours.recolorFind);
+				if (lift == null || lift.complexion == 0)
+				{
+					continue;
+				}
+
+				lifted.add(ours.name);
+				assertEquals(ours.describe() + " lifts more than the one face slot",
+					1, lift.complexion);
+
+				if (cleanRotationsKeepingTheFaceOf(donor.recolorReplace, ours.recolorFind) > 0)
+				{
+					hadACleanRotationAvailable.add(ours.name);
+				}
+
+				short[] mine = shorts(ours.recolorReplace);
+				short[] theirs = shorts(donor.recolorReplace);
+				int skinSlots = 0;
+				int rotationsThatWouldHaveDealtANonFace = 0;
+				for (int i = 0; i < mine.length; i++)
+				{
+					if ((ours.recolorFind[i] & 0xFFFF) != BodySlots.SKIN_BASE)
+					{
+						continue;
+					}
+
+					skinSlots++;
+					assertTrue(ours.describe() + " lifts its face slot onto " + mine[i]
+							+ ", which is not a colour a face may be",
+						BodySlots.isAFace(mine[i]));
+					complexions.add(mine[i] & 0xFFFF);
+
+					for (int deal = 1; deal < theirs.length; deal++)
+					{
+						short[] dealt = CitizenEcho.redeal(theirs, deal);
+						if (!Arrays.equals(dealt, theirs) && !BodySlots.isAFace(dealt[i]))
+						{
+							rotationsThatWouldHaveDealtANonFace++;
+						}
+					}
+				}
+
+				assertEquals(ours.describe() + " has to have exactly one skin slot to lift",
+					1, skinSlots);
+				assertTrue(ours.describe() + " is marked as a complexion lift but no rotation "
+						+ "of " + donor.describe() + " deals a refused colour onto its face",
+					rotationsThatWouldHaveDealtANonFace > 0);
+			}
+		}
+
+		assertEquals("authored records carrying a complexion lift", new TreeSet<>(Arrays.asList(
+			"Alwin", "Fahd", "Halima", "Idris", "Ilsa", "Marlow", "Nadir", "Osric", "Tarik",
+			"Tobias", "Yusra")), lifted);
+
+		// The split that keeps the javadoc above honest: five had a rotation that kept the
+		// face, and the other six are forced.
+		assertEquals("complexion lifts that had a rotation that kept the face available instead",
+			new TreeSet<>(Arrays.asList("Marlow", "Nadir", "Osric", "Tobias", "Yusra")),
+			hadACleanRotationAvailable);
+
+		// Not everyone the same: the eleven are nine different complexions, by value.
+		assertEquals("distinct complexions across the eleven lifted faces: " + complexions,
+			9, complexions.size());
+	}
+
+	/**
+	 * How many distinct rotations of {@code donor} leave a colour {@link BodySlots#isAFace}
+	 * accepts on every {@link BodySlots#SKIN_BASE} slot, put the skin base on nothing else,
+	 * and put nothing inside {@link CitizenEcho#isFlesh}'s gamut on the
+	 * {@link BodySlots#LEGS_BASE} slot.
+	 *
+	 * <p>The same question {@link #cleanRotationsOf} asks, with the face added, and kept
+	 * apart from it on purpose: {@link #everyLegsLiftIsOneSlotMovedOffTheFleshGamutAndNothingElse}
+	 * pins its answer for the legs lifts, and a face clause there would change what that
+	 * test means.
+	 */
+	private static int cleanRotationsKeepingTheFaceOf(int[] donor, int[] find)
+	{
+		short[] theirs = shorts(donor);
+		TreeSet<String> seen = new TreeSet<>();
+		int clean = 0;
+
+		for (int deal = 1; deal < theirs.length; deal++)
+		{
+			short[] dealt = CitizenEcho.redeal(theirs, deal);
+			if (Arrays.equals(dealt, theirs) || !seen.add(Arrays.toString(dealt)))
+			{
+				continue;
+			}
+
+			boolean ok = true;
+			for (int i = 0; i < dealt.length && ok; i++)
+			{
+				int base = find[i] & 0xFFFF;
+				ok = !((dealt[i] & 0xFFFF) == BodySlots.SKIN_BASE && base != BodySlots.SKIN_BASE)
+					&& !(base == BodySlots.LEGS_BASE && CitizenEcho.isFlesh(dealt[i]))
+					&& !(base == BodySlots.SKIN_BASE && !BodySlots.isAFace(dealt[i]));
+			}
+
+			if (ok)
+			{
+				clean++;
+			}
+		}
+
+		return clean;
+	}
+
+	/**
+	 * <b>The six legs lifts, and the honest reason each one is a lift rather than a
 	 * different rotation.</b>
 	 *
 	 * <p>{@link BodySlotLintTest#noLegsSlotIsPaintedAColourFromTheFleshGamut} refuses any
 	 * legs slot painted a colour inside {@link CitizenEcho#isFlesh}'s gamut. Seven of the
 	 * thirty-three authored records inherited such a colour from their donor's rotation,
 	 * so seven had to move — and the question this test answers is <b>what "move" was
-	 * allowed to mean</b>.
+	 * allowed to mean</b>. It is six now: "Berta" was re-based on 2026-10-14, for a
+	 * reason that had nothing to do with her legs (her kit wore two heads), onto a kit
+	 * whose rotation needs no lift at all, and what follows is about the six that
+	 * remain.
 	 *
 	 * <h2>What a lift is allowed to be</h2>
 	 *
@@ -608,7 +826,7 @@ public class AuthoredRecordsTest
 	 *
 	 * <p>{@link #noRotationOfThoseSixDonorsCouldHaveHeldTheFaceColourInPlace} makes
 	 * exactly that demand of the face-colour exception, and it is a fair demand to make
-	 * of this one too. The answer is that it was available six times out of seven and was
+	 * of this one too. The answer is that it was available five times out of six and was
 	 * taken none of them, for two different reasons, both counted below rather than
 	 * asserted away:
 	 *
@@ -625,12 +843,13 @@ public class AuthoredRecordsTest
 	 *       already wearing it — in Al Kharid, the same city as Tarik, which is a twin
 	 *       standing where somebody can see both halves. Trading a bare leg for a
 	 *       duplicate is not a repair.</li>
-	 *   <li><b>"Osric", "Berta" and "Nessa" had a clean rotation and it was not taken.</b>
+	 *   <li><b>"Osric" and "Nessa" had a clean rotation and it was not taken.</b>
 	 *       No twin would have resulted. The reason is scope and nothing grander: a
 	 *       rotation repaints every slot in the record — the face, the hair, the tunic —
-	 *       to fix the trousers, and these three ship today with faces and hair somebody
+	 *       to fix the trousers, and these two ship today with faces and hair somebody
 	 *       looked at. A lift changes the one slot that is wrong. This is the pass's
-	 *       judgement rather than a rule, so it is written down as one.</li>
+	 *       judgement rather than a rule, so it is written down as one. ("Berta" was a
+	 *       third until she was re-based; see above.)</li>
 	 * </ul>
 	 */
 	@Test
@@ -701,12 +920,12 @@ public class AuthoredRecordsTest
 		}
 
 		assertEquals("authored records carrying a legs lift", new TreeSet<>(Arrays.asList(
-			"Berta", "Brother Edwy", "Marlow", "Nessa", "Osric", "Tarik", "Tobias")), lifted);
+			"Brother Edwy", "Marlow", "Nessa", "Osric", "Tarik", "Tobias")), lifted);
 
-		// The count that keeps the javadoc above honest. Six of the seven could have been
+		// The count that keeps the javadoc above honest. Five of the six could have been
 		// re-rotated instead; the one that could not is the one that is also a face lift.
 		assertEquals("legs lifts that had an untouched rotation available instead",
-			new TreeSet<>(Arrays.asList("Berta", "Marlow", "Nessa", "Osric", "Tarik", "Tobias")),
+			new TreeSet<>(Arrays.asList("Marlow", "Nessa", "Osric", "Tarik", "Tobias")),
 			hadACleanRotationAvailable);
 	}
 
@@ -1075,9 +1294,9 @@ public class AuthoredRecordsTest
 	 *
 	 * @return {@code null} if {@code candidate} is not a distinct rotation of
 	 * {@code donor} at all; otherwise the rotation with the fewest lifted slots, counted
-	 * by <i>which</i> of the three permitted exceptions each one is
+	 * by <i>which</i> of the four permitted exceptions each one is
 	 *
-	 * <p><b>Three exceptions, all deliberately narrow, and counted apart.</b> A slot may
+	 * <p><b>Four exceptions, all deliberately narrow, and counted apart.</b> A slot may
 	 * not differ from the rotation for any reason a reader has to take on trust — only
 	 * for one of these, and only ever <i>away</i> from the thing that is refused:
 	 *
@@ -1090,7 +1309,8 @@ public class AuthoredRecordsTest
 	 *       each was forced.</li>
 	 *   <li><b>A legs lift.</b> The rotation would land a colour inside
 	 *       {@link CitizenEcho#isFlesh}'s gamut on the {@link BodySlots#LEGS_BASE} slot,
-	 *       and the candidate paints something outside it. Seven records, 2026-08-31, and
+	 *       and the candidate paints something outside it. Seven records, 2026-08-31 (six since
+	 *       "Berta" was re-based, 2026-10-14), and
 	 *       {@link #everyLegsLiftIsOneSlotMovedOffTheFleshGamutAndNothingElse} pins its
 	 *       shape.</li>
 	 *   <li><b>A head lift.</b> The rotation would land a colour outside the flesh gamut
@@ -1103,14 +1323,29 @@ public class AuthoredRecordsTest
 	 *       from disagreeing. One record, 2026-10-14, and
 	 *       {@link #noRotationOfTheFarmDonorCouldHaveGivenTheHeadASkinTone} proves it was
 	 *       forced.</li>
+	 *   <li><b>A complexion lift.</b> The rotation would land a colour that
+	 *       {@link BodySlots#isAFace} refuses — outside the flesh gamut, or inside it and
+	 *       black — on a {@code find = } {@link BodySlots#SKIN_BASE} slot, which is the
+	 *       face of every kit-built head but the single-colour one, and the candidate
+	 *       paints a colour it accepts. Exactly that slot: a record's other slots are
+	 *       held to the rotation, so this cannot be used to repaint a tunic. It may be
+	 *       the skin base itself, because on a slot aimed at skin that is the one
+	 *       colour {@link BodySlotLintTest#theSkinBaseOnANonGarmentSlotIsUpstreamsAloneAndIsNamed}
+	 *       is content with. Eleven records, 2026-10-14, and
+	 *       {@link #everyComplexionLiftIsTheFaceSlotAndNothingElse} pins its shape and
+	 *       says which of the eleven were forced and which were not.</li>
 	 * </ul>
 	 *
 	 * <p>Counted apart because the claims are not the same strength. A face lift is
 	 * <i>forced</i> — no rotation of those donors could have avoided it. A legs lift is
-	 * forced only once in its seven cases, and saying so is the whole point of keeping
+	 * forced only once in its six cases, and saying so is the whole point of keeping
 	 * the numbers separate rather than adding them up. A head lift is forced in its one
 	 * case, for the same reason a face lift is: the donor's only skin tone is on the
-	 * head slot, and any rotation moves it off.
+	 * head slot, and any rotation moves it off. A complexion lift is forced in six of
+	 * its eleven cases, for the same reason once more — the donor has one skin tone and
+	 * it is on the face, so every other rotation moves it off — and in the other five a
+	 * rotation that kept a face existed and was not taken, which is the legs lifts'
+	 * position and is argued the same way.
 	 */
 	private static Lift reDealOf(int[] candidate, int[] donor, int[] find)
 	{
@@ -1135,6 +1370,7 @@ public class AuthoredRecordsTest
 			int face = 0;
 			int legs = 0;
 			int head = 0;
+			int complexion = 0;
 			boolean usable = true;
 			for (int i = 0; i < dealt.length; i++)
 			{
@@ -1162,6 +1398,12 @@ public class AuthoredRecordsTest
 				{
 					head++;
 				}
+				else if ((find[i] & 0xFFFF) == BodySlots.SKIN_BASE
+					&& !BodySlots.isAFace(dealt[i])
+					&& BodySlots.isAFace(mine[i]))
+				{
+					complexion++;
+				}
 				else
 				{
 					usable = false;
@@ -1169,9 +1411,9 @@ public class AuthoredRecordsTest
 				}
 			}
 
-			if (usable && (best == null || face + legs + head < best.total()))
+			if (usable && (best == null || face + legs + head + complexion < best.total()))
 			{
-				best = new Lift(face, legs, head);
+				best = new Lift(face, legs, head, complexion);
 			}
 		}
 
@@ -1218,23 +1460,25 @@ public class AuthoredRecordsTest
 		return clean;
 	}
 
-	/** The three kinds of lifted slot a re-deal may carry, counted apart. @see #reDealOf */
+	/** The four kinds of lifted slot a re-deal may carry, counted apart. @see #reDealOf */
 	private static final class Lift
 	{
 		private final int face;
 		private final int legs;
 		private final int head;
+		private final int complexion;
 
-		Lift(int face, int legs, int head)
+		Lift(int face, int legs, int head, int complexion)
 		{
 			this.face = face;
 			this.legs = legs;
 			this.head = head;
+			this.complexion = complexion;
 		}
 
 		int total()
 		{
-			return face + legs + head;
+			return face + legs + head + complexion;
 		}
 	}
 
