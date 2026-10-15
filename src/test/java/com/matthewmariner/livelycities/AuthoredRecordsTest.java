@@ -115,16 +115,19 @@ public class AuthoredRecordsTest
 
 	/**
 	 * How many set-piece records ship in {@code citizenRoster} and in
-	 * {@code sceneryRoster}. <b>Zero and zero</b>: this scaffolding went in before any
-	 * record did, so every test that counts them is vacuous until a content commit moves
-	 * these two numbers, and says why beside them. They are kept apart because the
-	 * citizen total some other pins quote (269) moves with the first and the scenery
-	 * total (42) with the second.
+	 * {@code sceneryRoster}. The scaffolding went in at zero and zero, before any record
+	 * did; each content commit moves these two numbers and says why beside them. They
+	 * are kept apart because the citizen total some other pins quote (269 before the set
+	 * pieces) moves with the first and the scenery total (42) with the second.
+	 *
+	 * <p>Falador, 2026-10-14: 25 citizens (the water queue's eight, the protest's eleven
+	 * and three strolling couples) and 2 props (a dwarf multicannon and the Asgarnia
+	 * flagpole), all in {@code 11828.json}.
 	 */
-	private static final int SET_PIECE_CITIZENS = 0;
+	private static final int SET_PIECE_CITIZENS = 25;
 
 	/** @see #SET_PIECE_CITIZENS */
-	private static final int SET_PIECE_SCENERY = 0;
+	private static final int SET_PIECE_SCENERY = 2;
 
 	private static final int SET_PIECES = SET_PIECE_CITIZENS + SET_PIECE_SCENERY;
 
@@ -1237,7 +1240,8 @@ public class AuthoredRecordsTest
 		{
 			entities.addAll(loader.loadRegion(regionId).getEntities());
 		}
-		assertEquals("the whole shipped roster", 311, entities.size());
+		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props.
+		assertEquals("the whole shipped roster", 338, entities.size());
 
 		for (EntityDefinition entity : entities)
 		{
@@ -1303,13 +1307,13 @@ public class AuthoredRecordsTest
 	/**
 	 * The set-piece batch is counted, and its uuids are well formed.
 	 *
-	 * <p><b>Vacuous today, and this says so.</b> {@link #SET_PIECES} is zero, so the loop
-	 * below runs over nothing and every "for each record" assertion is true of the empty
-	 * set. What is not vacuous is the two counts, which fail the moment a record is added
-	 * without the pins being moved, the uuid-shape control at the end, and
-	 * {@link #aSetPieceRecordIsHeldToTheRules}, which proves the rules fire against a
-	 * fixture. The first content commit makes the loop real; it must move
-	 * {@link #SET_PIECE_CITIZENS} and {@link #SET_PIECE_SCENERY} and say why beside them.
+	 * <p>The scaffolding shipped this vacuous, with {@link #SET_PIECES} at zero; the
+	 * Falador commit made the loop real, with 27 records in it. The two counts fail the
+	 * moment a record is added without the pins being moved, the uuid-shape control at
+	 * the end proves the pattern is not a pattern that matches anything, and
+	 * {@link #aSetPieceRecordIsHeldToTheRules} proves the rules fire against a fixture.
+	 * Each content commit moves {@link #SET_PIECE_CITIZENS} and
+	 * {@link #SET_PIECE_SCENERY} and says why beside them.
 	 *
 	 * <p>The shape is {@code add3NNNN-xxxx-4xxx-yxxx-xxxxxxxxxxxx}: lowercase, a four
 	 * decimal digit counter and a version-4 shape like the {@code add1} and {@code add2}
@@ -1374,9 +1378,9 @@ public class AuthoredRecordsTest
 	 * <p>Citizens or scenery and nothing else, never a cameo, never dressed from one of
 	 * Draynor's interactive quest NPCs, and {@code "noEcho": true}. The rules are
 	 * {@link #setPieceOffences}; {@link #aSetPieceRecordIsHeldToTheRules} proves they can
-	 * fail. Run over the shipped data this is vacuous today (see
-	 * {@link #theSetPieceBatchIsCountedAndItsUuidsAreWellFormed}), so the sample guard at
-	 * the end is the count and not "at least one".
+	 * fail. The sample guard at the end is the count and not "at least one", so a record
+	 * that slipped past the loop (see
+	 * {@link #theSetPieceBatchIsCountedAndItsUuidsAreWellFormed}) shows up as a number.
 	 */
 	@Test
 	public void everySetPieceRecordObeysTheSetPieceRules()
@@ -1504,9 +1508,9 @@ public class AuthoredRecordsTest
 	/**
 	 * {@code NOTICE} item 14's table, checked the way items 8 and 12 are: region, count
 	 * and name against the shipped data. A scenery record has no name, so it is listed by
-	 * its uuid counter ({@code add30012}). <b>Vacuous today</b>: the table is empty and so
-	 * are the records, so this proves the item exists, names its marker and agrees with
-	 * zero; it starts checking rows with the first record.
+	 * its uuid counter ({@code add30012}). The scaffolding shipped the table empty, when
+	 * this proved only that the item existed and agreed with zero; it has checked rows
+	 * since the Falador commit filled the first one.
 	 */
 	@Test
 	public void theSetPieceNoticeTableMatchesWhatWasActuallyAdded() throws IOException

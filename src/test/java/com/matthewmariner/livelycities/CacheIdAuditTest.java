@@ -34,7 +34,7 @@ public class CacheIdAuditTest
 	 * {@link ShippedModelIds#distinct()} — two independent readings of the same
 	 * dataset, one through {@link EntityDefinition} (validated, what the render
 	 * core actually uses) and one straight off the raw JSON
-	 * ({@link ModelIdAuditTest} pins the raw one at 324). They have to agree,
+	 * ({@link ModelIdAuditTest} pins the raw one at 328). They have to agree,
 	 * because the shipped dataset has zero skipped records and zero non-positive
 	 * ids — if they ever disagree, either a record started being skipped or a
 	 * non-positive id crept into the corpus, and this is what would notice
@@ -49,7 +49,9 @@ public class CacheIdAuditTest
 		assertEquals("every City-claimed region has to load", 27, dataset.regionsLoaded);
 		assertEquals("collect() must see exactly the raw dataset's distinct model ids",
 			ShippedModelIds.distinct(), dataset.modelIds);
-		assertEquals(324, dataset.modelIds.size());
+		// 324 until the Falador set pieces (NOTICE item 14) brought two buckets, a
+		// multicannon and a flagpole.
+		assertEquals(328, dataset.modelIds.size());
 	}
 
 	/**
@@ -93,8 +95,10 @@ public class CacheIdAuditTest
 
 		assertEquals("collect() must see exactly the raw dataset's npcAppearanceIds",
 			ShippedModelIds.distinctNpcAppearanceIds(), dataset.npcAppearanceIds);
-		assertEquals("the six cameos' NPC ids plus the one \"Rufus\" wears", 7,
-			dataset.npcAppearanceIds.size());
+		// 7 until the Falador set pieces (NOTICE item 14) dressed their protest as eight
+		// of the game's Protesters and one ghost protester.
+		assertEquals("the six cameos' NPC ids, the one \"Rufus\" wears and the protest's nine",
+			16, dataset.npcAppearanceIds.size());
 		// Collections.disjoint, not containsAll: the message claims a property of every
 		// element, and containsAll() only says "not all of them" — one stray id landing
 		// in modelIds would have gone on passing as long as a second one did not.
@@ -106,7 +110,7 @@ public class CacheIdAuditTest
 	/**
 	 * Every idle/move animation the render core resolves has to appear here by
 	 * name, matching {@code LivelyAnimationTest}'s independently-pinned count of
-	 * 72 distinct names.
+	 * 78 distinct names.
 	 */
 	@Test
 	public void collectsEveryResolvedAnimationNameUsedByTheDataset()
@@ -114,7 +118,8 @@ public class CacheIdAuditTest
 		RegionDataLoader loader = new RegionDataLoader(TestGson.injected());
 		CacheIdAudit.DatasetIds dataset = CacheIdAudit.collect(loader);
 
-		assertEquals(72, dataset.animationIdsByName.size());
+		// 72 until the Falador set pieces (NOTICE item 14) used six names new to the data.
+		assertEquals(78, dataset.animationIdsByName.size());
 		assertTrue("BeeIdle is used by the dataset and must be one of the collected names",
 			dataset.animationIdsByName.containsKey("BeeIdle"));
 		assertEquals(0, (int) dataset.animationIdsByName.get("BeeIdle"));

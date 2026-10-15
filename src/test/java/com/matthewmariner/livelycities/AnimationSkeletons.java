@@ -95,6 +95,7 @@ final class AnimationSkeletons
 		put(LivelyAnimation.CheerLoop, HUMAN); // EMOTE_CHEER_LOOP
 		put(LivelyAnimation.AngryLoop, HUMAN); // EMOTE_ANGRY_LOOP
 		put(LivelyAnimation.WaveLoop, HUMAN); // EMOTE_WAVE_LOOP
+		put(LivelyAnimation.HumanPumpSink, HUMAN); // HUMAN_PUMP_SINK
 		put(LivelyAnimation.Grabbing, HUMAN); // HUMAN_OPENDOORR
 		put(LivelyAnimation.Eat, HUMAN); // HUMAN_EAT
 		put(LivelyAnimation.RangeCook, HUMAN); // HUMAN_COOKING

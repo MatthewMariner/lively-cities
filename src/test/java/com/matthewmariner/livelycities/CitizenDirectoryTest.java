@@ -46,7 +46,8 @@ public class CitizenDirectoryTest
 		expected.put(City.CATHERBY, 24);
 		expected.put(City.DRAYNOR, 24);
 		expected.put(City.EDGEVILLE, 22);
-		expected.put(City.FALADOR, 26);
+		// 26 until the Falador set pieces (NOTICE item 14) added 25 citizens.
+		expected.put(City.FALADOR, 51);
 		expected.put(City.GRAND_EXCHANGE, 24);
 		expected.put(City.LUMBRIDGE, 30);
 		expected.put(City.VARROCK, 71);
@@ -64,8 +65,8 @@ public class CitizenDirectoryTest
 		}
 
 		assertEquals("and the nine cards between them account for every shipped citizen",
-			269, total);
-		assertEquals("which is also how many the index holds", 269, directory.size());
+			294, total);
+		assertEquals("which is also how many the index holds", 294, directory.size());
 	}
 
 	/**
@@ -74,7 +75,7 @@ public class CitizenDirectoryTest
 	 *
 	 * <p>Walks the dataset rather than sampling it: an index built from a loop over
 	 * {@code City.values()} can miss a whole region — a city naming a file that does not
-	 * parse is skipped rather than fatal, deliberately — and 268 of 269 is a defect no
+	 * parse is skipped rather than fatal, deliberately — and 293 of 294 is a defect no
 	 * total would show, because the total is what the same loop produced.
 	 */
 	@Test
@@ -109,7 +110,8 @@ public class CitizenDirectoryTest
 			}
 		}
 
-		assertEquals("a walk that checked nothing would pass", 269, checked);
+		// 269 until the Falador set pieces (NOTICE item 14) added 25 citizens.
+		assertEquals("a walk that checked nothing would pass", 294, checked);
 	}
 
 	/**
@@ -117,7 +119,7 @@ public class CitizenDirectoryTest
 	 *
 	 * <p>A {@code sceneryRoster} record carries no name — {@code EntityRecord} says so —
 	 * and {@code CitizenMenu} offers neither Hide nor Mute on one, so a crate can never
-	 * turn up in the panel's list. Indexing 42 nameless props would only mean 42 rows
+	 * turn up in the panel's list. Indexing 44 nameless props would only mean 44 rows
 	 * reading "Unnamed citizen" if it ever did.
 	 */
 	@Test
@@ -144,7 +146,8 @@ public class CitizenDirectoryTest
 			}
 		}
 
-		assertEquals("the dataset's 42 props, or this checked nothing", 42, scenery);
+		// 42 until the Falador set pieces (NOTICE item 14) added a multicannon and a flagpole.
+		assertEquals("the dataset's 44 props, or this checked nothing", 44, scenery);
 	}
 
 	// --- the second tier -------------------------------------------------------
@@ -168,10 +171,10 @@ public class CitizenDirectoryTest
 		{
 			assertNotNull(directory.find(uuid));
 		}
-		assertEquals("the fixture has to have asked about something", 269,
+		assertEquals("the fixture has to have asked about something", 294,
 			directory.authoredUuids().size());
 
-		assertFalse("269 authored lookups must not have derived a single echo",
+		assertFalse("294 authored lookups must not have derived a single echo",
 			directory.hasBuiltEchoIndex());
 	}
 
@@ -323,7 +326,7 @@ public class CitizenDirectoryTest
 
 		assertEquals("a uuid in two files is a row that names whichever city won: "
 			+ duplicates, 0, duplicates.size());
-		assertEquals(269, seen.size());
+		assertEquals(294, seen.size());
 	}
 
 	private static CitizenDirectory shipped()

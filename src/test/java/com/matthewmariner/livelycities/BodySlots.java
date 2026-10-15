@@ -173,7 +173,12 @@ final class BodySlots
 	 * from one of these is exempt from the slot rules; it has no slots.
 	 */
 	static final Set<Integer> WHOLE_FIGURE = set(
-		2260, 3818, 14651, 21154, 21552, 25671, 32942, 35119, 36449, 37996, 47706);
+		2260, 3818, 14651, 21154, 21552, 25671, 32942, 35119, 36449, 37996, 47706,
+		// The Falador protest's props (2026-10-14, `ct model` against OpenRS2 cache
+		// #2740), which meet the rule as measured rather than as figures: the dwarf
+		// multicannon 2328 runs Y -199..0 and the Asgarnia flagpole 2281 Y -332..0, both
+		// straddling the spine. Scenery, like 2260 and 3818 above it.
+		2281, 2328);
 
 	/**
 	 * Hangs off one hand and never crosses the spine. Not body geometry, and counting
@@ -182,7 +187,11 @@ final class BodySlots
 	 */
 	static final Set<Integer> HELD_PROP = set(
 		238, 491, 509, 510, 539, 540, 546, 562, 563, 2990, 2992, 2993, 4045, 4591,
-		7368, 7723, 18541, 23178, 23179, 24884, 25684, 25685, 27650, 31889, 31911, 46747, 56217);
+		7368, 7723, 18541, 23178, 23179, 24884, 25684, 25685, 27650, 31889, 31911, 46747, 56217,
+		// The set pieces' buckets (2026-10-14, `ct model` against OpenRS2 cache #2740): 543
+		// is the bucket in the right hand, X -58..-21, and 17371 its mirror in the left,
+		// X 21..58. Neither crosses the spine.
+		543, 17371);
 
 	/** Body geometry that fills none of the three slots: heads, hair, hats, torsos, arms, capes. */
 	static final Set<Integer> NO_SLOT = set(

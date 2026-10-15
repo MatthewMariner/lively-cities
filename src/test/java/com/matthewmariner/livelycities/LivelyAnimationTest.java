@@ -45,13 +45,16 @@ public class LivelyAnimationTest
 	}
 
 	/**
-	 * The six constants the set pieces added, each pinned to the gameval constant it was
-	 * built from and to the framemap {@code ct seq} read off the cache (0 for all six).
+	 * The seven constants the set pieces added, each pinned to the gameval constant it was
+	 * built from and to the framemap {@code ct seq} read off the cache (0 for all seven).
+	 * {@code HumanPumpSink} is the seventh, added with the Falador water queue's pumper.
 	 *
 	 * <p>The id is what makes a name mean something, so it is asserted per name; the
 	 * framemap is asserted here as well as swept by {@code AnimationSkeletonTest}
 	 * because that sweep only complains about a mismatch between a citizen's two
-	 * animations, and nothing ships using these yet. Mutation: change {@code CheerLoop}
+	 * animations, and a figure playing one of these as its idle still pairs it with
+	 * {@code HumanWalk}, so the sweep alone would not notice one of them moving off framemap
+	 * 0. Mutation: change {@code CheerLoop}
 	 * to 195 and the first assertion goes red; delete its {@code AnimationSkeletons} row
 	 * and {@code everyAnimationConstantHasAFramemap} and the third assertion both do;
 	 * set it to 244 (on the denylist) and
@@ -67,6 +70,7 @@ public class LivelyAnimationTest
 			{"CheerLoop", 196}, // EMOTE_CHEER_LOOP
 			{"AngryLoop", 193}, // EMOTE_ANGRY_LOOP
 			{"WaveLoop", 197}, // EMOTE_WAVE_LOOP
+			{"HumanPumpSink", 3624}, // HUMAN_PUMP_SINK
 		};
 
 		for (Object[] row : expected)
@@ -77,7 +81,7 @@ public class LivelyAnimationTest
 			assertEquals(row[0] + " framemap", (Integer) AnimationSkeletons.HUMAN,
 				AnimationSkeletons.framemapOf(animation));
 		}
-		assertEquals("six constants, none of them a duplicate of an older id", 6, expected.length);
+		assertEquals("seven constants, none of them a duplicate of an older id", 7, expected.length);
 		for (Object[] row : expected)
 		{
 			int count = 0;
@@ -168,8 +172,9 @@ public class LivelyAnimationTest
 		assertTrue("animation names used by the dataset but absent from the enum: " + missing,
 			missing.isEmpty());
 
-		// Sanity: 54 distinct idleAnimation names and 19 distinct moveAnimation
-		// names across the 27 files, overlapping on BeeIdle alone -> 72 distinct.
+		// Sanity: 60 distinct idleAnimation names and 19 distinct moveAnimation
+		// names across the 27 files, overlapping on BeeIdle alone -> 78 distinct
+		// (54 idles and 72 before the set pieces, below).
 		// A drop here means definitions stopped resolving names.
 		//
 		// The history, because a number that only ever moves without explanation is
@@ -193,8 +198,14 @@ public class LivelyAnimationTest
 		// TrollIdle/Walk and WerewolfIdle/Walk. HumanIdle stopped being an overlap
 		// because the one record that carried it as a *move* — "Ol' Tony" in 9273,
 		// Piscatoris — went with them; it is still a widely-used idle.
-		assertEquals("distinct animation names in the dataset", 72, ShippedAnimationNames.all().size());
-		assertEquals("distinct animations resolved onto definitions", 72, seen.size());
+		//
+		// 72 -> 78 is the Falador set pieces (NOTICE item 14) on 2026-10-14, six idles new
+		// to the data and all on the constants added for them or already in the enum:
+		// HumanPumpSink at the pump, ProtesterReady, ProtestReady, CheerLoop and AngryLoop
+		// at the protest, and ChildStarJump beside the queue. Their walkers use HumanWalk
+		// and HumanIdle, which were already counted.
+		assertEquals("distinct animation names in the dataset", 78, ShippedAnimationNames.all().size());
+		assertEquals("distinct animations resolved onto definitions", 78, seen.size());
 	}
 
 	/**

@@ -32,7 +32,7 @@ import lombok.extern.slf4j.Slf4j;
  *
  * <p><b>Two tiers, and the second is usually never built.</b>
  * <ul>
- *   <li><b>Authored.</b> Parse the 27 shipped region files: 269 citizens, their names,
+ *   <li><b>Authored.</b> Parse the 27 shipped region files: 294 citizens, their names,
  *       and the {@link City} each belongs to. This is also where the per-city counts
  *       come from, so a card that says "24 citizens" is counting the dataset rather
  *       than quoting a number somebody typed.</li>

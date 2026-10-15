@@ -896,11 +896,21 @@ They are no longer byte-identical to upstream, in fourteen ways.
      (this item, the test, the checklist in docs/SET-PIECE-CHECK.md and the animation
      constants below) goes in first, so that the first record to carry the marker is
      already being checked by it. Each commit that adds records fills the table and the
-     count in the same commit.
+     count in the same commit; the Falador records filled the first row.
 
      Where they went:
 
-       (none yet)
+       11828   27   Falador square          Hodge, Margery, Walter, Cecily, Piers, Avice, Tibb, Emmot, Ivo, Rohese, Osmund, Felice, Warin, Wymond, Lambert, Clement, Old protester, Benedict, Mabel, Gilbert, Hawise, Reynold, Matilda, Elias, Sabine, add30020, add30021
+
+     Falador, 2026-10-14: a queue of six at the Waterpump with two children beside
+     it, eleven at the protest south of the statue with a dwarf multicannon (add30020)
+     and the Asgarnia flagpole (add30021) for props, and three couples walking two
+     loops, "fal-square-park" and "fal-square-west". All eleven protesters are
+     dressed through "npcAppearanceId": ten as the game's own Kourend protesters (10897,
+     10901, 10902, 10906, 11004, 11007, 11008 and 11011, with 10902 and 11011 worn
+     twice), placard and all, and the "Old protester" as the Port Phasmatys ghost
+     protester (2987); none of those is on the deny list below. The protest's 31 lines
+     are the list the owner approved, used unedited and in that order.
 
      What these records may be, as rules the build holds them to. They are citizens or
      scenery and nothing else: an "add3" record in citizenRoster is a citizen type, and
@@ -915,7 +925,10 @@ They are no longer byte-identical to upstream, in fourteen ways.
      That list is AuthoredRecordsTest.QUEST_NPC_IDS, and the test that uses it is proved
      against a fixture rather than only against data that has nothing to catch. Kit-built
      figures are held to the same rules as at item 8: a whole copy of a shipped kit, so
-     BodySlotLintTest's one-head, legs, hands and feet rules apply to them unchanged.
+     BodySlotLintTest's one-head, legs, hands and feet rules apply to them unchanged. A
+     water carrier's bucket (543 in the right hand, 17371 in the left) is added to a
+     whole kit the way the dataset's watering can is, and is a held prop, not a body
+     part, to those rules.
      Every record carries "noEcho": true, as item 12's do, so the "Crowded" density
      derives nothing from them.
 
@@ -926,13 +939,19 @@ They are no longer byte-identical to upstream, in fourteen ways.
      a list of lines with the uuid of the citizen who says each. Neither key appears in
      their format 0.8, and "version" stays at 0.8. Neither changes a vendored record.
 
-     Six animation constants were added to LivelyAnimation.java for these figures, and
-     are listed with the others that are not theirs, below. Nothing in the data uses
-     them yet, so the dataset still holds exactly 324 distinct model ids and 72 distinct
-     animation names. A record that brings a new model id or a new animation name moves
-     those figures, and the commit that adds it restates them here.
+     Seven animation constants were added to LivelyAnimation.java for these figures, and
+     are listed with the others that are not theirs, below: six with the scaffolding,
+     and HumanPumpSink with the Falador water queue. Until the Falador records the
+     dataset held exactly 324 distinct model ids and 72 distinct animation names. They
+     brought four new model ids (the buckets 543 and 17371, the dwarf multicannon 2328
+     and the Asgarnia flagpole 2281) and six animation names new to the data
+     (HumanPumpSink, ProtesterReady, ProtestReady, CheerLoop, AngryLoop and
+     ChildStarJump), so it now holds 328 and 78; and nine NPC ids to dress from, which
+     takes the distinct "npcAppearanceId" count from 7 to 16. A record that brings a new
+     model id or a new animation name moves those figures, and the commit that adds it
+     restates them here.
 
-     What is ours on these records will be the writing and the placement: names,
+     What is ours on these records is the writing and the placement: names,
      examine text, remarks and conversation lines, tiles, orientations and routes. The
      tiles have been checked offline against Skretzo's collision map through the cache
      toolkit on 2026-10-14, which says whether a tile can be stood on and nothing about
@@ -947,7 +966,7 @@ The animation name -> id table in
 src/main/java/com/matthewmariner/livelycities/LivelyAnimation.java is likewise
 derived from that project (its AnimationID enum), because the region data
 addresses animations by those exact names — the names are part of the data
-format, not an implementation choice. Fifteen constants in it are not theirs, each
+format, not an implementation choice. Sixteen constants in it are not theirs, each
 added because their table had no name for something a record here needed:
 
   HumanLeanReady    916    AnimationID.HUMAN_LEAN_READY
@@ -965,13 +984,16 @@ added because their table had no name for something a record here needed:
   CheerLoop         196    AnimationID.EMOTE_CHEER_LOOP
   AngryLoop         193    AnimationID.EMOTE_ANGRY_LOOP
   WaveLoop          197    AnimationID.EMOTE_WAVE_LOOP
+  HumanPumpSink     3624   AnimationID.HUMAN_PUMP_SINK
 
 The first four are standing poses for the cameo records above; the next three are
 standing poses for the four re-posed citizens in modification 5; the last two are
 the small-humanoid rig's own stand and walk, for modification 7. All nine are
-still used by a record that ships. The six after them are the set pieces' poses
-and gaits, for modification 14: a protester's stand and march, and three human
-emotes. They are all on the player skeleton, and none is used by a record yet.
+still used by a record that ships. The seven after them are the set pieces' poses
+and gaits, for modification 14: two ways of standing with a placard and a march,
+three human emotes, and a hand on a pump. They are all on the player skeleton. The
+Falador records use five of them; ProtesterWalk and WaveLoop are not used by a
+record yet.
 
 Nothing was removed from that table when the eighteen region files went. It is a
 name -> id mapping transcribed from theirs, and a name means what it meant whether

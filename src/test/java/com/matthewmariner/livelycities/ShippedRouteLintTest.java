@@ -44,10 +44,10 @@ import static org.junit.Assert.assertTrue;
  * through the loader for the same reason {@link ShippedConversationLintTest} is: the
  * loader is the thing that forgives the mistake.
  *
- * <p><b>Today this passes vacuously</b>: no shipped region file has a {@code routes}
- * array or a {@code StrollingCitizen} yet, so the first test checks nothing, and its
- * message says how much it checked. It is written ahead of the content so the first
- * stroll that ships is checked by it, and
+ * <p>It was written ahead of the content, and passed vacuously until the Falador set
+ * pieces (NOTICE item 14) shipped the first {@code routes} array and the first
+ * {@code StrollingCitizen}s; the first test now pins how many routes and walkers it
+ * checks, so it cannot quietly go back to checking nothing.
  * {@link #theLintSeesEachRuleBrokenInTheFixture()} is what proves it is not vacuous by
  * construction — it runs the same check over {@code TestRegionData/1062.json}, which
  * breaks every rule once (the distinct-waypoints rule twice, once across the wrap)
@@ -58,8 +58,9 @@ public class ShippedRouteLintTest
 	/**
 	 * Every route and walker in every shipped region file obeys the rules.
 	 *
-	 * <p>Vacuous until the first shipped file carries a route — see the class
-	 * javadoc.
+	 * <p>Two routes and six walkers since the Falador set pieces, all in
+	 * {@code 11828.json}. Mutation: moving Sabine's anchor 30 tiles east, out of reach of
+	 * the west loop's first waypoint, turned this red on that data (2026-10-14).
 	 */
 	@Test
 	public void everyShippedRouteIsAWalkableLoopNearTheWalkersThatUseIt() throws IOException
@@ -76,6 +77,8 @@ public class ShippedRouteLintTest
 
 		assertTrue(checked[0] + " shipped route(s) and " + checked[1] + " walker(s) checked; broken: "
 			+ violations, violations.isEmpty());
+		assertEquals("shipped routes checked", 2, checked[0]);
+		assertEquals("shipped walkers checked", 6, checked[1]);
 	}
 
 	/**

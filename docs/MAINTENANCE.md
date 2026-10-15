@@ -32,12 +32,15 @@ and `RegionDataLoaderTest` already assert, over the shipped JSON alone:
   weight (the `npcAppearanceId` wins when a record carries both)
 - every `npcAppearanceId` is inside the same plausible range, which bites
   harder there: `gameval.NpcID`'s highest constant in 1.12.36 is 16346
-- the dataset's distinct-model-id count is pinned (currently 324) and its
-  distinct-`npcAppearanceId` count is pinned (currently 7) — if either test
+- the dataset's distinct-model-id count is pinned (currently 328; 324 until the
+  Falador set pieces brought two buckets, a multicannon and a flagpole) and its
+  distinct-`npcAppearanceId` count is pinned (currently 16; 7 until the same set
+  pieces dressed their protest as nine of the game's protesters) — if either test
   fails after you *intentionally* changed the dataset, update the pinned
   number in `ModelIdAuditTest`; if you did not touch the dataset, something
-  else changed it. (The crowd at `Crowded` is 319 — 269 authored citizens
-  plus 50 derived ones. It read 320 until the 2026-10-14 head repair, when the farm
+  else changed it. (The crowd at `Crowded` is 344 — 294 authored citizens
+  plus 50 derived ones. It read 319 until the Falador set pieces added 25 citizens,
+  none of which seeds anything, and 320 until the 2026-10-14 head repair, when the farm
   woman "Hesper" stopped seeding two (a head painted a complexion cannot be dealt
   round a wardrobe), and 318 in the commit that made that change, until the face
   repaint that followed it moved three more seeds (a palette whose colours are all skin, or whose face

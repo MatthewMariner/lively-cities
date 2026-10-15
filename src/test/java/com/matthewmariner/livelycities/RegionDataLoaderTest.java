@@ -236,9 +236,10 @@ public class RegionDataLoaderTest
 
 	/**
 	 * The shipped dataset, loaded through the real resource prefix. Audited by
-	 * hand: 27 files, 269 citizens (103 vendored, plus the six cameos, the 33
-	 * townsfolk authored for the five thin cities on 2026-08-29 and the 127 liveried
-	 * townsfolk authored on 2026-09-01), 42 scenery, every record valid.
+	 * hand: 27 files, 294 citizens (103 vendored, plus the six cameos, the 33
+	 * townsfolk authored for the five thin cities on 2026-08-29, the 127 liveried
+	 * townsfolk authored on 2026-09-01 and the 25 Falador set-piece figures of
+	 * 2026-10-14), 44 scenery (42, and the set pieces' two props), every record valid.
 	 */
 	@Test
 	public void loadsTheWholeShippedDatasetWithoutSkippingAnything()
@@ -263,8 +264,8 @@ public class RegionDataLoaderTest
 		}
 
 		assertEquals("region file count", 27, files);
-		assertEquals("citizen count", 269, citizens);
-		assertEquals("scenery count", 42, scenery);
+		assertEquals("citizen count", 294, citizens);
+		assertEquals("scenery count", 44, scenery);
 		assertEquals("nothing in the shipped data should be skipped", 0, skipped);
 	}
 
@@ -275,10 +276,14 @@ public class RegionDataLoaderTest
 	 * and the last third of it was false: {@code startScript} is parsed and executed
 	 * nowhere (see {@code ShippedSourceTest.noShippedClassReadsTheStartScriptField}), so
 	 * the five {@code ScriptedCitizen}s stand as still as the stationary ones. The row
-	 * now reads "63 wander, 206 stand still" with the five named as a limitation, and
-	 * this is what stops the numbers behind it drifting again. It is also the count that
-	 * would notice a {@code ScriptedCitizen} quietly becoming something else, which the
-	 * 269 total would not.
+	 * now reads "63 wander, 6 stroll, 225 stand still" with the five named as a
+	 * limitation, and this is what stops the numbers behind it drifting again. It is also
+	 * the count that would notice a {@code ScriptedCitizen} quietly becoming something
+	 * else, which the 294 total would not.
+	 *
+	 * <p>"206 stand still" and no strollers until the Falador set pieces (NOTICE item 14)
+	 * on 2026-10-14 added nineteen standing figures, three couples walking a loop and two
+	 * props.
 	 */
 	@Test
 	public void theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes()
@@ -302,15 +307,16 @@ public class RegionDataLoaderTest
 		}
 
 		assertEquals("wandering citizens", 63, (int) byType.get(EntityType.WanderingCitizen));
-		assertEquals("stationary citizens", 201, (int) byType.get(EntityType.StationaryCitizen));
+		assertEquals("strolling citizens", 6, (int) byType.get(EntityType.StrollingCitizen));
+		assertEquals("stationary citizens", 220, (int) byType.get(EntityType.StationaryCitizen));
 		assertEquals("scripted citizens, which behave exactly like stationary ones because "
 			+ "nothing runs their script", 5, (int) byType.get(EntityType.ScriptedCitizen));
-		assertEquals("scenery", 42, (int) byType.get(EntityType.Scenery));
+		assertEquals("scenery", 44, (int) byType.get(EntityType.Scenery));
 
-		assertEquals("the four flavours have to be the whole dataset", 311,
+		assertEquals("the five flavours have to be the whole dataset", 338,
 			byType.values().stream().mapToInt(Integer::intValue).sum());
-		assertEquals("and the README's \"206 stand still\" is the two motionless flavours "
-				+ "added together", 206,
+		assertEquals("and the README's \"225 stand still\" is the two motionless flavours "
+				+ "added together", 225,
 			byType.get(EntityType.StationaryCitizen) + byType.get(EntityType.ScriptedCitizen));
 	}
 
@@ -614,16 +620,17 @@ public class RegionDataLoaderTest
 		assertEquals("the README has to name every city, or one could grow unnoticed",
 			actual.keySet(), declared.keySet());
 		assertEquals("the README's per-city entity counts", actual, declared);
-		assertEquals("and they have to be the whole dataset", 311, total);
+		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props.
+		assertEquals("and they have to be the whole dataset", 338, total);
 	}
 
 	/**
 	 * How many citizens each city holds, city by city.
 	 *
 	 * <p><b>The total is not this claim.</b>
-	 * {@link #theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes} pins 269
-	 * citizens across 27 files, and 269 is a sum: deleting a figure from Draynor and adding one to
-	 * Varrock leaves it at 269 and leaves every other count in the suite — the echo
+	 * {@link #theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes} pins 294
+	 * citizens across 27 files, and 294 is a sum: deleting a figure from Draynor and adding one to
+	 * Varrock leaves it at 294 and leaves every other count in the suite — the echo
 	 * figures, the remarks partition, the wander-box count — reachable by luck. What
 	 * the 2026-08-29 top-up actually claims is that five thin cities were brought to
 	 * <b>ten citizens each</b>, and that is a per-city claim which nothing was
@@ -655,7 +662,9 @@ public class RegionDataLoaderTest
 		expected.put(City.CATHERBY, 24);
 		expected.put(City.DRAYNOR, 24);
 		expected.put(City.EDGEVILLE, 22);
-		expected.put(City.FALADOR, 26);
+		// 26 until the Falador set pieces (NOTICE item 14) added a water queue of eight, a
+		// protest of eleven and three couples on two loops.
+		expected.put(City.FALADOR, 51);
 		expected.put(City.GRAND_EXCHANGE, 24);
 		expected.put(City.LUMBRIDGE, 30);
 		expected.put(City.VARROCK, 71);
@@ -686,7 +695,7 @@ public class RegionDataLoaderTest
 		// city, and the totals would still pass if a figure moved between two cities.
 		assertEquals("the nine cities between them claim every shipped region file",
 			27, regions);
-		assertEquals("and hold every shipped citizen", 269, total);
+		assertEquals("and hold every shipped citizen", 294, total);
 	}
 
 	private static void assertArrayEqualsInt(int[] expected, int[] actual)
@@ -702,7 +711,7 @@ public class RegionDataLoaderTest
 	 * The "86 {@code StationaryCitizen}s" aside in the README's Known limitations
 	 * section, about the five {@code ScriptedCitizen}s that behave no differently
 	 * from an ordinary stationary one. It drifted 115 away from the real count
-	 * (201) — the same 201 {@link #theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes}
+	 * (then 201, 220 since the Falador set pieces) — the same figure {@link #theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes}
 	 * pins two methods up — because that guard checks the headline table's row and
 	 * this is a second, independent sentence about the same number, three sections
 	 * later, that nothing was reading.

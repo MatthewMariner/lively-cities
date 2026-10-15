@@ -57,7 +57,8 @@ import static org.junit.Assert.assertTrue;
  * <p><b>Every repair is additive and uses a part the dataset already shipped</b> —
  * {@link BodySlots#KIT_LEGS}, {@link BodySlots#KIT_HANDS}, {@link BodySlots#KIT_BOOT},
  * {@link BodySlots#KIT_TALL_BOOT} — so the distinct-model-id figure did not move.
- * {@code ModelIdAuditTest} and {@code CacheIdAuditTest} both still pin it at 324, which
+ * {@code ModelIdAuditTest} and {@code CacheIdAuditTest} both pinned it at 324 through
+ * that repair (328 since the Falador set pieces brought four new ids), which
  * is the check that matters: that figure is how much of this plugin one cache
  * renumbering can break.
  *
@@ -111,7 +112,9 @@ public class BodySlotLintTest
 
 		// The sample guard: the rule is inside the loop, so a predicate that had
 		// stopped matching anything would pass this test having asked nothing at all.
-		assertEquals("kit-built human citizens the rule was asked about", 225, checked);
+		// 225 until the Falador set pieces (NOTICE item 14) added twelve kit-built humans:
+		// six at the water queue and six walking the two loops.
+		assertEquals("kit-built human citizens the rule was asked about", 237, checked);
 	}
 
 	/**
@@ -196,8 +199,9 @@ public class BodySlotLintTest
 		// records had stopped using the kit bases would pass this having asked nothing.
 		// 533 until "Maud" was re-based on the "Eugene" kit, which aims three kit-base
 		// slots where her old one aimed two (the hood-wearing "Jo" kit had only legs and
-		// torso); "Odell"'s new kit aims the same three his old one did.
-		assertEquals("kit-base recolour slots the rule was asked about", 534, slotsAsked);
+		// torso); "Odell"'s new kit aims the same three his old one did. 534 until the
+		// Falador set pieces (NOTICE item 14): their twelve kit-built humans aim 30 more.
+		assertEquals("kit-base recolour slots the rule was asked about", 564, slotsAsked);
 	}
 
 	/**
@@ -220,7 +224,7 @@ public class BodySlotLintTest
 	 * the shape of this rule rather than a record it missed.</b> Every rule in this class
 	 * reads a recolour <i>pair</i>. A record that carries a leg model and aims no slot at
 	 * it has no pair, renders that model in whatever colours it was authored in, and this
-	 * rule has no opinion about it at all. <b>52 of the 269 citizens are in that
+	 * rule has no opinion about it at all. <b>53 of the 294 citizens are in that
 	 * position, eight of them in Lumbridge.</b> All eight were decoded and none renders a
 	 * leg in anything a player would read as skin —
 	 * {@link #theRecordsWithLegsAndNoLegsSlotAreCountedAndNoneOfThemIsBare} carries the
@@ -318,8 +322,9 @@ public class BodySlotLintTest
 
 		// The sample guard, same as the rule above carries: the check is inside a loop
 		// over slots, so a dataset that had stopped aiming at the legs base would pass
-		// this having asked nothing at all.
-		assertEquals("legs-base recolour slots the rule was asked about", 196, slotsAsked);
+		// this having asked nothing at all. 196 until the Falador set pieces (NOTICE item
+		// 14): each of their twelve kit-built humans aims one legs-base slot.
+		assertEquals("legs-base recolour slots the rule was asked about", 208, slotsAsked);
 	}
 
 	/**
@@ -333,7 +338,7 @@ public class BodySlotLintTest
 	 * <b>pair</b>. A record that carries a model in {@link BodySlots#LEGS} and aims no
 	 * {@code find} slot at {@link BodySlots#LEGS_BASE} has no pair for either to inspect:
 	 * those legs render in whatever colours the model file itself is authored in, and
-	 * both rules pass it in silence having asked nothing. <b>52 of the 269 citizens are
+	 * both rules pass it in silence having asked nothing. <b>53 of the 294 citizens are
 	 * in that position.</b>
 	 *
 	 * <p>That is the most plausible remaining explanation for the half of the 2026-08-31
@@ -386,6 +391,20 @@ public class BodySlotLintTest
 	 * count, the per-city split and the eight Lumbridge names. A 53rd record, or a
 	 * different eight in Lumbridge, fails here and is a decode somebody has to do rather
 	 * than a number to bump.
+	 *
+	 * <h2>The 53rd, decoded</h2>
+	 *
+	 * <p>It was 52 until the Falador set pieces (NOTICE item 14). The 53rd is
+	 * <b>"Emmot"</b>, the child jumping beside the water queue, a whole copy of the
+	 * shipped child "Liam" (already one of the 52) with the palette re-dealt. His legs
+	 * model {@code 56179} was decoded with {@code ct model} against OpenRS2 cache #2740
+	 * on 2026-10-14: 148 faces in {@code 11162} (68), {@code 22424} (62), {@code 908}
+	 * (10) and {@code 4550} (8). His pairs repaint the first two to {@code 39326} (hue
+	 * 38, saturation 3, lightness 30, a dark blue) and {@code 30} (lightness 30, a dark
+	 * grey); {@code 908} is a near-black red at lightness 12. The eight {@code 4550}
+	 * faces are the skin base, unrepainted, and they are the model's own: the same eight
+	 * render on "Liam", whose kit this is and whose pairs do not touch {@code 4550}
+	 * either. No leg on him is painted a complexion by anything this project wrote.
 	 */
 	@Test
 	public void theRecordsWithLegsAndNoLegsSlotAreCountedAndNoneOfThemIsBare()
@@ -420,13 +439,14 @@ public class BodySlotLintTest
 		expected.put("Catherby", 4);
 		expected.put("Draynor", 2);
 		expected.put("Edgeville", 1);
-		expected.put("Falador", 3);
+		expected.put("Falador", 4);
 		expected.put("Grand Exchange", 1);
 		expected.put("Lumbridge", 8);
 		expected.put("Varrock", 25);
 
+		// 52 until the Falador set pieces (NOTICE item 14) added "Emmot", decoded above.
 		assertEquals("citizens carrying a leg model that no recolour pair aims at, so "
-			+ "neither rule above has an opinion about their colour", 52, blind);
+			+ "neither rule above has an opinion about their colour", 53, blind);
 		assertEquals("and the city they are in, because Lumbridge's eight are the ones "
 			+ "the 2026-08-31 report was about", expected, byCity);
 		assertEquals("the Lumbridge eight, each of them decoded in this test's javadoc",
@@ -441,6 +461,7 @@ public class BodySlotLintTest
 			if (entity.getType().isCitizen()
 				&& City.of(entity.getCityRegionId()) == City.LUMBRIDGE
 				&& !entity.getUuid().toString().startsWith("add2")
+				&& !entity.getUuid().toString().startsWith("add3")
 				&& paints(entity, BodySlots.LEGS_BASE))
 			{
 				withALegsSlot.add(entity.getName());
@@ -584,12 +605,12 @@ public class BodySlotLintTest
 					continue;
 				}
 
-				// Both markers, or the livery pass's 127 records would be filed as
-				// upstream's and an offender among them would fail this test by growing
-				// a list of *their* names — which is the one report that could not be
-				// acted on. See AuthoredRecordsTest for what each prefix means.
+				// All three markers, or the livery pass's 127 records (or the set pieces')
+				// would be filed as upstream's and an offender among them would fail this
+				// test by growing a list of *their* names — which is the one report that
+				// could not be acted on. See AuthoredRecordsTest for what each prefix means.
 				String uuid = entity.getUuid().toString();
-				if (uuid.startsWith("add1") || uuid.startsWith("add2"))
+				if (uuid.startsWith("add1") || uuid.startsWith("add2") || uuid.startsWith("add3"))
 				{
 					ours.add(entity.label() + " slot " + i + " find=" + (find[i] & 0xFFFF));
 				}
@@ -763,13 +784,16 @@ public class BodySlotLintTest
 			}
 		}
 
-		assertEquals("scenery", 42, scenery);
-		assertEquals("citizens dressed from an NPC composition", 7, dressedFromAnNpc);
-		assertEquals("citizens that are not on the human skeleton", 32, notOnTheHumanRig);
+		// 42, 7, 32 and 225 of 311 until the Falador set pieces (NOTICE item 14): two
+		// props, eleven protesters in a Protester's (or the ghost's) composition, two
+		// children on the small-humanoid rig and twelve kit-built humans.
+		assertEquals("scenery", 44, scenery);
+		assertEquals("citizens dressed from an NPC composition", 18, dressedFromAnNpc);
+		assertEquals("citizens that are not on the human skeleton", 34, notOnTheHumanRig);
 		assertEquals("citizens that are one whole-body mesh rather than a kit", 5, wholeFigure);
-		assertEquals("leaving the citizens the rule is asked about", 225, checked);
+		assertEquals("leaving the citizens the rule is asked about", 237, checked);
 		assertEquals("and the five have to be the whole shipped dataset",
-			311, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
+			338, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
 	}
 
 	/**
@@ -837,8 +861,10 @@ public class BodySlotLintTest
 			}
 		}
 
+		// 324 until the Falador set pieces (NOTICE item 14) brought the buckets 543 and
+		// 17371 (held props) and the multicannon 2328 and flagpole 2281 (whole meshes).
 		assertEquals("the distinct-model-id figure this table is written against",
-			324, shippedIds.size());
+			328, shippedIds.size());
 		assertEquals("every shipped model id has a row and the table has no row for "
 				+ "anything else", shippedIds, BodySlots.classified());
 
@@ -850,10 +876,10 @@ public class BodySlotLintTest
 
 		assertEquals("model ids that fill at least one slot", 143, fillsASlot.size());
 		assertEquals("body geometry that fills none of the three", 143, BodySlots.NO_SLOT.size());
-		assertEquals("held props", 27, BodySlots.HELD_PROP.size());
-		assertEquals("whole-body meshes", 11, BodySlots.WHOLE_FIGURE.size());
-		assertEquals("and the four kinds have to be the 324",
-			324, fillsASlot.size() + BodySlots.NO_SLOT.size()
+		assertEquals("held props", 29, BodySlots.HELD_PROP.size());
+		assertEquals("whole-body meshes", 13, BodySlots.WHOLE_FIGURE.size());
+		assertEquals("and the four kinds have to be the 328",
+			328, fillsASlot.size() + BodySlots.NO_SLOT.size()
 				+ BodySlots.HELD_PROP.size() + BodySlots.WHOLE_FIGURE.size());
 
 		assertTrue("a model cannot both fill a slot and fill none",
@@ -1002,8 +1028,9 @@ public class BodySlotLintTest
 			"Thackeray")), helmed);
 
 		// The sample guard: the rule is inside a loop, so a predicate that stopped matching
-		// would pass this having asked nothing.
-		assertEquals("kit-built human citizens the rule was asked about", 225, checked);
+		// would pass this having asked nothing. 225 until the Falador set pieces (NOTICE
+		// item 14) added twelve kit-built humans, each with one head.
+		assertEquals("kit-built human citizens the rule was asked about", 237, checked);
 	}
 
 	/**
@@ -1061,7 +1088,7 @@ public class BodySlotLintTest
 	 * and the floor lives in {@link BodySlots#FACE_MIN_LIGHTNESS}, next to the head
 	 * table, not in the plugin.
 	 *
-	 * <p>The measurement, over the 74 face slots now in the dataset, and the reasoning
+	 * <p>The measurement, over the 80 face slots now in the dataset, and the reasoning
 	 * for the number are in {@link BodySlots#FACE_MIN_LIGHTNESS}'s javadoc. In one line:
 	 * the darkest face the gamut accepts and upstream ships on purpose is lightness 22
 	 * ("Ambatu", {@code 6806}), the lightest black face that ever shipped is lightness 12
@@ -1188,7 +1215,9 @@ public class BodySlotLintTest
 
 		// The sample guard: the rule is inside a loop over slots. 75 until "Berta" was
 		// re-based on a kit that has no skin slot at all, so her face is the game's own.
-		assertEquals("face slots the rule was asked about", 74, slotsAsked);
+		// 74 until the Falador set pieces (NOTICE item 14): six of their twelve kit-built
+		// humans re-deal the face, each inside the gamut and above the floor.
+		assertEquals("face slots the rule was asked about", 80, slotsAsked);
 
 		// The measurement the floor rests on, taken from the data on every run so that it
 		// cannot be a number in a javadoc that stopped being true. See
@@ -1552,7 +1581,8 @@ public class BodySlotLintTest
 			out.addAll(loader.loadRegion(regionId).getEntities());
 		}
 
-		assertEquals("the whole shipped roster", 311, out.size());
+		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props.
+		assertEquals("the whole shipped roster", 338, out.size());
 		return out;
 	}
 }

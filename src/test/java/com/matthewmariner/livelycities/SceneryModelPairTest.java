@@ -46,8 +46,12 @@ import static org.junit.Assert.assertTrue;
  */
 public class SceneryModelPairTest
 {
-	/** Scenery records in the shipped dataset. Pinned; see {@code RegionDataLoaderTest}. */
-	private static final int SHIPPED_SCENERY_RECORDS = 42;
+	/**
+	 * Scenery records in the shipped dataset. Pinned; see {@code RegionDataLoaderTest}.
+	 * 42 until the Falador set pieces (NOTICE item 14) added a dwarf multicannon and the
+	 * Asgarnia flagpole, each a single-model object copied whole.
+	 */
+	private static final int SHIPPED_SCENERY_RECORDS = 44;
 
 	/**
 	 * The one that would have caught the Grand Exchange brazier.

@@ -59,7 +59,7 @@ public final class RegionDefinition
 
 	/**
 	 * @return the file's scripted exchanges, already validated against
-	 * {@link #getEntities()}; empty for every shipped file today
+	 * {@link #getEntities()}; empty for a file that scripts none
 	 */
 	public List<ConversationDefinition> getConversations()
 	{

@@ -107,8 +107,10 @@ public class ModelIdAuditTest
 			violations.isEmpty());
 
 		// Both halves have to be non-empty or this test is only checking one rule.
-		assertEquals("entities dressed from raw model ids", 304, fromModelIds);
-		assertEquals("entities dressed from an NPC appearance", 7, fromNpcAppearance);
+		// 304 and 7 until the Falador set pieces (NOTICE item 14): fourteen kit-built
+		// citizens and two props from model ids, eleven protesters from a composition.
+		assertEquals("entities dressed from raw model ids", 320, fromModelIds);
+		assertEquals("entities dressed from an NPC appearance", 18, fromNpcAppearance);
 	}
 
 	/**
@@ -132,8 +134,11 @@ public class ModelIdAuditTest
 
 		assertTrue("implausible npcAppearanceId(s) in the shipped dataset: " + violations,
 			violations.isEmpty());
+		// 7 until the Falador set pieces (NOTICE item 14) dressed their protest as eight of
+		// the game's Protesters (10897, 10901, 10902, 10906, 11004, 11007, 11008, 11011)
+		// and its ghost as Gravingas (2987), all well inside the bound.
 		assertEquals("the dataset has to actually use the mechanism for this to mean anything",
-			7, ShippedModelIds.distinctNpcAppearanceIds().size());
+			16, ShippedModelIds.distinctNpcAppearanceIds().size());
 	}
 
 	/**
@@ -204,27 +209,41 @@ public class ModelIdAuditTest
 		assertFalse("a townsperson fixed by re-dressing him must not become opt-in content",
 			rufus.cameo);
 
+		// The set pieces (NOTICE item 14, uuid prefix "add3") are authored in a
+		// composition from the start rather than re-dressed out of a broken kit, so they
+		// are counted apart: this claim is about records that were repaired this way.
 		List<ShippedCitizens.Entry> dressedFromAnNpc = new ArrayList<>();
+		int setPiecesInAComposition = 0;
 		for (ShippedCitizens.Entry citizen : ShippedCitizens.all())
 		{
 			if (citizen.npcAppearanceId != 0 && !citizen.cameo)
 			{
+				if (citizen.uuid.startsWith("add3"))
+				{
+					setPiecesInAComposition++;
+					continue;
+				}
 				dressedFromAnNpc.add(citizen);
 			}
 		}
 
-		assertEquals("exactly one non-cameo citizen is dressed from a composition: " + dressedFromAnNpc,
-			1, dressedFromAnNpc.size());
+		assertEquals("exactly one non-cameo citizen is re-dressed from a composition: "
+				+ dressedFromAnNpc, 1, dressedFromAnNpc.size());
 		assertEquals("and it is him", "Rufus", dressedFromAnNpc.get(0).name);
+		assertEquals("the Falador protest's eleven, authored that way, and nobody else",
+			11, setPiecesInAComposition);
 	}
 
 	/**
 	 * The load-bearing pin. The plan's L0 audit measured 384 — the exact input list
 	 * the cache-backed validator had to check. It went to 376 when "Rufus" in Varrock
 	 * was moved onto an {@code npcAppearanceId} (GitHub issue #1) and eight of his
-	 * twelve model ids, used by nobody else, left the corpus with him. It is 324 now:
-	 * the nine-city cut on 2026-08-24 removed eighteen region files, and 52 model ids
-	 * went with them because nothing in the surviving nine places wears them. A dataset
+	 * twelve model ids, used by nobody else, left the corpus with him. It went to 324
+	 * when the nine-city cut on 2026-08-24 removed eighteen region files, and 52 model
+	 * ids went with them because nothing in the surviving nine places wears them. It is
+	 * 328 now: the Falador set pieces (NOTICE item 14) on 2026-10-14 brought the buckets
+	 * 543 and 17371, the dwarf multicannon 2328 and the Asgarnia flagpole 2281, each
+	 * measured and given its BodySlots and ModelSkeletons rows. A dataset
 	 * change that adds or removes model ids has to move this number, which is what makes
 	 * the change visible in review rather than silently changing what the durability
 	 * tooling covers.
@@ -235,7 +254,7 @@ public class ModelIdAuditTest
 		assertEquals("distinct model ids across the shipped dataset — see the L0 audit in "
 				+ "plans/osrs-lively-cities.md; a change here means the durability tooling's "
 				+ "input list changed and should be re-reviewed",
-			324, ShippedModelIds.distinct().size());
+			328, ShippedModelIds.distinct().size());
 	}
 
 	/**

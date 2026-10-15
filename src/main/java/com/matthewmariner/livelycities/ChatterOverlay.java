@@ -51,7 +51,8 @@ import net.runelite.client.ui.overlay.OverlayUtil;
  * <p><b>Kept minimal, because it runs every frame.</b> No sorting, no allocation
  * per entity beyond the {@code LocalPoint} the client's own API hands back, and no
  * work at all for the common case of a citizen with nothing to say — which is 215
- * of the 269 shipped citizens, and most of the remaining 54 most of the time.
+ * of the 294 shipped citizens, and most of the remaining 79 most of the time (54
+ * with remarks, and 25 set-piece figures who speak only in scripted conversations).
  */
 class ChatterOverlay extends Overlay
 {

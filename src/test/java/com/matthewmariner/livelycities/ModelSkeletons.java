@@ -45,17 +45,22 @@ import java.util.TreeSet;
  *
  * <h2>Coverage, and what it deliberately does not cover</h2>
  *
- * <p>This table holds 376 model ids: 340 that appear on at least one NPC, listed
- * below with the framemap that implies, and 36 that appear on no NPC at all — object
- * geometry (braziers, stalls, planters), which no amount of decoding turns into a
- * rig. Those are named in {@link #NO_NPC_EVIDENCE} so that "this record was skipped"
- * stays a counted, reviewable outcome rather than a silent one.
+ * <p>This table holds 380 model ids: 340 that appear on at least one NPC, listed
+ * below with the framemap that implies, and 40 that appear on no NPC at all — object
+ * geometry (braziers, stalls, planters, a cannon, a flagpole) and two held buckets,
+ * which no amount of decoding turns into a rig. Those are named in
+ * {@link #NO_NPC_EVIDENCE} so that "this record was skipped" stays a counted,
+ * reviewable outcome rather than a silent one. The last four of the 40 came with the
+ * Falador set pieces on 2026-10-14 and were read from OpenRS2 cache #2740 rather than
+ * the 1.12.36 decode.
  *
- * <h2>Why 376 rows for a 324-id dataset</h2>
+ * <h2>Why 380 rows for a 328-id dataset</h2>
  *
  * <p>376 was the dataset's distinct-model-id count when these numbers were decoded.
  * The nine-city cut on 2026-08-24 took it to 324, leaving 52 rows here describing
- * model ids nothing ships any more. <b>They were deliberately kept.</b>
+ * model ids nothing ships any more. <b>They were deliberately kept.</b> The Falador
+ * set pieces then brought four new ids and four new rows with them, which is 328 and
+ * 380, and still 52 rows nothing ships.
  *
  * <p>The count on each framemap comment below is therefore a count of <i>that row</i>,
  * not of what ships: framemap 0 lists 255 model ids and 218 of them are in the
@@ -99,7 +104,11 @@ final class ModelSkeletons
 		new TreeSet<>(java.util.Arrays.asList(
 			431, 1079, 1239, 1569, 1680, 2138, 2260, 2361, 2384, 2408, 2468, 2491, 2578, 2676, 2815,
 			2830, 3818, 5217, 12147, 13446, 14186, 14651, 14652, 15049, 16519, 19268, 19891, 19995,
-			20040, 24840, 24884, 25033, 25858, 32751, 36449, 36939)));
+			20040, 24840, 24884, 25033, 25858, 32751, 36449, 36939,
+			// The set pieces (2026-10-14), each checked with `ct whois` against OpenRS2 cache
+			// #2740: the buckets 543 and 17371 are item wield models only, and the dwarf
+			// multicannon 2328 and the Asgarnia flagpole 2281 are object models only.
+			543, 2281, 2328, 17371)));
 
 	static
 	{
@@ -241,7 +250,8 @@ final class ModelSkeletons
 		// --- npcAppearanceId bodies ------------------------------------------
 		//
 		// A record carrying npcAppearanceId wears that NPC's whole composition, so its
-		// rig is simply that NPC's own. All 7 in the dataset are framemap 0.
+		// rig is simply that NPC's own. All 16 in the dataset are framemap 0: the seven
+		// below, and the nine bodies the Falador protest wears after them.
 		// NpcID 512 — "Dark wizard", stand 808 / walk 819
 		body(512, 0);
 		// NpcID 526 — "Rogue", stand 808 / walk 819
@@ -256,6 +266,29 @@ final class ModelSkeletons
 		body(4214, 0);
 		// NpcID 7987 — "Lord Marshal Brogan", stand 2256 / walk 819
 		body(7987, 0);
+
+		// The Falador protest (set pieces, 2026-10-14), read with `ct npc` against
+		// OpenRS2 cache #2740. Each is one of the game's own Kourend protesters, every one
+		// of them standing on dh_vex_ready and walking on dh_vex_walk, both framemap 0.
+		// NpcID 10897 — "Protester", stand 9018 / walk 9017
+		body(10897, 0);
+		// NpcID 10901 — "Protester", stand 9018 / walk 9017
+		body(10901, 0);
+		// NpcID 10902 — "Protester", stand 9018 / walk 9017
+		body(10902, 0);
+		// NpcID 10906 — "Protester", stand 9018 / walk 9017
+		body(10906, 0);
+		// NpcID 11004 — "Protester", stand 9018 / walk 9017
+		body(11004, 0);
+		// NpcID 11007 — "Protester", stand 9018 / walk 9017
+		body(11007, 0);
+		// NpcID 11008 — "Protester", stand 9018 / walk 9017
+		body(11008, 0);
+		// NpcID 11011 — "Protester", stand 9018 / walk 9017
+		body(11011, 0);
+		// NpcID 2987 — "Gravingas", the Port Phasmatys ghost protester, stand 1421 /
+		// walk 1422 (human_bannerready / human_bannerwalk_f), both framemap 0
+		body(2987, 0);
 	}
 
 	private ModelSkeletons()

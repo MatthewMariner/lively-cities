@@ -1,6 +1,124 @@
 {
     "version": 0.8,
     "regionId": 11828,
+    "routes": [
+        {
+            "id": "fal-square-park",
+            "waypoints": [
+                {
+                    "x": 2985,
+                    "y": 3371,
+                    "plane": 0
+                },
+                {
+                    "x": 2973,
+                    "y": 3378,
+                    "plane": 0
+                },
+                {
+                    "x": 2981,
+                    "y": 3378,
+                    "plane": 0
+                },
+                {
+                    "x": 2993,
+                    "y": 3371,
+                    "plane": 0
+                },
+                {
+                    "x": 2995,
+                    "y": 3374,
+                    "plane": 0
+                },
+                {
+                    "x": 3003,
+                    "y": 3377,
+                    "plane": 0
+                },
+                {
+                    "x": 3006,
+                    "y": 3380,
+                    "plane": 0,
+                    "pauseTicks": 5
+                },
+                {
+                    "x": 2998,
+                    "y": 3377,
+                    "plane": 0
+                },
+                {
+                    "x": 2995,
+                    "y": 3368,
+                    "plane": 0
+                },
+                {
+                    "x": 3010,
+                    "y": 3362,
+                    "plane": 0
+                },
+                {
+                    "x": 2999,
+                    "y": 3363,
+                    "plane": 0
+                }
+            ]
+        },
+        {
+            "id": "fal-square-west",
+            "waypoints": [
+                {
+                    "x": 2955,
+                    "y": 3379,
+                    "plane": 0
+                },
+                {
+                    "x": 2953,
+                    "y": 3379,
+                    "plane": 0
+                },
+                {
+                    "x": 2942,
+                    "y": 3375,
+                    "plane": 0
+                },
+                {
+                    "x": 2939,
+                    "y": 3386,
+                    "plane": 0
+                },
+                {
+                    "x": 2939,
+                    "y": 3360,
+                    "plane": 0
+                },
+                {
+                    "x": 2949,
+                    "y": 3357,
+                    "plane": 0
+                },
+                {
+                    "x": 2951,
+                    "y": 3358,
+                    "plane": 0
+                },
+                {
+                    "x": 2960,
+                    "y": 3364,
+                    "plane": 0
+                },
+                {
+                    "x": 2963,
+                    "y": 3374,
+                    "plane": 0
+                },
+                {
+                    "x": 2956,
+                    "y": 3380,
+                    "plane": 0
+                }
+            ]
+        }
+    ],
     "citizenRoster": [
         {
             "name": "Sir Wendes",
@@ -671,7 +789,1074 @@
                 7613
             ],
             "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Hodge",
+            "examineText": "First in the queue, and so, by a rule nobody wrote down, the one who pumps.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30001-a21b-45cb-9fe6-5a0076089afe",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2949,
+                "y": 3382,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                247,
+                302,
+                27139,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                6798,
+                8741
+            ],
+            "modelRecolorReplace": [
+                41246,
+                12,
+                22952
+            ],
+            "idleAnimation": "HumanPumpSink"
+        },
+        {
+            "name": "Margery",
+            "examineText": "She has brought two buckets' worth of patience and one bucket.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30002-50ea-4a84-82e8-77d2828c33f5",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2950,
+                "y": 3382,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                543
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                1694,
+                9562,
+                85,
+                10684,
+                41379,
+                40
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Walter",
+            "examineText": "Counting the people ahead of him for the third time, and getting a different answer.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30003-11da-46d1-a8ba-ff9ce9ebf316",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2951,
+                "y": 3382,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185,
+                17371
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                26905,
+                43565,
+                43565,
+                1561
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Cecily",
+            "examineText": "She keeps glancing at the pump, as though it might notice and hurry up.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30004-4e6d-49ec-9470-7eee907b224e",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2952,
+                "y": 3382,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                543
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                53539,
+                9552,
+                9552,
+                5574,
+                20
+            ],
+            "idleAnimation": "NervousIdle"
+        },
+        {
+            "name": "Piers",
+            "examineText": "He has a theory about the pump and is waiting for somebody to ask.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30005-80ca-485a-bb57-af2a9fff5c01",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2953,
+                "y": 3382,
+                "plane": 0
+            },
+            "modelIds": [
+                223,
+                26630,
+                246,
+                299,
+                26619,
+                176,
+                260,
+                185,
+                17371
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741
+            ],
+            "modelRecolorReplace": [
+                30,
+                1699
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Avice",
+            "examineText": "She is keeping a place in the queue for her mother, who is at home.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30006-9568-47fb-993c-1936ca32d245",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2954,
+                "y": 3382,
+                "plane": 0
+            },
+            "modelIds": [
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185,
+                543
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                5532,
+                4550,
+                8741
+            ],
+            "modelRecolorReplace": [
+                39336,
+                20,
+                4565,
+                24892
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Tibb",
+            "examineText": "He has asked how long it will be, and will ask again shortly.",
+            "remarks": [],
+            "uuid": "add30007-9171-4cd9-b61a-898b4f258dab",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2951,
+                "y": 3383,
+                "plane": 0
+            },
+            "modelIds": [
+                56095,
+                56187,
+                56139,
+                56217
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                22426,
+                22294,
+                6550,
+                8893
+            ],
+            "modelRecolorReplace": [
+                43688,
+                35,
+                1694,
+                9788
+            ],
+            "idleAnimation": "ChildPlay1"
+        },
+        {
+            "name": "Emmot",
+            "examineText": "Using the wait to practise jumping, with the queue as an audience.",
+            "remarks": [],
+            "uuid": "add30008-516b-4c60-aa45-f3d8d59479ab",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2953,
+                "y": 3381,
+                "plane": 0
+            },
+            "modelIds": [
+                56138,
+                56179,
+                56164
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                22426,
+                22424,
+                11162,
+                6550
+            ],
+            "modelRecolorReplace": [
+                1704,
+                30,
+                39326,
+                8774
+            ],
+            "idleAnimation": "ChildStarJump"
+        },
+        {
+            "name": "Ivo",
+            "examineText": "He started the chant and has since lost control of it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30009-4fdc-4b8e-a836-8fd53f9e9aad",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2965,
+                "y": 3378,
+                "plane": 0
+            },
+            "npcAppearanceId": 10897,
+            "baseOrientation": 0,
+            "idleAnimation": "ProtesterReady"
+        },
+        {
+            "name": "Rohese",
+            "examineText": "She keeps the list of demands, which has grown since breakfast.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30010-8f91-45a4-aa43-b80b348a0f3c",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2967,
+                "y": 3378,
+                "plane": 0
+            },
+            "npcAppearanceId": 10902,
+            "baseOrientation": 0,
+            "idleAnimation": "ProtestReady"
+        },
+        {
+            "name": "Osmund",
+            "examineText": "He is not sure what his sign says, but he agrees with it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30011-44d0-4c6d-9260-fbb5a3688868",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2966,
+                "y": 3377,
+                "plane": 0
+            },
+            "npcAppearanceId": 10901,
+            "baseOrientation": 1024,
+            "idleAnimation": "ProtesterReady"
+        },
+        {
+            "name": "Felice",
+            "examineText": "She came for the cheering and has stayed for the cheering.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30013-4781-4a43-be75-4f9953524ff2",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2964,
+                "y": 3377,
+                "plane": 0
+            },
+            "npcAppearanceId": 10902,
+            "baseOrientation": 1024,
+            "idleAnimation": "CheerLoop"
+        },
+        {
+            "name": "Warin",
+            "examineText": "He has been on this protest longer than he has been on anything.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30014-cf12-4358-971e-8237d4984270",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2963,
+                "y": 3377,
+                "plane": 0
+            },
+            "npcAppearanceId": 10906,
+            "baseOrientation": 1024,
+            "idleAnimation": "ProtesterReady"
+        },
+        {
+            "name": "Wymond",
+            "examineText": "Furious, in a general way, about several things at once.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30015-b52d-4400-91e4-88313575959c",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2965,
+                "y": 3376,
+                "plane": 0
+            },
+            "npcAppearanceId": 11011,
+            "baseOrientation": 1024,
+            "idleAnimation": "AngryLoop"
+        },
+        {
+            "name": "Lambert",
+            "examineText": "His sign has been corrected twice and is still wrong.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30012-2131-4d9e-acba-25861f4a964a",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2968,
+                "y": 3377,
+                "plane": 0
+            },
+            "npcAppearanceId": 11011,
+            "baseOrientation": 1024,
+            "idleAnimation": "ProtesterReady"
+        },
+        {
+            "name": "Clement",
+            "examineText": "He brought his own sign and his own grievance, and keeps them apart.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30016-ae28-4b9f-a461-9c14227f9ea2",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2967,
+                "y": 3376,
+                "plane": 0
+            },
+            "npcAppearanceId": 11004,
+            "baseOrientation": 1024,
+            "idleAnimation": "ProtesterReady"
+        },
+        {
+            "name": "Old protester",
+            "examineText": "He joined the protest some centuries ago and sees no reason to leave now.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30017-ba40-4378-9821-ee5b3f2792b7",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2966,
+                "y": 3375,
+                "plane": 0
+            },
+            "npcAppearanceId": 2987,
+            "baseOrientation": 1024,
+            "idleAnimation": "ProtestReady"
+        },
+        {
+            "name": "Benedict",
+            "examineText": "He holds his sign at the angle that makes it hardest to read.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30018-abf5-4d19-ad7f-ed3addbdc357",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2968,
+                "y": 3375,
+                "plane": 0
+            },
+            "npcAppearanceId": 11007,
+            "baseOrientation": 1024,
+            "idleAnimation": "ProtestReady"
+        },
+        {
+            "name": "Mabel",
+            "examineText": "She is here every day, for reasons that change by the hour.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30019-0fd6-474e-9c13-52223db83013",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2964,
+                "y": 3376,
+                "plane": 0
+            },
+            "npcAppearanceId": 11008,
+            "baseOrientation": 1024,
+            "idleAnimation": "ProtesterReady"
+        },
+        {
+            "name": "Gilbert",
+            "examineText": "He suggested the long way round and is now committed to it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30022-e82a-4293-a063-b27e923a86b5",
+            "regionId": 11828,
+            "entityType": "StrollingCitizen",
+            "route": "fal-square-park",
+            "routePhaseTicks": 0,
+            "routeLane": -1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2993,
+                "y": 3371,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                40,
+                43683,
+                8744,
+                20,
+                10,
+                11048
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Hawise",
+            "examineText": "She is walking at his pace, which is to say slightly ahead of him.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30023-42fc-48ce-a0f2-be43157bd0c7",
+            "regionId": 11828,
+            "entityType": "StrollingCitizen",
+            "route": "fal-square-park",
+            "routePhaseTicks": 0,
+            "routeLane": 1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2995,
+                "y": 3374,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                27053,
+                9439,
+                9439,
+                4558,
+                1822
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Reynold",
+            "examineText": "He is fairly sure he locked the door, and is walking it off.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30024-fe87-4fa2-ac5c-ded07e84c800",
+            "regionId": 11828,
+            "entityType": "StrollingCitizen",
+            "route": "fal-square-park",
+            "routePhaseTicks": 53,
+            "routeLane": -1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2998,
+                "y": 3377,
+                "plane": 0
+            },
+            "modelIds": [
+                6086,
+                249,
+                28515,
+                26619,
+                28285,
+                185,
+                176
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                4550
+            ],
+            "modelRecolorReplace": [
+                798,
+                39198,
+                5677
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Matilda",
+            "examineText": "She has asked about the door, and will ask again at the bank.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30025-daee-4ece-b9c3-23c4ecb312cf",
+            "regionId": 11828,
+            "entityType": "StrollingCitizen",
+            "route": "fal-square-park",
+            "routePhaseTicks": 53,
+            "routeLane": 1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2995,
+                "y": 3368,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                43359,
+                5589,
+                51752,
+                51614,
+                20,
+                100
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Elias",
+            "examineText": "He walks this way every day and still reads every sign on it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30026-760d-4da5-9713-f5f138a161eb",
+            "regionId": 11828,
+            "entityType": "StrollingCitizen",
+            "route": "fal-square-west",
+            "routePhaseTicks": 0,
+            "routeLane": -1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2953,
+                "y": 3379,
+                "plane": 0
+            },
+            "modelIds": [
+                391,
+                246,
+                28515,
+                26632,
+                28285,
+                185,
+                26630,
+                176
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                25238
+            ],
+            "modelRecolorReplace": [
+                24995,
+                25
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Sabine",
+            "examineText": "She likes the route for the protest, and the protest for the spelling.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30027-795f-4204-9261-f11059bdc4f5",
+            "regionId": 11828,
+            "entityType": "StrollingCitizen",
+            "route": "fal-square-west",
+            "routePhaseTicks": 0,
+            "routeLane": 1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2960,
+                "y": 3364,
+                "plane": 0
+            },
+            "modelIds": [
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                5532,
+                4550,
+                8741
+            ],
+            "modelRecolorReplace": [
+                43555,
+                1817,
+                6696,
+                9557
+            ],
+            "idleAnimation": "HumanIdle"
         }
     ],
-    "sceneryRoster": []
+    "sceneryRoster": [
+        {
+            "examineText": "A dwarf multicannon, brought along as an example of the problem.",
+            "uuid": "add30020-af63-42d0-8657-9be149b21828",
+            "regionId": 11828,
+            "entityType": "Scenery",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2966,
+                "y": 3372,
+                "plane": 0
+            },
+            "modelIds": [
+                2328
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": []
+        },
+        {
+            "examineText": "The flag of Asgarnia, raised over the protest by somebody whose side it is on.",
+            "uuid": "add30021-bec5-4507-8684-27b69741f898",
+            "regionId": 11828,
+            "entityType": "Scenery",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2963,
+                "y": 3378,
+                "plane": 0
+            },
+            "modelIds": [
+                2281
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": []
+        }
+    ],
+    "conversations": [
+        {
+            "id": "fal-pump-queue",
+            "everyTicks": 10,
+            "lines": [
+                {
+                    "speaker": "add30007-9171-4cd9-b61a-898b4f258dab",
+                    "text": "How long now?"
+                },
+                {
+                    "speaker": "add30002-50ea-4a84-82e8-77d2828c33f5",
+                    "text": "Same as when you asked. Less a bit."
+                },
+                {
+                    "speaker": "add30001-a21b-45cb-9fe6-5a0076089afe",
+                    "text": "It's coming. The pump likes to be asked nicely."
+                },
+                {
+                    "speaker": "add30005-80ca-485a-bb57-af2a9fff5c01",
+                    "text": "I've a theory it's slower on Tuesdays."
+                },
+                {
+                    "speaker": "add30004-4e6d-49ec-9470-7eee907b224e",
+                    "text": "It's Thursday, Piers."
+                },
+                {
+                    "speaker": "add30005-80ca-485a-bb57-af2a9fff5c01",
+                    "text": "Then we're still getting Tuesday's water."
+                },
+                {
+                    "speaker": "add30003-11da-46d1-a8ba-ff9ce9ebf316",
+                    "text": "Can anyone hear that? Over in the square?"
+                },
+                {
+                    "speaker": "add30006-9568-47fb-993c-1936ca32d245",
+                    "text": "That's the protest. It's been going since my nan's day."
+                },
+                {
+                    "speaker": "add30003-11da-46d1-a8ba-ff9ce9ebf316",
+                    "text": "What are they protesting?"
+                },
+                {
+                    "speaker": "add30006-9568-47fb-993c-1936ca32d245",
+                    "text": "Nobody's ever asked. It seems rude to start now."
+                },
+                {
+                    "speaker": "add30008-516b-4c60-aa45-f3d8d59479ab",
+                    "text": "Can I protest? I want to protest the queue."
+                },
+                {
+                    "speaker": "add30002-50ea-4a84-82e8-77d2828c33f5",
+                    "text": "Join the back of it like everyone else."
+                },
+                {
+                    "speaker": "add30001-a21b-45cb-9fe6-5a0076089afe",
+                    "text": "Next! Who's got a bucket?"
+                },
+                {
+                    "speaker": "add30007-9171-4cd9-b61a-898b4f258dab",
+                    "text": "Everyone. That's the problem."
+                }
+            ]
+        },
+        {
+            "id": "fal-protest",
+            "everyTicks": 8,
+            "lines": [
+                {
+                    "speaker": "add30009-4fdc-4b8e-a836-8fd53f9e9aad",
+                    "text": "Jagex pls."
+                },
+                {
+                    "speaker": "add30010-8f91-45a4-aa43-b80b348a0f3c",
+                    "text": "Redemption pures are people too!"
+                },
+                {
+                    "speaker": "add30011-44d0-4c6d-9260-fbb5a3688868",
+                    "text": "I didn't vote, and I'm furious about the result!"
+                },
+                {
+                    "speaker": "add30013-4781-4a43-be75-4f9953524ff2",
+                    "text": "Sit."
+                },
+                {
+                    "speaker": "add30014-cf12-4358-971e-8237d4984270",
+                    "text": "Content drought! It's been four days!"
+                },
+                {
+                    "speaker": "add30015-b52d-4400-91e4-88313575959c",
+                    "text": "Low effort content, high effort protest!"
+                },
+                {
+                    "speaker": "add30012-2131-4d9e-acba-25861f4a964a",
+                    "text": "Pet drop rates are a human rights issue!"
+                },
+                {
+                    "speaker": "add30016-ae28-4b9f-a461-9c14227f9ea2",
+                    "text": "The bots get better drops than me. Explain!"
+                },
+                {
+                    "speaker": "add30017-ba40-4378-9821-ee5b3f2792b7",
+                    "text": "I quit! See you all tomorrow."
+                },
+                {
+                    "speaker": "add30018-abf5-4d19-ad7f-ed3addbdc357",
+                    "text": "Ninety percent of you won't read this sign."
+                },
+                {
+                    "speaker": "add30019-0fd6-474e-9c13-52223db83013",
+                    "text": "Remember the Falador Massacre!"
+                },
+                {
+                    "speaker": "add30009-4fdc-4b8e-a836-8fd53f9e9aad",
+                    "text": "Gz on the protest, everyone."
+                },
+                {
+                    "speaker": "add30010-8f91-45a4-aa43-b80b348a0f3c",
+                    "text": "Day 4,012 of asking for more bank space."
+                },
+                {
+                    "speaker": "add30011-44d0-4c6d-9260-fbb5a3688868",
+                    "text": "Where is Zezima? We need a leader!"
+                },
+                {
+                    "speaker": "add30013-4781-4a43-be75-4f9953524ff2",
+                    "text": "Atleast I'm maxed in OSRS"
+                },
+                {
+                    "speaker": "add30014-cf12-4358-971e-8237d4984270",
+                    "text": "I vote no to every Wildy poll on principle"
+                },
+                {
+                    "speaker": "add30015-b52d-4400-91e4-88313575959c",
+                    "text": "Chat said don't run west"
+                },
+                {
+                    "speaker": "add30012-2131-4d9e-acba-25861f4a964a",
+                    "text": "3.50 K/D, but the museum remembers one."
+                },
+                {
+                    "speaker": "add30016-ae28-4b9f-a461-9c14227f9ea2",
+                    "text": "Odablock survived 258B debt. Pray for my 2m."
+                },
+                {
+                    "speaker": "add30017-ba40-4378-9821-ee5b3f2792b7",
+                    "text": "26 viewers, a hallway, a dream. Jagex pls."
+                },
+                {
+                    "speaker": "add30018-abf5-4d19-ad7f-ed3addbdc357",
+                    "text": "Sailing came out. Still no bank space"
+                },
+                {
+                    "speaker": "add30019-0fd6-474e-9c13-52223db83013",
+                    "text": "73. That's it. That's the sign."
+                },
+                {
+                    "speaker": "add30009-4fdc-4b8e-a836-8fd53f9e9aad",
+                    "text": "You can't kill me with one hit!"
+                },
+                {
+                    "speaker": "add30010-8f91-45a4-aa43-b80b348a0f3c",
+                    "text": "Make-all takes 72 to 74 years. Jagex pls"
+                },
+                {
+                    "speaker": "add30011-44d0-4c6d-9260-fbb5a3688868",
+                    "text": "Pleae."
+                },
+                {
+                    "speaker": "add30013-4781-4a43-be75-4f9953524ff2",
+                    "text": "Build the Stam Pot Bridge! Add Australia!!"
+                },
+                {
+                    "speaker": "add30014-cf12-4358-971e-8237d4984270",
+                    "text": "The Stam Pot Bridge needs a Grand Exchange"
+                },
+                {
+                    "speaker": "add30015-b52d-4400-91e4-88313575959c",
+                    "text": "Put Revenants on the bridge! Jagex pls!"
+                },
+                {
+                    "speaker": "add30012-2131-4d9e-acba-25861f4a964a",
+                    "text": "The Gnome Child said something. We agree."
+                },
+                {
+                    "speaker": "add30016-ae28-4b9f-a461-9c14227f9ea2",
+                    "text": "Falador, 6/6/6: the original protest."
+                },
+                {
+                    "speaker": "add30017-ba40-4378-9821-ee5b3f2792b7",
+                    "text": "Durial321 was just early. 6/6/6."
+                }
+            ]
+        },
+        {
+            "id": "fal-stroll-park",
+            "everyTicks": 14,
+            "lines": [
+                {
+                    "speaker": "add30022-e82a-4293-a063-b27e923a86b5",
+                    "text": "We could sit in the park for a bit."
+                },
+                {
+                    "speaker": "add30023-42fc-48ce-a0f2-be43157bd0c7",
+                    "text": "We sat in the park yesterday."
+                },
+                {
+                    "speaker": "add30022-e82a-4293-a063-b27e923a86b5",
+                    "text": "And look how well that went."
+                },
+                {
+                    "speaker": "add30023-42fc-48ce-a0f2-be43157bd0c7",
+                    "text": "You fell asleep on the bench."
+                },
+                {
+                    "speaker": "add30022-e82a-4293-a063-b27e923a86b5",
+                    "text": "Exactly. Best afternoon in weeks."
+                }
+            ]
+        },
+        {
+            "id": "fal-stroll-bank",
+            "everyTicks": 14,
+            "lines": [
+                {
+                    "speaker": "add30025-daee-4ece-b9c3-23c4ecb312cf",
+                    "text": "Did you lock the door?"
+                },
+                {
+                    "speaker": "add30024-fe87-4fa2-ac5c-ded07e84c800",
+                    "text": "I locked it, then went back to check I'd locked it."
+                },
+                {
+                    "speaker": "add30025-daee-4ece-b9c3-23c4ecb312cf",
+                    "text": "And had you?"
+                },
+                {
+                    "speaker": "add30024-fe87-4fa2-ac5c-ded07e84c800",
+                    "text": "I had. Then I unlocked it to be sure the key worked."
+                },
+                {
+                    "speaker": "add30025-daee-4ece-b9c3-23c4ecb312cf",
+                    "text": "So it's open."
+                },
+                {
+                    "speaker": "add30024-fe87-4fa2-ac5c-ded07e84c800",
+                    "text": "It's thoroughly tested."
+                }
+            ]
+        },
+        {
+            "id": "fal-stroll-west",
+            "everyTicks": 14,
+            "lines": [
+                {
+                    "speaker": "add30027-795f-4204-9261-f11059bdc4f5",
+                    "text": "Shall we go round past the protest again?"
+                },
+                {
+                    "speaker": "add30026-760d-4da5-9713-f5f138a161eb",
+                    "text": "We go round past it every day."
+                },
+                {
+                    "speaker": "add30027-795f-4204-9261-f11059bdc4f5",
+                    "text": "I like to see if the signs have changed."
+                },
+                {
+                    "speaker": "add30026-760d-4da5-9713-f5f138a161eb",
+                    "text": "They haven't. That one's still spelled wrong."
+                },
+                {
+                    "speaker": "add30027-795f-4204-9261-f11059bdc4f5",
+                    "text": "That's the one I like."
+                }
+            ]
+        }
+    ]
 }

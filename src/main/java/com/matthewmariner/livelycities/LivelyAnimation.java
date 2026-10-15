@@ -6,12 +6,12 @@
  * plugin (BSD 2-Clause, see NOTICE), because the region dataset this plugin
  * loads stores animations by those exact names.
  *
- * Fifteen constants are not theirs: HumanLeanReady, ArmsCrossedReady, MageReady,
+ * Sixteen constants are not theirs: HumanLeanReady, ArmsCrossedReady, MageReady,
  * HumanSmugIdle, DrunkPlayerReady, VarrockTrampReady, NervousIdle,
  * GnomeChildReady and GnomeChildWalk, added here for records this project
  * authored, re-posed or moved onto the skeleton their models are rigged to, and
- * ProtestReady, ProtesterReady, ProtesterWalk, CheerLoop, AngryLoop and WaveLoop,
- * added for the set pieces. See their javadoc.
+ * ProtestReady, ProtesterReady, ProtesterWalk, CheerLoop, AngryLoop, WaveLoop and
+ * HumanPumpSink, added for the set pieces. See their javadoc.
  */
 package com.matthewmariner.livelycities;
 
@@ -137,7 +137,7 @@ public enum LivelyAnimation
 	//
 	// Not from the predecessor plugin's table either. Each is named for the gameval
 	// AnimationID constant it is built from, and each was read off the cache with
-	// `seq` rather than assumed: all six drive framemap 0, the player skeleton, and
+	// `seq` rather than assumed: all seven drive framemap 0, the player skeleton, and
 	// none is on RuneLite's Animation Smoothing denylist.
 
 	/**
@@ -192,6 +192,17 @@ public enum LivelyAnimation
 	 * framemap 0, hand items hidden. See {@link #CheerLoop}.
 	 */
 	WaveLoop(197),
+
+	/**
+	 * A human working the handle of a pump, for the person at the front of a water queue.
+	 *
+	 * <p>{@code AnimationID.HUMAN_PUMP_SINK = 3624}, 20 frames over 100 client ticks,
+	 * framemap 0, read off the cache with {@code seq}. Its hand items are {@code 0}, so the
+	 * game hides whatever the player holds while it plays; this plugin draws raw models and
+	 * has no hand items to hide, so give it to a figure whose kit holds nothing, which is
+	 * how the Falador queue's pumper is built.
+	 */
+	HumanPumpSink(3624),
 
 	// Actions
 	Grabbing(551),

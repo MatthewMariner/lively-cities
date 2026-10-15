@@ -1301,10 +1301,11 @@ the city or outside its east gate, where the window is empty.
   from a shipped citizen, so the dataset still contains exactly **324** distinct
   model ids. That is the figure that decides how much of this plugin an OSRS cache
   renumbering can break, and it did not move.
-  (`ModelIdAuditTest.theDistinctModelIdFigureIsPinned` is where it is held.)
+  (`ModelIdAuditTest.theDistinctModelIdFigureIsPinned` is where it is held. It is 328
+  since the Falador set pieces of 2026-10-14 brought four of their own, NOTICE item 14.)
 - **No new animations.** The dataset still uses exactly **72** distinct animation
   names. Every pose here is one the dataset already carried, on the human framemap,
-  and every figure walks on `HumanWalk`.
+  and every figure walks on `HumanWalk`. (78 since the Falador set pieces.)
 - **No new scenery.** Scenery is still 42 records, untouched.
 - **No new region files, and no changes to the `City` enum.** Ardougne's market
   square, Al Kharid's market and Falador's streets are still unpopulated because

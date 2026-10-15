@@ -72,7 +72,7 @@ public class AnimationSkeletonTest
 	 * <p>Pinned, and load-bearing. The comparison below skips a record with only one
 	 * animation, so a bug that made {@link EntityDefinition} drop move animations
 	 * entirely would empty the sample and turn every assertion green. This is the
-	 * number that stops that: 233 of the 269 shipped citizens have both.
+	 * number that stops that: 256 of the 294 shipped citizens have both.
 	 *
 	 * <p>It was 73 of 109 before the top-up pass on 2026-08-29 added 33 citizens to the
 	 * five thin cities, and 106 of 142 before the livery pass on 2026-09-01 added 127
@@ -80,8 +80,13 @@ public class AnimationSkeletonTest
 	 * reuses a shipped citizen's whole {@code modelIds} array and is animated on that
 	 * body's own framemap — so the sample this rule can speak about grew by exactly the
 	 * number of records added, twice.
+	 *
+	 * <p>233 of 269 until the Falador set pieces (NOTICE item 14) on 2026-10-14 added 25
+	 * citizens: 23 carry both, and the two children at the water queue (on the
+	 * small-humanoid rig, and standing still) carry an idle only, as the shipped child
+	 * kits they copy do.
 	 */
-	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 233;
+	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 256;
 
 	/**
 	 * The one that would have caught all thirteen.
@@ -132,16 +137,21 @@ public class AnimationSkeletonTest
 	 * skips a record whose models nothing in the cache is built out of, so a bug that
 	 * emptied {@link ModelSkeletons} would turn every assertion green.
 	 *
-	 * <p>The arithmetic: 311 shipped records, 14 of them carrying no animation at all,
-	 * leaves 297 this rule could apply to. 272 of those have a body the cache can put a
+	 * <p>The arithmetic: 338 shipped records, 16 of them carrying no animation at all,
+	 * leaves 322 this rule could apply to. 297 of those have a body the cache can put a
 	 * rig on and 25 do not — see {@link #RECORDS_WITH_NO_RIG_EVIDENCE}.
+	 *
+	 * <p>It read 272 of 297 until the Falador set pieces (NOTICE item 14) on 2026-10-14.
+	 * Their 25 citizens all wear a body this table can rig (a shipped kit, a child kit
+	 * or a Protester's composition), so all 25 landed in the traceable bucket; their two
+	 * props carry no animation and joined the 14 that do not.
 	 *
 	 * <p>It read 112 of 137 before the top-up pass on 2026-08-29 and 145 of 170 before
 	 * the livery pass on 2026-09-01. Every one of the 160 citizens those two passes
 	 * added wears a body already in this table, so all 160 landed in the traceable
 	 * bucket and the other side of the split did not move at all.
 	 */
-	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 272;
+	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 297;
 
 	/**
 	 * The other side of that split, pinned so it cannot quietly grow.
@@ -254,9 +264,11 @@ public class AnimationSkeletonTest
 
 		assertEquals("distinct framemaps across the model table", 28, framemaps.size());
 		assertEquals("shipped model ids with a rig recorded", 340, ModelSkeletons.all().size());
+		// 36 and 7 until the Falador set pieces (NOTICE item 14): four model ids on no NPC
+		// (the two buckets, the multicannon and the flagpole) and nine Protester bodies.
 		assertEquals("shipped model ids no NPC is built out of, so no rig can be inferred",
-			36, ModelSkeletons.NO_NPC_EVIDENCE.size());
-		assertEquals("npcAppearanceId bodies", 7, ModelSkeletons.bodies().size());
+			40, ModelSkeletons.NO_NPC_EVIDENCE.size());
+		assertEquals("npcAppearanceId bodies", 16, ModelSkeletons.bodies().size());
 
 		// One per record that was actually found wrong by this table, so a flattening
 		// fails with the name of the thing it would have stopped catching.
@@ -332,8 +344,10 @@ public class AnimationSkeletonTest
 		// Both buckets pinned, so a table that classified everything as unriggable —
 		// which would empty impliedRig() and turn the animation rule green everywhere —
 		// fails here rather than passing.
+		// 34 unriggable until the Falador set pieces (NOTICE item 14) shipped the four ids
+		// above that no NPC is built out of; the rigged bucket did not move.
 		assertEquals("shipped model ids with a rig recorded", 290, rigged);
-		assertEquals("shipped model ids no NPC is built out of", 34, unriggable);
+		assertEquals("shipped model ids no NPC is built out of", 38, unriggable);
 		assertEquals("and the two buckets have to account for the whole dataset",
 			ShippedModelIds.distinct().size(), rigged + unriggable);
 	}

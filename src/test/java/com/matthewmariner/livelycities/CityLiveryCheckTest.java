@@ -252,7 +252,11 @@ public class CityLiveryCheckTest
 		TreeMap<String, Integer> donors = new TreeMap<>();
 		for (EntityDefinition entity : shipped())
 		{
-			if (entity.getName() != null && !entity.getUuid().toString().startsWith(MARKER))
+			// Not the set pieces either: they came after this pass, so nothing in it can
+			// have been dressed from one, and a donor named like one of them must not
+			// resolve.
+			String uuid = entity.getUuid().toString();
+			if (entity.getName() != null && !uuid.startsWith(MARKER) && !uuid.startsWith("add3"))
 			{
 				donors.put(entity.getName(), entity.getRegionId());
 			}
@@ -1054,8 +1058,12 @@ public class CityLiveryCheckTest
 		for (EntityDefinition entity : shipped())
 		{
 			String uuid = entity.getUuid().toString();
+			// The set pieces' "add3" tiles are this project's guesses too (checked
+			// offline, walked by nobody yet), so they prove nothing. Before this line
+			// excluded them, the Falador queue and protest made "Adela" look proven.
 			if (entity.getType().isCitizen()
-				&& !uuid.startsWith("add1") && !uuid.startsWith(MARKER))
+				&& !uuid.startsWith("add1") && !uuid.startsWith(MARKER)
+				&& !uuid.startsWith("add3"))
 			{
 				proven.add(entity);
 			}
@@ -1266,15 +1274,48 @@ public class CityLiveryCheckTest
 	public void theClaimsAboutWhatWasNotDoneAreTrue() throws IOException
 	{
 		String text = read();
+
+		// The figures the document states are the dataset as this pass left it. The
+		// Falador set pieces (NOTICE item 14) have since brought ids and names of their
+		// own (328 and 78 ship now), so the claim is checked against everything except
+		// their "add3" records, which is what "this pass added none" means: before this
+		// was split, the first set-piece commit could only have kept it green by
+		// rewriting a true sentence about this pass into a false one.
+		TreeSet<Integer> modelIds = new TreeSet<>();
+		TreeSet<String> animations = new TreeSet<>();
+		for (EntityDefinition entity : shipped())
+		{
+			if (entity.getUuid().toString().startsWith("add3"))
+			{
+				continue;
+			}
+			for (int id : entity.getModelIds())
+			{
+				modelIds.add(id);
+			}
+			if (entity.getIdleAnimation() != null)
+			{
+				animations.add(entity.getIdleAnimation().name());
+			}
+			if (entity.getMoveAnimation() != null)
+			{
+				animations.add(entity.getMoveAnimation().name());
+			}
+		}
+
 		assertTrue("the document has to state the model-id figure",
 			text.contains("**324** distinct"));
-		assertEquals("and it has to be the figure that ships",
-			324, ShippedModelIds.distinct().size());
+		assertEquals("and it has to be the figure the dataset holds without the later set pieces",
+			324, modelIds.size());
+		assertTrue("which the set pieces only ever added to",
+			ShippedModelIds.distinct().containsAll(modelIds));
 
 		assertTrue("the document has to state the animation figure",
 			text.contains("**72** distinct animation"));
-		assertEquals("and it has to be the figure that ships",
-			72, ShippedAnimationNames.all().size());
+		assertEquals("and it has to be the figure the dataset holds without the later set pieces",
+			72, animations.size());
+		assertTrue("which the set pieces only ever added to",
+			ShippedAnimationNames.all().containsAll(animations));
 
 		TreeSet<String> inVarrocksCentre = new TreeSet<>();
 		for (EntityDefinition entity : shipped())

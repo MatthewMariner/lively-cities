@@ -6,7 +6,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -19,20 +21,14 @@ import static org.junit.Assert.assertTrue;
  * {@code docs/SET-PIECE-CHECK.md} against the {@code add3} records it describes, the
  * way {@link CityTopUpCheckTest} reads the top-up's walk.
  *
- * <h2>Vacuous today, and this says so</h2>
+ * <h2>No longer vacuous</h2>
  *
- * <p>No {@code add3} record ships yet, so {@link #FIGURES} is zero, the document lists no
- * entry and {@link #theChecklistNamesEveryAuthoredFigureExactlyOnce} compares an empty
- * set with an empty set. What it does check today is that the document still opens the
- * way it must (how the tiles were checked offline, and what that cannot tell you) and
- * that its worked example is not mistaken for an entry. The checking itself is proved
- * against a fixture instead, in {@link #theCheckCatchesEachWayAChecklistCanBeWrong}: it
- * builds a small document and a small set of figures, shows the clean pair produces no
- * problems, and then breaks the document one way at a time. Without that, a check
- * that always returned "no problems" would sit green over an empty list for ever and
- * the first real figure would be the first time anything noticed.
- *
- * <p>The first content commit moves {@link #FIGURES}, and the same commit adds that
+ * <p>The scaffolding shipped this with {@link #FIGURES} at zero, comparing an empty
+ * document with an empty dataset; the Falador set pieces (NOTICE item 14) made it real,
+ * with 27 entries. The checking is also proved against a fixture, in
+ * {@link #theCheckCatchesEachWayAChecklistCanBeWrong}: it builds a small document and a
+ * small set of figures, shows the clean pair produces no problems, and then breaks the
+ * document one way at a time. Each content commit moves {@link #FIGURES} and adds that
  * many entries. Both are needed: the count is how an entry that failed to parse (and so
  * was checked by nothing) shows up as a number that does not match.
  *
@@ -40,9 +36,19 @@ import static org.junit.Assert.assertTrue;
  *
  * <p>Everything a walker acts on: which record it is (by uuid, since a scenery record
  * has no name and two citizens may one day share one), the tile, the way it faces,
- * the examine line, the name when the record has one, and that the offline {@code Walk:}
- * evidence is present at all. The prose around the entries is not checked, for the reason
- * {@link CityTopUpCheckTest} gives.
+ * the examine line, the name when the record has one, that the offline {@code Walk:}
+ * evidence is for <b>that record's own tile</b>, and that the {@code Part:} line names
+ * exactly the conversation lines the record speaks (or says {@code none} when it speaks
+ * in none). The last two were added with the Falador set pieces, after the scaffold
+ * review found the document could paste one figure's walk under another's entry, or
+ * promise a walker a line the figure never says, and stay green. The prose around the
+ * entries is not checked, for the reason {@link CityTopUpCheckTest} gives.
+ *
+ * <p>Mutations run on the shipped document when those two were added (2026-10-14), each
+ * red in {@link #theChecklistNamesEveryAuthoredFigureExactlyOnce}: pasting Hodge's walk
+ * evidence as {@code ct walk 2950,3382,0} (Margery's tile) under his own entry; changing
+ * Ivo's part from lines 1, 12 and 23 of 31 to 1, 12 and 24; and writing {@code Part: none}
+ * on Gilbert, who speaks three lines of {@code fal-stroll-park}.
  */
 public class SetPieceCheckTest
 {
@@ -53,9 +59,11 @@ public class SetPieceCheckTest
 
 	/**
 	 * How many {@code add3} records ship, and so how many entries the checklist holds.
-	 * Zero: see the class comment. Moves with {@code AuthoredRecordsTest.SET_PIECES}.
+	 * Moves with {@code AuthoredRecordsTest.SET_PIECES}. Zero in the scaffolding; 27 since
+	 * the Falador set pieces (NOTICE item 14): the water queue's eight, the protest's
+	 * eleven and its two props, and the six who walk the two loops.
 	 */
-	private static final int FIGURES = 0;
+	private static final int FIGURES = 27;
 
 	/** A fenced block, which is where the format's worked example lives. */
 	private static final Pattern FENCE = Pattern.compile("```.*?```", Pattern.DOTALL);
@@ -74,7 +82,10 @@ public class SetPieceCheckTest
 		"uuid `(add3\\d{4}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})`");
 	private static final Pattern EXAMINE = Pattern.compile(
 		"Examine: \"(.*?)\"", Pattern.DOTALL);
-	private static final Pattern WALK = Pattern.compile("(?m)^\\s*Walk: `ct walk [^`]+`");
+	private static final Pattern WALK = Pattern.compile("(?m)^\\s*Walk: `ct walk ([^`]+)`");
+	private static final Pattern WALK_TILE = Pattern.compile("^(\\d+),(\\d+),(\\d+)$");
+	private static final Pattern PART = Pattern.compile("Part: (.*?)\\s*\\n\\s*Walk:",
+		Pattern.DOTALL);
 
 	@Test
 	public void theChecklistOpensWithHowTheTilesWereCheckedAndWhatThatCannotTellYou()
@@ -119,15 +130,20 @@ public class SetPieceCheckTest
 	 * deleting the duplicate test fails the duplicate case; comparing any one of x, y or
 	 * the plane to itself fails the case for that coordinate; ignoring the facing word fails the facing case; not
 	 * stripping fenced blocks fails {@link #anExampleInACodeFenceIsNotAnEntry}.
+	 * Added with the Falador set pieces, the same day: accepting any {@code Walk:} line
+	 * without comparing its tile fails the "walk for another tile" case; deleting the
+	 * {@code Part:} comparison fails all three part cases; and formatting a two-line part
+	 * as "lines 2, 12" rather than "lines 2 and 12" fails
+	 * {@link #aPartIsWrittenTheWayTheChecklistWritesIt}.
 	 */
 	@Test
 	public void theCheckCatchesEachWayAChecklistCanBeWrong()
 	{
 		List<Figure> figures = Arrays.asList(
 			new Figure("add30001-1a2b-4c3d-8e4f-0123456789ab", "Alwin", 2965, 3376, 0, 0,
-				"Waiting for a bucket he has been told is coming."),
+				"Waiting for a bucket he has been told is coming.", "none"),
 			new Figure("add30002-1a2b-4c3d-8e4f-0123456789ac", null, 2966, 3376, 0, 1536,
-				"A bucket, set down."));
+				"A bucket, set down.", "none"));
 		String alwin = entry("Alwin", "2965, 3376, 0", "south",
 			"add30001-1a2b-4c3d-8e4f-0123456789ab",
 			"Waiting for a bucket he has been told is coming.");
@@ -159,6 +175,85 @@ public class SetPieceCheckTest
 			figures, "no add3 record");
 		assertProblem("an entry with no uuid", HEADER + alwin.replace(
 			"add30001-1a2b-4c3d-8e4f-0123456789ab", "unknown") + bucket, figures, "uuid");
+
+		// The two checks the scaffold review asked for.
+		assertProblem("walk evidence for another tile", HEADER
+			+ alwin.replace("ct walk 2965,3376,0", "ct walk 2965,3377,0") + bucket, figures,
+			"Walk:");
+		assertProblem("a part for a figure that speaks in no conversation", HEADER
+			+ alwin.replace("Part: none", "Part: conversation `fal-pump-queue`, line 1 of 14")
+			+ bucket, figures, "Part:");
+
+		String speaks = "conversation `fal-pump-queue`, lines 2 and 12 of 14";
+		List<Figure> speaking = Arrays.asList(
+			new Figure("add30001-1a2b-4c3d-8e4f-0123456789ab", "Alwin", 2965, 3376, 0, 0,
+				"Waiting for a bucket he has been told is coming.", speaks),
+			figures.get(1));
+		String alwinSpeaks = alwin.replace("Part: none", "Part: " + speaks);
+		assertEquals("a speaking figure listed with its lines has no problems",
+			new ArrayList<String>(), problems(HEADER + alwinSpeaks + bucket, speaking));
+		assertProblem("a speaking figure listed as speaking none", clean, speaking, "Part:");
+		assertProblem("a speaking figure listed with the wrong line", HEADER
+			+ alwinSpeaks.replace("lines 2 and 12", "lines 2 and 11") + bucket, speaking,
+			"Part:");
+	}
+
+	/**
+	 * The {@code Part:} text a record is held to, built from the conversations it speaks
+	 * in: 1-based line numbers, in file order, and the conversation's length.
+	 */
+	@Test
+	public void aPartIsWrittenTheWayTheChecklistWritesIt()
+	{
+		Map<String, List<String>> script = new LinkedHashMap<>();
+		script.put("fal-pump-queue", Arrays.asList("a", "b", "c", "a", "b", "a"));
+		script.put("fal-protest", Arrays.asList("x", "b"));
+
+		assertEquals("conversation `fal-pump-queue`, lines 1, 4 and 6 of 6", part("a", script));
+		assertEquals("conversation `fal-pump-queue`, line 3 of 6", part("c", script));
+		assertEquals("conversation `fal-pump-queue`, lines 2 and 5 of 6; "
+			+ "conversation `fal-protest`, line 2 of 2", part("b", script));
+		assertEquals("none", part("z", script));
+	}
+
+	/**
+	 * @param script each conversation's id, in file order, mapped to the uuid of the
+	 *     speaker of each of its lines, in order
+	 * @return the {@code Part:} text for {@code uuid}: "none", or one clause per
+	 *     conversation it speaks in, joined by "; "
+	 */
+	static String part(String uuid, Map<String, List<String>> script)
+	{
+		List<String> clauses = new ArrayList<>();
+		for (Map.Entry<String, List<String>> conversation : script.entrySet())
+		{
+			List<Integer> lines = new ArrayList<>();
+			List<String> speakers = conversation.getValue();
+			for (int i = 0; i < speakers.size(); i++)
+			{
+				if (uuid.equals(speakers.get(i)))
+				{
+					lines.add(i + 1);
+				}
+			}
+			if (lines.isEmpty())
+			{
+				continue;
+			}
+
+			StringBuilder numbers = new StringBuilder();
+			for (int i = 0; i < lines.size(); i++)
+			{
+				if (i > 0)
+				{
+					numbers.append(i == lines.size() - 1 ? " and " : ", ");
+				}
+				numbers.append(lines.get(i));
+			}
+			clauses.add("conversation `" + conversation.getKey() + "`, "
+				+ (lines.size() == 1 ? "line " : "lines ") + numbers + " of " + speakers.size());
+		}
+		return clauses.isEmpty() ? "none" : String.join("; ", clauses);
 	}
 
 	/** A fenced example is the format's documentation, not a figure to walk to. */
@@ -172,7 +267,7 @@ public class SetPieceCheckTest
 			"south", "add30001-1a2b-4c3d-8e4f-0123456789ab", "x.")).size());
 		assertFalse("so a fenced example does not satisfy a record's entry", problems(doc,
 			Arrays.asList(new Figure("add30001-1a2b-4c3d-8e4f-0123456789ab", "Name", 1, 2, 0, 0,
-				"x."))).isEmpty());
+				"x.", "none"))).isEmpty());
 	}
 
 	private static final String HEADER = "# Fixture\n\n## The figures\n\n";
@@ -283,9 +378,36 @@ public class SetPieceCheckTest
 					+ "\" and reads \"" + figure.examine + "\"");
 			}
 
-			if (!WALK.matcher(entry.body).find())
+			Matcher walk = WALK.matcher(entry.body);
+			if (!walk.find())
 			{
 				problems.add(figure.uuid + " carries no Walk: `ct walk ...` evidence line");
+			}
+			else
+			{
+				// The evidence has to be for this record's tile, not a neighbour's pasted
+				// under the wrong name.
+				Matcher walked = WALK_TILE.matcher(walk.group(1).trim());
+				if (!walked.matches()
+					|| Integer.parseInt(walked.group(1)) != figure.x
+					|| Integer.parseInt(walked.group(2)) != figure.y
+					|| Integer.parseInt(walked.group(3)) != figure.plane)
+				{
+					problems.add(figure.uuid + " Walk: evidence is `ct walk " + walk.group(1)
+						+ "` and the record stands at " + figure.x + "," + figure.y + ","
+						+ figure.plane);
+				}
+			}
+
+			Matcher part = PART.matcher(entry.body);
+			if (!part.find())
+			{
+				problems.add(figure.uuid + " has no Part: line before its Walk: line");
+			}
+			else if (!part.group(1).replaceAll("\\s+", " ").trim().equals(figure.part))
+			{
+				problems.add(figure.uuid + " Part: says \"" + part.group(1).trim()
+					+ "\" and the record speaks " + figure.part);
 			}
 		}
 
@@ -344,6 +466,17 @@ public class SetPieceCheckTest
 				continue;
 			}
 
+			Map<String, List<String>> script = new LinkedHashMap<>();
+			for (ConversationDefinition conversation : region.getConversations())
+			{
+				List<String> speakers = new ArrayList<>();
+				for (ConversationDefinition.Line line : conversation.getLines())
+				{
+					speakers.add(line.getSpeaker().toString());
+				}
+				script.put(conversation.getId(), speakers);
+			}
+
 			for (EntityDefinition entity : region.getEntities())
 			{
 				if (!entity.getUuid().toString().startsWith(MARKER))
@@ -358,7 +491,8 @@ public class SetPieceCheckTest
 					entity.getWorldLocation().getY(),
 					entity.getWorldLocation().getPlane(),
 					entity.getOrientation(),
-					entity.getExamineText()));
+					entity.getExamineText(),
+					part(entity.getUuid().toString(), script)));
 			}
 		}
 
@@ -383,9 +517,11 @@ public class SetPieceCheckTest
 		final int plane;
 		final int orientation;
 		final String examine;
+		/** What its {@code Part:} line has to say; see {@link SetPieceCheckTest#part}. */
+		final String part;
 
 		Figure(String uuid, String name, int x, int y, int plane, int orientation,
-			String examine)
+			String examine, String part)
 		{
 			this.uuid = uuid;
 			this.name = name;
@@ -394,6 +530,7 @@ public class SetPieceCheckTest
 			this.plane = plane;
 			this.orientation = orientation;
 			this.examine = examine;
+			this.part = part;
 		}
 	}
 

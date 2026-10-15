@@ -38,12 +38,12 @@ import static org.junit.Assert.assertTrue;
  * <p>Read from the raw JSON rather than through the loader, because the loader is
  * exactly the thing that forgives these mistakes.
  *
- * <p><b>Today this passes vacuously</b>: no shipped region file has a
- * {@code conversations} array yet, so the first test checks nothing. It is written
- * ahead of the content so the first set piece that ships is checked by it, and
- * {@link #theLintSeesEachRuleBrokenInTheFixture()} is what proves it is not
- * vacuous by construction — it runs the same check over
- * {@code TestRegionData/1008.json}, which breaks every rule.
+ * <p>It was written ahead of the content, and passed vacuously until the Falador set
+ * pieces (NOTICE item 14) shipped the first {@code conversations} array; the first
+ * test now pins how many it checks, so it cannot quietly go back to checking nothing.
+ * {@link #theLintSeesEachRuleBrokenInTheFixture()} is what proves it is not vacuous by
+ * construction — it runs the same check over {@code TestRegionData/1008.json}, which
+ * breaks every rule.
  */
 public class ShippedConversationLintTest
 {
@@ -53,9 +53,11 @@ public class ShippedConversationLintTest
 	/**
 	 * Every conversation in every shipped region file obeys the three rules.
 	 *
-	 * <p>Vacuous until the first shipped file carries a {@code conversations} array —
-	 * see the class javadoc. The count is in the message so that a reader of a green
-	 * run can see how much it checked.
+	 * <p>The count is in the message so that a reader of a green run can see how much it
+	 * checked, and pinned so that a red one says when that changed: five, all in
+	 * {@code 11828.json} (the water queue, the protest and three couples), since the
+	 * Falador set pieces. Mutation: an over-long line in {@code fal-pump-queue} turned
+	 * this red on that data (2026-10-14).
 	 */
 	@Test
 	public void everyShippedConversationIsShortSpokenByItsOwnCitizensAndUniquelyNamed() throws IOException
@@ -70,6 +72,7 @@ public class ShippedConversationLintTest
 
 		assertTrue(conversations + " shipped conversation(s) checked; broken: " + violations,
 			violations.isEmpty());
+		assertEquals("shipped conversations checked", 5, conversations);
 	}
 
 	/**
