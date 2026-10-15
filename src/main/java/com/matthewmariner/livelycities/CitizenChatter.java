@@ -597,16 +597,25 @@ final class CitizenChatter
 	}
 
 	/**
-	 * Which line of a script is up at a chatter tick: {@code floorMod(tick / step, n)}.
+	 * Which line of a script is up at a chatter tick:
+	 * {@code floorMod(tick / step - 1, n)}.
 	 *
 	 * <p>A pure function of the tick, and that is the design rather than a
 	 * convenience. A stored cursor would have to be advanced by somebody, and every
 	 * reason a line can be skipped — a mute, a despawn, a full cap, a speaker out of
 	 * range — would be a reason for that cursor to drift; this cannot drift.
+	 *
+	 * <p><b>The {@code - 1} is what makes a script start at its beginning.</b>
+	 * {@link #onGameTick} advances the clock before it does anything else, so the
+	 * first tick after a {@link #reset} is tick 1 and the first slot to begin is the
+	 * one on tick {@code step} — slot 1, not slot 0. Without the offset that slot
+	 * said line 1, and every login opened every conversation on its second line: the
+	 * reply before the question. The clock itself is left alone, because the random
+	 * remarks are timed off it too and their cadence was never wrong.
 	 */
 	static int lineIndexAt(int tick, int step, int lines)
 	{
-		return Math.floorMod(Math.floorDiv(tick, step), lines);
+		return Math.floorMod(Math.floorDiv(tick, step) - 1, lines);
 	}
 
 	private static void silence(List<LivelyEntity> entities)
