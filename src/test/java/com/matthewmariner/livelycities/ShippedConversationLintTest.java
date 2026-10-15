@@ -63,8 +63,12 @@ public class ShippedConversationLintTest
 	 * (the fountain queue and three couples), and twelve since Draynor's, which add two
 	 * to {@code 12338.json} and one to {@code 12340.json}; sixteen since the four other
 	 * water queues (2026-10-15), one each in {@code 12850.json}, {@code 13105.json},
-	 * {@code 12342.json} and {@code 10290.json}. Mutation: an over-long line in
-	 * {@code fal-pump-queue} turned this red on that data (2026-10-14).
+	 * {@code 12342.json} and {@code 10290.json}; twenty-one since the Grand Exchange was
+	 * re-staged (same day), which adds five to {@code 12598.json} (the booth queue, the
+	 * three by the south-west pillar, the two by the south-east one and two couples).
+	 * Mutation: an over-long line in {@code fal-pump-queue} turned this red on that data
+	 * (2026-10-14), and the same in {@code ge-booth-queue} did on the Grand Exchange's
+	 * (2026-10-15).
 	 */
 	@Test
 	public void everyShippedConversationIsShortSpokenByItsOwnCitizensAndUniquelyNamed() throws IOException
@@ -79,7 +83,7 @@ public class ShippedConversationLintTest
 
 		assertTrue(conversations + " shipped conversation(s) checked; broken: " + violations,
 			violations.isEmpty());
-		assertEquals("shipped conversations checked", 16, conversations);
+		assertEquals("shipped conversations checked", 21, conversations);
 	}
 
 	/**
@@ -119,7 +123,9 @@ public class ShippedConversationLintTest
 	 * {@code 12853.json}. Deleting the strollers-only test (every conversation is then a
 	 * couple) fails the shipped case on Draynor's two standing conversations, which both
 	 * run every 12 ticks and are not couples, and the fixture keeps a queue on a couple's
-	 * step to prove the rule leaves it alone.
+	 * step to prove the rule leaves it alone. The Grand Exchange's two couples (2026-10-15)
+	 * speak every 17 and 19 ticks; putting {@code ge-stroll-road} on 17 fails the shipped
+	 * case on {@code 12598.json}.
 	 */
 	@Test
 	public void noTwoCouplesInOneFileSpeakOnOneCadence() throws IOException
@@ -132,7 +138,8 @@ public class ShippedConversationLintTest
 			couples += coupleCadenceClashes(root, regionId + ".json", violations);
 		}
 		assertTrue("couples sharing a cadence: " + violations, violations.isEmpty());
-		assertEquals("couple conversations checked: Falador's three and Varrock's three", 6, couples);
+		assertEquals("couple conversations checked: Falador's three, Varrock's three and the "
+			+ "Grand Exchange's two", 8, couples);
 
 		// The rule fires, and only on couples.
 		List<String> fixture = new ArrayList<>();

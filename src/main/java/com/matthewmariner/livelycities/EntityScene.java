@@ -106,7 +106,7 @@ import net.runelite.api.coords.WorldPoint;
  *
  * <p><b>Where a border-crossing wanderer lives.</b> Scope membership is decided
  * once, from the entity's authored tile, and a citizen walking across a region
- * border does not change it. Three of the 63 wanderers have boxes that straddle
+ * border does not change it. Three of the 62 wanderers have boxes that straddle
  * one. That choice is what makes both failure modes impossible rather than
  * unlikely:
  * <ul>

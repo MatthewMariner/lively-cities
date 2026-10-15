@@ -1045,6 +1045,23 @@ They are no longer byte-identical to upstream, in sixteen ways.
      inside; other wander boxes were not re-drawn. Names, uuids, kits, examine text
      and remarks are untouched, and no upstream record was moved.
 
+     The Grand Exchange's fifteen item 12 records were re-staged the same day, at the
+     plugin author's request, because standing one to a tile across the compound they
+     read in game as people waiting for nothing. Nine now stand in three groups on the
+     Exchange's floor (four queueing at the north Exchange booth, three by the
+     south-east pillar and two by the north-east one), and six, Bosley, Ottoline,
+     Deverell, Prudence, Quill and Fitch, are "StrollingCitizen"s on two new routes in
+     12598.json: "ge-ring", round the outside of the arches, and "ge-east-road", in from
+     the Varrock gate and back. Deverell's wander box went with the change. Five
+     conversations were added to that file, one for each group and each couple. These
+     stay item 12 records, under that item's rules and marker, and their names, uuids,
+     kits, colours, poses, examine text and remarks are untouched; what changed is their
+     tiles, their facings and, for the six, their entity type. No upstream record moved:
+     Walt, his brazier, the Squirrel and the Child are where upstream put them, and this
+     change did not touch the cameos of item 2. The tiles, routes and their offline
+     evidence are in docs/SET-PIECE-CHECK.md. "Crowded" derives the same two figures at
+     the Grand Exchange as before, and 51 in all.
+
      What these records may be, as rules the build holds them to. They are citizens or
      scenery and nothing else: an "add3" record in citizenRoster is a citizen type, and
      one in sceneryRoster is scenery, which is where a banner, a cannon or a bucket on

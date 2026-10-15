@@ -49,7 +49,11 @@ public class CityLiveryCheckTest
 	private static final String MARKER = "add2";
 
 	private static final int FIGURES = 127;
-	private static final int NEW_BOXES = 12;
+	/**
+	 * Wander boxes among the 127. Twelve until 2026-10-15, when the Grand Exchange's
+	 * re-staging put Deverell on a route round the arches and his box went.
+	 */
+	private static final int NEW_BOXES = 11;
 
 	/** Ground Markers' own colour strings, as the block spells them. */
 	private static final String YELLOW = "#FFFFFF00";
@@ -1055,7 +1059,7 @@ public class CityLiveryCheckTest
 	 * 2026-09-01 record is a placement this project guessed, and upstream scenery is an
 	 * object rather than a tile anybody walked to.
 	 *
-	 * <p>The document published <b>seven</b>. Measured this way it is 21, because the
+	 * <p>The document published <b>seven</b>. Measured this way it was 21, because the
 	 * seven were the entries whose <i>anchor</i> was far away rather than the entries far
 	 * from anything proven — and 55 of the anchors are themselves unwalked. Fourteen
 	 * figures were therefore missing from the list a walker works down, seven of them
@@ -1070,7 +1074,9 @@ public class CityLiveryCheckTest
 	 * is asserted as membership of the set of proven figures at that exact distance rather
 	 * than as one name, because a tie between two equally near tiles is a real thing that
 	 * would otherwise turn on the iteration order of the region files. There are no ties
-	 * today: all 21 rows have a single nearest proven figure.
+	 * today: all 20 rows have a single nearest proven figure. (21 rows until 2026-10-15,
+	 * when the Grand Exchange's re-staging moved Thackeray onto the Exchange floor, six
+	 * tiles from Walt, from a tile nine from the Child.)
 	 */
 	@Test
 	public void theReachTableIsEveryFigureNineOrMoreTilesFromAProvenTile() throws IOException
@@ -1164,8 +1170,8 @@ public class CityLiveryCheckTest
 		assertEquals("the reach table has to have a row per far figure", measured.size(), rows);
 		assertEquals("the reach table and the measurement have to be the same set and the "
 			+ "same distances", measured, declared);
-		assertEquals("and there have to be 21 of them, not the seven this document "
-			+ "published until 2026-08-30", 21, measured.size());
+		assertEquals("and there have to be 20 of them, not the seven this document "
+			+ "published until 2026-08-30", 20, measured.size());
 	}
 
 	/**
@@ -1197,7 +1203,7 @@ public class CityLiveryCheckTest
 			rank.put(row.group(2), Integer.parseInt(row.group(1)));
 			tilesByRow.put(Integer.parseInt(row.group(1)), Integer.parseInt(row.group(4)));
 		}
-		assertEquals("the reach table has to have been found", 21, rank.size());
+		assertEquals("the reach table has to have been found", 20, rank.size());
 
 		int bands = 0;
 		int expectedFirstRow = 1;
@@ -1280,7 +1286,7 @@ public class CityLiveryCheckTest
 			}
 		}
 
-		assertEquals("the bands have to cover the whole table", 22, expectedFirstRow);
+		assertEquals("the bands have to cover the whole table", 21, expectedFirstRow);
 		assertEquals("and there have to be three of them", 3, bands);
 	}
 
