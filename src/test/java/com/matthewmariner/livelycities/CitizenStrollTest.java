@@ -245,6 +245,125 @@ public class CitizenStrollTest
 	}
 
 	/**
+	 * <b>A couple stays a couple through every turn: lanes -1 and +1 are never closer
+	 * than 78.5 units</b> at any frame of a lap — straight back the way they came, round
+	 * a 135-degree hairpin, round right angles, and doubling back after a pause. They are
+	 * 80 apart on a straight; the rest is each lane being drawn on whole local units,
+	 * which at the worst angle round a turn costs 1.3 (measured over thirty frames a
+	 * tick: 79.6 on both reversals, 79.1 on the hairpin and the square). The centre of
+	 * the pair is the lane-0 path at every one of those frames, so the two sides turn as
+	 * mirror images and neither gets ahead; and short of a reversal, a lane turns the
+	 * short way round, never swinging out behind the walker.
+	 *
+	 * <p>Written because the lane used to slide in a straight line from the old side to
+	 * the new one. Put back, that is red on all four routes, with the closest frames
+	 * exactly the ones the adversarial review measured: 0.0 apart mid-step on the
+	 * reversal and on the pause-then-reverse (both lanes through the centre of the path
+	 * — the couple walked through one another), 30.5 round the hairpin, 56.6 round the
+	 * square's corners.
+	 *
+	 * <p>Mutations, each watched red: the linear slide back — red as above; choosing a
+	 * reversal's side per lane ({@code PI * lane} instead of {@code PI}) — red, the pair
+	 * stop being mirror images and pass through each other; turning a left-hand bend the
+	 * long way round ({@code turn - 2 * PI}) — red on the hairpin, still exactly 80 apart,
+	 * which is why the short-way check is here at all.
+	 */
+	@Test
+	public void aCoupleNeverWalksThroughEachOtherAtATurn()
+	{
+		CitizenRoute[] routes = {
+			route("reversal", waypoint(3220, 3355, 0), waypoint(3226, 3355, 0)),
+			route("hairpin", waypoint(3220, 3355, 0), waypoint(3226, 3355, 0), waypoint(3222, 3359, 0)),
+			route("square", waypoint(3220, 3355, 0), waypoint(3224, 3355, 0),
+				waypoint(3224, 3359, 0), waypoint(3220, 3359, 0)),
+			route("pause-then-reverse", waypoint(3220, 3360, 0, 4), waypoint(3220, 3365, 0, 2)),
+		};
+		long[] sharpest = {180, 135, 90, 180};
+
+		StringBuilder pinched = new StringBuilder();
+		for (int i = 0; i < routes.length; i++)
+		{
+			CitizenRoute route = routes[i];
+			WorldPoint home = route.tileAt(0);
+			CitizenStroll left = strollOf(stroller(VARROCK_SOUTH, route, home.getX(), home.getY(), 3, -1));
+			CitizenStroll right = strollOf(stroller(VARROCK_SOUTH, route, home.getX(), home.getY(), 3, 1));
+			CitizenStroll centre = strollOf(stroller(VARROCK_SOUTH, route, home.getX(), home.getY(), 3, 0));
+
+			long sharpestTurn = 0;
+			double closest = Double.MAX_VALUE;
+			String closestAt = null;
+			for (long t = 0; t < route.length(); t++)
+			{
+				left.seek(t);
+				right.seek(t);
+				centre.seek(t);
+				long turn = left.isMoving() ? turnOf(route, t + 3) : 0;
+				sharpestTurn = Math.max(sharpestTurn, turn);
+				int now = route.indexAt(t + 3);
+				int then = route.indexAt(t + 2);
+				double[] before = CitizenStroll.laneOffset(1, route.dxAt(then), route.dyAt(then));
+				double[] after = CitizenStroll.laneOffset(1, route.dxAt(now), route.dyAt(now));
+
+				for (int frame = 0; frame <= 30; frame++)
+				{
+					LocalPoint l = left.localPoint(view, frame / 30f);
+					LocalPoint r = right.localPoint(view, frame / 30f);
+					LocalPoint c = centre.localPoint(view, frame / 30f);
+					assertNotNull(l);
+					assertNotNull(r);
+					assertNotNull(c);
+
+					String where = route.getId() + ", tick " + t + ", frame " + frame + "/30";
+					double apart = Math.hypot(l.getX() - r.getX(), l.getY() - r.getY());
+					if (apart < closest)
+					{
+						closest = apart;
+						closestAt = where;
+					}
+					assertTrue(where + ": the lanes stay on their tile, " + apart + " apart", apart <= 81);
+					assertEquals(where + ": mirrored through the path", 2 * c.getX(), l.getX() + r.getX(), 1);
+					assertEquals(where + ": mirrored through the path", 2 * c.getY(), l.getY() + r.getY(), 1);
+
+					if (turn < 180)
+					{
+						// The short way round: never further from both sides than they are
+						// from each other. The long way passes behind both.
+						double[] side = {r.getX() - c.getX(), r.getY() - c.getY()};
+						double towards = dot(side, before) + dot(side, after);
+						assertTrue(where + ": the right lane turned the long way round", towards >= -100);
+					}
+				}
+			}
+
+			assertEquals(route.getId() + ": the fixture has to turn as sharply as it says",
+				sharpest[i], sharpestTurn);
+			if (closest < 78.5)
+			{
+				pinched.append(String.format("%n  %s: %.1f apart", closestAt, closest));
+			}
+		}
+
+		assertEquals("the couple came within 78.5 units of each other:" + pinched, "", pinched.toString());
+	}
+
+	private static double dot(double[] a, double[] b)
+	{
+		return a[0] * b[0] + a[1] * b[1];
+	}
+
+	/** The angle, in whole degrees, between the step arriving at {@code S[i - 1]} and the one arriving at {@code S[i]}. */
+	private static long turnOf(CitizenRoute route, long i)
+	{
+		int n = route.length();
+		int now = (int) Math.floorMod(i, (long) n);
+		int before = (int) Math.floorMod(i - 1, (long) n);
+		double a = Math.atan2(route.dyAt(before), route.dxAt(before));
+		double b = Math.atan2(route.dyAt(now), route.dxAt(now));
+		double turn = Math.abs(Math.toDegrees(b - a)) % 360;
+		return Math.round(turn > 180 ? 360 - turn : turn);
+	}
+
+	/**
 	 * <b>A walker faces the way it steps, and keeps facing that way through a pause</b>
 	 * — it is on its way somewhere, and unlike a wanderer it does not turn back to its
 	 * authored facing whenever it stands still.
