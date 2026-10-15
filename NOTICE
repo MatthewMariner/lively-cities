@@ -1009,6 +1009,18 @@ They are no longer byte-identical to upstream, in fourteen ways.
      untouched, and the distinct model id and animation name figures given below do
      not move.
 
+     A third pass the same day walked every tile items 8 and 12 placed against the
+     collision map. Thirty stood on ground it calls blocked, two of item 8's ("Aldous"
+     inside a yew, "Tarik" inside a rockslide) and twenty-eight of item 12's: inside
+     trees, a hedge, a bush, a cactus, the Falador statue, a pew, the Varrock church
+     altar, walls, fences and the river. Each moved one to five tiles to ground the
+     map calls standable, keeping its group and its facing, and its entry in
+     docs/CITY-TOP-UP-CHECK.md or docs/CITY-LIVERY-CHECK.md says what it stood in.
+     The wander boxes of "Perrine", "Edrick", "Amice" and "Deverell", whose start
+     tiles moved, moved with them to rectangles with no blocked tile and no wall edge
+     inside; other wander boxes were not re-drawn. Names, uuids, kits, examine text
+     and remarks are untouched, and no upstream record was moved.
+
      What these records may be, as rules the build holds them to. They are citizens or
      scenery and nothing else: an "add3" record in citizenRoster is a citizen type, and
      one in sceneryRoster is scenery, which is where a banner, a cannon or a bucket on

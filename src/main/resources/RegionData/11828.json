@@ -613,7 +613,7 @@
                 "plane": 0
             },
             "wanderBoxTR": {
-                "x": 2967,
+                "x": 2964,
                 "y": 3383,
                 "plane": 0
             },
@@ -622,7 +622,7 @@
             "entityType": "WanderingCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2965,
+                "x": 2964,
                 "y": 3381,
                 "plane": 0
             },

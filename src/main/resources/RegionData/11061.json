@@ -87,8 +87,8 @@
             "regionId": 11061,
             "entityType": "StationaryCitizen",
             "worldLocation": {
-                "x": 2755,
-                "y": 3431,
+                "x": 2760,
+                "y": 3434,
                 "plane": 0
             },
             "modelIds": [
@@ -171,8 +171,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2761,
-                "y": 3433,
+                "x": 2762,
+                "y": 3434,
                 "plane": 0
             },
             "modelIds": [
@@ -211,7 +211,7 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2754,
+                "x": 2753,
                 "y": 3434,
                 "plane": 0
             },

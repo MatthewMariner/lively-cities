@@ -388,7 +388,7 @@
             "noEcho": true,
             "worldLocation": {
                 "x": 3229,
-                "y": 3230,
+                "y": 3229,
                 "plane": 0
             },
             "modelIds": [
@@ -555,8 +555,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3234,
-                "y": 3255,
+                "x": 3233,
+                "y": 3254,
                 "plane": 0
             },
             "modelIds": [
@@ -685,7 +685,7 @@
             "noEcho": true,
             "worldLocation": {
                 "x": 3241,
-                "y": 3228,
+                "y": 3226,
                 "plane": 0
             },
             "modelIds": [

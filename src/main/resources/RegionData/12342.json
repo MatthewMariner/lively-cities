@@ -401,7 +401,7 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3095,
+                "x": 3094,
                 "y": 3492,
                 "plane": 0
             },
@@ -442,7 +442,7 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3091,
+                "x": 3092,
                 "y": 3503,
                 "plane": 0
             },
@@ -758,7 +758,7 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3100,
+                "x": 3101,
                 "y": 3494,
                 "plane": 0
             },
@@ -852,7 +852,7 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3132,
+                "x": 3133,
                 "y": 3513,
                 "plane": 0
             },

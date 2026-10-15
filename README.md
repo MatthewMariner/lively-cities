@@ -266,7 +266,9 @@ Stated plainly, because you will find them anyway.
   off those same two proven tiles, and `docs/CITY-TOP-UP-CHECK.md` and
   `docs/CITY-LIVERY-CHECK.md` between them say which two. On 2026-10-15 every Draynor tile
   was checked offline against a collision map, and the five figures that were standing in a
-  wall, a bookcase, a tree, a fence or on a crate were moved a tile or two.
+  wall, a bookcase, a tree, a fence or on a crate were moved a tile or two. Later the same
+  day every other tile the two passes placed was checked the same way, and the thirty that
+  stood inside a tree, a wall, a statue, a pew or the river were moved a few tiles too.
 
   Fifteen thinner places were removed outright on 2026-08-24 rather than shipped as they
   were: thirteen of the original twenty-four held one or two figures, and ticking "Canifis"

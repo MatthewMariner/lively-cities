@@ -171,12 +171,12 @@
             ],
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
-                "x": 2657,
+                "x": 2655,
                 "y": 3369,
                 "plane": 0
             },
             "wanderBoxTR": {
-                "x": 2661,
+                "x": 2658,
                 "y": 3374,
                 "plane": 0
             },
@@ -185,7 +185,7 @@
             "entityType": "WanderingCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2659,
+                "x": 2658,
                 "y": 3371,
                 "plane": 0
             },

@@ -204,7 +204,7 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2597,
+                "x": 2598,
                 "y": 3210,
                 "plane": 0
             },
@@ -247,7 +247,7 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2601,
+                "x": 2600,
                 "y": 3212,
                 "plane": 0
             },

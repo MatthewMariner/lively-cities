@@ -85,6 +85,20 @@ precisely what a livery cannot survive.
 
 ## How each tile was chosen, and what that is worth
 
+*Since 2026-10-15 the first sentence below is out of date.* Every one of the 127
+tiles has now been checked offline against Skretzo's collision map through the cache
+toolkit, which says whether a tile can be stood on and nothing about whether a figure
+looks right there. Thirty-two stood on ground the map calls blocked. Four were in
+Draynor and moved first (that section says how); the other twenty-eight, across the
+rest of the cities, stood inside trees, a hedge, a cactus, the Falador statue, a pew,
+the church altar, walls, fences and the river, and moved one to three tiles. Each of
+those entries says what it stood in and carries its `ct walk` result, and the four
+wanderers among the twenty-eight were given boxes with no blocked tile and no wall
+inside. Six other boxes in this file, Thibault's, Netta's,
+Maren's, Sefa's, Halla's and Wat's, still hold blocked tiles around a standable start
+and were not re-drawn, so walk those rectangles. The walk itself is still needed: the
+map cannot see a figure facing a wall, crowding a doorway, or reading wrong.
+
 **Nothing offline can tell you whether a tile is walkable.** The dataset stores a
 tile; the game stores what is on it. So each of the 127 placements below sits a
 stated distance from a figure already in the dataset, and the `Placed near:` line on
@@ -327,13 +341,17 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
       Livery: none — donor's own colours, darkened
       Placed near: Damien, 3 tiles
 
-- [ ] **Dagg** — `3095, 3492, 0`, stationary, facing east
+- [ ] **Dagg** — `3094, 3492, 0`, stationary, facing east
       Examine: "Somebody told him the north was quiet today."
       Kit: "Wilhelm" (10804) · `HumanSmugIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
-      Placed near: Andre, 5 tiles
+      Placed near: Andre, 4 tiles
+      **Moved 2026-10-15.** He stood on `3095, 3492`, the corner of the bank's brick
+      wall between two booths. Now one tile west, on the customers' side, facing the
+      booths. Checked offline with the collision map: `ct walk 3094,3492,0` STANDABLE
+      open=N-SW walls=-E--.
 
-- [ ] **Mirek** — `3091, 3503, 0`, stationary, facing north
+- [ ] **Mirek** — `3092, 3503, 0`, stationary, facing north
       Examine: "He has not decided, and the deciding is the whole afternoon."
       Kit: "Nicholson" (12342) · `NervousIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
@@ -342,6 +360,9 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
       (`217`, jaw `246`) and Nicholson's hat, with the same torso and legs colours.
       **What to look for:** a man's face under the hat.
       Placed near: Damien, 5 tiles
+      **Moved 2026-10-15.** He stood on `3091, 3503`, the tree at
+      `3090..3091, 3503..3504`. Now one tile east, beside it. Checked offline with the
+      collision map: `ct walk 3092,3503,0` STANDABLE open=NES- walls=----.
 
 - [ ] **Ysolde** — `3096, 3501, 0`, **wanders** `3094,3500 .. 3098,3503`, facing east
       Examine: "Back already, and not saying why."
@@ -386,11 +407,15 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
       Livery: none — donor's own colours, darkened
       Placed near: Eugene, 6 tiles
 
-- [ ] **Rask** — `3100, 3494, 0`, stationary, facing south
+- [ ] **Rask** — `3101, 3494, 0`, stationary, facing south
       Examine: "Checking a strap that does not need checking."
       Kit: "Perrin" (12338) · `HumanIdle` / `HumanWalk`
       Livery: none — donor's own colours, darkened
-      Placed near: Eugene, 6 tiles
+      Placed near: Eugene, 5 tiles
+      **Moved 2026-10-15.** He stood on `3100, 3494`, the potted plant at
+      `3099..3100, 3493..3494` outside the bank's east wall. Now one tile east, clear
+      of it. Checked offline with the collision map: `ct walk 3101,3494,0` STANDABLE
+      open=NES- walls=----.
 
 - [ ] **Nimm** — `3127, 3515, 0`, stationary, facing east
       Examine: "She is here for the walk back, not the walk out."
@@ -401,11 +426,15 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
       (`43420`). **What to look for:** a face, and the hat being a hat.
       Placed near: Nicholson, 3 tiles
 
-- [ ] **Bregg** — `3132, 3513, 0`, stationary, facing north
+- [ ] **Bregg** — `3133, 3513, 0`, stationary, facing north
       Examine: "Standing where he can see both ways at once."
       Kit: "Butler Jarvis" (12853) · `ArmsCrossedReady` / `HumanWalk`
       Livery: none — donor's own colours, darkened; boots `33030`
       Placed near: Nicholson, 4 tiles
+      **Moved 2026-10-15.** He stood on `3132, 3513`, the river beside the canoe
+      station (blocked ground with no object on it). Now one tile east, on the bank.
+      Checked offline with the collision map: `ct walk 3133,3513,0` STANDABLE
+      open=NES- walls=----.
 
 - [ ] **Halla** — `3124, 3512, 0`, **wanders** `3122,3510 .. 3127,3514`, facing south
       Examine: "Pacing the last dry ground before the ditch."
@@ -491,11 +520,18 @@ three figures in the busiest place in the game.
       Placed near: Rob, 3 tiles
       Says: "It was more than this yesterday."
 
-- [ ] **Deverell** — `3160, 3499, 0`, **wanders** `3158,3497 .. 3163,3501`, facing west
+- [ ] **Deverell** — `3160, 3501, 0`, **wanders** `3158,3501 .. 3163,3503`, facing west
       Examine: "Walking the arches because standing still is worse."
       Kit: "H.A.M. Member" (12853) · `HumanIdle` / `HumanWalk`
       Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
-      Placed near: Cazh, 4 tiles
+      Placed near: Cazh, 6 tiles
+      **Moved 2026-10-15.** He stood on `3160, 3499`, the north-west arch of the Grand
+      Exchange, and his box `3158,3497 .. 3163,3501` held six blocked tiles of the
+      arcade (arch walls and pillars). Now two tiles north, and the box is
+      `3158,3501 .. 3163,3503`, along the outside of the arches. Checked offline with
+      the collision map: `ct walk 3160,3501,0` STANDABLE open=NE-W walls=----, and
+      every tile of `3158,3501 .. 3163,3503` STANDABLE with no wall edge inside it (18
+      tiles).
 
 - [ ] **Marchant** — `3164, 3499, 0`, stationary, facing east
       Examine: "He is explaining the market to somebody who left."
@@ -512,11 +548,14 @@ three figures in the busiest place in the game.
       Livery: Grand Exchange cut 3 — torso `48695`, legs `1945`
       Placed near: Richard, 7 tiles
 
-- [ ] **Fitch** — `3175, 3494, 0`, stationary, facing east
+- [ ] **Fitch** — `3176, 3494, 0`, stationary, facing east
       Examine: "Runner for somebody who does not come here himself."
       Kit: "Wilhelm" (10804) · `NervousIdle` / `HumanWalk`
       Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
-      Placed near: Richard, 6 tiles
+      Placed near: Richard, 7 tiles
+      **Moved 2026-10-15.** He stood on `3175, 3494`, an arch pillar of the Grand
+      Exchange. Now one tile east, clear of it. Checked offline with the collision
+      map: `ct walk 3176,3494,0` STANDABLE open=NES- walls=----.
 
 - [ ] **Thackeray** — `3178, 3503, 0`, stationary, facing south
       Examine: "He has read the whole board and is starting over."
@@ -602,7 +641,7 @@ Exchange figure in one frame, this is the pair to report.
       Examine: "She has the water and everybody knows it."
       Kit: "Ilsa" (11317) · `HumanIdle` / `HumanWalk`
       Livery: Al Kharid cut 0 — torso `55085`, legs `55072`
-      Placed near: Tarik (unwalked), 4 tiles
+      Placed near: Tarik (unwalked), 3 tiles
       Says: "Not until the shade moves."
       **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
       face and hands rendered that colour. Now `4645`, a dark brown. **What to look
@@ -667,18 +706,25 @@ Exchange figure in one frame, this is the pair to report.
       Livery: Al Kharid cut 0 — torso `55085`, legs `55072`
       Placed near: Yusra (unwalked), 3 tiles
 
-- [ ] **Salim** — `3336, 3153, 0`, stationary, facing west
+- [ ] **Salim** — `3336, 3154, 0`, stationary, facing west
       Examine: "He says the caravan is a day out. He said that yesterday."
       Kit: "Wilhelm" (10804) · `HumanIdle` / `HumanWalk`
       Livery: Al Kharid cut 2 — torso `55075`, legs `55062`
       Placed near: Yusra (unwalked), 3 tiles
       Says: "A day out. No more."
+      **Moved 2026-10-15.** He stood on `3336, 3153`, the rockslide at
+      `3335..3336, 3152..3153`, behind an invisible wall. Now one tile north, on the
+      open side of it. Checked offline with the collision map: `ct walk 3336,3154,0`
+      STANDABLE open=NE-- walls=---W.
 
-- [ ] **Rania** — `3343, 3153, 0`, stationary, facing east
+- [ ] **Rania** — `3344, 3153, 0`, stationary, facing east
       Examine: "Well out of the wind, and staying there."
       Kit: "Ava" (12595) · `HumanLeanReady` / `HumanWalk`
       Livery: Al Kharid cut 1 — torso `55097`, legs `55084`
       Placed near: Ali the spy, 2 tiles
+      **Moved 2026-10-15.** She stood on `3343, 3153`, a cactus. Now one tile east,
+      with the cactus behind her to lean on. Checked offline with the collision map:
+      `ct walk 3344,3153,0` STANDABLE open=NES- walls=----.
 
 ---
 
@@ -705,17 +751,25 @@ exactly as empty as it was.
       Livery: Ardougne cut 1 — torso `1977`, legs `1962`
       Placed near: Anselm (unwalked), 3 tiles
 
-- [ ] **Rennard** — `2597, 3210, 0`, stationary, facing south
+- [ ] **Rennard** — `2598, 3210, 0`, stationary, facing south
       Examine: "Copying badly, and slowly, and in the wrong ink."
       Kit: "Brother Edwy" (10290) · `Think` / `HumanWalk`
       Livery: Ardougne cut 2 — torso `1955`, legs `1940`
       Placed near: Brother Edwy (unwalked), 3 tiles
+      **Moved 2026-10-15.** He stood on `2597, 3210`, the chair on the south side of
+      the copying table. Now one tile east, standing beside that chair at the same
+      table, facing the way he did. Checked offline with the collision map:
+      `ct walk 2598,3210,0` STANDABLE open=-ES- walls=----.
 
-- [ ] **Blaise** — `2601, 3212, 0`, stationary, facing east
+- [ ] **Blaise** — `2600, 3212, 0`, stationary, facing east
       Examine: "He has been shown the door twice and found his way back."
       Kit: "Zethrus" (12853) · `MageReady` / `HumanWalk`
       Livery: Ardougne cut 0 — torso `1965`, legs `1950`
       Placed near: Brother Keptic, 4 tiles
+      **Moved 2026-10-15.** He stood on `2601, 3212`, the monastery's north-east
+      diagonal wall, where a torch hangs. Now one tile west, inside the room, in the
+      corner that wall makes. Checked offline with the collision map:
+      `ct walk 2600,3212,0` STANDABLE open=--SW walls=NE--.
 
 - [ ] **Odile** — `2593, 3219, 0`, stationary, facing north
       Examine: "Reading the notice on the gate, which has not changed."
@@ -751,12 +805,19 @@ exactly as empty as it was.
       with a man's head: Ferrand already wears that in this cut and this pose.
       **What to look for:** a man's face under a hat. His tile did not move.
 
-- [ ] **Perrine** — `2659, 3371, 0`, **wanders** `2657,3369 .. 2661,3374`, facing south
+- [ ] **Perrine** — `2658, 3371, 0`, **wanders** `2655,3369 .. 2658,3374`, facing south
       Examine: "She has the barley counted and nobody has asked."
       Kit: "Marta" (11829) · `HumanIdle` / `HumanWalk`
       Livery: Ardougne cut 1 — torso `1977`, legs `1962`
-      Placed near: Hesper (unwalked), 3 tiles
+      Placed near: Hesper (unwalked), 4 tiles
       Says: "Six sacks. Six."
+      **Moved 2026-10-15.** She stood on `2659, 3371`, a piece of the diagonal farm
+      fence, and her box `2657,3369 .. 2661,3374` straddled that fence: two of its 30
+      tiles were fence and a walk from one side to the other went through it. Now one
+      tile west, and the box is `2655,3369 .. 2658,3374`, wholly on the west side of
+      the fence. Checked offline with the collision map: `ct walk 2658,3371,0`
+      STANDABLE open=N-SW walls=-E--, and every tile of `2655,3369 .. 2658,3374`
+      STANDABLE with no wall edge inside it (24 tiles).
 
 ### Region 10804 — the Legends' Guild path
 
@@ -781,11 +842,15 @@ exactly as empty as it was.
       Livery: Ardougne cut 2 — torso `1955`, legs `1940`
       Placed near: Sela (unwalked), 2 tiles
 
-- [ ] **Amaury** — `2731, 3364, 0`, stationary, facing north
+- [ ] **Amaury** — `2731, 3365, 0`, stationary, facing north
       Examine: "Sent up with a message and no instructions about waiting."
       Kit: "Wilhelm" (10804) · `HumanIdle` / `HumanWalk`
       Livery: Ardougne cut 3 — torso `1965`, legs `99`
       Placed near: Legends' Guard, 2 tiles
+      **Moved 2026-10-15.** He stood on `2731, 3364`, the hedge along the south side
+      of the guild courtyard (a bush). Now one tile north, inside the courtyard, still
+      two tiles east of the Legends' Guard. Checked offline with the collision map:
+      `ct walk 2731,3365,0` STANDABLE open=NE-W walls=----.
 
 - [ ] **Isabeau** — `2726, 3355, 0`, stationary, facing west
       Examine: "She has been up this hill before and paced herself."
@@ -807,7 +872,7 @@ Catherby and is flagged below.
 
 ### Region 11061 — the woods west of the town
 
-- [ ] **Selby** — `2761, 3433, 0`, stationary, facing east
+- [ ] **Selby** — `2762, 3434, 0`, stationary, facing east
       Examine: "Further in for the good wood, he says. He is not going further in."
       Kit: "Nicholson" (12342) · `HumanIdle` / `HumanWalk`
       Livery: Catherby cut 0 — torso `34490`, legs `34472`
@@ -815,13 +880,21 @@ Catherby and is flagged below.
       hair-and-head kit `391`. Now Nicholson's, the same body under a man's head
       (`217`, jaw `246`) and Nicholson's hat, with the same torso and legs colours.
       **What to look for:** a man's face under the hat.
-      Placed near: Forester, 3 tiles
+      Placed near: Forester, 4 tiles
+      **Moved 2026-10-15.** He stood on `2761, 3433`, the yew at
+      `2760..2762, 3431..3433`. Now on open ground at its north-east corner, two tiles
+      clear of Aldous, who moved to the yew next door. Checked offline with the
+      collision map: `ct walk 2762,3434,0` STANDABLE open=NE-W walls=----.
 
-- [ ] **Ingrid** — `2754, 3434, 0`, stationary, facing west
+- [ ] **Ingrid** — `2753, 3434, 0`, stationary, facing west
       Examine: "She has an axe and a strong view about lending it."
       Kit: "Marta" (11829) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Catherby cut 1 — torso `34502`, legs `34484`
-      Placed near: Aldous (unwalked), 3 tiles
+      Placed near: Aldous (unwalked), 7 tiles
+      **Moved 2026-10-15.** She stood on `2754, 3434`, the yew at
+      `2754..2756, 3433..3435`. Now one tile west, clear of it, still looking west.
+      Checked offline with the collision map: `ct walk 2753,3434,0` STANDABLE
+      open=N-SW walls=----.
 
 - [ ] **Halvor** — `2760, 3440, 0`, stationary, facing north
       Examine: "Keeping the long way round between himself and the bees."
@@ -868,7 +941,7 @@ Catherby and is flagged below.
       Placed near: Osric (unwalked), 3 tiles
       Says: "The wind will turn."
 
-- [ ] **Rowena** — `2851, 3439, 0`, stationary, facing south
+- [ ] **Rowena** — `2850, 3439, 0`, stationary, facing south
       Examine: "Out on the shore because the town is full of people."
       Kit: "Ilsa" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: Catherby cut 0 — torso `34490`, legs `34472`
@@ -876,6 +949,9 @@ Catherby and is flagged below.
       **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
       face and hands rendered that colour. Now `2524`, a rosy, fair complexion.
       **What to look for:** a face and hands that are not crimson.
+      **Moved 2026-10-15.** She stood on `2851, 3439`, the evergreen at
+      `2851..2852, 3438..3439`. Now one tile west, beside it. Checked offline with the
+      collision map: `ct walk 2850,3439,0` STANDABLE open=N-SW walls=----.
 
 - [ ] **Alric** — `2856, 3433, 0`, stationary, facing east
       Examine: "He has seen the boat and is not impressed by it."
@@ -889,11 +965,18 @@ Catherby and is flagged below.
       Livery: Catherby cut 2 — torso `34480`, legs `34462`
       Placed near: Ilsa (unwalked), 4 tiles
 
-- [ ] **Edrick** — `2857, 3438, 0`, **wanders** `2855,3436 .. 2859,3440`, facing north
+- [ ] **Edrick** — `2855, 3438, 0`, **wanders** `2854,3436 .. 2855,3439`, facing north
       Examine: "Walking the headland for the view and telling everybody so."
       Kit: "Perrin" (12338) · `HumanIdle` / `HumanWalk`
       Livery: Catherby cut 0 — torso `34490`, legs `34472`
       Placed near: Joanne, 3 tiles
+      **Moved 2026-10-15.** He stood on `2857, 3438`, ground the collision map blocks
+      with no object on it, and his box `2855,3436 .. 2859,3440` was 17 blocked tiles
+      of 25 (more of that ground, and the bush at `2856..2857, 3436..3437`). Now two
+      tiles west, and the box is `2854,3436 .. 2855,3439`, the strip of open ground
+      just north of Joanne's bench. Checked offline with the collision map:
+      `ct walk 2855,3438,0` STANDABLE open=N-SW walls=----, and every tile of
+      `2854,3436 .. 2855,3439` STANDABLE with no wall edge inside it (8 tiles).
 
 - [ ] **Thomasin** — `2839, 3441, 0`, stationary, facing east
       Examine: "Between the beach and the bank, and in no hurry about either."
@@ -902,11 +985,14 @@ Catherby and is flagged below.
       Placed near: Charlie, 10 tiles
       **Reach note:** 10 tiles from the nearest proven tile, with nothing else under it. Walk this one early.
 
-- [ ] **Gorden** — `2843, 3436, 0`, stationary, facing south
+- [ ] **Gorden** — `2843, 3435, 0`, stationary, facing south
       Examine: "He has the nets in and the afternoon to himself."
       Kit: "Butler Jarvis" (12853) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Catherby cut 3 — torso `34490`, legs `12845`, boots `34472`
       Placed near: Ilsa (unwalked), 8 tiles
+      **Moved 2026-10-15.** He stood on `2843, 3436`, the evergreen at
+      `2843..2844, 3436..3437`. Now one tile south, in front of it. Checked offline
+      with the collision map: `ct walk 2843,3435,0` STANDABLE open=-ES- walls=----.
 
 ---
 
@@ -1135,11 +1221,19 @@ walk first.
       **What to look for:** a man's face under the hat.
       Placed near: Nessa (unwalked), 4 tiles
 
-- [ ] **Amice** — `2965, 3381, 0`, **wanders** `2963,3379 .. 2967,3383`, facing west
+- [ ] **Amice** — `2964, 3381, 0`, **wanders** `2963,3379 .. 2964,3383`, facing west
       Examine: "Pacing out the flowerbed and losing count, like everyone here."
       Kit: "Marta" (11829) · `HumanIdle` / `HumanWalk`
       Livery: Falador cut 2 — torso `97`, legs `80`
       Placed near: Alwin (unwalked), 5 tiles
+      **Moved 2026-10-15.** She stood on `2965, 3381`, the Saradomin statue in the
+      middle of the flowerbed, which was also the middle of her box, so her pacing
+      walked her through it. Now one tile west of it, on the flowerbed, and the box is
+      `2963,3379 .. 2964,3383`, the two columns of her old box west of the statue. The
+      statue was the only blocked tile in the old box. Checked offline with the
+      collision map: `ct walk 2964,3381,0` STANDABLE open=N-SW walls=----, and every
+      tile of `2963,3379 .. 2964,3383` STANDABLE with no wall edge inside it (10
+      tiles).
 
 - [ ] **Thurstan** — `2995, 3383, 0`, stationary, facing south
       Examine: "He has knelt, stood, and is now simply standing."
@@ -1177,7 +1271,7 @@ walk first.
       Livery: Falador cut 1 — torso `119`, legs `102`
       Placed near: Marta (unwalked), 3 tiles
 
-- [ ] **Eudo** — `2964, 3438, 0`, stationary, facing north
+- [ ] **Eudo** — `2965, 3435, 0`, stationary, facing north
       Examine: "He has followed the squirrel this far and is committed now."
       Kit: "Charlie" (12852) · `NervousIdle` / `HumanWalk`
       Livery: Falador cut 2 — torso `97`, legs `80`
@@ -1185,6 +1279,11 @@ walk first.
       hair-and-head kit `391`. Now Charlie's, the same body under a man's head
       (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Squirrel, 2 tiles
+      **Moved 2026-10-15.** He stood on `2964, 3438`, ground the collision map blocks
+      with no object on it. Now three tiles south and one east, at the edge of that
+      ground, two tiles from the squirrel's tile and still facing north. Checked
+      offline with the collision map: `ct walk 2965,3435,0` STANDABLE open=-E-W
+      walls=----.
 
 ### Region 12083 — the cabbage field
 
@@ -1230,7 +1329,7 @@ is within seven tiles of a shipped one.*
       (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
       Placed near: Mike, 3 tiles
 
-- [ ] **Nell** — `3229, 3230, 0`, stationary, facing east
+- [ ] **Nell** — `3229, 3229, 0`, stationary, facing east
       Examine: "She has given the same directions four times this morning."
       Kit: "Ilsa" (11317) · `HumanIdle` / `HumanWalk`
       Livery: Lumbridge cut 1 — torso `40512`, legs `40496`
@@ -1239,6 +1338,9 @@ is within seven tiles of a shipped one.*
       **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
       face and hands rendered that colour. Now `4562`, a fair complexion. **What to
       look for:** a face and hands that are not crimson.
+      **Moved 2026-10-15.** She stood on `3229, 3230`, the plant at
+      `3228..3229, 3230..3231`. Now one tile south, in front of it. Checked offline
+      with the collision map: `ct walk 3229,3229,0` STANDABLE open=-ESW walls=----.
 
 - [ ] **Roderick** — `3232, 3234, 0`, stationary, facing south
       Examine: "Between the shop and the castle, and stuck there."
@@ -1262,14 +1364,17 @@ is within seven tiles of a shipped one.*
       Livery: Lumbridge cut 3 — torso `40500`, legs `99`
       Placed near: Drunken dwarf, 2 tiles
 
-- [ ] **Ordric** — `3234, 3255, 0`, stationary, facing north
+- [ ] **Ordric** — `3233, 3254, 0`, stationary, facing north
       Examine: "Waiting on the ferry, or on somebody who knows about the ferry."
       Kit: "Idris" (10804) · `HumanIdle` / `HumanWalk`
       Livery: Lumbridge cut 1 — torso `40512`, legs `40496`
-      Placed near: Zack, 7 tiles
+      Placed near: Zack, 6 tiles
       **Face repainted 2026-10-14.** The skin slot was `43030`, a flat grey, so the
       face and hands rendered that colour. Now `5555`, a weathered tan. **What to
       look for:** a face and hands that are not grey.
+      **Moved 2026-10-15.** He stood on `3234, 3255`, the river (blocked ground with
+      no object on it). Now one tile south-west, on the bank. Checked offline with the
+      collision map: `ct walk 3233,3254,0` STANDABLE open=---W walls=----.
 
 - [ ] **Fenna** — `3218, 3253, 0`, stationary, facing south
       Examine: "She has crossed the bridge twice and is thinking about a third."
@@ -1283,25 +1388,36 @@ is within seven tiles of a shipped one.*
       Livery: Lumbridge cut 0 — torso `40500`, legs `40484`
       Placed near: Scruffy, 5 tiles
 
-- [ ] **Gilda** — `3241, 3228, 0`, stationary, facing east
+- [ ] **Gilda** — `3241, 3226, 0`, stationary, facing east
       Examine: "She has the good spot on the bank and is not moving."
       Kit: "Wynn" (11317) · `Think` / `HumanWalk`
       Livery: Lumbridge cut 1 — torso `40512`, legs `40496`
       Placed near: Fisherman, 4 tiles
+      **Moved 2026-10-15.** She stood on `3241, 3228`, the wall along the riverbank.
+      Now two tiles south, on the riverside path with the bank beside her. Checked
+      offline with the collision map: `ct walk 3241,3226,0` STANDABLE open=-ESW
+      walls=N---.
 
 ### Region 12594 — west of the road
 
-- [ ] **Symon** — `3185, 3222, 0`, stationary, facing north
+- [ ] **Symon** — `3185, 3223, 0`, stationary, facing north
       Examine: "He has been to see the prisoner and wishes he had not."
       Kit: "Demon Butler" (12853) · `NervousIdle` / `HumanWalk`
       Livery: Lumbridge cut 2 — torso `40490`, legs `40474`
       Placed near: Sue, 3 tiles
+      **Moved 2026-10-15.** He stood on `3185, 3222`, the tree at
+      `3185..3186, 3221..3222`. Now one tile north, on the side of it away from the
+      prisoner. Checked offline with the collision map: `ct walk 3185,3223,0`
+      STANDABLE open=NE-W walls=----.
 
-- [ ] **Alys** — `3179, 3217, 0`, stationary, facing west
+- [ ] **Alys** — `3179, 3218, 0`, stationary, facing west
       Examine: "She brings the bread down on a Tuesday."
       Kit: "Joanne" (11317) · `HumanIdle` / `HumanWalk`
       Livery: Lumbridge cut 0 — torso `40500`, legs `40484`
       Placed near: Prisoner, 3 tiles
+      **Moved 2026-10-15.** She stood on `3179, 3217`, the tree at
+      `3178..3179, 3216..3217`. Now one tile north, beside it. Checked offline with
+      the collision map: `ct walk 3179,3218,0` STANDABLE open=NE-W walls=----.
 
 - [ ] **Peveril** — `3187, 3252, 0`, stationary, facing east
       Examine: "Well clear of the goblins, and checking."
@@ -1311,11 +1427,14 @@ is within seven tiles of a shipped one.*
 
 ### Region 12595 — the swamp road
 
-- [ ] **Hulda** — `3171, 3267, 0`, stationary, facing south
+- [ ] **Hulda** — `3172, 3266, 0`, stationary, facing south
       Examine: "She has come down from the swamp and would rather not discuss it."
       Kit: "Ava" (12595) · `Think` / `HumanWalk`
       Livery: Lumbridge cut 1 — torso `40512`, legs `40496`
-      Placed near: Rick, 3 tiles
+      Placed near: Rick, 4 tiles
+      **Moved 2026-10-15.** She stood on `3171, 3267`, the wall along the swamp's
+      edge. Now one tile south-east, on the ground in front of it. Checked offline
+      with the collision map: `ct walk 3172,3266,0` STANDABLE open=-ES- walls=----.
 
 - [ ] **Doggett** — `3174, 3266, 0`, stationary, facing north
       Examine: "He is going as far as the fence and no further."
@@ -1338,23 +1457,33 @@ eight are north of the city or outside its east gate, where the window is empty.
 
 ### Region 12854 — north Varrock and the church
 
-- [ ] **Aldric** — `3253, 3477, 0`, stationary, facing west
+- [ ] **Aldric** — `3253, 3478, 0`, stationary, facing west
       Examine: "Early for the service, and early on purpose."
       Kit: "Brother Keptic" (10290) · `MageReady` / `HumanWalk`
       Livery: Varrock cut 0 — torso `10034`, legs `39`
-      Placed near: Saradomin priest, 5 tiles
+      Placed near: Saradomin priest, 4 tiles
+      **Moved 2026-10-15.** He stood on `3253, 3477`, a pew row: the collision map
+      blocks the tile, though the cache places no object on it. Now one tile north, in
+      the gap between two rows of pews. Checked offline with the collision map:
+      `ct walk 3253,3478,0` STANDABLE open=NE-W walls=----.
 
-- [ ] **Bettany** — `3257, 3477, 0`, stationary, facing east
+- [ ] **Bettany** — `3257, 3476, 0`, stationary, facing east
       Examine: "She has swept this floor and would like it noticed."
       Kit: "Nessa" (11828) · `Think` / `HumanWalk`
       Livery: Varrock cut 1 — torso `10046`, legs `51`
-      Placed near: Saradomin wizard, 2 tiles
+      Placed near: Saradomin wizard, 3 tiles
+      **Moved 2026-10-15.** She stood on `3257, 3477`, a pew (`3256..3258, 3477`). Now
+      one tile south, in the gap between that pew and the next. Checked offline with
+      the collision map: `ct walk 3257,3476,0` STANDABLE open=-E-W walls=----.
 
-- [ ] **Cordell** — `3254, 3486, 0`, stationary, facing north
+- [ ] **Cordell** — `3254, 3485, 0`, stationary, facing north
       Examine: "He has been given a candle and no further instructions."
       Kit: "Zethrus" (12853) · `HumanIdle` / `HumanWalk`
       Livery: Varrock cut 2 — torso `10024`, legs `29`
-      Placed near: Saradomin priest, 4 tiles
+      Placed near: Saradomin priest, 3 tiles
+      **Moved 2026-10-15.** He stood on `3254, 3486`, the altar at `3253..3254, 3486`.
+      Now one tile south, in front of it and facing it. Checked offline with the
+      collision map: `ct walk 3254,3485,0` STANDABLE open=-ESW walls=----.
 
 - [ ] **Rosalind** — `3252, 3480, 0`, stationary, facing south
       Examine: "Sitting would be easier. She is not going to."
@@ -1437,7 +1566,7 @@ in yellow, and the south-west and north-east corners of the twelve new wander
 boxes in cyan.
 
 ```json
-[{"regionId":12342,"regionX":20,"regionY":38,"z":0,"color":"#FFFFFF00","label":"Gorm"},{"regionId":12342,"regionX":22,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Sable"},{"regionId":12342,"regionX":21,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Hesk"},{"regionId":12342,"regionX":16,"regionY":37,"z":0,"color":"#FFFFFF00","label":"Rand"},{"regionId":12342,"regionX":15,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Vorn"},{"regionId":12342,"regionX":23,"regionY":36,"z":0,"color":"#FFFFFF00","label":"Dagg"},{"regionId":12342,"regionX":19,"regionY":47,"z":0,"color":"#FFFFFF00","label":"Mirek"},{"regionId":12342,"regionX":24,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Ysolde"},{"regionId":12342,"regionX":22,"regionY":44,"z":0,"color":"#FF00FFFF","label":"Ysolde box SW"},{"regionId":12342,"regionX":26,"regionY":47,"z":0,"color":"#FF00FFFF","label":"Ysolde box NE"},{"regionId":12342,"regionX":31,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Brack"},{"regionId":12342,"regionX":36,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Krell"},{"regionId":12342,"regionX":38,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Torvig"},{"regionId":12342,"regionX":32,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Sefa"},{"regionId":12342,"regionX":30,"regionY":43,"z":0,"color":"#FF00FFFF","label":"Sefa box SW"},{"regionId":12342,"regionX":35,"regionY":47,"z":0,"color":"#FF00FFFF","label":"Sefa box NE"},{"regionId":12342,"regionX":40,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Ulf"},{"regionId":12342,"regionX":28,"regionY":38,"z":0,"color":"#FFFFFF00","label":"Rask"},{"regionId":12342,"regionX":55,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Nimm"},{"regionId":12342,"regionX":60,"regionY":57,"z":0,"color":"#FFFFFF00","label":"Bregg"},{"regionId":12342,"regionX":52,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Halla"},{"regionId":12342,"regionX":50,"regionY":54,"z":0,"color":"#FF00FFFF","label":"Halla box SW"},{"regionId":12342,"regionX":55,"regionY":58,"z":0,"color":"#FF00FFFF","label":"Halla box NE"},{"regionId":12342,"regionX":61,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Sten"},{"regionId":12598,"regionX":30,"regionY":31,"z":0,"color":"#FFFFFF00","label":"Havelock"},{"regionId":12598,"regionX":36,"regionY":35,"z":0,"color":"#FFFFFF00","label":"Prudence"},{"regionId":12598,"regionX":31,"regionY":36,"z":0,"color":"#FFFFFF00","label":"Merribold"},{"regionId":12598,"regionX":37,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Quill"},{"regionId":12598,"regionX":29,"regionY":28,"z":0,"color":"#FFFFFF00","label":"Tallow"},{"regionId":12598,"regionX":25,"regionY":34,"z":0,"color":"#FFFFFF00","label":"Winnifred"},{"regionId":12598,"regionX":21,"regionY":35,"z":0,"color":"#FFFFFF00","label":"Bosley"},{"regionId":12598,"regionX":20,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Crispin"},{"regionId":12598,"regionX":24,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Deverell"},{"regionId":12598,"regionX":22,"regionY":41,"z":0,"color":"#FF00FFFF","label":"Deverell box SW"},{"regionId":12598,"regionX":27,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Deverell box NE"},{"regionId":12598,"regionX":28,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Marchant"},{"regionId":12598,"regionX":34,"regionY":40,"z":0,"color":"#FFFFFF00","label":"Ottoline"},{"regionId":12598,"regionX":39,"regionY":38,"z":0,"color":"#FFFFFF00","label":"Fitch"},{"regionId":12598,"regionX":42,"regionY":47,"z":0,"color":"#FFFFFF00","label":"Thackeray"},{"regionId":12598,"regionX":47,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Rowe"},{"regionId":12598,"regionX":39,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Pettigrew"},{"regionId":13105,"regionX":44,"regionY":9,"z":0,"color":"#FFFFFF00","label":"Farid"},{"regionId":13105,"regionX":49,"regionY":9,"z":0,"color":"#FFFFFF00","label":"Layla"},{"regionId":13105,"regionX":40,"regionY":5,"z":0,"color":"#FFFFFF00","label":"Zaid"},{"regionId":13105,"regionX":47,"regionY":11,"z":0,"color":"#FFFFFF00","label":"Amina"},{"regionId":13105,"regionX":54,"regionY":4,"z":0,"color":"#FFFFFF00","label":"Karim"},{"regionId":13105,"regionX":41,"regionY":2,"z":0,"color":"#FFFFFF00","label":"Nour"},{"regionId":13106,"regionX":21,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Hakim"},{"regionId":13106,"regionX":25,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Samira"},{"regionId":13106,"regionX":18,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Rashid"},{"regionId":13106,"regionX":24,"regionY":38,"z":0,"color":"#FFFFFF00","label":"Basma"},{"regionId":13106,"regionX":27,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Tahir"},{"regionId":13361,"regionX":12,"regionY":12,"z":0,"color":"#FFFFFF00","label":"Jamila"},{"regionId":13361,"regionX":8,"regionY":17,"z":0,"color":"#FFFFFF00","label":"Salim"},{"regionId":13361,"regionX":15,"regionY":17,"z":0,"color":"#FFFFFF00","label":"Rania"},{"regionId":10290,"regionX":40,"regionY":15,"z":0,"color":"#FFFFFF00","label":"Aurele"},{"regionId":10290,"regionX":32,"regionY":13,"z":0,"color":"#FFFFFF00","label":"Gisele"},{"regionId":10290,"regionX":37,"regionY":10,"z":0,"color":"#FFFFFF00","label":"Rennard"},{"regionId":10290,"regionX":41,"regionY":12,"z":0,"color":"#FFFFFF00","label":"Blaise"},{"regionId":10290,"regionX":33,"regionY":19,"z":0,"color":"#FFFFFF00","label":"Odile"},{"regionId":10290,"regionX":44,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Thibault"},{"regionId":10290,"regionX":42,"regionY":14,"z":0,"color":"#FF00FFFF","label":"Thibault box SW"},{"regionId":10290,"regionX":46,"regionY":18,"z":0,"color":"#FF00FFFF","label":"Thibault box NE"},{"regionId":10548,"regionX":36,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Cerise"},{"regionId":10548,"regionX":42,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Alard"},{"regionId":10548,"regionX":35,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Perrine"},{"regionId":10548,"regionX":33,"regionY":41,"z":0,"color":"#FF00FFFF","label":"Perrine box SW"},{"regionId":10548,"regionX":37,"regionY":46,"z":0,"color":"#FF00FFFF","label":"Perrine box NE"},{"regionId":10804,"regionX":38,"regionY":32,"z":0,"color":"#FFFFFF00","label":"Gaultier"},{"regionId":10804,"regionX":43,"regionY":28,"z":0,"color":"#FFFFFF00","label":"Sancie"},{"regionId":10804,"regionX":39,"regionY":22,"z":0,"color":"#FFFFFF00","label":"Ferrand"},{"regionId":10804,"regionX":43,"regionY":36,"z":0,"color":"#FFFFFF00","label":"Amaury"},{"regionId":10804,"regionX":38,"regionY":27,"z":0,"color":"#FFFFFF00","label":"Isabeau"},{"regionId":11061,"regionX":9,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Selby"},{"regionId":11061,"regionX":2,"regionY":42,"z":0,"color":"#FFFFFF00","label":"Ingrid"},{"regionId":11061,"regionX":8,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Halvor"},{"regionId":11061,"regionX":2,"regionY":46,"z":0,"color":"#FFFFFF00","label":"Netta"},{"regionId":11061,"regionX":2,"regionY":44,"z":0,"color":"#FF00FFFF","label":"Netta box SW"},{"regionId":11061,"regionX":5,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Netta box NE"},{"regionId":11317,"regionX":15,"regionY":52,"z":0,"color":"#FFFFFF00","label":"Corwin"},{"regionId":11317,"regionX":8,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Brenna"},{"regionId":11317,"regionX":14,"regionY":47,"z":0,"color":"#FFFFFF00","label":"Tarrant"},{"regionId":11317,"regionX":7,"regionY":47,"z":0,"color":"#FFFFFF00","label":"Maren"},{"regionId":11317,"regionX":5,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Maren box SW"},{"regionId":11317,"regionX":9,"regionY":50,"z":0,"color":"#FF00FFFF","label":"Maren box NE"},{"regionId":11317,"regionX":35,"regionY":47,"z":0,"color":"#FFFFFF00","label":"Rowena"},{"regionId":11317,"regionX":40,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Alric"},{"regionId":11317,"regionX":31,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Sigrun"},{"regionId":11317,"regionX":41,"regionY":46,"z":0,"color":"#FFFFFF00","label":"Edrick"},{"regionId":11317,"regionX":39,"regionY":44,"z":0,"color":"#FF00FFFF","label":"Edrick box SW"},{"regionId":11317,"regionX":43,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Edrick box NE"},{"regionId":11317,"regionX":23,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Thomasin"},{"regionId":11317,"regionX":27,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Gorden"},{"regionId":12338,"regionX":25,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Nettie"},{"regionId":12338,"regionX":23,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Corbin"},{"regionId":12338,"regionX":20,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Wilda"},{"regionId":12338,"regionX":17,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Bertram"},{"regionId":12338,"regionX":29,"regionY":54,"z":0,"color":"#FFFFFF00","label":"Hessa"},{"regionId":12338,"regionX":33,"regionY":54,"z":0,"color":"#FFFFFF00","label":"Orrick"},{"regionId":12338,"regionX":36,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Lark"},{"regionId":12338,"regionX":22,"regionY":60,"z":0,"color":"#FFFFFF00","label":"Mabb"},{"regionId":12338,"regionX":27,"regionY":51,"z":0,"color":"#FFFFFF00","label":"Rushen"},{"regionId":12338,"regionX":14,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Gorse"},{"regionId":12338,"regionX":31,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Thistle"},{"regionId":12338,"regionX":30,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Thistle box SW"},{"regionId":12338,"regionX":33,"regionY":50,"z":0,"color":"#FF00FFFF","label":"Thistle box NE"},{"regionId":12340,"regionX":45,"regionY":51,"z":0,"color":"#FFFFFF00","label":"Pell"},{"regionId":12340,"regionX":50,"regionY":47,"z":0,"color":"#FFFFFF00","label":"Sowerby"},{"regionId":12340,"regionX":44,"regionY":46,"z":0,"color":"#FFFFFF00","label":"Bryn"},{"regionId":11828,"regionX":20,"regionY":60,"z":0,"color":"#FFFFFF00","label":"Aymer"},{"regionId":11828,"regionX":24,"regionY":57,"z":0,"color":"#FFFFFF00","label":"Godric"},{"regionId":11828,"regionX":17,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Isolde"},{"regionId":11828,"regionX":22,"regionY":61,"z":0,"color":"#FFFFFF00","label":"Ranulf"},{"regionId":11828,"regionX":15,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Editha"},{"regionId":11828,"regionX":28,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Osbert"},{"regionId":11828,"regionX":21,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Amice"},{"regionId":11828,"regionX":19,"regionY":51,"z":0,"color":"#FF00FFFF","label":"Amice box SW"},{"regionId":11828,"regionX":23,"regionY":55,"z":0,"color":"#FF00FFFF","label":"Amice box NE"},{"regionId":11828,"regionX":51,"regionY":55,"z":0,"color":"#FFFFFF00","label":"Thurstan"},{"regionId":11828,"regionX":52,"regionY":57,"z":0,"color":"#FFFFFF00","label":"Sybilla"},{"regionId":11828,"regionX":50,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Gervase"},{"regionId":11828,"regionX":53,"regionY":54,"z":0,"color":"#FFFFFF00","label":"Adela"},{"regionId":11829,"regionX":13,"regionY":42,"z":0,"color":"#FFFFFF00","label":"Hamon"},{"regionId":11829,"regionX":20,"regionY":46,"z":0,"color":"#FFFFFF00","label":"Eudo"},{"regionId":12083,"regionX":48,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Rowan"},{"regionId":12083,"regionX":53,"regionY":25,"z":0,"color":"#FFFFFF00","label":"Berengar"},{"regionId":11571,"regionX":53,"regionY":21,"z":0,"color":"#FFFFFF00","label":"Constance"},{"regionId":12850,"regionX":22,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Tam"},{"regionId":12850,"regionX":29,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Nell"},{"regionId":12850,"regionX":32,"regionY":34,"z":0,"color":"#FFFFFF00","label":"Roderick"},{"regionId":12850,"regionX":25,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Bramwell"},{"regionId":12850,"regionX":31,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Lisbeth"},{"regionId":12850,"regionX":34,"regionY":55,"z":0,"color":"#FFFFFF00","label":"Ordric"},{"regionId":12850,"regionX":18,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Fenna"},{"regionId":12850,"regionX":9,"regionY":50,"z":0,"color":"#FFFFFF00","label":"Wat"},{"regionId":12850,"regionX":7,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Wat box SW"},{"regionId":12850,"regionX":12,"regionY":52,"z":0,"color":"#FF00FFFF","label":"Wat box NE"},{"regionId":12850,"regionX":41,"regionY":28,"z":0,"color":"#FFFFFF00","label":"Gilda"},{"regionId":12594,"regionX":49,"regionY":22,"z":0,"color":"#FFFFFF00","label":"Symon"},{"regionId":12594,"regionX":43,"regionY":17,"z":0,"color":"#FFFFFF00","label":"Alys"},{"regionId":12594,"regionX":51,"regionY":52,"z":0,"color":"#FFFFFF00","label":"Peveril"},{"regionId":12595,"regionX":35,"regionY":3,"z":0,"color":"#FFFFFF00","label":"Hulda"},{"regionId":12595,"regionX":38,"regionY":2,"z":0,"color":"#FFFFFF00","label":"Doggett"},{"regionId":12854,"regionX":53,"regionY":21,"z":0,"color":"#FFFFFF00","label":"Aldric"},{"regionId":12854,"regionX":57,"regionY":21,"z":0,"color":"#FFFFFF00","label":"Bettany"},{"regionId":12854,"regionX":54,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Cordell"},{"regionId":12854,"regionX":52,"regionY":24,"z":0,"color":"#FFFFFF00","label":"Rosalind"},{"regionId":12854,"regionX":29,"regionY":6,"z":0,"color":"#FFFFFF00","label":"Halvard"},{"regionId":12854,"regionX":24,"regionY":2,"z":0,"color":"#FFFFFF00","label":"Wenna"},{"regionId":12854,"regionX":16,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Garrick"},{"regionId":13109,"regionX":6,"regionY":36,"z":0,"color":"#FFFFFF00","label":"Tobin"}]
+[{"regionId":12342,"regionX":20,"regionY":38,"z":0,"color":"#FFFFFF00","label":"Gorm"},{"regionId":12342,"regionX":22,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Sable"},{"regionId":12342,"regionX":21,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Hesk"},{"regionId":12342,"regionX":16,"regionY":37,"z":0,"color":"#FFFFFF00","label":"Rand"},{"regionId":12342,"regionX":15,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Vorn"},{"regionId":12342,"regionX":22,"regionY":36,"z":0,"color":"#FFFFFF00","label":"Dagg"},{"regionId":12342,"regionX":20,"regionY":47,"z":0,"color":"#FFFFFF00","label":"Mirek"},{"regionId":12342,"regionX":24,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Ysolde"},{"regionId":12342,"regionX":22,"regionY":44,"z":0,"color":"#FF00FFFF","label":"Ysolde box SW"},{"regionId":12342,"regionX":26,"regionY":47,"z":0,"color":"#FF00FFFF","label":"Ysolde box NE"},{"regionId":12342,"regionX":31,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Brack"},{"regionId":12342,"regionX":36,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Krell"},{"regionId":12342,"regionX":38,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Torvig"},{"regionId":12342,"regionX":32,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Sefa"},{"regionId":12342,"regionX":30,"regionY":43,"z":0,"color":"#FF00FFFF","label":"Sefa box SW"},{"regionId":12342,"regionX":35,"regionY":47,"z":0,"color":"#FF00FFFF","label":"Sefa box NE"},{"regionId":12342,"regionX":40,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Ulf"},{"regionId":12342,"regionX":29,"regionY":38,"z":0,"color":"#FFFFFF00","label":"Rask"},{"regionId":12342,"regionX":55,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Nimm"},{"regionId":12342,"regionX":61,"regionY":57,"z":0,"color":"#FFFFFF00","label":"Bregg"},{"regionId":12342,"regionX":52,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Halla"},{"regionId":12342,"regionX":50,"regionY":54,"z":0,"color":"#FF00FFFF","label":"Halla box SW"},{"regionId":12342,"regionX":55,"regionY":58,"z":0,"color":"#FF00FFFF","label":"Halla box NE"},{"regionId":12342,"regionX":61,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Sten"},{"regionId":12598,"regionX":30,"regionY":31,"z":0,"color":"#FFFFFF00","label":"Havelock"},{"regionId":12598,"regionX":36,"regionY":35,"z":0,"color":"#FFFFFF00","label":"Prudence"},{"regionId":12598,"regionX":31,"regionY":36,"z":0,"color":"#FFFFFF00","label":"Merribold"},{"regionId":12598,"regionX":37,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Quill"},{"regionId":12598,"regionX":29,"regionY":28,"z":0,"color":"#FFFFFF00","label":"Tallow"},{"regionId":12598,"regionX":25,"regionY":34,"z":0,"color":"#FFFFFF00","label":"Winnifred"},{"regionId":12598,"regionX":21,"regionY":35,"z":0,"color":"#FFFFFF00","label":"Bosley"},{"regionId":12598,"regionX":20,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Crispin"},{"regionId":12598,"regionX":24,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Deverell"},{"regionId":12598,"regionX":22,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Deverell box SW"},{"regionId":12598,"regionX":27,"regionY":47,"z":0,"color":"#FF00FFFF","label":"Deverell box NE"},{"regionId":12598,"regionX":28,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Marchant"},{"regionId":12598,"regionX":34,"regionY":40,"z":0,"color":"#FFFFFF00","label":"Ottoline"},{"regionId":12598,"regionX":40,"regionY":38,"z":0,"color":"#FFFFFF00","label":"Fitch"},{"regionId":12598,"regionX":42,"regionY":47,"z":0,"color":"#FFFFFF00","label":"Thackeray"},{"regionId":12598,"regionX":47,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Rowe"},{"regionId":12598,"regionX":39,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Pettigrew"},{"regionId":13105,"regionX":44,"regionY":9,"z":0,"color":"#FFFFFF00","label":"Farid"},{"regionId":13105,"regionX":49,"regionY":9,"z":0,"color":"#FFFFFF00","label":"Layla"},{"regionId":13105,"regionX":40,"regionY":5,"z":0,"color":"#FFFFFF00","label":"Zaid"},{"regionId":13105,"regionX":47,"regionY":11,"z":0,"color":"#FFFFFF00","label":"Amina"},{"regionId":13105,"regionX":54,"regionY":4,"z":0,"color":"#FFFFFF00","label":"Karim"},{"regionId":13105,"regionX":41,"regionY":2,"z":0,"color":"#FFFFFF00","label":"Nour"},{"regionId":13106,"regionX":21,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Hakim"},{"regionId":13106,"regionX":25,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Samira"},{"regionId":13106,"regionX":18,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Rashid"},{"regionId":13106,"regionX":24,"regionY":38,"z":0,"color":"#FFFFFF00","label":"Basma"},{"regionId":13106,"regionX":27,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Tahir"},{"regionId":13361,"regionX":12,"regionY":12,"z":0,"color":"#FFFFFF00","label":"Jamila"},{"regionId":13361,"regionX":8,"regionY":18,"z":0,"color":"#FFFFFF00","label":"Salim"},{"regionId":13361,"regionX":16,"regionY":17,"z":0,"color":"#FFFFFF00","label":"Rania"},{"regionId":10290,"regionX":40,"regionY":15,"z":0,"color":"#FFFFFF00","label":"Aurele"},{"regionId":10290,"regionX":32,"regionY":13,"z":0,"color":"#FFFFFF00","label":"Gisele"},{"regionId":10290,"regionX":38,"regionY":10,"z":0,"color":"#FFFFFF00","label":"Rennard"},{"regionId":10290,"regionX":40,"regionY":12,"z":0,"color":"#FFFFFF00","label":"Blaise"},{"regionId":10290,"regionX":33,"regionY":19,"z":0,"color":"#FFFFFF00","label":"Odile"},{"regionId":10290,"regionX":44,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Thibault"},{"regionId":10290,"regionX":42,"regionY":14,"z":0,"color":"#FF00FFFF","label":"Thibault box SW"},{"regionId":10290,"regionX":46,"regionY":18,"z":0,"color":"#FF00FFFF","label":"Thibault box NE"},{"regionId":10548,"regionX":36,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Cerise"},{"regionId":10548,"regionX":42,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Alard"},{"regionId":10548,"regionX":34,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Perrine"},{"regionId":10548,"regionX":31,"regionY":41,"z":0,"color":"#FF00FFFF","label":"Perrine box SW"},{"regionId":10548,"regionX":34,"regionY":46,"z":0,"color":"#FF00FFFF","label":"Perrine box NE"},{"regionId":10804,"regionX":38,"regionY":32,"z":0,"color":"#FFFFFF00","label":"Gaultier"},{"regionId":10804,"regionX":43,"regionY":28,"z":0,"color":"#FFFFFF00","label":"Sancie"},{"regionId":10804,"regionX":39,"regionY":22,"z":0,"color":"#FFFFFF00","label":"Ferrand"},{"regionId":10804,"regionX":43,"regionY":37,"z":0,"color":"#FFFFFF00","label":"Amaury"},{"regionId":10804,"regionX":38,"regionY":27,"z":0,"color":"#FFFFFF00","label":"Isabeau"},{"regionId":11061,"regionX":10,"regionY":42,"z":0,"color":"#FFFFFF00","label":"Selby"},{"regionId":11061,"regionX":1,"regionY":42,"z":0,"color":"#FFFFFF00","label":"Ingrid"},{"regionId":11061,"regionX":8,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Halvor"},{"regionId":11061,"regionX":2,"regionY":46,"z":0,"color":"#FFFFFF00","label":"Netta"},{"regionId":11061,"regionX":2,"regionY":44,"z":0,"color":"#FF00FFFF","label":"Netta box SW"},{"regionId":11061,"regionX":5,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Netta box NE"},{"regionId":11317,"regionX":15,"regionY":52,"z":0,"color":"#FFFFFF00","label":"Corwin"},{"regionId":11317,"regionX":8,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Brenna"},{"regionId":11317,"regionX":14,"regionY":47,"z":0,"color":"#FFFFFF00","label":"Tarrant"},{"regionId":11317,"regionX":7,"regionY":47,"z":0,"color":"#FFFFFF00","label":"Maren"},{"regionId":11317,"regionX":5,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Maren box SW"},{"regionId":11317,"regionX":9,"regionY":50,"z":0,"color":"#FF00FFFF","label":"Maren box NE"},{"regionId":11317,"regionX":34,"regionY":47,"z":0,"color":"#FFFFFF00","label":"Rowena"},{"regionId":11317,"regionX":40,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Alric"},{"regionId":11317,"regionX":31,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Sigrun"},{"regionId":11317,"regionX":39,"regionY":46,"z":0,"color":"#FFFFFF00","label":"Edrick"},{"regionId":11317,"regionX":38,"regionY":44,"z":0,"color":"#FF00FFFF","label":"Edrick box SW"},{"regionId":11317,"regionX":39,"regionY":47,"z":0,"color":"#FF00FFFF","label":"Edrick box NE"},{"regionId":11317,"regionX":23,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Thomasin"},{"regionId":11317,"regionX":27,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Gorden"},{"regionId":12338,"regionX":25,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Nettie"},{"regionId":12338,"regionX":23,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Corbin"},{"regionId":12338,"regionX":20,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Wilda"},{"regionId":12338,"regionX":17,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Bertram"},{"regionId":12338,"regionX":29,"regionY":54,"z":0,"color":"#FFFFFF00","label":"Hessa"},{"regionId":12338,"regionX":33,"regionY":54,"z":0,"color":"#FFFFFF00","label":"Orrick"},{"regionId":12338,"regionX":36,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Lark"},{"regionId":12338,"regionX":22,"regionY":60,"z":0,"color":"#FFFFFF00","label":"Mabb"},{"regionId":12338,"regionX":27,"regionY":51,"z":0,"color":"#FFFFFF00","label":"Rushen"},{"regionId":12338,"regionX":14,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Gorse"},{"regionId":12338,"regionX":31,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Thistle"},{"regionId":12338,"regionX":30,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Thistle box SW"},{"regionId":12338,"regionX":33,"regionY":50,"z":0,"color":"#FF00FFFF","label":"Thistle box NE"},{"regionId":12340,"regionX":45,"regionY":51,"z":0,"color":"#FFFFFF00","label":"Pell"},{"regionId":12340,"regionX":50,"regionY":47,"z":0,"color":"#FFFFFF00","label":"Sowerby"},{"regionId":12340,"regionX":44,"regionY":46,"z":0,"color":"#FFFFFF00","label":"Bryn"},{"regionId":11828,"regionX":20,"regionY":60,"z":0,"color":"#FFFFFF00","label":"Aymer"},{"regionId":11828,"regionX":24,"regionY":57,"z":0,"color":"#FFFFFF00","label":"Godric"},{"regionId":11828,"regionX":17,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Isolde"},{"regionId":11828,"regionX":22,"regionY":61,"z":0,"color":"#FFFFFF00","label":"Ranulf"},{"regionId":11828,"regionX":15,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Editha"},{"regionId":11828,"regionX":28,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Osbert"},{"regionId":11828,"regionX":20,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Amice"},{"regionId":11828,"regionX":19,"regionY":51,"z":0,"color":"#FF00FFFF","label":"Amice box SW"},{"regionId":11828,"regionX":20,"regionY":55,"z":0,"color":"#FF00FFFF","label":"Amice box NE"},{"regionId":11828,"regionX":51,"regionY":55,"z":0,"color":"#FFFFFF00","label":"Thurstan"},{"regionId":11828,"regionX":52,"regionY":57,"z":0,"color":"#FFFFFF00","label":"Sybilla"},{"regionId":11828,"regionX":50,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Gervase"},{"regionId":11828,"regionX":53,"regionY":54,"z":0,"color":"#FFFFFF00","label":"Adela"},{"regionId":11829,"regionX":13,"regionY":42,"z":0,"color":"#FFFFFF00","label":"Hamon"},{"regionId":11829,"regionX":21,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Eudo"},{"regionId":12083,"regionX":48,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Rowan"},{"regionId":12083,"regionX":53,"regionY":25,"z":0,"color":"#FFFFFF00","label":"Berengar"},{"regionId":11571,"regionX":53,"regionY":21,"z":0,"color":"#FFFFFF00","label":"Constance"},{"regionId":12850,"regionX":22,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Tam"},{"regionId":12850,"regionX":29,"regionY":29,"z":0,"color":"#FFFFFF00","label":"Nell"},{"regionId":12850,"regionX":32,"regionY":34,"z":0,"color":"#FFFFFF00","label":"Roderick"},{"regionId":12850,"regionX":25,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Bramwell"},{"regionId":12850,"regionX":31,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Lisbeth"},{"regionId":12850,"regionX":33,"regionY":54,"z":0,"color":"#FFFFFF00","label":"Ordric"},{"regionId":12850,"regionX":18,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Fenna"},{"regionId":12850,"regionX":9,"regionY":50,"z":0,"color":"#FFFFFF00","label":"Wat"},{"regionId":12850,"regionX":7,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Wat box SW"},{"regionId":12850,"regionX":12,"regionY":52,"z":0,"color":"#FF00FFFF","label":"Wat box NE"},{"regionId":12850,"regionX":41,"regionY":26,"z":0,"color":"#FFFFFF00","label":"Gilda"},{"regionId":12594,"regionX":49,"regionY":23,"z":0,"color":"#FFFFFF00","label":"Symon"},{"regionId":12594,"regionX":43,"regionY":18,"z":0,"color":"#FFFFFF00","label":"Alys"},{"regionId":12594,"regionX":51,"regionY":52,"z":0,"color":"#FFFFFF00","label":"Peveril"},{"regionId":12595,"regionX":36,"regionY":2,"z":0,"color":"#FFFFFF00","label":"Hulda"},{"regionId":12595,"regionX":38,"regionY":2,"z":0,"color":"#FFFFFF00","label":"Doggett"},{"regionId":12854,"regionX":53,"regionY":22,"z":0,"color":"#FFFFFF00","label":"Aldric"},{"regionId":12854,"regionX":57,"regionY":20,"z":0,"color":"#FFFFFF00","label":"Bettany"},{"regionId":12854,"regionX":54,"regionY":29,"z":0,"color":"#FFFFFF00","label":"Cordell"},{"regionId":12854,"regionX":52,"regionY":24,"z":0,"color":"#FFFFFF00","label":"Rosalind"},{"regionId":12854,"regionX":29,"regionY":6,"z":0,"color":"#FFFFFF00","label":"Halvard"},{"regionId":12854,"regionX":24,"regionY":2,"z":0,"color":"#FFFFFF00","label":"Wenna"},{"regionId":12854,"regionX":16,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Garrick"},{"regionId":13109,"regionX":6,"regionY":36,"z":0,"color":"#FFFFFF00","label":"Tobin"}]
 ```
 
 ## Suggested route

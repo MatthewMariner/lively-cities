@@ -99,8 +99,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3171,
-                "y": 3267,
+                "x": 3172,
+                "y": 3266,
                 "plane": 0
             },
             "modelIds": [

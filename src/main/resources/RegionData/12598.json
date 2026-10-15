@@ -568,12 +568,12 @@
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
                 "x": 3158,
-                "y": 3497,
+                "y": 3501,
                 "plane": 0
             },
             "wanderBoxTR": {
                 "x": 3163,
-                "y": 3501,
+                "y": 3503,
                 "plane": 0
             },
             "uuid": "add20027-e10e-45b4-b78a-b71a247b3227",
@@ -582,7 +582,7 @@
             "noEcho": true,
             "worldLocation": {
                 "x": 3160,
-                "y": 3499,
+                "y": 3501,
                 "plane": 0
             },
             "modelIds": [
@@ -707,7 +707,7 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3175,
+                "x": 3176,
                 "y": 3494,
                 "plane": 0
             },
