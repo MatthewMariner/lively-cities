@@ -1847,10 +1847,11 @@ public class CitizenEchoTest
 	 * somebody has to decide what to do about it, which is the right outcome for a
 	 * problem the derivation cannot see.
 	 *
-	 * <p><b>Authored against authored is excluded, and counted instead.</b> 112 pairs
+	 * <p><b>Authored against authored is excluded, and counted instead.</b> 117 pairs
 	 * of hand-placed entities are closer than the minimum (42 before the Falador set
-	 * pieces stood a queue and a protest shoulder to shoulder, 70 after them, and 112 once
-	 * Varrock, Draynor and the four other water queues had stood theirs) and eight of those
+	 * pieces stood a queue and a protest shoulder to shoulder, 70 after them, 112 once
+	 * Varrock, Draynor and the four other water queues had stood theirs, and 117 once the
+	 * Grand Exchange cameos stood as a crew) and eight of those
 	 * share a tile exactly: seven pairs of upstream's scenery props on five tiles in Varrock
 	 * (one tile holds three) and two citizens, Elara and Rufus, on one. A human chose those
 	 * and this feature has no vote on them; what it must not do is add to them. The
@@ -1919,8 +1920,11 @@ public class CitizenEchoTest
 		// cart, now beside Mabb and her barrow. 87 until the four other water queues
 		// (2026-10-15) added 25: each is five adults in a line, four adjacent pairs, with a
 		// child beside it who stands next to one or two of them, and nobody shares a tile.
+		// 112 until the Grand Exchange cameos (2026-10-15) closed up from a loose arc into a
+		// wedge and added 5: the king and his two shoulders, those two to each other, and
+		// each shoulder to the man behind him (CameoPlacementTest holds them to the shape).
 		assertEquals("hand-placed entities closer than the minimum to each other, which is "
-				+ "authored content and none of this feature's business", 112, authoredPairs);
+				+ "authored content and none of this feature's business", 117, authoredPairs);
 		assertEquals("of which this many share a tile exactly", 8, authoredCollisions);
 	}
 

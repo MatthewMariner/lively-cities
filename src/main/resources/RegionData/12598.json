@@ -3,7 +3,7 @@
     "regionId": 12598,
     "citizenRoster": [
         {
-            "name": "Richard",
+            "name": "Walt",
             "examineText": "I wonder what he\u0027s cooking.",
             "remarks": [
                 "We need to cook!"
@@ -125,13 +125,13 @@
             "entityType": "StationaryCitizen",
             "cameo": true,
             "worldLocation": {
-                "x": 3158,
+                "x": 3160,
                 "y": 3494,
                 "plane": 0
             },
             "npcAppearanceId": 1798,
-            "baseOrientation": 1664,
-            "idleAnimation": "HumanIdle"
+            "baseOrientation": 1792,
+            "idleAnimation": "TwoHandedReady"
         },
         {
             "name": "Cazh",
@@ -144,8 +144,8 @@
             "entityType": "StationaryCitizen",
             "cameo": true,
             "worldLocation": {
-                "x": 3160,
-                "y": 3495,
+                "x": 3161,
+                "y": 3496,
                 "plane": 0
             },
             "npcAppearanceId": 512,
@@ -163,13 +163,13 @@
             "entityType": "StationaryCitizen",
             "cameo": true,
             "worldLocation": {
-                "x": 3162,
+                "x": 3159,
                 "y": 3496,
                 "plane": 0
             },
             "npcAppearanceId": 526,
-            "baseOrientation": 1856,
-            "idleAnimation": "NervousIdle"
+            "baseOrientation": 1792,
+            "idleAnimation": "HumanSmugIdle"
         },
         {
             "name": "Peter",
@@ -182,12 +182,12 @@
             "entityType": "StationaryCitizen",
             "cameo": true,
             "worldLocation": {
-                "x": 3164,
+                "x": 3161,
                 "y": 3495,
                 "plane": 0
             },
             "npcAppearanceId": 7987,
-            "baseOrientation": 1984,
+            "baseOrientation": 1792,
             "idleAnimation": "ArmsCrossedReady"
         },
         {
@@ -201,17 +201,17 @@
             "entityType": "StationaryCitizen",
             "cameo": true,
             "worldLocation": {
-                "x": 3161,
-                "y": 3493,
+                "x": 3159,
+                "y": 3494,
                 "plane": 0
             },
             "npcAppearanceId": 3680,
-            "baseOrientation": 1728,
+            "baseOrientation": 1792,
             "idleAnimation": "HumanSmugIdle"
         },
         {
             "name": "MrCream",
-            "examineText": "A cameo — one of the plugin author's friends, drawn as the best-dressed man at the Exchange. A likeness, not a player.",
+            "examineText": "A cameo — one of the plugin author's friends, drawn as a king in a gold crown and crimson plate, arms folded, holding court at the Exchange. A likeness, not a player.",
             "remarks": [
                 "You're late."
             ],
@@ -220,13 +220,13 @@
             "entityType": "StationaryCitizen",
             "cameo": true,
             "worldLocation": {
-                "x": 3163,
-                "y": 3493,
+                "x": 3161,
+                "y": 3494,
                 "plane": 0
             },
-            "npcAppearanceId": 4214,
-            "baseOrientation": 1920,
-            "idleAnimation": "HumanLeanReady"
+            "npcAppearanceId": 9005,
+            "baseOrientation": 1792,
+            "idleAnimation": "ArmsCrossedReady"
         },
         {
             "name": "Havelock",

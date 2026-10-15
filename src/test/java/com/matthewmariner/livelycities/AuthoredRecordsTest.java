@@ -1620,7 +1620,10 @@ public class AuthoredRecordsTest
 
 		TreeMap<Integer, List<String>> declared = new TreeMap<>();
 		int declaredTotal = 0;
-		Matcher matcher = ROW.matcher(noticeItem(notice, "\n 14. ", "\nBSD-2 permits"));
+		// Item 14 ran to the closing "BSD-2 permits" line until item 15 (Walt's rename)
+		// was added after it; it ends where item 15 begins now, so a table row in item 15
+		// could never be read as one of the set pieces'.
+		Matcher matcher = ROW.matcher(noticeItem(notice, "\n 14. ", "\n 15. "));
 		while (matcher.find())
 		{
 			int region = Integer.parseInt(matcher.group(1));

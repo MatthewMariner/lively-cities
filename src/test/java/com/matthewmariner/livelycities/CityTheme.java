@@ -60,7 +60,7 @@ final class CityTheme
 		// The Grand Exchange, and the only city that may hold a cameo. Note what
 		// this does *not* do: Theme.GENERIC is compatible with every region, so
 		// tagging the GE this way does not stop an ordinary townsperson standing
-		// there — Richard the cook and the squirrel in 12598.json are both GENERIC
+		// there — Walt the cook and the squirrel in 12598.json are both GENERIC
 		// and both still pass. What it does is make Theme.CAMEO compatible with
 		// here and nowhere else. See Theme.CAMEO.
 		byCity.put(City.GRAND_EXCHANGE, Theme.CAMEO);

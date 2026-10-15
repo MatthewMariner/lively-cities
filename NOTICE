@@ -14,7 +14,7 @@ The files under src/main/resources/RegionData/ are derived from that project's
 region data (format version 0.8). Redistribution of those files retains the
 copyright notice above as the BSD 2-Clause License requires.
 
-They are no longer byte-identical to upstream, in fourteen ways.
+They are no longer byte-identical to upstream, in fifteen ways.
 
   1. Only a subset ships. This plugin carried 45 of their region files; as of
      2026-08-24 it carries 27, covering nine places. The other eighteen files —
@@ -49,7 +49,9 @@ They are no longer byte-identical to upstream, in fourteen ways.
   2. 12598.json (the Grand Exchange) gained six records that are not theirs at
      all: the "friend cameo" figures, authored for this project and switched off
      by default. They are identifiable in the data by "cameo": true. Adding them
-     touched nothing upstream authored.
+     touched nothing upstream authored. On 2026-10-15 they were re-posed as one crew
+     in a wedge, and "MrCream" was re-dressed from NPC 4214 (Hobbes, a butler) to
+     NPC 9005 (King Lathas); that too touched only our own six records.
 
   3. One vendored citizen, "Rufus" (12853), was re-dressed. His record carried
      twelve "modelIds" and six recolour pairs, none of which was footwear, and a
@@ -1065,7 +1067,9 @@ They are no longer byte-identical to upstream, in fourteen ways.
      (HumanPumpSink, ProtesterReady, ProtestReady, CheerLoop, AngryLoop and
      ChildStarJump), so it held 328 and 78; and nine NPC ids to dress from, which
      takes the distinct "npcAppearanceId" count from 7 to 16. Draynor's tour guide is
-     the first record to use WaveLoop, so it now holds 328 and 79. A record that brings
+     the first record to use WaveLoop, so it held 328 and 79; the Grand Exchange cameos'
+     re-pose on 2026-10-15 (item 2) stood Rob on TwoHandedReady, so it now holds 328
+     and 80. A record that brings
      a new model id or a new animation name moves those figures, and the commit that
      adds it restates them here.
 
@@ -1086,7 +1090,14 @@ They are no longer byte-identical to upstream, in fourteen ways.
      a figure looks right there. docs/SET-PIECE-CHECK.md says how, and is the list of
      what still has to be walked in game. None of them has been.
 
-BSD-2 permits all fourteen modifications, the subsetting at item 1 included — this
+ 15. One vendored citizen was renamed on 2026-10-15. The cook at 3169,3489 in
+     12598.json (the Grand Exchange), the one whose remark is "We need to cook!",
+     was "Richard" and is now "Walt", at the plugin author's request. Only the
+     "name" field changed: his uuid, tile, models, animation, examine text and
+     remark are untouched, and a player who had hidden or muted him keeps that,
+     because those settings are keyed by uuid rather than by name.
+
+BSD-2 permits all fifteen modifications, the subsetting at item 1 included — this
 note exists so nobody assumes the vendored data still matches the source it came
 from, or that what ships here is all of what they published.
 
@@ -1094,7 +1105,7 @@ The animation name -> id table in
 src/main/java/com/matthewmariner/livelycities/LivelyAnimation.java is likewise
 derived from that project (its AnimationID enum), because the region data
 addresses animations by those exact names — the names are part of the data
-format, not an implementation choice. Sixteen constants in it are not theirs, each
+format, not an implementation choice. Seventeen constants in it are not theirs, each
 added because their table had no name for something a record here needed:
 
   HumanLeanReady    916    AnimationID.HUMAN_LEAN_READY
@@ -1113,15 +1124,18 @@ added because their table had no name for something a record here needed:
   AngryLoop         193    AnimationID.EMOTE_ANGRY_LOOP
   WaveLoop          197    AnimationID.EMOTE_WAVE_LOOP
   HumanPumpSink     3624   AnimationID.HUMAN_PUMP_SINK
+  TwoHandedReady    2561   AnimationID.HUMAN_DH_WEAPON_READY
 
-The first four are standing poses for the cameo records above; the next three are
+The first four were added as standing poses for the cameo records above (MrCream
+no longer leans, and HumanLeanReady is now the townsfolk's); the next three are
 standing poses for the four re-posed citizens in modification 5; the last two are
 the small-humanoid rig's own stand and walk, for modification 7. All nine are
 still used by a record that ships. The seven after them are the set pieces' poses
 and gaits, for modification 14: two ways of standing with a placard and a march,
 three human emotes, and a hand on a pump. They are all on the player skeleton. The
 Falador records use five of them and Draynor's tour guide uses WaveLoop;
-ProtesterWalk is not used by a record yet.
+ProtesterWalk is not used by a record yet. The last, TwoHandedReady, is the White
+Knight's own stand, added on 2026-10-15 for the cameo Rob, who wears that knight.
 
 Nothing was removed from that table when the eighteen region files went. It is a
 name -> id mapping transcribed from theirs, and a name means what it meant whether

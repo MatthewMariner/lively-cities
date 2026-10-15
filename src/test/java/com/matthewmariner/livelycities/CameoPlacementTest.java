@@ -37,10 +37,14 @@ import static org.junit.Assert.assertTrue;
  *
  * <h2>The tiles, and how confident this is about them</h2>
  *
- * <p><b>Not very, and the code is arranged so that it does not have to be.</b> The
- * six tiles were chosen off the Grand Exchange's wiki map (centre {@code (3165,
- * 3490)}), north-west of that centre and out of the trade lane, in an arc. Nobody
- * has stood on them in game. Authored entities get no collision validation in this
+ * <p><b>More than they were, and the code is still arranged so that it does not have
+ * to be.</b> The six first stood in a loose arc chosen off the Grand Exchange's wiki
+ * map (centre {@code (3165, 3490)}), north-west of that centre and out of the trade
+ * lane. On 2026-10-15 the plugin author asked for them to "post up together", and they
+ * now stand as one crew: a wedge on six adjacent tiles in the same north-west quarter,
+ * the king at its point, every tile checked offline with {@code ct walk} against the
+ * collision map (all six STANDABLE, open on all four sides, no wall edge). Nobody has
+ * stood on them in game. Authored entities get no collision validation in this
  * plugin — only echoes do — so the mitigation is twofold and both halves are
  * deliberate:
  *
@@ -50,11 +54,12 @@ import static org.junit.Assert.assertTrue;
  *       {@code UNKNOWN} is refused, because unlike an echo a cameo has no authored
  *       wander box to fall back to. A cameo on a bank booth therefore does not
  *       render at all, rather than rendering inside the booth.</li>
- *   <li>The arc sits in the same region and within a handful of tiles of the three
+ *   <li>The crew sits in the same region and within a handful of tiles of the three
  *       vendored entities that were placed by hand and are known to work —
- *       "Richard" at {@code (3169, 3489)} and the brazier at {@code (3169, 3488)}
- *       — so it is at least inside the same courtyard rather than somewhere derived
- *       from arithmetic alone.</li>
+ *       "Walt" (upstream's "Richard", renamed at the author's request; see NOTICE) at
+ *       {@code (3169, 3489)} and the brazier at {@code (3169, 3488)} — so it is at
+ *       least inside the same courtyard rather than somewhere derived from arithmetic
+ *       alone.</li>
  * </ol>
  *
  * <p><b>They still need an in-game eyeball.</b> If any of the six turns out to be
@@ -72,17 +77,55 @@ public class CameoPlacementTest
 	private static final WorldPoint GE_CENTRE = new WorldPoint(3165, 3490, 0);
 
 	/**
-	 * The closest two cameos may stand: two tiles, Chebyshev — the same figure
-	 * {@link CitizenEcho#MIN_SEPARATION_TILES} uses, and for the same reason. Citizen
-	 * models are roughly a tile wide, so two on adjacent tiles interpenetrate and
-	 * read as one clipped body. A group posing together has to read as six people.
+	 * The closest a cameo may stand to a figure that is <i>not</i> in the crew: two tiles,
+	 * Chebyshev — the same figure {@link CitizenEcho#MIN_SEPARATION_TILES} uses, and for
+	 * the same reason. Citizen models are roughly a tile wide, so a townsperson on a tile
+	 * next to the crew would read as a seventh member of it, or as one clipped body.
 	 *
-	 * <p>Note this is a rule about <i>these six</i> and not about authored content in
-	 * general: 112 pairs of authored entities are closer than this to each other (42
-	 * when this was written) and that is fine, because a human put them there on purpose. Nobody has looked at
-	 * these, so they get held to the derived-content standard.
+	 * <p>This used to hold the six apart from <i>each other</i> as well, and that half is
+	 * gone on purpose: the plugin author asked for them to "post up together", and a crew
+	 * is people shoulder to shoulder. What replaced it is {@link #WEDGE}, which says
+	 * exactly which adjacent tile each of the five stands on rather than only how far
+	 * apart they are.
 	 */
 	private static final int MIN_SEPARATION_TILES = 2;
+
+	/** The cameo who stands at the point of the wedge: the king. */
+	private static final String KING = "MrCream";
+
+	/**
+	 * Where the other five stand, relative to the king and to the way he faces — the
+	 * five-figure "Wedge behind" of the sister plugin Entourage
+	 * ({@code EntourageFormation.WEDGE}), written in that plugin's own terms: a compass
+	 * turn clockwise from the heading, in eighths, and a rank out from the king.
+	 *
+	 * <p>Behind-left and behind-right at one tile, the same again at two, and the fifth
+	 * straight behind at two, filling the mouth of the V. With the crew facing south-east
+	 * that puts the arms along the king's north and west sides and the fifth on the
+	 * diagonal behind him. Rank and turn rather than raw offsets, so that turning the
+	 * whole crew to face another way is a change to one orientation and not to five
+	 * hand-rotated tiles — and so the test, not the author, does the rotating.
+	 */
+	private static final Map<String, Station> WEDGE = wedge();
+
+	private static Map<String, Station> wedge()
+	{
+		Map<String, Station> stations = new TreeMap<>();
+		stations.put("Peter", new Station(5, 1));       // behind-left, the king's shoulder
+		stations.put("Rob", new Station(3, 1));         // behind-right, the other shoulder
+		stations.put("Cazh", new Station(5, 2));        // behind-left, end of that arm
+		stations.put("Gunnar", new Station(3, 2));      // behind-right, end of that arm
+		stations.put("Sludgellama", new Station(4, 2)); // straight behind, in the mouth
+		return Collections.unmodifiableMap(stations);
+	}
+
+	/**
+	 * The eight unit steps, indexed by compass point clockwise from north — the same
+	 * table as Entourage's {@code FormationSlot.UNIT}. {@code dy} grows to the north.
+	 */
+	private static final int[][] COMPASS = {
+		{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1},
+	};
 
 	/**
 	 * The six, exactly as they should appear in {@code 12598.json}.
@@ -118,25 +161,34 @@ public class CameoPlacementTest
 	 * {@link #everyCameoPoseDrivesTheSkeletonOfTheBodyItIsWornOn()} is the second half.
 	 */
 	private static final Cameo[] EXPECTED = {
-		// 1798 = NpcID.WHITE_KNIGHT. Full plate and a shield; the gear carries
-		// "imposing, defensive stance" because no loopable human block pose exists —
-		// HUMAN_UNARMEDBLOCK (424) is a combat-cycle frame, not a _READY one, and
-		// looping it would read as flinching on repeat.
-		new Cameo("Rob", "0ca20006-8c47-4e29-9b05-7d16a4f9302e", 3158, 3494, 1798, 1664, "HumanIdle"),
+		// Every tile below is the crew's wedge facing south-east (1792) with the king at
+		// 3161,3494; see WEDGE. Moved 2026-10-15 from a loose arc on 3158..3164 x
+		// 3493..3496, each new tile STANDABLE open=NESW walls=---- by `ct walk`.
+
+		// 1798 = NpcID.WHITE_KNIGHT. Full plate and a two-handed sword. He stood on
+		// HumanIdle because no loopable human block pose exists — HUMAN_UNARMEDBLOCK (424)
+		// is a combat-cycle frame, not a _READY one — and that left the sword hanging at
+		// his side. TwoHandedReady is HUMAN_DH_WEAPON_READY (2561), the White Knight's
+		// own stand, and the stand the sister plugin Entourage's WHITE_KNIGHT figure
+		// declares: the sword up on the shoulder.
+		new Cameo("Rob", "0ca20006-8c47-4e29-9b05-7d16a4f9302e", 3160, 3494, 1798, 1792, "TwoHandedReady"),
 
 		// 512 = NpcID.YOUNG_DARK_WIZARD. MageReady is TOL_MAGE_READY01 (5823), the
 		// standing animation the game gives 'Transmute' The Alchemist (3592) and
 		// 'Currency' The Alchemist (3594) — two robed humans holding nothing. It
 		// replaces Alching (HUMAN_CASTHIGHLVLALCHEMY, 713), which is a cast: a wizard
 		// with no staff performing one is the mime described above.
-		new Cameo("Cazh", "0ca20001-9f4e-4b17-8d63-1e5a7c2b40d1", 3160, 3495, 512, 1792, "MageReady"),
+		new Cameo("Cazh", "0ca20001-9f4e-4b17-8d63-1e5a7c2b40d1", 3161, 3496, 512, 1792, "MageReady"),
 
 		// 526 = NpcID.ROGUE, whose own stand/walk are HUMAN_READY (808) and HUMAN_WALK_F
-		// (819) — both framemap 0. NervousIdle is NERVOUS_IDLE (10680), framemap 0, and
-		// the stand of NpcID 12667 "Bandit": a man on edge, glancing about. "Shifty" is
-		// the brief and a bandit's own standing pose is as close as the human rig gets.
+		// (819) — both framemap 0. The Rogue is also the sister plugin Entourage's
+		// default figure. HumanSmugIdle is HUMAN_SMUG_IDLE (14000), framemap 0, the
+		// "Smug" pose Entourage offers: a rogue who is up to something and pleased about
+		// it, which is the crew's brief. He stood on NervousIdle (NERVOUS_IDLE, 10680, the
+		// stand of NpcID 12667 "Bandit") until 2026-10-15; glancing about on edge is not
+		// how somebody in a crew stands.
 		//
-		// It replaces LectorIdle (5875 = BRAIN_BROTHER_TRANQUILITY_SHIFTY_READY), which
+		// NervousIdle itself replaced LectorIdle (5875 = BRAIN_BROTHER_TRANQUILITY_SHIFTY_READY), which
 		// is on framemap 1304 and was kept there on a justification that turned out to
 		// be false. 1304 is not "a human framemap": all 83 NPCs whose own stand and walk
 		// are on it are the Braindeath Island / Rum Deal family, their models sit in a
@@ -150,7 +202,7 @@ public class CameoPlacementTest
 		// skeleton frame data, and HUMAN_CRATE_SQUAT (9406) is prop-specific and not a
 		// _READY pose. HumanLook (2713 = READY_PLAYING_CARDS) is framemap 0 but "holding
 		// cards" is not the brief.
-		new Cameo("Sludgellama", "0ca20004-5e2f-4c81-9d38-4a7b0916e5c2", 3162, 3496, 526, 1856, "NervousIdle"),
+		new Cameo("Sludgellama", "0ca20004-5e2f-4c81-9d38-4a7b0916e5c2", 3159, 3496, 526, 1792, "HumanSmugIdle"),
 
 		// 7987 = NpcID.CORSCURS_LORD_MARSHAL, "Lord Marshal Brogan" — full Shayzien
 		// plate (models 34272-34284), so imposing without any bare skin, and sharing
@@ -158,20 +210,23 @@ public class CameoPlacementTest
 		// which is bare-chested in red shorts and read as naked on video.
 		// ArmsCrossedReady is RD_KNIGHT_CROSSED_ARMS (2256) and is this same NPC's own
 		// standing animation, so the pose and the body were authored for each other.
-		new Cameo("Peter", "0ca20003-7d16-4a9c-8b45-2f80e6c31a97", 3164, 3495, 7987, 1984, "ArmsCrossedReady"),
+		new Cameo("Peter", "0ca20003-7d16-4a9c-8b45-2f80e6c31a97", 3161, 3495, 7987, 1792, "ArmsCrossedReady"),
 
 		// 3680 = NpcID.MISC_SAILOR. HumanSmugIdle is HUMAN_SMUG_IDLE (14000) — an
 		// _IDLE by its own name, with nothing held in it. It replaces Fishing
 		// (HUMAN_FISHING_CASTING, 622), a rod cast this sailor has no rod for: on
 		// video he was bent at the waist working an invisible line at crotch height.
-		new Cameo("Gunnar", "0ca20002-3b8d-4f52-9a71-6c0e4d19b8f3", 3161, 3493, 3680, 1728, "HumanSmugIdle"),
+		new Cameo("Gunnar", "0ca20002-3b8d-4f52-9a71-6c0e4d19b8f3", 3159, 3494, 3680, 1792, "HumanSmugIdle"),
 
-		// 4214 = NpcID.HOBBES_THE_BUTLER, the closest thing to a tailored jacket in
-		// the named constants. HumanLeanReady is HUMAN_LEAN_READY (916) — the one
-		// animation this project added to LivelyAnimation, because the brief was
-		// "leaning casually" and 1.12.36 does have a loopable human lean even though
-		// the predecessor's table does not.
-		new Cameo("MrCream", "0ca20005-1a6b-4d73-8f92-b30c58e2417d", 3163, 3493, 4214, 1920, "HumanLeanReady"),
+		// 9005 = NpcID.KINGLATHAS_VIS, "King Lathas": the royal crown (model 1808, the
+		// same one the Royal crown item and King Roald wear), a knight's platebody and a
+		// cape, recoloured crimson and white. Stand 808, framemap 0, no held item — so
+		// ArmsCrossedReady (RD_KNIGHT_CROSSED_ARMS, 2256, framemap 0) folds his arms
+		// without a sword or a staff to fight with, which King Arthur's sword and
+		// shield would have. The friend asked to be "a regal king badass" in place of
+		// NpcID.HOBBES_THE_BUTLER (4214) on HumanLeanReady (916), whose lean read in game
+		// as a man bending over; mrCreamIsTheKing pins both halves of that.
+		new Cameo("MrCream", "0ca20005-1a6b-4d73-8f92-b30c58e2417d", 3161, 3494, 9005, 1792, "ArmsCrossedReady"),
 	};
 
 	// --- Identity ------------------------------------------------------------
@@ -220,14 +275,17 @@ public class CameoPlacementTest
 	 * standing two tiles apart — the single most recognisable "this is a plugin, and a
 	 * lazy one" tell, and the thing {@link CitizenEcho}'s whole palette re-deal exists
 	 * to avoid for derived citizens.
+	 *
+	 * <p>This also used to demand six different facings ("a posed group is not a rank").
+	 * The crew now faces one way on purpose, and
+	 * {@link #theCrewFacesTheCourtyardAsOne()} says so instead.
 	 */
 	@Test
-	public void everyCameoHasItsOwnNameUuidBodyAndFacing()
+	public void everyCameoHasItsOwnNameUuidAndBody()
 	{
 		Set<String> names = new HashSet<>();
 		Set<String> uuids = new HashSet<>();
 		Set<Integer> npcIds = new HashSet<>();
-		Set<Integer> orientations = new HashSet<>();
 
 		for (EntityDefinition cameo : shippedCameos())
 		{
@@ -235,8 +293,6 @@ public class CameoPlacementTest
 			assertTrue("duplicate cameo uuid: " + cameo.getUuid(), uuids.add(cameo.getUuid().toString()));
 			assertTrue("two cameos share NPC body " + cameo.getNpcAppearanceId()
 				+ " — they would be visual twins", npcIds.add(cameo.getNpcAppearanceId()));
-			assertTrue("two cameos share orientation " + cameo.getOrientation()
-				+ " — a posed group is not a rank", orientations.add(cameo.getOrientation()));
 		}
 
 		assertEquals(EXPECTED.length, names.size());
@@ -250,14 +306,21 @@ public class CameoPlacementTest
 	 * the character — which is how Cazh got a high-alchemy cast and Gunnar got a rod
 	 * cast. Adding a row here means adding the matching row to {@link #POSE_EVIDENCE},
 	 * which is where the checking now has to be written down rather than asserted.
+	 *
+	 * <p><b>Narrowed on 2026-10-15 to the stances a crew stands in</b>: arms folded,
+	 * smug, a caster's ready and a two-hander on the shoulder. Three came off, each a
+	 * real pose that is wrong for this group rather than wrong in itself:
+	 * {@code HumanLeanReady} read in game as MrCream bending over, {@code NervousIdle} is
+	 * a man glancing about on edge, and {@code HumanIdle} is a figure standing there,
+	 * which is what Rob did with his sword hanging at his side. Mutation: put MrCream
+	 * back on {@code HumanLeanReady}, or Rob back on {@code HumanIdle}, and
+	 * {@link #everyCameoIsPosedRatherThanMidAction()} goes red.
 	 */
 	private static final Set<LivelyAnimation> VERIFIED_POSES = EnumSet.of(
-		LivelyAnimation.HumanIdle,
-		LivelyAnimation.HumanLeanReady,
-		LivelyAnimation.NervousIdle,
 		LivelyAnimation.MageReady,
 		LivelyAnimation.ArmsCrossedReady,
-		LivelyAnimation.HumanSmugIdle
+		LivelyAnimation.HumanSmugIdle,
+		LivelyAnimation.TwoHandedReady
 	);
 
 	/**
@@ -280,15 +343,6 @@ public class CameoPlacementTest
 	{
 		Map<LivelyAnimation, PoseEvidence> evidence = new EnumMap<>(LivelyAnimation.class);
 
-		// Every ordinary human in the game, 5072 of them, starting with NpcID 13 "Piles".
-		evidence.put(LivelyAnimation.HumanIdle, new PoseEvidence(808, "HUMAN_READY", 5072));
-
-		// NpcID 14209 "Antos" and 14215 "Injured boy".
-		evidence.put(LivelyAnimation.HumanLeanReady, new PoseEvidence(916, "HUMAN_LEAN_READY", 2));
-
-		// NpcID 12667 "Bandit".
-		evidence.put(LivelyAnimation.NervousIdle, new PoseEvidence(10680, "NERVOUS_IDLE", 1));
-
 		// NpcID 3592 "'Transmute' The Alchemist", 3594 "'Currency' The Alchemist", 6157,
 		// 6158. The name is the reason this row needs the second half of the rule: it
 		// ends in "01", not in "_READY".
@@ -301,6 +355,13 @@ public class CameoPlacementTest
 
 		// No NPC stands on this one; it is admitted on its name alone.
 		evidence.put(LivelyAnimation.HumanSmugIdle, new PoseEvidence(14000, "HUMAN_SMUG_IDLE", 0));
+
+		// NpcID 1798 "White Knight" — Rob's own body — and 50 others, from Vannaka (403)
+		// to the Head Guard (1209); counted with `ct npcfind --anim 2561` against the
+		// build 241 cache (OpenRS2 #2740) rather than the 1.12.36 one the rows above
+		// were read from.
+		evidence.put(LivelyAnimation.TwoHandedReady,
+			new PoseEvidence(2561, "HUMAN_DH_WEAPON_READY", 51));
 
 		return Collections.unmodifiableMap(evidence);
 	}
@@ -435,6 +496,37 @@ public class CameoPlacementTest
 			NpcID.BARBARIAN, peter.getNpcAppearanceId());
 	}
 
+	/**
+	 * MrCream is the king, and stands like one.
+	 *
+	 * <p>The friend this cameo is a likeness of saw it in game on 2026-10-15 as a butler
+	 * leaning on {@code HumanLeanReady}, which read as a man bending over, and asked for
+	 * "a regal king badass" instead. The same shape of check as {@link #peterIsDressed()}:
+	 * the body is the crowned one, named through gameval rather than a copy of the
+	 * number, the retired body and the retired pose cannot come back, and the examine
+	 * says what a player is looking at. Mutation: put {@code "npcAppearanceId": 4214} or
+	 * {@code "idleAnimation": "HumanLeanReady"} back on his record and this goes red
+	 * (along with {@link #theSixCameosAreAuthoredExactlyAsIntended()}); take "king" out
+	 * of his examine and only this does.
+	 */
+	@Test
+	public void mrCreamIsTheKing()
+	{
+		EntityDefinition king = byName(shippedCameos(), KING);
+		assertNotNull("the cameo this test is about is no longer in the dataset", king);
+
+		assertEquals("MrCream wears King Lathas: the royal crown, plate and a cape",
+			NpcID.KINGLATHAS_VIS, king.getNpcAppearanceId());
+		assertNotEquals("the butler is retired",
+			NpcID.HOBBES_THE_BUTLER, king.getNpcAppearanceId());
+		assertNotEquals("and so is the lean, which read as bending over",
+			LivelyAnimation.HumanLeanReady, king.getIdleAnimation());
+		assertEquals("a king with his arms folded", LivelyAnimation.ArmsCrossedReady,
+			king.getIdleAnimation());
+		assertTrue("his examine has to say what he is drawn as: " + king.getExamineText(),
+			king.getExamineText().toLowerCase().contains("king"));
+	}
+
 	// --- Placement -----------------------------------------------------------
 
 	/**
@@ -501,31 +593,88 @@ public class CameoPlacementTest
 	}
 
 	/**
-	 * No two of them interpenetrate, and none of them stands on top of one of the
-	 * three vendored entities already in the file.
+	 * The six stand as one crew: the king at the point of a wedge and the five on the
+	 * adjacent tiles behind him that {@link #WEDGE} names, nobody sharing a tile.
+	 *
+	 * <p>This replaced a rule that held the six at least two tiles apart, which was the
+	 * right rule for a loose group nobody had looked at and the wrong one for a crew
+	 * posted up together. What it asserts instead is the shape itself, computed: the
+	 * crew's heading is read off the king's orientation (one of the eight compass points,
+	 * by Entourage's own relation {@code orientation == ((point + 4) % 8) * 256}), each
+	 * station is turned by that heading and stepped out from the king's tile, and every
+	 * friend has to be standing on his. So "front and centre" is not a claim about
+	 * spacing, it is a tile.
+	 *
+	 * <p>Mutations, each of which goes red here: move Gunnar one tile west (3158,3494);
+	 * swap MrCream's and Peter's tiles, so the point of the wedge is a soldier; put Cazh
+	 * on Peter's tile; turn the king alone to face south (0), which re-aims every station.
 	 */
 	@Test
-	public void theGroupIsSpacedFarEnoughApartToReadAsSixPeople()
+	public void theCrewStandsInAWedgeWithTheKingAtItsPoint()
 	{
 		List<EntityDefinition> cameos = shippedCameos();
-		List<String> violations = new ArrayList<>();
+		EntityDefinition king = byName(cameos, KING);
+		assertNotNull("the crew has no king", king);
 
-		for (int i = 0; i < cameos.size(); i++)
+		int heading = compassPointOf(king.getOrientation());
+		assertTrue(KING + " faces " + king.getOrientation() + ", which is between two compass "
+			+ "points, so the wedge behind him has no tiles", heading >= 0);
+
+		assertEquals("the king and one station for each of the other five",
+			cameos.size() - 1, WEDGE.size());
+
+		List<String> violations = new ArrayList<>();
+		Set<WorldPoint> taken = new HashSet<>();
+		WorldPoint point = king.getWorldLocation();
+
+		for (EntityDefinition cameo : cameos)
 		{
-			for (int j = i + 1; j < cameos.size(); j++)
+			WorldPoint at = cameo.getWorldLocation();
+			if (!taken.add(at))
 			{
-				EntityDefinition a = cameos.get(i);
-				EntityDefinition b = cameos.get(j);
-				int distance = RenderPolicy.tileDistance(a.getWorldLocation(), b.getWorldLocation());
-				if (distance < MIN_SEPARATION_TILES)
-				{
-					violations.add(a.getName() + " and " + b.getName() + " are " + distance
-						+ " tile(s) apart and would clip through each other");
-				}
+				violations.add(cameo.getName() + " shares " + at + " with another of the crew");
+			}
+			if (cameo == king)
+			{
+				continue;
+			}
+
+			Station station = WEDGE.get(cameo.getName());
+			if (station == null)
+			{
+				violations.add(cameo.getName() + " has no station in the wedge");
+				continue;
+			}
+
+			int[] step = COMPASS[(heading + station.turn) % COMPASS.length];
+			WorldPoint expected = new WorldPoint(point.getX() + step[0] * station.rank,
+				point.getY() + step[1] * station.rank, point.getPlane());
+			if (!expected.equals(at))
+			{
+				violations.add(cameo.getName() + " stands on " + at.getX() + "," + at.getY()
+					+ " but his station behind the king is " + expected.getX() + ","
+					+ expected.getY());
 			}
 		}
 
-		for (EntityDefinition cameo : cameos)
+		assertTrue("crew formation violation(s): " + violations, violations.isEmpty());
+	}
+
+	/**
+	 * Nobody outside the crew stands close enough to be read as part of it — or on top of
+	 * it.
+	 *
+	 * <p>The half of the old spacing rule that survived the crew, unchanged in substance:
+	 * every cameo is at least {@link #MIN_SEPARATION_TILES} from every other record in the
+	 * Grand Exchange's file, upstream or ours. Mutation: move "Crispin" from 3156,3497 to
+	 * 3158,3497, one tile from Sludgellama, and this goes red while the wedge stays green.
+	 */
+	@Test
+	public void theCrewKeepsItsDistanceFromEverybodyElse()
+	{
+		List<String> violations = new ArrayList<>();
+
+		for (EntityDefinition cameo : shippedCameos())
 		{
 			for (EntityDefinition other : shippedRegion())
 			{
@@ -537,7 +686,7 @@ public class CameoPlacementTest
 					cameo.getWorldLocation(), other.getWorldLocation());
 				if (distance < MIN_SEPARATION_TILES)
 				{
-					violations.add(cameo.getName() + " is " + distance + " tile(s) from the vendored "
+					violations.add(cameo.getName() + " is " + distance + " tile(s) from "
 						+ other.label());
 				}
 			}
@@ -547,7 +696,7 @@ public class CameoPlacementTest
 	}
 
 	/**
-	 * They face the courtyard, not each other's backs and not all north.
+	 * They face one way, and that way is the courtyard.
 	 *
 	 * <p>Measured rather than eyeballed. The client's orientation convention is
 	 * {@code 0 = south, 512 = west, 1024 = north, 1536 = east} (read off
@@ -558,11 +707,25 @@ public class CameoPlacementTest
 	 * 0.9 is a cone of about 26 degrees, so a cameo that faced north — which is what
 	 * an unset {@code baseOrientation} would mean — comes out at roughly -1 and fails
 	 * hard.
+	 *
+	 * <p>It used to demand six <i>different</i> facings as well, each aimed at the centre
+	 * from its own tile. A crew posted up together faces the same way, so now all six
+	 * share one orientation, and each of them still has to be looking at the courtyard
+	 * along it. Mutations: turn Rob alone to 1664 and the shared-facing assertion goes red;
+	 * turn all six to 1536 (east) and the courtyard one does, at 0.71 from the king.
 	 */
 	@Test
-	public void everyCameoFacesTheCourtyardRatherThanAwayFromTheViewer()
+	public void theCrewFacesTheCourtyardAsOne()
 	{
 		List<String> violations = new ArrayList<>();
+		Set<Integer> facings = new TreeSet<>();
+
+		for (EntityDefinition cameo : shippedCameos())
+		{
+			facings.add(cameo.getOrientation());
+		}
+		assertEquals("the crew faces one way, and these are the ways it faces: " + facings,
+			1, facings.size());
 
 		for (EntityDefinition cameo : shippedCameos())
 		{
@@ -822,9 +985,10 @@ public class CameoPlacementTest
 		words.put(NpcID.MISC_SAILOR, "sailor");              // Gunnar
 		words.put(NpcID.CORSCURS_LORD_MARSHAL, "soldier");   // Peter
 		words.put(NpcID.ROGUE, "rogue");                     // Sludgellama
-		words.put(NpcID.HOBBES_THE_BUTLER, "butler");        // MrCream
+		words.put(NpcID.KINGLATHAS_VIS, "a king");           // MrCream; "king" is in "looking"
 		words.put(NpcID.WHITE_KNIGHT, "white knight");       // Rob
 		words.put(NpcID.BARBARIAN, "barbarian");             // retired — see the javadoc
+		words.put(NpcID.HOBBES_THE_BUTLER, "butler");        // retired, MrCream's until 2026-10-15
 		return Collections.unmodifiableMap(words);
 	}
 
@@ -896,7 +1060,7 @@ public class CameoPlacementTest
 		assertFalse("a cameo does not belong in Varrock square",
 			PlacementCompatibility.isCompatible(Theme.CAMEO, CityTheme.of(City.VARROCK)));
 		assertTrue("and an ordinary townsperson is still welcome at the Grand Exchange — "
-				+ "Richard the cook is GENERIC and lives in the same file",
+				+ "Walt the cook is GENERIC and lives in the same file",
 			PlacementCompatibility.isCompatible(Theme.GENERIC, CityTheme.of(City.GRAND_EXCHANGE)));
 	}
 
@@ -1015,6 +1179,34 @@ public class CameoPlacementTest
 		public String toString()
 		{
 			return gamevalName + " (" + animationId + "), stand of " + standOfNpcCount + " NPC(s)";
+		}
+	}
+
+	/**
+	 * Which of the eight compass points (0 north, clockwise) an orientation faces, or
+	 * {@code -1} if it faces between two of them. Entourage's
+	 * {@code FormationSlotTest} pins the relation {@code orientation == ((point + 4) %
+	 * 8) * 256}; this is its inverse.
+	 */
+	private static int compassPointOf(int orientation)
+	{
+		if (orientation < 0 || orientation >= 2048 || orientation % 256 != 0)
+		{
+			return -1;
+		}
+		return (orientation / 256 + 4) % 8;
+	}
+
+	/** One friend's place in the wedge: eighths clockwise of the heading, and tiles out. */
+	private static final class Station
+	{
+		final int turn;
+		final int rank;
+
+		Station(int turn, int rank)
+		{
+			this.turn = turn;
+			this.rank = rank;
 		}
 	}
 

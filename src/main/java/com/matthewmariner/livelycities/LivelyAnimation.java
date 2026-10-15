@@ -6,12 +6,13 @@
  * plugin (BSD 2-Clause, see NOTICE), because the region dataset this plugin
  * loads stores animations by those exact names.
  *
- * Sixteen constants are not theirs: HumanLeanReady, ArmsCrossedReady, MageReady,
+ * Seventeen constants are not theirs: HumanLeanReady, ArmsCrossedReady, MageReady,
  * HumanSmugIdle, DrunkPlayerReady, VarrockTrampReady, NervousIdle,
  * GnomeChildReady and GnomeChildWalk, added here for records this project
- * authored, re-posed or moved onto the skeleton their models are rigged to, and
+ * authored, re-posed or moved onto the skeleton their models are rigged to,
  * ProtestReady, ProtesterReady, ProtesterWalk, CheerLoop, AngryLoop, WaveLoop and
- * HumanPumpSink, added for the set pieces. See their javadoc.
+ * HumanPumpSink, added for the set pieces, and TwoHandedReady, added for the
+ * cameo crew. See their javadoc.
  */
 package com.matthewmariner.livelycities;
 
@@ -54,8 +55,9 @@ public enum LivelyAnimation
 	 * {@code HUMAN_LEAN = 915} and {@code HUMAN_LEAN_READY = 916}. The {@code _READY}
 	 * one is the pose rather than the transition into it, which is what makes it safe
 	 * to loop — every other idle in this table that a human plays is a {@code _READY}
-	 * too ({@code HumanIdle} is {@code HUMAN_READY = 808}). Used by the MrCream cameo,
-	 * whose brief was "leaning casually".
+	 * too ({@code HumanIdle} is {@code HUMAN_READY = 808}). Added for the MrCream cameo,
+	 * whose first brief was "leaning casually"; he has since been made a king and stands
+	 * on {@link #ArmsCrossedReady}, and the lean stays for the townsfolk who use it.
 	 */
 	HumanLeanReady(916),
 
@@ -81,7 +83,7 @@ public enum LivelyAnimation
 	 * standing animation. This one passes the second test five times over — it is the
 	 * {@code stand} of {@code NpcID.CORSCURS_LORD_MARSHAL} (7987, "Lord Marshal
 	 * Brogan"), {@code Captain Kalt} (7377), {@code Lady Table} (4680), {@code Miss
-	 * Cheevers} (4685) and {@code Savant} (4931). Used by the Peter cameo.
+	 * Cheevers} (4685) and {@code Savant} (4931). Used by the Peter and MrCream cameos.
 	 */
 	ArmsCrossedReady(2256),
 
@@ -100,7 +102,8 @@ public enum LivelyAnimation
 	 *
 	 * <p>{@code AnimationID.HUMAN_SMUG_IDLE = 14000}, 12 frames, human framemap. An
 	 * {@code _IDLE} by its own name and self-contained — no held item anywhere in it.
-	 * Used by the Gunnar cameo in place of {@link #Fishing}, which needs a rod.
+	 * Used by the Gunnar cameo in place of {@link #Fishing}, which needs a rod, and since
+	 * the crew re-pose by Sludgellama in place of {@link #NervousIdle}.
 	 */
 	HumanSmugIdle(14000),
 
@@ -208,6 +211,19 @@ public enum LivelyAnimation
 	 * nothing because the real pumper does, not because the animation would strip a bucket.
 	 */
 	HumanPumpSink(3624),
+
+	/**
+	 * A human holding a two-handed sword up against the shoulder, at rest but ready.
+	 *
+	 * <p>{@code AnimationID.HUMAN_DH_WEAPON_READY = 2561}, 12 frames over 252 client ticks,
+	 * framemap 0, both hand items left as the model has them, read off the cache with
+	 * {@code seq}. It is the {@code stand} of {@code NpcID.WHITE_KNIGHT} (1798) and of 50
+	 * other NPCs in the build 241 cache, which is the rule on {@link #ArmsCrossedReady}
+	 * passed on the second test. Used by the Rob cameo, who wears the White Knight and
+	 * now stands the way the White Knight does; the sister plugin Entourage's
+	 * {@code WHITE_KNIGHT} figure declares the same stand.
+	 */
+	TwoHandedReady(2561),
 
 	// Actions
 	Grabbing(551),
