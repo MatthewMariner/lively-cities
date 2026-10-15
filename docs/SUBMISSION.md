@@ -32,14 +32,14 @@ against your pushed HEAD and shows the plugin as **outdated** the moment they di
 
 | Check | Command | Expected |
 |---|---|---|
-| Tests | `./gradlew clean test` | all green (637) |
+| Tests | `./gradlew clean test` | all green (643) |
 | Every new placement walked in game | `docs/CITY-TOP-UP-CHECK.md` · `docs/CITY-LIVERY-CHECK.md` | 57 + 151 markers imported, all 33 + 127 boxes ticked — **still outstanding** |
 | Offline dataset audit | *(part of the above)* | green |
 | No filesystem API in `src/main` | *(part of the above — `ShippedSourceTest`)* | green; see [below](#no-filesystem-writes-in-the-shipped-jar) |
 | Cache ids still resolve | `./run-windows.sh --audit` | no failing ids outside the known-permanent-null section |
 | Frame cost still inside its thresholds | `./run-windows.sh --timings`, then play for a few minutes | measured 2026-08-29 at 184 entities: per-frame p99 **8µs**, per-tick p99 **5.50ms**. The dataset is now 311 entities after the 2026-09-01 livery pass — **re-measure outstanding, needs a live client** |
 | Hub file-level preflight | `yarn workspace @toolchain/server osrs:preflight "/path/to/lively-cities"` | `Result: PASS` |
-| Compiles under the hub's own build | see [Verifying the hub build](#verifying-the-hub-build) | `BUILD SUCCESSFUL`, 64 classes — re-run 2026-09-05 |
+| Compiles under the hub's own build | see [Verifying the hub build](#verifying-the-hub-build) | `BUILD SUCCESSFUL`, 71 classes — re-run 2026-10-15 |
 | Side panel driven in a live client | open the sidebar button, walk between two cities, toggle a card, move the density dial, hide somebody and restore them from the row | **still outstanding** — the panel's live counts and every colour on it need a running client |
 | Side panel opened at the login screen | hide somebody, restart the client, and open the sidebar button before logging in | **still outstanding** — nine named cards with their rosters, a density chip lit, and the hidden-and-muted section carrying the real count. It was blank here until 2026-09-05 |
 | Screenshots in the README | — | *deliberately deferred (2026-08-24) — the page ships with placeholders* |
@@ -76,14 +76,18 @@ cp -r gradle gradlew "$S/"
 ( cd "$S" && ./gradlew compileJava )
 ```
 
-Last verified **2026-09-05 against the side-panel commit: BUILD SUCCESSFUL, 64 classes**. Our
+Last verified **2026-10-15 against the set-pieces engine (strolling routes and scripted
+conversations, `src/main` as of commit `1bf2b04`): BUILD SUCCESSFUL, 71 classes**, by
+running the recipe above as written, standard build file fetched fresh. The same recipe run
+over `main` (`b8f30c3`) gave 64, and the two class lists differ by exactly the seven named
+below. Before that, 2026-09-05 against the side-panel commit: 64. Our
 source uses Gson and Guice, which look like third-party dependencies but arrive transitively
 through the client — worth re-proving rather than assuming, so **re-run this after any new
 import.** The side panel added a batch of them (`javax.swing`, `java.awt`,
 `net.runelite.client.ui`), which is exactly the case that sentence is about: they are JDK and
 client, and the hub's own build agrees.
 
-The 63 → 67 → 66 → 63 → 48 → 64 accounting, since a class count that cannot be explained is
+The 63 → 67 → 66 → 63 → 48 → 64 → 71 accounting, since a class count that cannot be explained is
 not evidence of anything:
 
 - **63 → 67.** `NpcAppearance` arrived with the cameos; `FrameTimings` and its two nested
@@ -117,10 +121,21 @@ not evidence of anything:
   appearing means a listener was added somewhere, which on a panel that must not read the
   client from Swing is worth a look.
 
+- **64 → 71 (2026-10-15).** The set-pieces engine: citizens that walk a fixed loop, and
+  scripted conversations. Seven classes added, none removed, and no anonymous class among
+  them — the per-frame lane rotation added to `CitizenStroll` the same day is arithmetic in
+  a static method, not a new type.
+
+  | Classes | What |
+  |---:|---|
+  | 2 | `CitizenRoute`, a validated loop expanded into one tile per tick, and `CitizenStroll`, one walker's place on it |
+  | 3 | `ConversationDefinition`, its `Line`, and `Conversation`, a definition bound to the wrappers that speak it |
+  | 2 | `data/RouteRecord` and `data/WaypointRecord`, the wire shapes of a region file's `routes` |
+
 Landing back on 63 before the nine-city cut was a coincidence worth stating rather than a
 target: the jar was the size it was before any of the developer tooling existed, and it
 contained none of it. 48 was not a coincidence — it was 63 minus the fifteen checkboxes that
-no longer exist — and 64 is not either. See
+no longer exist — and neither is 64 or 71. See
 [No filesystem writes in the shipped jar](#no-filesystem-writes-in-the-shipped-jar).
 
 Note the recipe above uses `git archive HEAD`, which silently omits uncommitted changes — if
