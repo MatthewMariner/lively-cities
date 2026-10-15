@@ -61,15 +61,21 @@ tasks.named('test') {
 	// makes the ordinary edit-and-test loop fine too, which is where a stale
 	// disclosure actually gets written.
 	//
-	//   NOTICE                     AuthoredRecordsTest
+	//   NOTICE                     AuthoredRecordsTest, RegionDataLoaderTest,
+	//                              CityLiveryCheckTest
 	//   docs/CITY-TOP-UP-CHECK.md  CityTopUpCheckTest
 	//   docs/CITY-LIVERY-CHECK.md  CityLiveryCheckTest
 	//   docs/SET-PIECE-CHECK.md    SetPieceCheckTest
+	//   docs/SEATING-CHECK.md      RegionDataLoaderTest
 	//   README.md                  RegionDataLoaderTest
 	//   docs/SUBMISSION.md         RegionDataLoaderTest
 	//
 	// A test that reads a file the task does not declare is a test that does not
 	// run when that file changes, which is the one moment it had a job to do.
+	// docs/SEATING-CHECK.md was the one such file missing from this list until it
+	// was added with the rest; with its declaration deleted, appending a line to it
+	// and running `./gradlew test --tests '*RegionDataLoaderTest'` reports the task
+	// UP-TO-DATE, and with it declared the task runs.
 	inputs.file(rootProject.file('NOTICE'))
 		.withPropertyName('notice')
 		.withPathSensitivity(PathSensitivity.RELATIVE)
@@ -81,6 +87,9 @@ tasks.named('test') {
 		.withPathSensitivity(PathSensitivity.RELATIVE)
 	inputs.file(rootProject.file('docs/SET-PIECE-CHECK.md'))
 		.withPropertyName('setPieceCheck')
+		.withPathSensitivity(PathSensitivity.RELATIVE)
+	inputs.file(rootProject.file('docs/SEATING-CHECK.md'))
+		.withPropertyName('seatingCheck')
 		.withPathSensitivity(PathSensitivity.RELATIVE)
 	inputs.file(rootProject.file('README.md'))
 		.withPropertyName('readme')

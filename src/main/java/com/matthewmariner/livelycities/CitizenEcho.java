@@ -121,11 +121,12 @@ import net.runelite.api.coords.WorldPoint;
  * colour on its own side of the boundary, so four more citizens became seeds and five
  * more echoes appeared. The rule that admits them is the one that was already there.
  *
- * <p>Whether {@link CrowdDensity#CROWDED} still earns its place at 1.19× is a fair
+ * <p>Whether {@link CrowdDensity#CROWDED} still earns its place at 1.15× (1.19× when this was
+ * first written) is a fair
  * question and a separate one. It is worth asking with the shape of the answer in
  * view rather than only the average: Varrock gets 21 echoes, Draynor 10 and Falador 9,
- * while <b>Lumbridge gets none at all</b>, so for a player standing there the setting
- * does nothing whatever. That was an argument about content — several cities were thin
+ * while <b>Lumbridge and Ardougne get none at all</b>, so for a player standing in either
+ * the setting does nothing whatever. That was an argument about content — several cities were thin
  * and wanted authoring — and the 2026-09-01 pass is the content. The case for this
  * class is weaker than it was, and that is the right way for it to get weaker: a city
  * with 30 hand-placed citizens in it needs fewer strangers than one with 16.
@@ -262,11 +263,14 @@ final class CitizenEcho
 	 * most literal form. At two there is a whole empty tile between them and they
 	 * read as two people standing near each other.
 	 *
-	 * <p>It says nothing about two <i>authored</i> entities, and cannot: 42 pairs of
-	 * hand-placed entities in the shipped files are closer than this to each other,
-	 * including eight that share a tile exactly. A human put those there on purpose
-	 * (a stall and its owner, a pair of guards) and this feature does not get a vote
-	 * on authored content — it only has to avoid adding to it.
+	 * <p>It says nothing about two <i>authored</i> entities, and cannot: 112 pairs of
+	 * hand-placed entities in the shipped files are closer than this to each other (42
+	 * before the set pieces of 2026-10-14 and 2026-10-15 stood queues and a protest
+	 * shoulder to shoulder), including eight that share a tile exactly. Those eight are
+	 * all upstream's: seven pairs of scenery props stacked on five tiles in Varrock (one
+	 * tile holds three) and two citizens, Elara and Rufus, on one. A human put those there
+	 * and this feature does not get a vote on authored content — it only has to avoid
+	 * adding to it. No set piece shares a tile with anything.
 	 */
 	static final int MIN_SEPARATION_TILES = 2;
 
@@ -345,7 +349,7 @@ final class CitizenEcho
 	private static final long ECHO_UUID_SALT_HIGH = 0x9E3779B97F4A7C15L;
 	private static final long ECHO_UUID_SALT_LOW = 0xBF58476D1CE4E5B9L;
 
-	/** Shared, so the 241 citizens that seed nothing do not each allocate a list. */
+	/** Shared, so the 316 citizens that seed nothing do not each allocate a list. */
 	private static final List<EntityDefinition> NONE = Collections.emptyList();
 
 	/**
@@ -1162,7 +1166,7 @@ final class CitizenEcho
 	 * The ring of tiles at exactly {@link #MIN_SEPARATION_TILES} from the source, in
 	 * a hash-rotated pass.
 	 *
-	 * <p>The fallback for the 206 shipped citizens with no box, and the top-up for the
+	 * <p>The fallback for the 281 shipped citizens with no box, and the top-up for the
 	 * three shipped wanderers whose box cannot hold two well-separated echoes — either
 	 * because it is too small, or because somebody else is already standing in the
 	 * part of it that would do. These are candidates and nothing more: the ring says

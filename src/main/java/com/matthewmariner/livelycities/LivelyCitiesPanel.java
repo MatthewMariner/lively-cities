@@ -34,7 +34,7 @@ import net.runelite.client.ui.components.IconTextField;
  * back from every "Hide" and "Mute" you have ever clicked.
  *
  * <p>The surface the plugin was missing. Nine identical checkboxes in a settings screen
- * can say whether Falador is on; they cannot say that Falador holds 26 citizens, that
+ * can say whether Falador is on; they cannot say that Falador holds 51 citizens, that
  * eleven of them are in front of you, or that the reason the street looks thin is the
  * density dial two sections up. And they cannot offer the one thing the config screen
  * structurally cannot: a row per citizen you hid, with a way to bring back <em>that</em>

@@ -26,7 +26,7 @@ import java.util.List;
  * <p><b>Scenery is out of scope.</b> A {@code sceneryRoster} record carries no
  * {@code name} or {@code examineText} — {@link EntityRecord}'s own javadoc
  * says as much — so there is no signal to hand-author a theme from and no
- * name to write a table entry against. All 42 shipped scenery records are
+ * name to write a table entry against. All 44 shipped scenery records are
  * generic props (market stalls, planters — see the placement lint report),
  * and {@code PlacementLintTest} explains this rather than guessing a theme
  * from a bare {@code modelIds} array.

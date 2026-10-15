@@ -195,7 +195,8 @@ They are no longer byte-identical to upstream, in fourteen ways.
      rotated so the copy is not simply its donor standing somewhere else. Nothing
      new was invented and no new cache id enters the data: the dataset still holds
      exactly 324 distinct model ids and 72 distinct animation names, the same two
-     figures it held before this pass. Each record's animations are its donor's own
+     figures it held before this pass (as of this pass: item 14 gives the current 328
+     and 79). Each record's animations are its donor's own
      or another animation on the same framemap as the body it wears, which is what
      kept the skeleton guard green.
 
@@ -263,8 +264,9 @@ They are no longer byte-identical to upstream, in fourteen ways.
      earlier version of this paragraph gave that larger figure for the additions.
 
      Every part used was already among the shipped model ids, which is why the
-     dataset still holds exactly 324 distinct model ids and 72 distinct animation
-     names — the same two figures item 8 records. Nothing else on any of the
+     dataset still held exactly 324 distinct model ids and 72 distinct animation
+     names at this pass — the same two figures item 8 records, and 328 and 79 since
+     item 14. Nothing else on any of the
      forty-seven records moved: tiles, orientations, wander boxes, names, examine
      text, remarks, recolours and animations are all untouched. The "npcAppearanceId"
      route used for "Rufus" at item 3 was deliberately not taken again; it would have
@@ -272,9 +274,10 @@ They are no longer byte-identical to upstream, in fourteen ways.
 
      src/test/java/com/matthewmariner/livelycities/BodySlotLintTest.java is what
      keeps this true, and src/test/java/com/matthewmariner/livelycities/BodySlots.java
-     is the table it reads — which part of a body each of the 324 model ids is,
-     measured once from the cache and transcribed, in the same way and for the same
-     reason as ModelSkeletons.
+     is the table it reads — which part of a body each of the model ids is (324 of
+     them when this item was written, 328 since item 14), measured once from the
+     cache and transcribed, in the same way and for the same reason as
+     ModelSkeletons.
 
      None of the forty-seven has been verified in game. Offline evidence is that each
      record now carries geometry at the shin, at the hand and on the floor; whether
@@ -295,8 +298,8 @@ They are no longer byte-identical to upstream, in fourteen ways.
 
      Only the one value moved on each record; tiles, names, examine text, remarks,
      wander boxes, animations and "modelIds" are all untouched, and every replacement
-     is a colour the dataset already carried, so the distinct-model-id figure is
-     still 324.
+     is a colour the dataset already carried, so the distinct-model-id figure was
+     still 324 (328 since item 14).
 
        Wynn          11317   legs    4550 -> 37394   dark blue trousers
        Hesper        10548   torso   4550 -> 43420   dark slate-blue tunic   (superseded by item 13)
@@ -427,7 +430,7 @@ They are no longer byte-identical to upstream, in fourteen ways.
      somewhere. The seventeenth is 7060, and it is new: it is "Alexander"'s own colour
      with the saturation moved one rung, and no nearer value in the dataset kept both
      his hue and his lightness. Colours are not model ids and nothing counts them, so
-     the distinct-model-id figure is still 324.
+     the distinct-model-id figure was still 324 (328 since item 14).
 
      Eight further slots moved, and none of them is a legs slot. Item 8's rule is that
      each of the thirty-three records this project added wears its donor's palette
@@ -493,7 +496,7 @@ They are no longer byte-identical to upstream, in fourteen ways.
      and "Grace" (34213, hue 33, saturation 3, lightness 37, which is a mid teal and
      was described as near-black) — and none of the six is inside the gamut.
 
-     The 52 are pinned by
+     The 52 (56 of 344 since item 14) are pinned by
      BodySlotLintTest.theRecordsWithLegsAndNoLegsSlotAreCountedAndNoneOfThemIsBare
      so the blind spot cannot widen without somebody seeing it.
 
@@ -570,9 +573,9 @@ They are no longer byte-identical to upstream, in fourteen ways.
      the one hundred and twenty-seven wears a "modelIds" array copied whole out of a
      record already in this dataset, with that record's own "modelRecolorFind" kept
      as-is. Twenty-four distinct donor kits are used (twenty-six until the re-bases
-     at item 14) and no city reuses one more than twice. No new cache id enters the data: the dataset still holds exactly 324
-     distinct model ids and 72 distinct animation names, the same two figures items
-     8 and 9 record.
+     at item 14) and no city reuses one more than twice. No new cache id enters the data: the dataset still held exactly 324
+     distinct model ids and 72 distinct animation names at this pass, the same two
+     figures items 8 and 9 record (328 and 79 since item 14).
 
      Where this pass differs from item 8, and it is the whole of the difference:
      item 8's records wear the donor's "modelRecolorReplace" rotated, and these wear
@@ -733,7 +736,8 @@ They are no longer byte-identical to upstream, in fourteen ways.
      the record was authored to say. CitizenEcho's own javadoc proposed this field,
      declined to add it until a record needed it, and named the condition; these are
      that record. Because they seed nothing, the "Crowded" density still adds exactly
-     the derived figures it added before this pass (51 then; 50 since item 13).
+     the derived figures it added before this pass (51 then; 50 after item 13; 51 again
+     since item 14 re-based Corliss).
 
      What is ours on these records is the writing and the placement: names, examine
      text, remarks, tiles, orientations, wander boxes, the palette values above and
@@ -806,7 +810,7 @@ They are no longer byte-identical to upstream, in fourteen ways.
 
      Every colour above is a colour the dataset already carried except 4529, which
      is new; colours are not model ids and nothing counts them. No model id was
-     added: the distinct-model-id figure is still 324.
+     added: the distinct-model-id figure was still 324 (328 since item 14).
 
      The follow-up, the same day. The face rule above looked at hue and saturation
      only, because it borrowed the plugin's flesh gamut, and a near-black in the skin
@@ -858,7 +862,7 @@ They are no longer byte-identical to upstream, in fourteen ways.
      rotation needs no lift.
 
      Every colour in the follow-up is again one the dataset already carried, and no
-     model id was added: the distinct-model-id figure is still 324. Because a palette
+     model id was added: the distinct-model-id figure was still 324 (328 since item 14). Because a palette
      whose face is now a complexion crosses the skin boundary under fewer rotations,
      the "Crowded" density moved from 318 to 319 (50 derived figures): "Tarik" stopped
      seeding two, "Nadir" started two and "Alwin" one.
@@ -871,8 +875,8 @@ They are no longer byte-identical to upstream, in fourteen ways.
 
      None of the thirty-three has been verified in game.
 
- 14. Records are being added on 2026-10-14 for the set pieces, and two optional keys
-     are written into the region files. They are ours, not theirs. The owner asked for
+ 14. Records were added on 2026-10-14 and 2026-10-15 for the set pieces, and two optional
+     keys are written into the region files. They are ours, not theirs. The owner asked for
      "little things that make the city feel alive", and the answer is four small scenes
      rather than more individual townsfolk: water queues at a city's water source, an
      "eternal protest" in Falador's square, couples strolling a fixed route through
@@ -897,19 +901,19 @@ They are no longer byte-identical to upstream, in fourteen ways.
      (this item, the test, the checklist in docs/SET-PIECE-CHECK.md and the animation
      constants below) goes in first, so that the first record to carry the marker is
      already being checked by it. Each commit that adds records fills the table and the
-     count in the same commit; the Falador records filled the first row, the
-     Varrock records the second, the Draynor records the two between them, and the
-     four other water queues the four after.
+     count in the same commit; the Falador, Varrock and Draynor records filled their
+     rows on 2026-10-14, and the four other water queues theirs on 2026-10-15. The table
+     is kept in region-id order.
 
      Where they went:
 
        10290   6   Ardougne well           Joyce, Osbern, Petra, Oswin, Rosamund, Perkin
-       11828   27   Falador square          Hodge, Margery, Walter, Cecily, Piers, Avice, Tibb, Emmot, Ivo, Rohese, Osmund, Felice, Warin, Wymond, Lambert, Clement, Old protester, Benedict, Mabel, Gilbert, Hawise, Reynold, Matilda, Elias, Sabine, add30020, add30021
+       11828   27   Falador square         Hodge, Margery, Walter, Cecily, Piers, Avice, Tibb, Emmot, Ivo, Rohese, Osmund, Felice, Warin, Wymond, Lambert, Clement, Old protester, Benedict, Mabel, Gilbert, Hawise, Reynold, Matilda, Elias, Sabine, add30020, add30021
        12338   8   Draynor village         Wymar, Agnes, Ralf, Mirabel, Tibby, Simkin, Herve, Ysmay
        12340   4   Draynor Manor gate      Ebba, Godwin, Joan, Hob
        12342   6   Edgeville well          Edric, Hild, Ketil, Una, Thorold, Jory
        12850   6   Lumbridge fountain      Wulfric, Osanna, Godfrey, Lettice, Hamond, Jankin
-       12853   14   Varrock square          Odo, Edith, Berenger, Hilda, Colm, Wystan, Pip, Tamsin, Ansel, Linnet, Hamo, Beatrix, Rafe, Cicely
+       12853   14   Varrock square         Odo, Edith, Berenger, Hilda, Colm, Wystan, Pip, Tamsin, Ansel, Linnet, Hamo, Beatrix, Rafe, Cicely
        13105   6   Al Kharid well          Jabir, Soraya, Daoud, Yara, Imran, Samir
 
      Falador, 2026-10-14: a queue of six at the Waterpump with two children beside
@@ -933,11 +937,11 @@ They are no longer byte-identical to upstream, in fourteen ways.
 
      Draynor, 2026-10-14 (tiles checked 2026-10-15): twelve figures beside the
      village's quests rather than in them, none of them a copy of a quest character.
-     In the village, two garlic sellers and a man whittling stakes on the lane up to
-     Morgan's house ("dra-garlic-lane"), one woman queueing at Aggie's door for a dye,
-     a woman with wool for a wig and a sailor after a boat to Crandor queueing at Ned's
-     ("dra-ned-door"), a retired bank guard outside the bank and a gossip at the
-     market. At the manor gate, a ghost-tour guide with two customers and a farmer
+     In the village, a garlic seller, the woman who buys from him and a man whittling
+     stakes, on the lane up to Morgan's house ("dra-garlic-lane"), one woman queueing
+     at Aggie's door for a dye, a woman with wool for a wig and a sailor after a boat to
+     Crandor queueing at Ned's ("dra-ned-door"), a retired bank guard outside the bank
+     and a gossip at the market. At the manor gate, a ghost-tour guide with two customers and a farmer
      asking after a chicken that used to be a man ("dra-manor-gate"). All twelve are
      kit-built, whole copies of shipped one-headed kits with a palette of their own; the
      stake whittler's knife comes with the kit he copies. They bring no model id the
@@ -970,6 +974,11 @@ They are no longer byte-identical to upstream, in fourteen ways.
      head kit 391 and now wear shipped male kits with one head: Craftsman Jim's,
      Charlie's or Nicholson's. These stay items 8 and 12 records, under those items'
      rules and markers; what changed is a tile, a box, or which shipped kit they copy.
+     Corliss's first new kit, Craftsman Jim's, gave him a second echo, which moved the
+     "Crowded" density's derived figures from item 13's 50 to 51, and the second pass
+     below moved who seeds them and not how many (Corliss, back on one, Maud on none
+     and Marlow on two). "Crowded" therefore derives 51 figures and adds up to 395
+     (344 + 51).
 
      A second pass the same day (2026-10-15) re-dressed the rest. Seventeen more men
      wore a man's body under the head kit 391: fourteen of item 12's (Mirek, Krell,
@@ -1040,10 +1049,18 @@ They are no longer byte-identical to upstream, in fourteen ways.
      a new model id or a new animation name moves those figures, and the commit that
      adds it restates them here.
 
+     One more figure moves, which item 11 gave as 52 of the 269 citizens: those that
+     carry a leg model and aim no slot at it are now 56 of 344, because the child models
+     "Liam" wears also dress "Emmot" (Falador), "Tamsin" (Varrock), "Samir" (Al
+     Kharid) and "Perkin" (Ardougne), each with a palette of his own that also repaints
+     the colour 22426, which Liam's record leaves as authored. By city that is Varrock 26, Lumbridge 8, Al Kharid
+     5, Ardougne 5, Catherby 4, Falador 4, Draynor 2, Edgeville 1 and Grand Exchange 1.
+     None of the four has a leg painted a complexion.
+
      What is ours on these records is the writing and the placement: names,
      examine text, remarks and conversation lines, tiles, orientations and routes. The
      tiles have been checked offline against Skretzo's collision map through the cache
-     toolkit on 2026-10-14 (Draynor's on 2026-10-15), which says whether a tile can be
+     toolkit on 2026-10-14 (Draynor's and the four other water queues' on 2026-10-15), which says whether a tile can be
      stood on and nothing about whether a figure looks right there.
      docs/SET-PIECE-CHECK.md says how, and is the
      list of what still has to be walked in game. None of them has been.
@@ -1082,8 +1099,8 @@ the small-humanoid rig's own stand and walk, for modification 7. All nine are
 still used by a record that ships. The seven after them are the set pieces' poses
 and gaits, for modification 14: two ways of standing with a placard and a march,
 three human emotes, and a hand on a pump. They are all on the player skeleton. The
-Falador records use five of them; ProtesterWalk and WaveLoop are not used by a
-record yet.
+Falador records use five of them and Draynor's tour guide uses WaveLoop;
+ProtesterWalk is not used by a record yet.
 
 Nothing was removed from that table when the eighteen region files went. It is a
 name -> id mapping transcribed from theirs, and a name means what it meant whether

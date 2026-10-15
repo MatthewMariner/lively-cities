@@ -172,9 +172,9 @@ public class LivelyAnimationTest
 		assertTrue("animation names used by the dataset but absent from the enum: " + missing,
 			missing.isEmpty());
 
-		// Sanity: 60 distinct idleAnimation names and 19 distinct moveAnimation
-		// names across the 27 files, overlapping on BeeIdle alone -> 78 distinct
-		// (54 idles and 72 before the set pieces, below).
+		// Sanity: 61 distinct idleAnimation names and 19 distinct moveAnimation
+		// names across the 27 files, overlapping on BeeIdle alone -> 79 distinct
+		// (54 idles and 72 before the set pieces, 60 and 78 before Draynor's, below).
 		// A drop here means definitions stopped resolving names.
 		//
 		// The history, because a number that only ever moves without explanation is

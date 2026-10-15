@@ -1109,10 +1109,10 @@ final class LivelyEntity
 		{
 			// ModelData.recolor's own javadoc says to call cloneColors() first.
 			// "mergeModels hands back a fresh instance" is an observation about
-			// an obfuscated constructor, not a contract: 21 shipped entities are
-			// single-part models carrying recolours, so a single-part fast path
-			// that shared faceColors would repaint every instance of that model
-			// in the world, through the client's own cache.
+			// an obfuscated constructor, not a contract: 18 shipped entities are
+			// single-part models carrying recolours (by their raw modelIds), so a
+			// single-part fast path that shared faceColors would repaint every instance
+			// of that model in the world, through the client's own cache.
 			combined.cloneColors();
 			for (int i = 0; i < find.length; i++)
 			{

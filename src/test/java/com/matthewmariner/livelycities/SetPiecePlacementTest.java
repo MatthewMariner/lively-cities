@@ -22,9 +22,10 @@ import static org.junit.Assert.assertTrue;
  *       Every {@code add3} record's {@code worldLocation} (a citizen's tile, a prop's
  *       tile, a stroller's anchor) is compared with every other record's, across all
  *       the shipped files and on the same plane. Upstream's own data has eight pairs on
- *       one tile, a stall and its owner, two guards on a gate; they were a person's
- *       choice and are not this test's business, so only a pair with an {@code add3}
- *       record in it is reported.</li>
+ *       one tile: seven pairs of scenery props on five tiles in Varrock (12852 and
+ *       12853, one of the five holding three props), and two citizens, Elara and Rufus,
+ *       on one tile in 12853. They were a person's choice and are not this test's
+ *       business, so only a pair with an {@code add3} record in it is reported.</li>
  *   <li><b>Nothing stands on a route.</b> Every tile a walker passes through, which is
  *       {@link CitizenRoute#tileAt} over one whole lap (the engine's own expansion,
  *       closing leg and pauses included, not a re-implementation of it), is compared

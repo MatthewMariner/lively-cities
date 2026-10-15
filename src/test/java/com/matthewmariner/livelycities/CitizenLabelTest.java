@@ -115,7 +115,7 @@ public class CitizenLabelTest
 
 	/**
 	 * A citizen with no authored examine text still gets the sentence that matters.
-	 * The shipped data has one for all 142, but a future record or a hand-written
+	 * The shipped data has one for all 344, but a future record or a hand-written
 	 * contribution need not.
 	 */
 	@Test

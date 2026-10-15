@@ -367,8 +367,8 @@ Stated plainly, because you will find them anyway.
 - **Crowded adds derived figures, not authored ones.** They are silent, they do not wander,
   and they wear their source's colours rearranged. They are ambience, not characters.
   It adds 51 of them against 344 authored citizens, and it adds them unevenly: 21 in
-  Varrock, 10 in Draynor, 8 in Falador, **none at all in Lumbridge**. That is a smaller
-  and patchier setting than it was — it used to add 184 — because most of what it used
+  Varrock, 10 in Draynor, 9 in Falador, **none at all in Lumbridge or Ardougne**. That is a
+  smaller and patchier setting than it was — it used to add 184 — because most of what it used
   to add was wrong, and it is a smaller share of the crowd than it was again because the
   authored half nearly doubled on 2026-09-01 while this half did not move. The 127
   figures that pass added derive nothing: a derived figure wears its source's colours

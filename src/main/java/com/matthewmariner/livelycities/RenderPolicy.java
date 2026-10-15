@@ -96,7 +96,8 @@ public final class RenderPolicy
 	 * JSON, so it was timed directly against {@code src/main/resources/RegionData} over
 	 * every 3x3 block of regions a 104x104 scene can bring in at once. The worst block
 	 * came to 2997µs, of which region 12853 alone — 57 authored entities seeding 13
-	 * echoes, the densest file that ships — is 1913µs. (That read "53 echoes" until
+	 * echoes when it was timed, 71 authored entities now, the densest file that ships — is
+	 * 1913µs. (That read "53 echoes" until
 	 * 2026-09-01, which was more than the whole dataset derives; nothing was checking
 	 * it, and the timing it decorates was measured rather than derived from it.)
 	 *

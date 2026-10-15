@@ -21,7 +21,7 @@ import lombok.extern.slf4j.Slf4j;
  *
  * <p><b>The parse is cached on the raw string, and that is load-bearing rather
  * than an optimisation.</b> {@link EntityScene#updateVisibility} consults this
- * for every definition in scope on every game tick — 76 of them in Varrock — and
+ * for every definition in scope on every game tick — 119 of them in Varrock — and
  * a config read is a proxy call into {@code ConfigManager}. Reading the raw value
  * once per pass and re-parsing only when the bytes actually changed is what keeps
  * "is this one hidden?" a hash lookup. The same reasoning as the

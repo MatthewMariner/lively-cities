@@ -236,10 +236,11 @@ public class RegionDataLoaderTest
 
 	/**
 	 * The shipped dataset, loaded through the real resource prefix. Audited by
-	 * hand: 27 files, 308 citizens (103 vendored, plus the six cameos, the 33
+	 * hand: 27 files, 344 citizens (103 vendored, plus the six cameos, the 33
 	 * townsfolk authored for the five thin cities on 2026-08-29, the 127 liveried
 	 * townsfolk authored on 2026-09-01 and the 25 Falador, 14 Varrock and 12 Draynor
-	 * set-piece figures of 2026-10-14), 44 scenery (42, and the set pieces' two props),
+	 * set-piece figures of 2026-10-14, and the 24 water-queue figures of 2026-10-15), 44
+	 * scenery (42, and the set pieces' two props),
 	 * every record valid.
 	 */
 	@Test
@@ -279,11 +280,11 @@ public class RegionDataLoaderTest
 	 * and the last third of it was false: {@code startScript} is parsed and executed
 	 * nowhere (see {@code ShippedSourceTest.noShippedClassReadsTheStartScriptField}), so
 	 * the five {@code ScriptedCitizen}s stand as still as the stationary ones. The row
-	 * now reads "63 wander, 6 stroll, 225 stand still" (233, and 12 stroll, since Varrock's
-	 * set pieces) with the five named as a
+	 * read "63 wander, 6 stroll, 225 stand still" when Falador's set pieces landed (233 and
+	 * 12 stroll after Varrock's, and 63, 12 and 269 now, below), with the five named as a
 	 * limitation, and this is what stops the numbers behind it drifting again. It is also
 	 * the count that would notice a {@code ScriptedCitizen} quietly becoming something
-	 * else, which the 308 total would not.
+	 * else, which the 344 total would not.
 	 *
 	 * <p>"206 stand still" and no strollers until the Falador set pieces (NOTICE item 14)
 	 * on 2026-10-14 added nineteen standing figures, three couples walking a loop and two

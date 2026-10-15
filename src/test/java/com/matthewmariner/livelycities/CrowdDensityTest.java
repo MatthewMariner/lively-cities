@@ -210,9 +210,9 @@ public class CrowdDensityTest
 	}
 
 	/**
-	 * And the same thing on the roster that actually ships, where 184 samples make
-	 * the band much wider — one standard deviation is already ~3.5 points at the
-	 * sparse level. Loose on purpose: what this catches is the dataset's uuids
+	 * And the same thing on the roster that actually ships, where 388 samples (184 when
+	 * this was written) make the band much wider — one standard deviation is about 2.4
+	 * points at the sparse level (3.5 at 184). Loose on purpose: what this catches is the dataset's uuids
 	 * clustering pathologically, not a small deviation.
 	 */
 	@Test

@@ -33,7 +33,8 @@ import net.runelite.api.coords.WorldPoint;
 final class VisibilityPasses
 {
 	/**
-	 * How many passes a full cap's worth of models needs: {@code ceil(80 / 3) + 1} = 28.
+	 * How many passes a full cap's worth of models needs: {@code ceil(MAX_ACTIVE_OBJECTS /
+	 * MAX_MODEL_BUILDS_PER_PASS) + 1}, which is 12 at the 98 and 9 it is now.
 	 *
 	 * <p>The ceiling covers the crowd, and the extra pass is the one that has nothing
 	 * left to build — so a fixture that is genuinely finished is finished with a pass to
@@ -53,7 +54,7 @@ final class VisibilityPasses
 	 *
 	 * <p>{@code updateVisibility} rather than {@code onGameTick}: this stands in for the
 	 * passage of ticks as far as <i>spawning</i> is concerned, and a caller that also
-	 * wanted its wanderers to have walked twenty-eight tiles would be asking for
+	 * wanted its wanderers to have walked a dozen tiles would be asking for
 	 * something else.
 	 */
 	static void settle(EntityScene scene, WorldPoint player, WorldView view)

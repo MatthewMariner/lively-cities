@@ -226,12 +226,14 @@ final class FakeRegions extends RegionDataLoader
 	 * So a fixture where everybody seeds echoes could not tell "the dial added the
 	 * derived citizens" from "the dial doubled everything".
 	 *
-	 * <p><b>87, not the 136 non-cameo citizens.</b> The two figures are a long way apart
-	 * and they are not the same population: 142 shipped citizens minus the 6 cameos is
-	 * 136, and {@link CitizenEcho} turns away 49 of those 136 before the palette check
-	 * is reached at all — 1 ("Rufus") dressed from an {@code npcAppearanceId}, and 48
-	 * whose body is sitting, miming, welded or scaled. Both halves of the ratio have to
-	 * be the same population or the sentence is comparing two different things.
+	 * <p><b>87, not the 338 non-cameo citizens.</b> The two figures are a long way apart
+	 * and they are not the same population: 344 shipped citizens minus the 6 cameos is
+	 * 338, and {@link CitizenEcho} turns away 251 of those 338 before the palette check
+	 * is reached at all — 12 strollers, 190 records that say {@code noEcho}, 1 ("Rufus")
+	 * dressed from an {@code npcAppearanceId}, and 48 whose body is sitting, miming,
+	 * welded or scaled. (It was 136 and 49 when the dataset held 142 citizens, and 87 was
+	 * the same 87.) Both halves of the ratio have to be the same population or the
+	 * sentence is comparing two different things.
 	 *
 	 * <p>This paragraph read "135 … 36 … 32 … 4" until 2026-08-30, which was the count
 	 * as it stood before the body rule existed. The figures it names now are the ones
@@ -290,7 +292,8 @@ final class FakeRegions extends RegionDataLoader
 	 * instead of the empty one left the whole suite green: {@link #recoloured} has
 	 * nothing to say and {@link #talker} has no palette, so no source in any fixture
 	 * had both, and "an echo never speaks" was a claim no test could tell from a
-	 * fixture coincidence. 24 of the 142 shipped citizens have both.
+	 * fixture coincidence. 24 of the 142 shipped citizens had both when this was written;
+	 * 34 of the 344 do now (a remarks line and at least one recolour pair).
 	 *
 	 * <p>(That read "34 of the 109" until 2026-08-29, and 34 was the count of citizens
 	 * carrying remarks rather than the intersection the sentence claimed — the real
@@ -417,8 +420,8 @@ final class FakeRegions extends RegionDataLoader
 	 *
 	 * <p>Separate from {@link #citizen} rather than an extra argument to it, because
 	 * "a citizen with remarks" and "a citizen with none" are two fixtures the chatter
-	 * tests need side by side in the same scene: 98 of the 142 shipped citizens have
-	 * nothing authored, so a fixture where everybody talks would not be able to tell
+	 * tests need side by side in the same scene: 290 of the 344 shipped citizens have
+	 * nothing authored (98 of 142 when this was written), so a fixture where everybody talks would not be able to tell
 	 * "the chatter skipped the silent ones" from "the chatter iterated everybody".
 	 *
 	 * <p>{@code examineText} is filled in as well. Every shipped citizen has one, and

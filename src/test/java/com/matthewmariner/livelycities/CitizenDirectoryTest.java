@@ -80,7 +80,7 @@ public class CitizenDirectoryTest
 	 *
 	 * <p>Walks the dataset rather than sampling it: an index built from a loop over
 	 * {@code City.values()} can miss a whole region — a city naming a file that does not
-	 * parse is skipped rather than fatal, deliberately — and 319 of 320 is a defect no
+	 * parse is skipped rather than fatal, deliberately — and 343 of 344 is a defect no
 	 * total would show, because the total is what the same loop produced.
 	 */
 	@Test

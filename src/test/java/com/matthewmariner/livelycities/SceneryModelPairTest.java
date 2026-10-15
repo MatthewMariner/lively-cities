@@ -40,7 +40,7 @@ import static org.junit.Assert.assertTrue;
  * chosen wardrobe models, so two citizens sharing five parts and differing in the
  * sixth is the authoring working, not failing. Scenery is the opposite — a prop is
  * a fixed set of models copied off the game's own object, so a partial copy is a
- * broken prop, and the same rule over the 42 scenery records produced exactly one
+ * broken prop, and the same rule over the 42 scenery records of the day produced exactly one
  * finding: the brazier above. A rule that fires thirteen times on correct data is
  * not a guard, it is noise somebody will delete; this one is narrow on purpose.
  */

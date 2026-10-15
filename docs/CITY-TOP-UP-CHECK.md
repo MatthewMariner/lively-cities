@@ -622,12 +622,15 @@ Both stand inside the Ghost's authored box or one tile off it.
   from a shipped citizen, so the dataset still contains exactly **324** distinct
   model ids — the same number it had before. That is the figure that decides how
   much of this plugin an OSRS cache renumbering can break, and it did not move.
-  (`ModelIdAuditTest.theDistinctModelIdFigureIsPinned` is where it is held.)
+  (`ModelIdAuditTest.theDistinctModelIdFigureIsPinned` is where it is held. It is 328
+  since the Falador set pieces of 2026-10-14; NOTICE item 14 holds the current figure.)
 - **No new animations.** The dataset still uses exactly **72** distinct animation
-  names. Each figure plays either its donor's own pair or another animation on the
+  names (79 since the set pieces of 2026-10-14; NOTICE item 14 holds the current figure).
+  Each figure plays either its donor's own pair or another animation on the
   same framemap as the body it is wearing, which is what
   `AnimationSkeletonTest` checks record by record.
-- **No new scenery.** Scenery is still 42 records, untouched.
+- **No new scenery.** Scenery was still 42 records after this pass, untouched (44
+  since the Falador set pieces' two props).
 - **No new region files, and no changes to the `City` enum.** Ardougne's market
   square, Falador's streets and Draynor's market are still unpopulated because
   this plugin ships no data for the regions they are in — see the Ardougne note

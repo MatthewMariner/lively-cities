@@ -347,7 +347,7 @@ public class AuthoredRecordsTest
 	 * reuses a {@code modelIds} array copied whole out of a record already in this
 	 * dataset, with that record's own {@code modelRecolorFind} kept as-is and its
 	 * {@code modelRecolorReplace} rotated so the copy is not simply its donor standing
-	 * somewhere else. That is what keeps the distinct-model-id figure at 324 — the
+	 * somewhere else. That is what kept the distinct-model-id figure at 324 (328 since the set pieces) — the
 	 * number that decides how much of this plugin a cache renumbering can break — and
 	 * it is what stops the dataset acquiring twins.
 	 *
@@ -1190,8 +1190,9 @@ public class AuthoredRecordsTest
 	 * <b>The rule the livery pass rests on</b>, and it is not item 8's rule.
 	 *
 	 * <p>Each of the 127 wears a {@code modelIds} array and a {@code modelRecolorFind}
-	 * array copied whole out of a record that predates it — that is what keeps the
-	 * distinct-model-id figure at 324, and it is shared with item 8. What is different
+	 * array copied whole out of a record that predates it — that is what kept the
+	 * distinct-model-id figure at 324 (328 since the set pieces), and it is shared with
+	 * item 8. What is different
 	 * is the third array: item 8 rotates the donor's, and these author one. So the
 	 * check that {@code everyAuthoredKitIsAWholeCopyOfAShippedKitWithThePaletteReDealt}
 	 * makes about the palette cannot be made here, and the two claims that can be are

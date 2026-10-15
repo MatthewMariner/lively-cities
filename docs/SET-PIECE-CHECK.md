@@ -131,8 +131,9 @@ contract and not a style:
 The Waterpump (object 24004) is a 2x2 at `2947..2948, 3382..3383`, beside the west
 bank. The queue runs east from its east side along `y = 3382`, the line FACTS lists as
 its east queue line, everyone facing west at the pump. Hodge, at the front, works the
-handle (`HumanPumpSink`) and carries nothing, because the game's own pumping animation
-hides whatever the hands hold; the five behind him each carry a bucket, model 543 in
+handle (`HumanPumpSink`) and carries nothing, because the real pumper carries nothing
+(the plugin draws raw models and hides no hand items, so a bucket would stay in his
+hands rather than vanish); the five behind him each carry a bucket, model 543 in
 the right hand or 17371 in the left. Two children play beside the line, one either side
 of it, on the small-humanoid rig. They talk in `fal-pump-queue`, fourteen lines, one
 every 10 ticks. Look for: everyone facing the pump, the buckets hanging at the hand
@@ -244,7 +245,8 @@ crowd reading as a crowd from the statue's side; the two props.
       Examine: "She came for the cheering and has stayed for the cheering."
       Part: conversation `fal-protest`, lines 4, 15 and 26 of 31
       Walk: `ct walk 2964,3377,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: dressed as NPC 10902 (Protester), placard 42324 in the right hand, idle `CheerLoop`
+      Look: dressed as NPC 10902 (Protester), placard 42324 in the right hand, idle `CheerLoop`; the placard held, and not
+      floating while the arms move
 
 - [ ] **Warin** — `2963, 3377, 0` facing north
       uuid `add30014-cf12-4358-971e-8237d4984270`
@@ -258,7 +260,8 @@ crowd reading as a crowd from the statue's side; the two props.
       Examine: "Furious, in a general way, about several things at once."
       Part: conversation `fal-protest`, lines 6, 17 and 28 of 31
       Walk: `ct walk 2965,3376,0` STANDABLE open=NESW walls=---- (2026-10-14)
-      Look: dressed as NPC 11011 (Protester), placard 42324 in the right hand, idle `AngryLoop`
+      Look: dressed as NPC 11011 (Protester), placard 42324 in the right hand, idle `AngryLoop`; the placard held, and not
+      floating while the arms move
 
 - [ ] **Clement** — `2967, 3376, 0` facing north
       uuid `add30016-ae28-4b9f-a461-9c14227f9ea2`
@@ -605,8 +608,8 @@ are not in the cache) and every tile was checked with `ct walk` and looked at wi
 Two of the places the brief suggested are not used, and why. Morgan's door (`3098, 3271`)
 is in region 12339, which ships no file and which no city claims, so a figure there
 would be one the Draynor checkbox could not switch off; the garlic sellers stand instead
-at the north edge of 12338 (`y 3263`), on the lane up to his house, five tiles short of
-the region line. Draynor has no water source with room for a seven-tile line (FACTS
+at the north edge of 12338 (`y 3263`), on the lane up to his house, on its last row, one
+tile short of the region line (`y 3264` is 12339). Draynor has no water source with room for a seven-tile line (FACTS
 section A), so there is no queue here. The jail is not used either: the market gossip
 talks about it from the market.
 

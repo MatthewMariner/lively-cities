@@ -184,7 +184,8 @@ final class CitizenChatter
 	 *
 	 * <p>This is the number that stops "ambience" being "a wall of text", and it is
 	 * the guard that holds whatever the cadence dials are set to. Varrock square
-	 * holds 40 citizens inside a 25-tile square; at the tightest cadence the dials
+	 * holds 49 citizens inside a 25-tile square (40 when this was written, and the nine
+	 * bubbles and the 40 below are that arithmetic); at the tightest cadence the dials
 	 * allow — a 10-tick roll and the 9-tick dwell {@link #effectiveDwellTicks} leaves
 	 * of it — a {@link #REMARK_CHANCE_PERCENT} chance puts about nine bubbles on
 	 * screen at once without a cap, and the saturating combination this class used to

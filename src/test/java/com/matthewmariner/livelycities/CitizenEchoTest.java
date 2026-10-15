@@ -1207,7 +1207,8 @@ public class CitizenEchoTest
 	 * <p>Separate from the test above, and it is the one that earns its place: making
 	 * an echo carry its source's {@code remarks} array left the whole suite green
 	 * until this fixture existed, because no other fixture had a source with both a
-	 * palette and a line to speak. 24 of the 142 shipped citizens have both, so the
+	 * palette and a line to speak. 24 of the 142 shipped citizens had both when this was
+	 * written (34 of the 344 do now), so the
 	 * gap was in the fixtures rather than in the dataset.
 	 *
 	 * <p>(That sentence used to read "34 of the 109", which was the count of citizens
@@ -1353,7 +1354,9 @@ public class CitizenEchoTest
 	/**
 	 * The headline claim, recomputed from the shipped files.
 	 *
-	 * <p>142 authored citizens and 46 echoes, i.e. 188 in total, 1.32×.
+	 * <p>344 authored citizens and 51 echoes, i.e. 395 in total, 1.15× (it was 142 and 46, 188
+	 * and 1.32× when the flesh rule landed, which is the figure the paragraphs below argue
+	 * from).
 	 *
 	 * <p><b>This test used to assert a ratio in the band {@code [1.8, 2.4]}</b>, and
 	 * that band was the wrong shape of claim in two ways at once. It was a floor under
@@ -1370,15 +1373,17 @@ public class CitizenEchoTest
 	 * one the photographs were evidence against — "Draynor full of near-identical
 	 * figures doing nothing" is a statement about Draynor's own mix, not about a
 	 * dataset-wide average. Draynor, which is the city that was photographed, is also
-	 * the worst in the shipped data: 7 echoes against 10 authored, i.e. 41%. Two cities
-	 * — Ardougne and Lumbridge — are now 0%, which is worth knowing when the
-	 * keep-or-retire question about {@code CROWDED} is next argued.
+	 * the worst in the shipped data, and was then 7 echoes against 10 authored, i.e. 41%; it
+	 * is 10 against 36 now, 22%, after the set pieces' twelve figures. Two cities —
+	 * Ardougne and Lumbridge — were 0% when this was written, which is worth knowing when
+	 * the keep-or-retire question about {@code CROWDED} is next argued.
 	 *
 	 * <p>The floor that is kept is the honest one: {@code CROWDED} has to add
 	 * <i>something</i>, or it is a setting that does nothing.
 	 *
-	 * <p><b>Why 44 and not fewer.</b> Every echo the 24 seeds ask for finds somewhere
-	 * legal to stand. That was not true before the flesh rule — the "Mysterious Old
+	 * <p><b>Why 44 and not fewer.</b> (The figures here are the flesh rule's: 51
+	 * echoes from 28 seeds now.) Every echo the 24 seeds ask for finds somewhere legal to
+	 * stand. That was not true before the flesh rule — the "Mysterious Old
 	 * Man" in Varrock got one echo instead of two, because every tile near him was
 	 * within {@link CitizenEcho#MIN_SEPARATION_TILES} of somebody — and it is true now
 	 * for the dullest of reasons: there are fewer echoes competing for the same
@@ -1458,7 +1463,7 @@ public class CitizenEchoTest
 				+ " against " + atFull,
 			atCrowded > atFull);
 
-		// The ceiling, per city, which is the claim that means something at 1.32×.
+		// The ceiling, per city, which is the claim that means something at 1.15×.
 		// Grouped by the region whose checkbox governs the entity — an echo answers to
 		// its source's city, not to the tile it stands on — so this is the mix a player
 		// who has that one city ticked would be standing in.
@@ -1520,7 +1525,7 @@ public class CitizenEchoTest
 	}
 
 	/**
-	 * Why the other 114 citizens seed nothing, gate by gate, and the fact that the
+	 * Why the other 316 citizens seed nothing, gate by gate, and the fact that the
 	 * gates partition the roster.
 	 *
 	 * <p>{@link #theShippedRosterIsHalfAgainAsBigUnderCrowded()} pins the ones that do
@@ -1779,7 +1784,7 @@ public class CitizenEchoTest
 	}
 
 	/**
-	 * Every uuid in play — 142 authored citizens, 42 scenery records and 50 echoes —
+	 * Every uuid in play — 344 authored citizens, 44 scenery records and 51 echoes —
 	 * has to be distinct.
 	 *
 	 * <p>A collision would mean two entities the user cannot tell apart in the
@@ -1842,10 +1847,12 @@ public class CitizenEchoTest
 	 * somebody has to decide what to do about it, which is the right outcome for a
 	 * problem the derivation cannot see.
 	 *
-	 * <p><b>Authored against authored is excluded, and counted instead.</b> 70 pairs
+	 * <p><b>Authored against authored is excluded, and counted instead.</b> 112 pairs
 	 * of hand-placed entities are closer than the minimum (42 before the Falador set
-	 * pieces stood a queue and a protest shoulder to shoulder) and eight of those share a
-	 * tile exactly — a stall and its owner, two guards on a gate. A human chose those
+	 * pieces stood a queue and a protest shoulder to shoulder, 70 after them, and 112 once
+	 * Varrock, Draynor and the four other water queues had stood theirs) and eight of those
+	 * share a tile exactly: seven pairs of upstream's scenery props on five tiles in Varrock
+	 * (one tile holds three) and two citizens, Elara and Rufus, on one. A human chose those
 	 * and this feature has no vote on them; what it must not do is add to them. The
 	 * count is pinned so that "excluded" cannot quietly grow to cover a derived
 	 * offender.
@@ -1920,7 +1927,7 @@ public class CitizenEchoTest
 	/**
 	 * Every shipped echo wears its source's own colours, re-dealt.
 	 *
-	 * <p>The same three claims as the fixture test, over the 44 real echoes. What
+	 * <p>The same three claims as the fixture test, over the 51 real echoes. What
 	 * this adds is coverage of the dataset's awkward palettes — repeated colours,
 	 * eleven-pair wardrobes — where a rotation can quietly come out as the identity.
 	 */

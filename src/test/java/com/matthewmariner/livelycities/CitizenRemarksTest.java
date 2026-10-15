@@ -35,7 +35,7 @@ public class CitizenRemarksTest
 	/**
 	 * All four spellings of silence, side by side.
 	 *
-	 * <p>All four are in the shipped data — 54 citizens carry remarks, 208 carry
+	 * <p>All four are in the shipped data — 54 citizens carry remarks, 258 carry
 	 * {@code "remarks": []}, 32 carry no field at all, and all 44 scenery records
 	 * omit it — so this is a fixture matching reality rather than an invented edge
 	 * case. Flattening them at the validation gate is what lets every later reader
@@ -208,7 +208,7 @@ public class CitizenRemarksTest
 	 * two places and drifted in both, and the drift was invisible because nothing
 	 * added the parts together: one version of it claimed 39 + 54 + 24 remark
 	 * spellings across the 109-citizen roster of the day, which is 117 citizens and
-	 * therefore could not have been true of any dataset. (The roster is 142 now. The
+	 * therefore could not have been true of any dataset. (The roster was 142 when this was written and is 344 now. The
 	 * example is left in the numbers it happened in, because what it demonstrates is a
 	 * split that does not sum, and rescaling it to today's roster would turn a real
 	 * defect into an invented one.) A partition is the cheapest kind of

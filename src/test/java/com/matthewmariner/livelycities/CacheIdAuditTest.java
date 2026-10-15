@@ -110,7 +110,7 @@ public class CacheIdAuditTest
 	/**
 	 * Every idle/move animation the render core resolves has to appear here by
 	 * name, matching {@code LivelyAnimationTest}'s independently-pinned count of
-	 * 78 distinct names.
+	 * 79 distinct names.
 	 */
 	@Test
 	public void collectsEveryResolvedAnimationNameUsedByTheDataset()

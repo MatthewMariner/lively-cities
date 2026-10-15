@@ -977,7 +977,7 @@ public final class EntityDefinition
 
 	/**
 	 * @return the one-liners this entity may say, never null and never containing a
-	 * blank. Empty for scenery and for the 266 shipped citizens with nothing
+	 * blank. Empty for scenery and for the 290 shipped citizens with nothing
 	 * authored.
 	 *
 	 * <p>The array itself, not a copy — the same call this class already makes for

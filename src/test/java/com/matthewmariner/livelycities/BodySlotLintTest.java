@@ -239,7 +239,7 @@ public class BodySlotLintTest
 	 * the shape of this rule rather than a record it missed.</b> Every rule in this class
 	 * reads a recolour <i>pair</i>. A record that carries a leg model and aims no slot at
 	 * it has no pair, renders that model in whatever colours it was authored in, and this
-	 * rule has no opinion about it at all. <b>53 of the 294 citizens are in that
+	 * rule has no opinion about it at all. <b>56 of the 344 citizens are in that
 	 * position, eight of them in Lumbridge.</b> All eight were decoded and none renders a
 	 * leg in anything a player would read as skin —
 	 * {@link #theRecordsWithLegsAndNoLegsSlotAreCountedAndNoneOfThemIsBare} carries the
@@ -356,13 +356,13 @@ public class BodySlotLintTest
 	 * <b>pair</b>. A record that carries a model in {@link BodySlots#LEGS} and aims no
 	 * {@code find} slot at {@link BodySlots#LEGS_BASE} has no pair for either to inspect:
 	 * those legs render in whatever colours the model file itself is authored in, and
-	 * both rules pass it in silence having asked nothing. <b>53 of the 294 citizens are
+	 * both rules pass it in silence having asked nothing. <b>56 of the 344 citizens are
 	 * in that position.</b>
 	 *
 	 * <p>That is the most plausible remaining explanation for the half of the 2026-08-31
 	 * report that the gamut rule could not account for — the owner named Falador and
 	 * Lumbridge, Falador held three offenders and Lumbridge held none — because eight of
-	 * the 52 are in Lumbridge.
+	 * the 56 are in Lumbridge.
 	 *
 	 * <h2>What those eight actually render, and why the question is closed</h2>
 	 *
@@ -406,7 +406,7 @@ public class BodySlotLintTest
 	 * <p>It cannot re-derive the decode: a test that read a cache would pass or fail
 	 * depending on whose machine it ran on, which is the argument {@link BodySlots}'s own
 	 * javadoc makes. So it pins the <b>population</b> the decode was performed over — the
-	 * count, the per-city split and the eight Lumbridge names. A 55th record, or a
+	 * count, the per-city split and the eight Lumbridge names. A 57th record, or a
 	 * different eight in Lumbridge, fails here and is a decode somebody has to do rather
 	 * than a number to bump.
 	 *
@@ -414,7 +414,11 @@ public class BodySlotLintTest
 	 *
 	 * <p>It was 52 until the Falador set pieces (NOTICE item 14). The 53rd is
 	 * <b>"Emmot"</b>, the child jumping beside the water queue, a whole copy of the
-	 * shipped child "Liam" (already one of the 52) with the palette re-dealt. His legs
+	 * model ids of the shipped child "Liam" (already one of the 52) with a palette of his
+	 * own. It is not Liam's palette re-dealt, and the difference is worth saying: Emmot adds
+	 * a pair on {@code 22426} (to {@code 1704}) that Liam lacks, a colour on 34 faces of
+	 * {@code 56138} and 36 of {@code 56164}, which Liam leaves as authored. Neither is a
+	 * legs model ({@code 56164} is the hands), so the decode below is unaffected. His legs
 	 * model {@code 56179} was decoded with {@code ct model} against OpenRS2 cache #2740
 	 * on 2026-10-14: 148 faces in {@code 11162} (68), {@code 22424} (62), {@code 908}
 	 * (10) and {@code 4550} (8). His pairs repaint the first two to {@code 39326} (hue
@@ -429,8 +433,22 @@ public class BodySlotLintTest
 	 * <p>Varrock's set pieces (same day) added <b>"Tamsin"</b>, the child beside the
 	 * fountain queue: the same kit as "Emmot" and "Liam", so the same {@code 56179} legs
 	 * model, the same four colours and the same eight unrepainted {@code 4550} faces, and
-	 * the same two pairs ({@code 11162} to {@code 39326}, {@code 22424} to {@code 30}).
+	 * the same pairs as Emmot's, four by slot ({@code 22426}, {@code 22424}, {@code 11162}
+	 * and {@code 6550}), with the two that reach the legs landing on the same two colours
+	 * ({@code 11162} to {@code 39326}, {@code 22424} to {@code 30}).
 	 * Nothing about the decode differs, which is why she is counted here and not argued.
+	 *
+	 * <h2>The 55th and 56th, decoded</h2>
+	 *
+	 * <p>The four other water queues (2026-10-15) added <b>"Samir"</b> at Al Kharid's well
+	 * and <b>"Perkin"</b> at Ardougne's, on the same kit as "Emmot", "Liam" and "Tamsin":
+	 * the same {@code 56179} legs model, the same four colours and the same eight
+	 * unrepainted {@code 4550} faces, and the same four pairs by slot as Emmot and Tamsin, with palettes of their
+	 * own. The two that reach the legs are {@code 11162} and {@code 22424}. "Samir" repaints them to {@code 54818}
+	 * (hue 53, saturation 4, lightness 34) and {@code 28} (a grey at lightness 28);
+	 * "Perkin" to {@code 27044} (hue 26, saturation 3, lightness 36) and {@code 32} (a
+	 * grey at lightness 32). None is inside {@link CitizenEcho#isFlesh}'s gamut (hue 2 to
+	 * 7), so nothing on either of them is painted a complexion by this project.
 	 */
 	@Test
 	public void theRecordsWithLegsAndNoLegsSlotAreCountedAndNoneOfThemIsBare()

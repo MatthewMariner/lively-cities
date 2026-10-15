@@ -293,7 +293,7 @@ final class BodySlots
 	 * shipped ids, mostly legs, boots and dwarf parts: 37 are absent from it and
 	 * {@code 32204} is recorded in it as a decode that did not fit. That is a statement
 	 * about the table and not about the decoder. The later decoder, {@code mb4.bounds},
-	 * returns a result for 323 of the 324 shipped ids and fails only on {@code 32204},
+	 * returns a result for 323 of the 324 ids shipped when it was compared (328 now) and fails only on {@code 32204},
 	 * but several of the 37 results it adds are visibly rough (a bound of several
 	 * thousand units on a part that is a few dozen across), so the third criterion
 	 * carries the argument for them rather than the first two: for all 37 the colours

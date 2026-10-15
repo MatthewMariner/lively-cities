@@ -171,9 +171,12 @@ public enum LivelyAnimation
 	 * A human cheering, looped.
 	 *
 	 * <p>{@code AnimationID.EMOTE_CHEER_LOOP = 196}, 17 frames over 104 client ticks,
-	 * framemap 0. <b>Hides both hand items</b> (left and right item {@code 0}), as every
-	 * {@code EMOTE_*_LOOP} does, so a figure holding a bucket or a placard in its model
-	 * loses it for as long as this plays. Give it to figures that hold nothing.
+	 * framemap 0. The game hides both hand items while it plays (left and right item
+	 * {@code 0}, as every {@code EMOTE_*_LOOP} does), but this plugin draws raw models and
+	 * has no hand items to hide, so a prop in a figure's model stays and moves with
+	 * whichever bones it is labelled to. The placards of the Falador protesters who play
+	 * this are part of the model they are dressed from, not a hand item; whether the
+	 * placard follows a raised arm convincingly is something only a walk in game shows.
 	 */
 	CheerLoop(196),
 
@@ -181,7 +184,8 @@ public enum LivelyAnimation
 	 * A human shaking a fist, looped.
 	 *
 	 * <p>{@code AnimationID.EMOTE_ANGRY_LOOP = 193}, 11 frames over 72 client ticks,
-	 * framemap 0, hand items hidden. See {@link #CheerLoop}.
+	 * framemap 0, hand items hidden by the game and not by this plugin. See
+	 * {@link #CheerLoop}.
 	 */
 	AngryLoop(193),
 
@@ -189,7 +193,8 @@ public enum LivelyAnimation
 	 * A human waving, looped.
 	 *
 	 * <p>{@code AnimationID.EMOTE_WAVE_LOOP = 197}, 11 frames over 72 client ticks,
-	 * framemap 0, hand items hidden. See {@link #CheerLoop}.
+	 * framemap 0, hand items hidden by the game and not by this plugin. See
+	 * {@link #CheerLoop}.
 	 */
 	WaveLoop(197),
 
@@ -199,8 +204,8 @@ public enum LivelyAnimation
 	 * <p>{@code AnimationID.HUMAN_PUMP_SINK = 3624}, 20 frames over 100 client ticks,
 	 * framemap 0, read off the cache with {@code seq}. Its hand items are {@code 0}, so the
 	 * game hides whatever the player holds while it plays; this plugin draws raw models and
-	 * has no hand items to hide, so give it to a figure whose kit holds nothing, which is
-	 * how the Falador queue's pumper is built.
+	 * has no hand items to hide, so a held prop would stay. The Falador queue's pumper holds
+	 * nothing because the real pumper does, not because the animation would strip a bucket.
 	 */
 	HumanPumpSink(3624),
 

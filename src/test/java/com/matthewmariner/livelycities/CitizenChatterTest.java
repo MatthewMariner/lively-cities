@@ -25,7 +25,8 @@ import static org.junit.Assert.assertTrue;
  *
  * <p><b>The fixtures are deliberately not uniform.</b> Every scene here mixes
  * citizens that can talk with citizens that cannot, and puts them at different
- * distances, because 98 of the 142 shipped citizens have nothing authored and
+ * distances, because 290 of the 344 shipped citizens have nothing authored (98 of 142 when
+ * this was written) and
  * because the radius and the cap are read off the tiles. A crowd where everybody
  * is identical could not tell "the chatter skipped the silent ones" from "the
  * chatter iterated everybody", nor "the cap bound" from "only three were
