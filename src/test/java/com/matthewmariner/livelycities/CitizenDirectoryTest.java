@@ -35,23 +35,25 @@ public class CitizenDirectoryTest
 	 * <p>All nine rather than a sample, because a card that quietly showed the wrong
 	 * city's roster is exactly the copy-paste this shape of loop invites — and only a
 	 * table where the numbers differ can see it. They do differ: Varrock is 85 and
-	 * Edgeville is 22.
+	 * Edgeville is 28.
 	 */
 	@Test
 	public void everyCardsCitizenCountIsWhatTheDatasetHolds()
 	{
 		Map<City, Integer> expected = new EnumMap<>(City.class);
-		expected.put(City.AL_KHARID, 24);
-		expected.put(City.ARDOUGNE, 24);
+		// 24 and 24 until the four other water queues (2026-10-15) added six citizens each
+		// to Al Kharid, Ardougne, Edgeville and Lumbridge.
+		expected.put(City.AL_KHARID, 30);
+		expected.put(City.ARDOUGNE, 30);
 		expected.put(City.CATHERBY, 24);
 		// 24 until Draynor's set pieces (same day) added eight in the village and four at
 		// the manor gate.
 		expected.put(City.DRAYNOR, 36);
-		expected.put(City.EDGEVILLE, 22);
+		expected.put(City.EDGEVILLE, 28);
 		// 26 until the Falador set pieces (NOTICE item 14) added 25 citizens.
 		expected.put(City.FALADOR, 51);
 		expected.put(City.GRAND_EXCHANGE, 24);
-		expected.put(City.LUMBRIDGE, 30);
+		expected.put(City.LUMBRIDGE, 36);
 		// 71 until Varrock's set pieces (same day) added the fountain queue and three couples.
 		expected.put(City.VARROCK, 85);
 		assertEquals("every city has to be listed, or one could empty out unnoticed",
@@ -68,8 +70,8 @@ public class CitizenDirectoryTest
 		}
 
 		assertEquals("and the nine cards between them account for every shipped citizen",
-			320, total);
-		assertEquals("which is also how many the index holds", 320, directory.size());
+			344, total);
+		assertEquals("which is also how many the index holds", 344, directory.size());
 	}
 
 	/**
@@ -114,8 +116,9 @@ public class CitizenDirectoryTest
 		}
 
 		// 269 until the Falador set pieces (NOTICE item 14) added 25 citizens; 294 until
-		// Varrock's added 14 more; 308 until Draynor's added 12 more.
-		assertEquals("a walk that checked nothing would pass", 320, checked);
+		// Varrock's added 14 more; 308 until Draynor's added 12 more; 320 until the four
+		// other water queues added 24 more.
+		assertEquals("a walk that checked nothing would pass", 344, checked);
 	}
 
 	/**
@@ -175,10 +178,10 @@ public class CitizenDirectoryTest
 		{
 			assertNotNull(directory.find(uuid));
 		}
-		assertEquals("the fixture has to have asked about something", 320,
+		assertEquals("the fixture has to have asked about something", 344,
 			directory.authoredUuids().size());
 
-		assertFalse("320 authored lookups must not have derived a single echo",
+		assertFalse("344 authored lookups must not have derived a single echo",
 			directory.hasBuiltEchoIndex());
 	}
 
@@ -330,7 +333,7 @@ public class CitizenDirectoryTest
 
 		assertEquals("a uuid in two files is a row that names whichever city won: "
 			+ duplicates, 0, duplicates.size());
-		assertEquals(320, seen.size());
+		assertEquals(344, seen.size());
 	}
 
 	private static CitizenDirectory shipped()

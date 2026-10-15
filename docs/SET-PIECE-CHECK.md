@@ -1,6 +1,7 @@
 # Set-piece check
 
-**Status: 53 figures to walk, none walked yet: 27 in Falador, 14 in Varrock and 12 in Draynor.** This file says how the
+**Status: 77 figures to walk, none walked yet: 27 in Falador, 14 in Varrock, 12 in Draynor and 24 at
+the water queues of Lumbridge, Al Kharid, Edgeville and Ardougne.** This file says how the
 tiles were checked before they were shipped, what that check cannot tell you, and
 then lists every set-piece figure with its tile. Each commit that adds `add3` records
 adds one entry per record in the same commit, and `SetPieceCheckTest` turns the build
@@ -673,3 +674,238 @@ bank doors clear, and Ysmay not inside the stall's counter.
       Part: none
       Walk: `ct walk 3082,3251,0` STANDABLE open=N-SW walls=---- (2026-10-15)
       Look: kit-built (Mary's kit), idle `SuzieIdle`
+
+### The other four water queues (regions 12850, 13105, 12342 and 10290)
+
+One queue at each of four more cities' water, six figures apiece: five adults facing the
+water, each with a bucket (543 in the right hand or 17371 in the left, as in Falador's and
+Varrock's queues) and a different idle, and one child on the small-humanoid rig beside the
+line. Every line is five of the seven tiles FACTS section A lists for that source, nearest
+the water first, and every tile was checked with `ct walk` and looked at with `ct locs` and
+`ct map` on 2026-10-15. Nobody walks, so there is no route to keep clear, and each queue
+talks in a conversation of its own, ten or eleven lines, one every 10 ticks. Catherby,
+Draynor and the Grand Exchange have no source with room for a line (FACTS section A), so
+they have no queue. Look, at each one, for: everyone facing the water and not the
+neighbours, the buckets hanging at the hand rather than floating or buried in a leg, the
+child clear of the line, and nobody standing in a doorway.
+
+### Lumbridge: the south fountain (region 12850)
+
+The castle's front courtyard has two fountains (object 879, 2x2) at `3221..3222, 3210..3211`
+and `3221..3222, 3226..3227`. The queue uses the south one, along `x = 3221` from `3221, 3212`
+(the tile touching the fountain) north to `3221, 3216`, everyone facing south. FACTS lists the
+line as `3221,3212 .. 3221,3218` and it is trimmed here to five tiles, because the hedge row at
+`y = 3217` (the statue at `3217, 3217`, bushes at `3218` and `3219`, and more bush pieces at
+`3220` and `3223`) is pierced at `3221..3222` by the path to the castle door, and nobody should
+queue in a thoroughfare. The north fountain is left alone: Mike the gardener stands beside it
+(`3225, 3227`) and Tam and Nell are a few tiles beyond. The child, Jankin, stands east of the
+line at `3223, 3214` and faces it. They talk in `lum-fountain-queue`, ten lines, about the
+castle, the goblins by the river and the new adventurers; Jankin asks about the toes.
+
+- [ ] **Wulfric** — `3221, 3212, 0` facing south
+      uuid `add30054-32cc-4896-b614-24b1ea125c50`
+      Examine: "He is first in line and in no hurry to find out what that earns him."
+      Part: conversation `lum-fountain-queue`, lines 1, 3 and 10 of 10
+      Walk: `ct walk 3221,3212,0` STANDABLE open=NE-W walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the right hand, idle `HumanIdle`
+
+- [ ] **Osanna** — `3221, 3213, 0` facing south
+      uuid `add30055-d1e8-41ba-82ae-66617b21822c`
+      Examine: "She has watched three generations of adventurers cross this courtyard and has notes."
+      Part: conversation `lum-fountain-queue`, lines 2 and 9 of 10
+      Walk: `ct walk 3221,3213,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the left hand, idle `SuzieIdle`
+
+- [ ] **Godfrey** — `3221, 3214, 0` facing south
+      uuid `add30056-9c2b-4de1-87a6-15de0a514e83`
+      Examine: "He has counted the castle's windows twice while waiting and got two answers."
+      Part: conversation `lum-fountain-queue`, line 4 of 10
+      Walk: `ct walk 3221,3214,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the right hand, idle `Think`
+
+- [ ] **Lettice** — `3221, 3215, 0` facing south
+      uuid `add30057-6c2a-4ff5-93e9-b4ad86719d9f`
+      Examine: "Her bucket has been mended so often that the patches have patches."
+      Part: conversation `lum-fountain-queue`, lines 5 and 7 of 10
+      Walk: `ct walk 3221,3215,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the left hand, idle `NervousIdle`
+
+- [ ] **Hamond** — `3221, 3216, 0` facing south
+      uuid `add30058-a711-4812-928c-1b4a654f8125`
+      Examine: "He says the goblins by the river have shouted about armour since his father's time."
+      Part: conversation `lum-fountain-queue`, line 6 of 10
+      Walk: `ct walk 3221,3216,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the right hand, idle `HumanSmugIdle`
+
+- [ ] **Jankin** — `3223, 3214, 0` facing west
+      uuid `add30059-a196-42a6-8b49-fc7dfaf5c15c`
+      Examine: "He has been told the fountain is not for paddling and is considering the wording."
+      Part: conversation `lum-fountain-queue`, line 8 of 10
+      Walk: `ct walk 3223,3214,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, idle `ChildPlay1`
+
+### Al Kharid: the well on the main road (region 13105)
+
+Al Kharid has a well (object 878, 1x1) at `3293, 3183` and a fountain (879, 2x2) at
+`3292..3293, 3172..3173`, and the fountain is indoors, in the palace. The well is outdoors on
+the road through the middle of town, between the palace and the market, and it is the
+busier spot: these are the first figures in the town centre, because the dataset's other Al
+Kharid citizens stand at the south-east edge (`3304..3318, 3138..3147`) and by the toll gate
+to the north. The queue runs west from the well along `y = 3183`, from `3292, 3183` (touching
+the well) to `3288, 3183`, everyone facing east; that is FACTS's west line trimmed to five of
+its seven tiles, so the last figure is three tiles short of the cactus at `3284, 3183`. The
+child, Samir, stands on the north side of the line at `3289, 3184`. The six wear shipped
+kits (Tarik's, Halima's and Basma's among them, all Al Kharid's own), in whites, sand and
+indigo, and carry no desert theme tag: `PlacementLintTest` asks
+that a desert-tagged citizen stand in a desert city, and these are simply people in one, so
+the lint passes them as generic. They talk in `alk-well-queue`, ten lines, about the heat
+and the ten-coin toll gate.
+
+- [ ] **Jabir** — `3292, 3183, 0` facing east
+      uuid `add30060-fec2-4632-a695-0292a732c6f1`
+      Examine: "He is first at the well and keeps glancing north, as though the toll gate might follow him."
+      Part: conversation `alk-well-queue`, lines 1, 3 and 10 of 10
+      Walk: `ct walk 3292,3183,0` STANDABLE open=N-SW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the right hand, idle `HumanIdle`
+
+- [ ] **Soraya** — `3291, 3183, 0` facing east
+      uuid `add30061-ca2a-46a8-bb99-3d36d4a45401`
+      Examine: "She wears her shawl damp, which is the one trick the heat has not found."
+      Part: conversation `alk-well-queue`, lines 2 and 8 of 10
+      Walk: `ct walk 3291,3183,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the left hand, idle `SuzieIdle`
+
+- [ ] **Daoud** — `3290, 3183, 0` facing east
+      uuid `add30062-da3e-4b41-afc7-25d37f66a51a`
+      Examine: "He has quoted the price of the gate to everyone in the queue and is starting again."
+      Part: conversation `alk-well-queue`, lines 4 and 7 of 10
+      Walk: `ct walk 3290,3183,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the right hand, idle `Think`
+
+- [ ] **Yara** — `3289, 3183, 0` facing east
+      uuid `add30063-3bf2-4a2e-bd23-dfb60ede7050`
+      Examine: "She is standing in the shade of the person in front, and takes a step with them."
+      Part: conversation `alk-well-queue`, line 5 of 10
+      Walk: `ct walk 3289,3183,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the left hand, idle `NervousIdle`
+
+- [ ] **Imran** — `3288, 3183, 0` facing east
+      uuid `add30064-fda4-4ae7-8fb7-a0722e128074`
+      Examine: "He walked in from Lumbridge this morning and is still telling the heat about it."
+      Part: conversation `alk-well-queue`, line 6 of 10
+      Walk: `ct walk 3288,3183,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the right hand, idle `HumanSmugIdle`
+
+- [ ] **Samir** — `3289, 3184, 0` facing east
+      uuid `add30065-59ed-49ae-911b-0bb9456c00bc`
+      Examine: "He is trying to stand in the shadow of a bucket and has been moved three times."
+      Part: conversation `alk-well-queue`, line 9 of 10
+      Walk: `ct walk 3289,3184,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, idle `ChildStarJump`
+
+### Edgeville: the well (region 12342)
+
+The well (object 884, 2x2) is at `3084..3085, 3502..3503`, on open ground south of the
+Wilderness sign (`3085, 3506`) and the ditch beyond it. The queue runs south from it along
+`x = 3085`, from `3085, 3501` (touching the well) to `3085, 3497`, everyone facing north;
+FACTS's line is `3085,3501 .. 3085,3495` and is trimmed to five tiles. The strip is six
+tiles wide between the building wall at `x = 3083` and the bank's wall at `x = 3089`. Vorn
+stands at `3087, 3500`, two columns east of the line, and Rand at `3088, 3493`, below the
+end of it; neither is on it. The child, Jory, stands west of the line at `3084, 3499`. They
+talk in `edge-well-queue`, eleven lines, about the ditch and the bank.
+
+- [ ] **Edric** — `3085, 3501, 0` facing north
+      uuid `add30066-4521-48b5-bce7-fcb2ee1d8531`
+      Examine: "He keeps one eye on the Wilderness ditch, in case the Wilderness has something to say."
+      Part: conversation `edge-well-queue`, lines 1 and 3 of 11
+      Walk: `ct walk 3085,3501,0` STANDABLE open=-ESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the right hand, idle `HumanIdle`
+
+- [ ] **Hild** — `3085, 3500, 0` facing north
+      uuid `add30067-d902-42e1-ad18-74c9640e77fc`
+      Examine: "She was told the bank has a queue too, and made a point of it."
+      Part: conversation `edge-well-queue`, lines 2 and 7 of 11
+      Walk: `ct walk 3085,3500,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the left hand, idle `Think`
+
+- [ ] **Ketil** — `3085, 3499, 0` facing north
+      uuid `add30068-d091-4a6e-b006-b9c20ba36864`
+      Examine: "He says he is queueing for water and not for a quiet place to avoid the bank."
+      Part: conversation `edge-well-queue`, lines 4 and 11 of 11
+      Walk: `ct walk 3085,3499,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the right hand, idle `NervousIdle`
+
+- [ ] **Una** — `3085, 3498, 0` facing north
+      uuid `add30069-cd2c-46d7-a5c9-7947ecb13eb4`
+      Examine: "She holds a bucket in one hand and a bank slip in the other and cannot say which is heavier."
+      Part: conversation `edge-well-queue`, lines 5 and 10 of 11
+      Walk: `ct walk 3085,3498,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the left hand, idle `HumanSmugIdle`
+
+- [ ] **Thorold** — `3085, 3497, 0` facing north
+      uuid `add30070-6cda-4f0c-b089-29ef89a332da`
+      Examine: "He has been to the ditch and back twice today and has nothing in his bucket to show for it."
+      Part: conversation `edge-well-queue`, lines 6 and 8 of 11
+      Walk: `ct walk 3085,3497,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the right hand, idle `HumanIdle`
+
+- [ ] **Jory** — `3084, 3499, 0` facing north
+      uuid `add30071-a55e-4c92-8345-2eb3e2dae1ec`
+      Examine: "He has been told to keep away from the ditch and is practising walking away in a straight line."
+      Part: conversation `edge-well-queue`, line 9 of 11
+      Walk: `ct walk 3084,3499,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, idle `ChildPlay2`
+
+### Ardougne: the well south of the zoo (region 10290)
+
+FACTS lists two Ardougne wells. The one at `2639, 3369` is a farm well among potato fields,
+twenty tiles from the nearest citizens, with nothing about it to talk about; the one at
+`2612..2613, 3254..3255` (object 884, 2x2) stands on the road just outside the south wall of
+Ardougne's zoo, with the zoo's food troughs on the other side of the fence, and is the one used. The queue runs
+west from it along `y = 3254`, from `2611, 3254` (touching the well) to `2607, 3254`,
+everyone facing east; FACTS's line is `2611,3254 .. 2605,3254` and is trimmed to five tiles.
+The boulder at `2599..2600, 3255..3256` and the trees to the north and south are clear of
+it. The child, Perkin, stands south of the line at `2609, 3253`. They talk in
+`ard-well-queue`, ten lines, about the market thieves and the zoo's monkeys.
+
+- [ ] **Joyce** — `2611, 3254, 0` facing east
+      uuid `add30072-7f10-4aa7-b21e-feaba9019582`
+      Examine: "She walked out from the market because the well there is always spoken for."
+      Part: conversation `ard-well-queue`, lines 1, 5 and 10 of 10
+      Walk: `ct walk 2611,3254,0` STANDABLE open=N-SW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the right hand, idle `SuzieIdle`
+
+- [ ] **Osbern** — `2610, 3254, 0` facing east
+      uuid `add30073-11be-4511-b8af-88f41d45c180`
+      Examine: "He keeps one hand on his purse and the other on the bucket, and has only two hands."
+      Part: conversation `ard-well-queue`, lines 2 and 9 of 10
+      Walk: `ct walk 2610,3254,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the left hand, idle `HumanIdle`
+
+- [ ] **Petra** — `2609, 3254, 0` facing east
+      uuid `add30074-0984-4215-8894-16c630c77ba8`
+      Examine: "She mucks out at the zoo and has walked here for water no animal has been near."
+      Part: conversation `ard-well-queue`, lines 4 and 7 of 10
+      Walk: `ct walk 2609,3254,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the right hand, idle `Think`
+
+- [ ] **Oswin** — `2608, 3254, 0` facing east
+      uuid `add30075-e155-4ccc-8eee-a67c70e211f7`
+      Examine: "He lost a purse in the market last week and has been looking at everyone's hands since."
+      Part: conversation `ard-well-queue`, line 3 of 10
+      Walk: `ct walk 2608,3254,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the left hand, idle `NervousIdle`
+
+- [ ] **Rosamund** — `2607, 3254, 0` facing east
+      uuid `add30076-04b3-4d27-b92e-f24334339aaf`
+      Examine: "She has not decided whether the market or the zoo is worse for the nerves."
+      Part: conversation `ard-well-queue`, line 8 of 10
+      Walk: `ct walk 2607,3254,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, a bucket in the right hand, idle `HumanSmugIdle`
+
+- [ ] **Perkin** — `2609, 3253, 0` facing east
+      uuid `add30077-8fb8-4e6e-aa7d-db3ef1de3787`
+      Examine: "He has asked six times whether the monkeys can swim and is still waiting to be answered."
+      Part: conversation `ard-well-queue`, line 6 of 10
+      Walk: `ct walk 2609,3253,0` STANDABLE open=NESW walls=---- (2026-10-15)
+      Look: kit-built, idle `ChildStarJump`

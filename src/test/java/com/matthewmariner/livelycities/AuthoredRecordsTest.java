@@ -132,8 +132,13 @@ public class AuthoredRecordsTest
 	 * them, eight in {@code 12338.json} (the garlic lane below Morgan's, Aggie's and Ned's
 	 * doors, the bank and the market) and four in {@code 12340.json} (a ghost tour and a
 	 * farmer at the manor gate). No props.
+	 *
+	 * <p>The other four water queues, 2026-10-15: 24 more citizens, six each (five adults
+	 * with buckets and a child) at Lumbridge's south fountain in {@code 12850.json}, at
+	 * Al Kharid's well in {@code 13105.json}, at Edgeville's well in {@code 12342.json}
+	 * and at the well south of Ardougne's zoo in {@code 10290.json}. No props.
 	 */
-	private static final int SET_PIECE_CITIZENS = 51;
+	private static final int SET_PIECE_CITIZENS = 75;
 
 	/** @see #SET_PIECE_CITIZENS */
 	private static final int SET_PIECE_SCENERY = 2;
@@ -1250,8 +1255,9 @@ public class AuthoredRecordsTest
 			entities.addAll(loader.loadRegion(regionId).getEntities());
 		}
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
-		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more.
-		assertEquals("the whole shipped roster", 364, entities.size());
+		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more;
+		// 364 until the four other water queues added 24 more.
+		assertEquals("the whole shipped roster", 388, entities.size());
 
 		for (EntityDefinition entity : entities)
 		{

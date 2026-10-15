@@ -72,7 +72,7 @@ public class AnimationSkeletonTest
 	 * <p>Pinned, and load-bearing. The comparison below skips a record with only one
 	 * animation, so a bug that made {@link EntityDefinition} drop move animations
 	 * entirely would empty the sample and turn every assertion green. This is the
-	 * number that stops that: 280 of the 320 shipped citizens have both.
+	 * number that stops that: 300 of the 344 shipped citizens have both.
 	 *
 	 * <p>It was 73 of 109 before the top-up pass on 2026-08-29 added 33 citizens to the
 	 * five thin cities, and 106 of 142 before the livery pass on 2026-09-01 added 127
@@ -91,8 +91,12 @@ public class AnimationSkeletonTest
 	 *
 	 * <p>268 of 308 until Draynor's (same day) added 12 more, every one of them a kit-built
 	 * adult carrying both.
+	 *
+	 * <p>280 of 320 until the four other water queues (2026-10-15) added 24 more: twenty
+	 * adults carry both, and the four children carry an idle only, as the earlier
+	 * queues' do.
 	 */
-	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 280;
+	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 300;
 
 	/**
 	 * The one that would have caught all thirteen.
@@ -143,9 +147,13 @@ public class AnimationSkeletonTest
 	 * skips a record whose models nothing in the cache is built out of, so a bug that
 	 * emptied {@link ModelSkeletons} would turn every assertion green.
 	 *
-	 * <p>The arithmetic: 364 shipped records, 16 of them carrying no animation at all,
-	 * leaves 348 this rule could apply to. 323 of those have a body the cache can put a
+	 * <p>The arithmetic: 388 shipped records, 16 of them carrying no animation at all,
+	 * leaves 372 this rule could apply to. 347 of those have a body the cache can put a
 	 * rig on and 25 do not — see {@link #RECORDS_WITH_NO_RIG_EVIDENCE}.
+	 *
+	 * <p>It read 323 of 348 until the four other water queues (2026-10-15): their 24
+	 * citizens wear shipped kits and the child kits, so all 24 landed in the traceable
+	 * bucket.
 	 *
 	 * <p>It read 311 of 336 until Draynor's set pieces (same day): their 12 citizens wear
 	 * shipped kits, so all 12 landed in the traceable bucket.
@@ -163,7 +171,7 @@ public class AnimationSkeletonTest
 	 * added wears a body already in this table, so all 160 landed in the traceable
 	 * bucket and the other side of the split did not move at all.
 	 */
-	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 323;
+	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 347;
 
 	/**
 	 * The other side of that split, pinned so it cannot quietly grow.

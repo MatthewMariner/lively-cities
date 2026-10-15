@@ -86,7 +86,7 @@ final class LivelyEntity
 {
 	/**
 	 * Lighting used by the source dataset's authoring tool. Changing these
-	 * changes the look of all 364 entities, so they stay put.
+	 * changes the look of all 388 entities, so they stay put.
 	 */
 	private static final int LIGHT_AMBIENT = 64;
 	private static final int LIGHT_CONTRAST = 850;
@@ -156,8 +156,8 @@ final class LivelyEntity
 	private final CitizenStroll stroll;
 
 	/**
-	 * What this citizen can say and what it is saying; {@code null} for the 310 of
-	 * 364 shipped entities with nothing authored.
+	 * What this citizen can say and what it is saying; {@code null} for the 334 of
+	 * 388 shipped entities with nothing authored.
 	 *
 	 * <p>Owned here, on the wrapper, rather than in the overlay — see
 	 * {@link CitizenRemarks}. The consequence that matters is one line down in
@@ -340,8 +340,8 @@ final class LivelyEntity
 
 	/**
 	 * @return this citizen's remarks, or {@code null} if it has nothing authored to
-	 * say — which is every {@code Scenery} record and 266 of the 320 citizens (the
-	 * 51 set-piece figures among them, who speak only in scripted conversations if
+	 * say — which is every {@code Scenery} record and 290 of the 344 citizens (the
+	 * 75 set-piece figures among them, who speak only in scripted conversations if
 	 * they speak at all)
 	 */
 	@Nullable

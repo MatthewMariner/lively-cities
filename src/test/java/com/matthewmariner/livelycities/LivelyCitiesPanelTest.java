@@ -72,7 +72,7 @@ public class LivelyCitiesPanelTest
 		assertTrue("Varrock's roster has to be on its card: " + text,
 			text.contains("85 citizens"));
 		assertTrue("and Edgeville's, which is a different number",
-			text.contains("22 citizens"));
+			text.contains("28 citizens"));
 	}
 
 	/**
@@ -165,7 +165,7 @@ public class LivelyCitiesPanelTest
 		assertEquals("every card has to say whether its city is on",
 			City.values().length, count(text, "on"));
 		assertTrue("with the dataset's own count on it: " + text, text.contains("85 citizens"));
-		assertTrue("and Edgeville's, which is a different number", text.contains("22 citizens"));
+		assertTrue("and Edgeville's, which is a different number", text.contains("28 citizens"));
 		assertTrue("the overrides section says something rather than nothing: " + text,
 			text.contains("Nobody is hidden or muted."));
 		assertTrue("and its header counts them",

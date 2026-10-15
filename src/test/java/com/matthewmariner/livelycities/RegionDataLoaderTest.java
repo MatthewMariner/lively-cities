@@ -265,7 +265,9 @@ public class RegionDataLoaderTest
 		}
 
 		assertEquals("region file count", 27, files);
-		assertEquals("citizen count", 320, citizens);
+		// 308 until Draynor's set pieces, 320 until the four other water queues (2026-10-15)
+		// added 24 more.
+		assertEquals("citizen count", 344, citizens);
 		assertEquals("scenery count", 44, scenery);
 		assertEquals("nothing in the shipped data should be skipped", 0, skipped);
 	}
@@ -288,7 +290,9 @@ public class RegionDataLoaderTest
 	 * props; the same day's Varrock set pieces added eight more standing figures (the
 	 * fountain queue) and three more couples, which makes 228 standing and twelve
 	 * strolling. Draynor's, the same day, added twelve standing figures and nothing that
-	 * walks: 240 standing, 245 with the five scripted ones.
+	 * walks: 240 standing, 245 with the five scripted ones. The four other water queues
+	 * (2026-10-15) added twenty-four more standing figures: 264 standing, 269 with the
+	 * five scripted ones.
 	 */
 	@Test
 	public void theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes()
@@ -313,15 +317,15 @@ public class RegionDataLoaderTest
 
 		assertEquals("wandering citizens", 63, (int) byType.get(EntityType.WanderingCitizen));
 		assertEquals("strolling citizens", 12, (int) byType.get(EntityType.StrollingCitizen));
-		assertEquals("stationary citizens", 240, (int) byType.get(EntityType.StationaryCitizen));
+		assertEquals("stationary citizens", 264, (int) byType.get(EntityType.StationaryCitizen));
 		assertEquals("scripted citizens, which behave exactly like stationary ones because "
 			+ "nothing runs their script", 5, (int) byType.get(EntityType.ScriptedCitizen));
 		assertEquals("scenery", 44, (int) byType.get(EntityType.Scenery));
 
-		assertEquals("the five flavours have to be the whole dataset", 364,
+		assertEquals("the five flavours have to be the whole dataset", 388,
 			byType.values().stream().mapToInt(Integer::intValue).sum());
-		assertEquals("and the README's \"245 stand still\" is the two motionless flavours "
-				+ "added together", 245,
+		assertEquals("and the README's \"269 stand still\" is the two motionless flavours "
+				+ "added together", 269,
 			byType.get(EntityType.StationaryCitizen) + byType.get(EntityType.ScriptedCitizen));
 	}
 
@@ -626,17 +630,18 @@ public class RegionDataLoaderTest
 			actual.keySet(), declared.keySet());
 		assertEquals("the README's per-city entity counts", actual, declared);
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
-		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more.
-		assertEquals("and they have to be the whole dataset", 364, total);
+		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more;
+		// 364 until the four other water queues added 24 more.
+		assertEquals("and they have to be the whole dataset", 388, total);
 	}
 
 	/**
 	 * How many citizens each city holds, city by city.
 	 *
 	 * <p><b>The total is not this claim.</b>
-	 * {@link #theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes} pins 308
-	 * citizens across 27 files, and 308 is a sum: deleting a figure from Draynor and adding one to
-	 * Varrock leaves it at 308 and leaves every other count in the suite — the echo
+	 * {@link #theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes} pins 344
+	 * citizens across 27 files, and 344 is a sum: deleting a figure from Draynor and adding one to
+	 * Varrock leaves it at 344 and leaves every other count in the suite — the echo
 	 * figures, the remarks partition, the wander-box count — reachable by luck. What
 	 * the 2026-08-29 top-up actually claims is that five thin cities were brought to
 	 * <b>ten citizens each</b>, and that is a per-city claim which nothing was
@@ -663,18 +668,20 @@ public class RegionDataLoaderTest
 		RegionDataLoader shipped = new RegionDataLoader(TestGson.injected());
 
 		Map<City, Integer> expected = new EnumMap<>(City.class);
-		expected.put(City.AL_KHARID, 24);
-		expected.put(City.ARDOUGNE, 24);
+		// 24 and 24 until the four other water queues (2026-10-15) added six citizens each
+		// to Al Kharid, Ardougne, Edgeville and Lumbridge.
+		expected.put(City.AL_KHARID, 30);
+		expected.put(City.ARDOUGNE, 30);
 		expected.put(City.CATHERBY, 24);
 		// 24 until Draynor's set pieces (same day) added twelve figures beside the quests:
 		// eight in the village (12338.json) and four at the manor gate (12340.json).
 		expected.put(City.DRAYNOR, 36);
-		expected.put(City.EDGEVILLE, 22);
+		expected.put(City.EDGEVILLE, 28);
 		// 26 until the Falador set pieces (NOTICE item 14) added a water queue of eight, a
 		// protest of eleven and three couples on two loops.
 		expected.put(City.FALADOR, 51);
 		expected.put(City.GRAND_EXCHANGE, 24);
-		expected.put(City.LUMBRIDGE, 30);
+		expected.put(City.LUMBRIDGE, 36);
 		// 71 until Varrock's set pieces (same day) added the fountain queue's eight and three
 		// couples; all fourteen ship in 12853.json.
 		expected.put(City.VARROCK, 85);
@@ -705,7 +712,7 @@ public class RegionDataLoaderTest
 		// city, and the totals would still pass if a figure moved between two cities.
 		assertEquals("the nine cities between them claim every shipped region file",
 			27, regions);
-		assertEquals("and hold every shipped citizen", 320, total);
+		assertEquals("and hold every shipped citizen", 344, total);
 	}
 
 	private static void assertArrayEqualsInt(int[] expected, int[] actual)

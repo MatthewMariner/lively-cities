@@ -359,7 +359,289 @@
                 1977
             ],
             "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Joyce",
+            "examineText": "She walked out from the market because the well there is always spoken for.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30072-7f10-4aa7-b21e-feaba9019582",
+            "regionId": 10290,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2611,
+                "y": 3254,
+                "plane": 0
+            },
+            "modelIds": [
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185,
+                543
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                5532,
+                4550,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1690,
+                9884,
+                5562,
+                1840
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Osbern",
+            "examineText": "He keeps one hand on his purse and the other on the bucket, and has only two hands.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30073-11be-4511-b8af-88f41d45c180",
+            "regionId": 10290,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2610,
+                "y": 3254,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185,
+                17371
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                9624,
+                43426,
+                43426,
+                10792
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Petra",
+            "examineText": "She mucks out at the zoo and has walked here for water no animal has been near.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30074-0984-4215-8894-16c630c77ba8",
+            "regionId": 10290,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2609,
+                "y": 3254,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366,
+                543
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                8638,
+                4658,
+                24106,
+                9500,
+                30,
+                10340
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Oswin",
+            "examineText": "He lost a purse in the market last week and has been looking at everyone's hands since.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30075-e155-4ccc-8eee-a67c70e211f7",
+            "regionId": 10290,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2608,
+                "y": 3254,
+                "plane": 0
+            },
+            "modelIds": [
+                6086,
+                249,
+                28515,
+                26619,
+                28285,
+                185,
+                176,
+                17371
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                4550
+            ],
+            "modelRecolorReplace": [
+                50594,
+                30,
+                5678
+            ],
+            "idleAnimation": "NervousIdle"
+        },
+        {
+            "name": "Rosamund",
+            "examineText": "She has not decided whether the market or the zoo is worse for the nerves.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30076-04b3-4d27-b92e-f24334339aaf",
+            "regionId": 10290,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2607,
+                "y": 3254,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185,
+                543
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                10684,
+                54680,
+                20,
+                10684
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Perkin",
+            "examineText": "He has asked six times whether the monkeys can swim and is still waiting to be answered.",
+            "remarks": [],
+            "uuid": "add30077-8fb8-4e6e-aa7d-db3ef1de3787",
+            "regionId": 10290,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2609,
+                "y": 3253,
+                "plane": 0
+            },
+            "modelIds": [
+                56138,
+                56179,
+                56164
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                22426,
+                22424,
+                11162,
+                6550
+            ],
+            "modelRecolorReplace": [
+                1708,
+                32,
+                27044,
+                9644
+            ],
+            "idleAnimation": "ChildStarJump"
         }
     ],
-    "sceneryRoster": []
+    "sceneryRoster": [],
+    "conversations": [
+        {
+            "id": "ard-well-queue",
+            "everyTicks": 10,
+            "lines": [
+                {
+                    "speaker": "add30072-7f10-4aa7-b21e-feaba9019582",
+                    "text": "I walked all the way from the market for this well."
+                },
+                {
+                    "speaker": "add30073-11be-4511-b8af-88f41d45c180",
+                    "text": "I would not leave a stall for a well. Thieves."
+                },
+                {
+                    "speaker": "add30075-e155-4ccc-8eee-a67c70e211f7",
+                    "text": "They took my purse last week. Left me the bucket."
+                },
+                {
+                    "speaker": "add30074-0984-4215-8894-16c630c77ba8",
+                    "text": "They are polite about it, I will say that much."
+                },
+                {
+                    "speaker": "add30072-7f10-4aa7-b21e-feaba9019582",
+                    "text": "At the zoo it is the monkeys who take things."
+                },
+                {
+                    "speaker": "add30077-8fb8-4e6e-aa7d-db3ef1de3787",
+                    "text": "Can monkeys swim? Can they carry a bucket?"
+                },
+                {
+                    "speaker": "add30074-0984-4215-8894-16c630c77ba8",
+                    "text": "They can carry a bucket. Not politely."
+                },
+                {
+                    "speaker": "add30076-04b3-4d27-b92e-f24334339aaf",
+                    "text": "One of them took a whole stall of fruit, I heard."
+                },
+                {
+                    "speaker": "add30073-11be-4511-b8af-88f41d45c180",
+                    "text": "That would be the thieves again, in monkey form."
+                },
+                {
+                    "speaker": "add30072-7f10-4aa7-b21e-feaba9019582",
+                    "text": "It is always the thieves. Even when it is monkeys."
+                }
+            ]
+        }
+    ]
 }
