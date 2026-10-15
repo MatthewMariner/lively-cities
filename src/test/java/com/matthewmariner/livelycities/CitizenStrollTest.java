@@ -320,7 +320,13 @@ public class CitizenStrollTest
 						closest = apart;
 						closestAt = where;
 					}
-					assertTrue(where + ": the lanes stay on their tile, " + apart + " apart", apart <= 81);
+					// Two lane offsets of 40 make 80 apart, and each lane rounds its offset to
+					// whole local units on its own, so each axis of the gap can be out by one:
+					// 80 + sqrt(2) is the honest ceiling. It read 81, which only held because
+					// this samples 31 frames a tick; sampled finer, the gap peaks at 81.04.
+					// Mutation: LANE_OFFSET 41 (82 apart) is red here.
+					assertTrue(where + ": the lanes stay on their tile, " + apart + " apart",
+						apart <= 80 + Math.sqrt(2));
 					assertEquals(where + ": mirrored through the path", 2 * c.getX(), l.getX() + r.getX(), 1);
 					assertEquals(where + ": mirrored through the path", 2 * c.getY(), l.getY() + r.getY(), 1);
 
