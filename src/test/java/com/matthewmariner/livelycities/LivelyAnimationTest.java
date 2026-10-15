@@ -136,6 +136,27 @@ public class LivelyAnimationTest
 		}
 	}
 
+	/**
+	 * The constant the cameo crew added: Rob's White Knight's own stand.
+	 *
+	 * <p>{@code AnimationID.HUMAN_DH_WEAPON_READY} is 2561 by {@code javap -constants} on
+	 * the 1.13.2 jar, and {@code ct seq 2561} reads framemap 0. The framemap is asserted
+	 * here for the same reason as the set pieces' above: Rob has no move animation, so
+	 * {@code AnimationSkeletonTest}'s idle-against-move sweep has nothing to compare it
+	 * with. Mutation: change it to 2562 ({@code HUMAN_DH_WEAPON_WALK}, the walk) and the
+	 * first assertion goes red; delete its {@code AnimationSkeletons} row and the second
+	 * does, with {@code everyAnimationConstantHasAFramemap}.
+	 */
+	@Test
+	public void theCrewsTwoHandedStandIsTheWhiteKnightsOwn()
+	{
+		assertEquals("gameval AnimationID.HUMAN_DH_WEAPON_READY",
+			2561, LivelyAnimation.fromName("TwoHandedReady").getId());
+		assertEquals("TwoHandedReady framemap", (Integer) AnimationSkeletons.HUMAN,
+			AnimationSkeletons.framemapOf(LivelyAnimation.TwoHandedReady));
+		assertEquals("one name for the id", LivelyAnimation.TwoHandedReady, byId(2561));
+	}
+
 	private static LivelyAnimation byId(int id)
 	{
 		for (LivelyAnimation animation : LivelyAnimation.values())
@@ -214,9 +235,10 @@ public class LivelyAnimationTest
 		assertTrue("animation names used by the dataset but absent from the enum: " + missing,
 			missing.isEmpty());
 
-		// Sanity: 61 distinct idleAnimation names and 19 distinct moveAnimation
-		// names across the 27 files, overlapping on BeeIdle alone -> 79 distinct
-		// (54 idles and 72 before the set pieces, 60 and 78 before Draynor's, below).
+		// Sanity: 62 distinct idleAnimation names and 19 distinct moveAnimation
+		// names across the 27 files, overlapping on BeeIdle alone -> 80 distinct
+		// (54 idles and 72 before the set pieces, 60 and 78 before Draynor's, 61 and 79
+		// before the cameo crew, below).
 		// A drop here means definitions stopped resolving names.
 		//
 		// The history, because a number that only ever moves without explanation is
@@ -250,8 +272,13 @@ public class LivelyAnimationTest
 		// 78 -> 79 is Draynor's set pieces (same day): the tour guide at the manor gate
 		// waves her group on with WaveLoop, which the scaffolding added for exactly this
 		// and nothing had used yet. Everything else there plays an idle already counted.
-		assertEquals("distinct animation names in the dataset", 79, ShippedAnimationNames.all().size());
-		assertEquals("distinct animations resolved onto definitions", 79, seen.size());
+		//
+		// 79 -> 80 is the Grand Exchange cameo crew (2026-10-15): Rob stands on his White
+		// Knight's own TwoHandedReady, added to the enum for him. The crew's other moves
+		// change nothing here — MrCream left HumanLeanReady and Sludgellama NervousIdle,
+		// and both are still the idle of townsfolk elsewhere.
+		assertEquals("distinct animation names in the dataset", 80, ShippedAnimationNames.all().size());
+		assertEquals("distinct animations resolved onto definitions", 80, seen.size());
 	}
 
 	/**

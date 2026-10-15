@@ -278,8 +278,11 @@ final class ModelSkeletons
 		body(3114, 0);
 		// NpcID 3680 — "Sailor", stand 808 / walk 819
 		body(3680, 0);
-		// NpcID 4214 — "Hobbes", stand 808 / walk 819
-		body(4214, 0);
+		// NpcID 9005 — "King Lathas" (KINGLATHAS_VIS), stand 808 / walk 819, read with
+		// `ct npc` against OpenRS2 cache #2740. MrCream's body since 2026-10-15; it
+		// replaced NpcID 4214 "Hobbes" the butler, whose row went with it because no
+		// record wears him any more.
+		body(9005, 0);
 		// NpcID 7987 — "Lord Marshal Brogan", stand 2256 / walk 819
 		body(7987, 0);
 

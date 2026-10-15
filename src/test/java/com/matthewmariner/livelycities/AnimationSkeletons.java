@@ -103,6 +103,7 @@ final class AnimationSkeletons
 		put(LivelyAnimation.AngryLoop, HUMAN); // EMOTE_ANGRY_LOOP
 		put(LivelyAnimation.WaveLoop, HUMAN); // EMOTE_WAVE_LOOP
 		put(LivelyAnimation.HumanPumpSink, HUMAN); // HUMAN_PUMP_SINK
+		put(LivelyAnimation.TwoHandedReady, HUMAN); // HUMAN_DH_WEAPON_READY, `ct seq 2561`
 		put(LivelyAnimation.Grabbing, HUMAN); // HUMAN_OPENDOORR
 		put(LivelyAnimation.Eat, HUMAN); // HUMAN_EAT
 		put(LivelyAnimation.RangeCook, HUMAN); // HUMAN_COOKING

@@ -110,7 +110,7 @@ public class CacheIdAuditTest
 	/**
 	 * Every idle/move animation the render core resolves has to appear here by
 	 * name, matching {@code LivelyAnimationTest}'s independently-pinned count of
-	 * 79 distinct names.
+	 * 80 distinct names.
 	 */
 	@Test
 	public void collectsEveryResolvedAnimationNameUsedByTheDataset()
@@ -119,8 +119,9 @@ public class CacheIdAuditTest
 		CacheIdAudit.DatasetIds dataset = CacheIdAudit.collect(loader);
 
 		// 72 until the Falador set pieces (NOTICE item 14) used six names new to the data;
-		// 78 until Draynor's tour guide (same day) waved with WaveLoop.
-		assertEquals(79, dataset.animationIdsByName.size());
+		// 78 until Draynor's tour guide (same day) waved with WaveLoop; 79 until the Grand
+		// Exchange cameo crew (2026-10-15) gave Rob his White Knight's TwoHandedReady.
+		assertEquals(80, dataset.animationIdsByName.size());
 		assertTrue("BeeIdle is used by the dataset and must be one of the collected names",
 			dataset.animationIdsByName.containsKey("BeeIdle"));
 		assertEquals(0, (int) dataset.animationIdsByName.get("BeeIdle"));

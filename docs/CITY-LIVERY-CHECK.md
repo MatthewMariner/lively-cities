@@ -170,7 +170,7 @@ because the figure they were measured against is itself unwalked.
 
 Rows 15 to 21 are at exactly nine. One of them — **Thackeray** — sits on open ground
 *between* two proven tiles rather than out past one: the Child is nine tiles
-north-east of him and Peter and Richard are fourteen to the south-west. That is the
+north-east of him and Walt is fourteen to the south-west. That is the
 better of the two ways to be far away, but it is still far away. The other six are out
 past their nearest proven tile rather than sitting between two: Zaid has a second at
 twelve tiles, but it is further along the same bearing rather than opposite, and
@@ -459,19 +459,25 @@ not obvious from the roster: nine of its ten entities were citizens, but six of
 those are cameos, which are off by default. A player with a stock install saw
 three figures in the busiest place in the game.
 
+**Two anchors here changed after these figures were placed (2026-10-15).** Upstream's
+cook "Richard" is now called "Walt" (NOTICE item 15); he has not moved. And the six
+cameos closed up from a loose arc into a wedge on `3159..3161, 3494..3496`, so the
+`Placed near` distances to Gunnar, Rob and Cazh below are re-measured to their new
+tiles. Those tiles are checked offline with `ct walk` and have not been walked in game.
+
 ### Region 12598 — the Grand Exchange
 
 - [ ] **Havelock** — `3166, 3487, 0`, stationary, facing south
       Examine: "A clerk, off the desk and no happier for it."
       Kit: "Butler Jarvis" (12853) · `ArmsCrossedReady` / `HumanWalk`
       Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`, boots `1945`
-      Placed near: Richard, 3 tiles
+      Placed near: Walt, 3 tiles
 
 - [ ] **Prudence** — `3172, 3491, 0`, stationary, facing east
       Examine: "She has been quoted a price and is thinking about it."
       Kit: "Joanne" (11317) · `Think` / `HumanWalk`
       Livery: Grand Exchange cut 1 — torso `48707`, legs `48690`
-      Placed near: Richard, 3 tiles
+      Placed near: Walt, 3 tiles
 
 - [ ] **Merribold** — `3167, 3492, 0`, stationary, facing north
       Examine: "Holding a place in a queue that has stopped existing."
@@ -481,25 +487,25 @@ three figures in the busiest place in the game.
       hair-and-head kit `391`. Now Nicholson's, the same body under a man's head
       (`217`, jaw `246`) and Nicholson's hat, with the same torso and legs colours.
       **What to look for:** a man's face under the hat.
-      Placed near: Richard, 3 tiles
+      Placed near: Walt, 3 tiles
 
 - [ ] **Quill** — `3173, 3486, 0`, stationary, facing east
       Examine: "Every figure agrees except one, and he has found it."
       Kit: "Brother Edwy" (10290) · `Think` / `HumanWalk`
       Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
-      Placed near: Richard, 4 tiles
+      Placed near: Walt, 4 tiles
 
 - [ ] **Tallow** — `3165, 3484, 0`, stationary, facing west
       Examine: "He buys nothing and knows every price."
       Kit: "Emme" (12853) · `HumanSmugIdle` / `HumanWalk`
       Livery: Grand Exchange cut 3 — torso `48695`, legs `1945`
-      Placed near: Richard, 5 tiles
+      Placed near: Walt, 5 tiles
 
 - [ ] **Winnifred** — `3161, 3490, 0`, stationary, facing south
       Examine: "Waiting on an offer that will not fill today."
       Kit: "Ilsa" (11317) · `SuzieIdle` / `HumanWalk`
       Livery: Grand Exchange cut 1 — torso `48707`, legs `48690`
-      Placed near: Gunnar, 3 tiles
+      Placed near: Gunnar, 4 tiles
       **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
       face and hands rendered that colour. Now `4558`, a fair complexion. **What to
       look for:** a face and hands that are not crimson.
@@ -517,14 +523,14 @@ three figures in the busiest place in the game.
       Examine: "Counting the same coins for the third time."
       Kit: "Bram" (12338) · `Think` / `HumanWalk`
       Livery: Grand Exchange cut 2 — torso `48685`, legs `48668`
-      Placed near: Rob, 3 tiles
+      Placed near: Rob, 4 tiles
       Says: "It was more than this yesterday."
 
 - [ ] **Deverell** — `3160, 3501, 0`, **wanders** `3158,3501 .. 3163,3503`, facing west
       Examine: "Walking the arches because standing still is worse."
       Kit: "H.A.M. Member" (12853) · `HumanIdle` / `HumanWalk`
       Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
-      Placed near: Cazh, 6 tiles
+      Placed near: Cazh, 5 tiles
       **Moved 2026-10-15.** He stood on `3160, 3499`, the north-west arch of the Grand
       Exchange, and his box `3158,3497 .. 3163,3501` held six blocked tiles of the
       arcade (arch walls and pillars). Now two tiles north, and the box is
@@ -546,13 +552,13 @@ three figures in the busiest place in the game.
       Examine: "She has the look of somebody who bought at the top."
       Kit: "Nessa" (11828) · `SuzieIdle` / `HumanWalk`
       Livery: Grand Exchange cut 3 — torso `48695`, legs `1945`
-      Placed near: Richard, 7 tiles
+      Placed near: Walt, 7 tiles
 
 - [ ] **Fitch** — `3176, 3494, 0`, stationary, facing east
       Examine: "Runner for somebody who does not come here himself."
       Kit: "Wilhelm" (10804) · `NervousIdle` / `HumanWalk`
       Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
-      Placed near: Richard, 7 tiles
+      Placed near: Walt, 7 tiles
       **Moved 2026-10-15.** He stood on `3175, 3494`, an arch pillar of the Grand
       Exchange. Now one tile east, clear of it. Checked offline with the collision
       map: `ct walk 3176,3494,0` STANDABLE open=NES- walls=----.

@@ -206,9 +206,10 @@ public interface LivelyCitiesConfig extends Config
 	String CAMEOS_NAME = "Friend cameos (off by default)";
 
 	String CAMEOS_DESCRIPTION =
-		"Adds six named, human-looking figures posing as a group on the north-west side of the "
-			+ "Grand Exchange: caricatures of the plugin author's friends, dressed as a wizard, a "
-			+ "sailor, a Shayzien soldier, a rogue, a butler and a White Knight. This is player-shaped "
+		"Adds six named, human-looking figures standing as one crew on the north-west side of the "
+			+ "Grand Exchange: caricatures of the plugin author's friends, a king out in front with a "
+			+ "wizard, a sailor, a Shayzien soldier, a rogue and a White Knight in a wedge behind "
+			+ "him. This is player-shaped "
 			+ "content and it is deliberately switched off by default — everything else in this "
 			+ "plugin is a townsperson, and a cluster of named humans at the busiest bank in the "
 			+ "game is exactly what gets mistaken for real players. They are cosmetic and local "

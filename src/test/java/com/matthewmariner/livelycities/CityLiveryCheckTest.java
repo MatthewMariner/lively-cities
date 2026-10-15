@@ -1302,11 +1302,16 @@ public class CityLiveryCheckTest
 		// their "add3" records, which is what "this pass added none" means: before this
 		// was split, the first set-piece commit could only have kept it green by
 		// rewriting a true sentence about this pass into a false one.
+		//
+		// The six cameos are left out for the same reason. This pass never touched them,
+		// and on 2026-10-15 their crew re-pose gave Rob TwoHandedReady, a name no other
+		// record uses; counting them would put 73 here for a pass that added nothing.
+		// Without them the figure is still the 72 the document states.
 		TreeSet<Integer> modelIds = new TreeSet<>();
 		TreeSet<String> animations = new TreeSet<>();
 		for (EntityDefinition entity : shipped())
 		{
-			if (entity.getUuid().toString().startsWith("add3"))
+			if (entity.getUuid().toString().startsWith("add3") || entity.isCameo())
 			{
 				continue;
 			}

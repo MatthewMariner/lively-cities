@@ -845,7 +845,9 @@ public class RegionDataLoaderTest
 
 		assertEquals("seated citizens (Sitting, DwarfSit, CatSit, ChurchSitting, GoblinPull)",
 			29, seated);
-		assertEquals("leaning citizens (HumanLeanReady, DwarfLean)", 17, leaning);
+		// 17 until the MrCream cameo (2026-10-15) stopped leaning and became a king with his
+		// arms folded; his lean read in game as bending over.
+		assertEquals("leaning citizens (HumanLeanReady, DwarfLean)", 16, leaning);
 
 		String seated_word = spellOut(seated);
 		String leaning_word = spellOut(leaning);

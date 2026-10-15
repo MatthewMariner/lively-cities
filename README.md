@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.13.2-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-690-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-693-brightgreen)](#development)
 
 </div>
 
@@ -136,9 +136,11 @@ voice back rather than everybody, use the side panel.
 next region crossing.
 
 **Friend cameos** — off by default, and staying that way. Six named, human-looking figures
-posing as a group on the north-west side of the Grand Exchange: caricatures of the author's
-friends, dressed as a wizard, a sailor, a Shayzien soldier, a rogue, a butler and a White
-Knight. Everything else in this plugin is a townsperson; a cluster of named humans at the
+standing as one crew on the north-west side of the Grand Exchange: caricatures of the author's
+friends, posted up in a wedge facing the courtyard. A king in a crown and crimson plate stands
+at the point with his arms folded; a White Knight with his sword on his shoulder and a Shayzien
+soldier with folded arms are at his shoulders, a wizard and a sailor finish the two arms, and a
+hooded rogue looking pleased with himself fills the gap behind. Everything else in this plugin is a townsperson; a cluster of named humans at the
 busiest bank in the game is the one thing here that could be mistaken for real players, so nobody
 sees them unless they tick the box. They obey the Grand Exchange checkbox too, Examine says
 outright that each is a likeness and not a player, and any of them can be hidden or muted
@@ -192,7 +194,7 @@ revived. The demand outlived the maintenance by well over a year.
 retained — that data is hundreds of hours of walking around Gielinor deciding where a person
 should stand, and throwing it away would have been vandalism. See [NOTICE](NOTICE) for exactly
 what is derived: the dataset, the animation-name table, the model lighting constants, and the
-fourteen modifications we have made to their data.
+fifteen modifications we have made to their data.
 
 What is new is everything that stops it dying the same way:
 
@@ -217,7 +219,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **690 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **693 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -305,8 +307,8 @@ Stated plainly, because you will find them anyway.
   the Dark wizard, Nightfire, Dofur and Simon — did have their *walk* corrected, for the
   skeleton reason in [NOTICE](NOTICE); none of them moves, and none of them changed
   position or pose.) Every one is listed with its tile, pose and examine text in
-  [docs/SEATING-CHECK.md](docs/SEATING-CHECK.md), together with seventeen more who *lean*
-  rather than sit and have the same problem in a different shape — forty-six figures on
+  [docs/SEATING-CHECK.md](docs/SEATING-CHECK.md), together with sixteen more who *lean*
+  rather than sit and have the same problem in a different shape — forty-five figures on
   one walk, with a Ground Markers import block covering all of them so the walk is a walk
   rather than a search.
 - **One cameo's costume is an approximation, and it is the one wearing armour.** Peter
@@ -378,8 +380,9 @@ Stated plainly, because you will find them anyway.
   be rearranged without moving a skin tone onto a garment or moving the game's own face
   colour off the slot the author put it on, and if its source is not sitting on
   something, holding something, or lined up against a piece of scenery.
-- **The cameo tiles have not been walked on.** The six were placed off the Grand Exchange's
-  wiki map, not by standing there. To stop that becoming a figure inside a bank booth, a cameo
+- **The cameo tiles have not been walked on.** The six were first placed off the Grand
+  Exchange's wiki map, and their crew's wedge (2026-10-15) has been checked offline against the
+  game's collision map tile by tile, but nobody has stood there to look. To stop that becoming a figure inside a bank booth, a cameo
   is the one kind of authored figure whose tile has to pass the game's own collision map before
   it will render — so a bad tile means an absent cameo rather than a broken-looking one. If one
   of them never appears with the setting on, that is what happened; please report the tile.
@@ -404,7 +407,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 690 tests
+./gradlew build            # compile and run the 693 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)
