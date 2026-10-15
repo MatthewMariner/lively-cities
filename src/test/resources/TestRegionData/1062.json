@@ -74,6 +74,34 @@
         {"x": 3000, "y": 3800, "plane": 0},
         {"x": 3033, "y": 3800, "plane": 0}
       ]
+    },
+    {
+      "id": "holey",
+      "waypoints": [
+        {"x": 3000, "y": 3900, "plane": 0},
+        {"x": 3005, "plane": 0},
+        {"x": 3005, "y": 3905, "plane": 0}
+      ]
+    },
+    {
+      "id": "off-the-map",
+      "waypoints": [
+        {"x": 0, "y": 3950, "plane": 0},
+        {"x": 3005, "y": 3950, "plane": 0}
+      ]
+    },
+    {
+      "waypoints": [
+        {"x": 3000, "y": 3960, "plane": 0},
+        {"x": 3005, "y": 3960, "plane": 0}
+      ]
+    },
+    {
+      "id": "  ",
+      "waypoints": [
+        {"x": 3000, "y": 3970, "plane": 0},
+        {"x": 3005, "y": 3970, "plane": 0}
+      ]
     }
   ],
   "citizenRoster": [
@@ -106,6 +134,16 @@
       "idleAnimation": "HumanIdle",
       "moveAnimation": "HumanWalk",
       "route": "far"
+    },
+    {
+      "name": "Upstairs walker",
+      "uuid": "aaaaaaaa-0000-4000-8000-000000005062",
+      "entityType": "StrollingCitizen",
+      "worldLocation": {"x": 3000, "y": 3000, "plane": 1},
+      "modelIds": [100],
+      "idleAnimation": "HumanIdle",
+      "moveAnimation": "HumanWalk",
+      "route": "fine"
     },
     {
       "name": "Bystander",
