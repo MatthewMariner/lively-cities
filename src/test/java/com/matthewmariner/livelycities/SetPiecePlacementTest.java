@@ -175,6 +175,13 @@ public class SetPiecePlacementTest
 	 * had before the move (four protesters' tiles in the box); Dunstan's put back to {@code 2963..2970, 3382..3387} (the ring's
 	 * north side and the flagpole); and the {@code add3} filter dropped, which reports the
 	 * ordinary citizens who stand inside wanderers' boxes all over the dataset.
+	 *
+	 * <p>The same day the check grew from each set piece's own tile to every tile of the
+	 * Falador cannon's 3x3 and the statue's tile. Mutations, each red, and each green
+	 * under the anchor-only version of this test: Amice and her box moved to
+	 * {@code 2968..2970, 3372..3374}, which takes in the cannon's corner {@code 2968, 3374}
+	 * and none of its other tiles; and a box over {@code 2965, 3380..3381}, which takes in
+	 * the statue and no figure.
 	 */
 	@Test
 	public void noWanderBoxTakesInASetPieceTile()

@@ -17,11 +17,11 @@ was forty-six until 2026-10-15, when the MrCream cameo stopped leaning, and fort
 until Marchant and Pettigrew stopped too; see the Leaning section.) The
 livery pass on 2026-09-01 added 127 citizens, and it is true that not one of them
 is seated: every pose in it is a standing one, for the same reason given below. But
-a lean is a standing pose too, and fifteen of the 127 use `HumanLeanReady` — the
+a lean is a standing pose too, and thirteen of the 127 use `HumanLeanReady` — the
 same animation the pre-existing leaning figures below already use — which has
 exactly the same problem sitting does: a lean with no wall behind it reads as
 falling over. This file used to say the livery pass added nothing to check, and
-that was wrong; the fifteen are added to the Leaning section below, with their
+that was wrong; the thirteen are added to the Leaning section below, with their
 tiles. The top-up pass added 33 citizens to Al Kharid, Catherby, Falador, Ardougne
 and Draynor, and that claim holds — not one of them is posed `Sitting`, `DwarfSit`,
 `CatSit`, `ChurchSitting` or leaning — so it contributes nothing here. Their own
@@ -259,9 +259,10 @@ same problem in a different shape — a lean with no wall behind it reads as fal
 over. One of them — Kaldrik — predates both later passes; the other
 thirteen were added by the livery pass on 2026-09-01, spread across Ardougne (1),
 Catherby (2), Falador (1), Draynor (1), Edgeville (3), Lumbridge (2), Varrock (1)
-and Al Kharid (2), and were never added to this list until now. (The pass added two
-more at the Grand Exchange, Marchant and Pettigrew; see below.) They are on the same walk and in the same Ground Markers block, which is
-why that block has forty-three entries and not twenty-nine.
+and Al Kharid (2), and were never added to this list until now. They are on the same
+walk and in the same Ground Markers block, which is why that block has
+forty-three entries and not twenty-nine. (The pass added two more leaners at the Grand
+Exchange, Marchant and Pettigrew, who have since been stood upright; see below.)
 
 There were seventeen until 2026-10-15. The MrCream cameo at the Grand Exchange leaned
 too, on `HumanLeanReady` with nothing behind him, and in game it read as a man bending

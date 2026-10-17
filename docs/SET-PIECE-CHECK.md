@@ -376,7 +376,7 @@ and the teleport spot clear, so you land beside the crowd and not inside it.
       Part: none
       Walk: `ct walk 2965,3383,0` STANDABLE open=NESW walls=---- (2026-10-15)
       Look: model 2281, in the back rank directly behind Ivo, so from the teleport spot
-      it flies over the statue
+      it flies over the statue.
 
 The multicannon is a 3x3 object drawn centred on its tile, so it covers
 `2966..2968, 3374..3376`, the soil and grass south-east of the teleport spot. All nine
@@ -1141,8 +1141,8 @@ they cross, `R` and `E` the walkers' anchors):
   `3165, 3492`, where a player stands to use the clerk, stays free, and whoever is
   there is who the queue is waiting for. Rowe, at the back, says he is not queueing
   and is minding the arch; he is seven tiles south of it now, at the far end of the
-  row, with the clear walk to the booth between him and it. The cameo crew is six columns west, so the queue reads as its own group and
-  not as the crew's tail, and the pillar pair's nearest member, Thackeray at
+  row, with the clear walk to the booth between him and it. The cameo crew is five
+  columns west, so the queue reads as its own group and not as the crew's tail, and the pillar pair's nearest member, Thackeray at
   `3170, 3495`, is three tiles from Rowe.
 - **Three by the south-east pillar** (`ge-market-talk`, twelve lines, every 13 ticks):
   Marchant stands by the pillar's inner face at `3172, 3484` (its wall is on his east
@@ -1196,8 +1196,7 @@ south wall and nowhere near the groups; the dataset still derives 51.
 **What to look for.** The queue standing in a row beside the north booth, facing the
 player tile with a player on it, and nobody standing in the path from the north arch to
 that tile; the three by the south-east pillar and the two by the north-east
-one facing each other rather than past each other, and the two leaners against stone and
-not against air; the ring couple abreast round the outside of the arches with Deverell
+one facing each other rather than past each other; the ring couple abreast round the outside of the arches with Deverell
 opposite them, and nobody walking through an arch pillar; the road couple coming in
 through the east gate side by side, pausing on the floor and going back out on the next
 row, with Fitch passing them going the other way; and nobody standing in the line
