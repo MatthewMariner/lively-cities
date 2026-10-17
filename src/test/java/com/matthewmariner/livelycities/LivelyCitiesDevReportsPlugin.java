@@ -11,8 +11,8 @@ import net.runelite.client.RuneLite;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.plugins.Plugin;
-import net.runelite.client.plugins.PluginDependency;
 import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.plugins.PluginManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -57,26 +57,30 @@ import org.slf4j.LoggerFactory;
  *
  * <h2>How it reaches the stopwatch</h2>
  *
- * <p>{@link PluginDependency} makes RuneLite build this plugin's injector as a
- * <i>child</i> of {@link LivelyCitiesPlugin}'s (see {@code PluginManager.instantiate}:
- * with one dependency the parent injector is {@code deps.get(0).getInjector()}), and
- * bind that plugin instance into it. So {@link #livelyCities} is the running plugin,
- * and {@link #stopwatch()} reads the very {@link FrameTimings} singleton
- * {@code EntityScene} is measuring into.
+ * <p>It asks {@link PluginManager} for the loaded {@link LivelyCitiesPlugin} the first
+ * time it needs it ({@link #livelyCities()}), so {@link #stopwatch()} reads the very
+ * {@link FrameTimings} singleton {@code EntityScene} is measuring into. Until RuneLite
+ * 1.13 this was a {@code @PluginDependency}, which built this plugin's injector as a
+ * child of {@link LivelyCitiesPlugin}'s. 1.13 builds a dependent plugin's injector from
+ * the dependency's {@code getPublicModule()} instead, and refuses to load it when there is
+ * none ("Plugin dependency LivelyCitiesPlugin does not expose any services"). Publishing a
+ * module from the shipped plugin for the sake of a test-source-set tool would put dev
+ * plumbing in the jar the hub reviews, so the lookup lives here. Observed 2026-10-17: the
+ * first {@code --audit} after the 1.13.2 bump wrote no report because this plugin never
+ * loaded.
  *
  * <p><b>Deliberately not {@code @Inject FrameTimings}.</b> That would rely on Guice
  * hoisting the just-in-time binding into the root injector so both plugins share one
  * instance — which it does do, but a mistake there produces a report full of zeros
  * rather than an error, and a silently-wrong instrument is the one failure this whole
  * class of tooling exists to prevent. Going through the plugin instance cannot be
- * wrong: if the dependency were unmet, RuneLite throws
- * {@code PluginInstantiationException} at load and nothing starts.
+ * wrong: if Lively Cities is not loaded the lookup finds nothing, this says so once in
+ * the log, and no report is written.
  *
  * <p>{@link #regionDataLoader} <i>is</i> injected directly, and the asymmetry is the
  * explanation: it is a stateless reader of classpath resources, so a second instance
  * would give identical answers. The stopwatch is state, and there must be exactly one.
  */
-@PluginDependency(LivelyCitiesPlugin.class)
 @PluginDescriptor(
 	name = "Lively Cities dev reports",
 	description = "Developer-only: writes the Lively Cities frame-timing and cache-id reports",
@@ -114,11 +118,15 @@ public class LivelyCitiesDevReportsPlugin extends Plugin
 	private static final Logger log = LoggerFactory.getLogger(LivelyCitiesDevReportsPlugin.class);
 
 	/**
-	 * The running {@link LivelyCitiesPlugin}, bound into this plugin's parent injector
-	 * by {@link PluginDependency}. Read only for {@link #stopwatch()}.
+	 * The running {@link LivelyCitiesPlugin}, found by {@link #livelyCities()} the first
+	 * time it is needed; a test sets it directly. Read only through that method.
 	 */
-	@Inject
 	LivelyCitiesPlugin livelyCities;
+
+	@Inject
+	PluginManager pluginManager;
+
+	private boolean warnedMissing;
 
 	@Inject
 	Client client;
@@ -148,7 +156,35 @@ public class LivelyCitiesDevReportsPlugin extends Plugin
 	 */
 	FrameTimings stopwatch()
 	{
-		return livelyCities.frameTimings;
+		LivelyCitiesPlugin owner = livelyCities();
+		return owner == null ? null : owner.frameTimings;
+	}
+
+	/**
+	 * The loaded {@link LivelyCitiesPlugin}, looked up once through {@link PluginManager}
+	 * (see the class javadoc for why not {@code @PluginDependency}), or {@code null} if it
+	 * is not loaded, which is said once in the log.
+	 */
+	LivelyCitiesPlugin livelyCities()
+	{
+		if (livelyCities == null && pluginManager != null)
+		{
+			for (Plugin plugin : pluginManager.getPlugins())
+			{
+				if (plugin instanceof LivelyCitiesPlugin)
+				{
+					livelyCities = (LivelyCitiesPlugin) plugin;
+					break;
+				}
+			}
+		}
+		if (livelyCities == null && !warnedMissing)
+		{
+			warnedMissing = true;
+			log.warn("Lively Cities dev reports: Lively Cities itself is not loaded, so there is "
+				+ "nothing to report on");
+		}
+		return livelyCities;
 	}
 
 	@Override
@@ -161,7 +197,8 @@ public class LivelyCitiesDevReportsPlugin extends Plugin
 			clientThread.invoke(this::runCacheAudit);
 		}
 
-		if (stopwatch().isEnabled())
+		FrameTimings timings = stopwatch();
+		if (timings != null && timings.isEnabled())
 		{
 			// Said out loud, because a measurement running silently is a measurement
 			// somebody forgets is running — and because "is it actually on?" is the
@@ -234,7 +271,8 @@ public class LivelyCitiesDevReportsPlugin extends Plugin
 	@Subscribe(priority = -1f)
 	public void onGameTick(GameTick event)
 	{
-		if (!livelyCities.processedGameTick())
+		LivelyCitiesPlugin owner = livelyCities();
+		if (owner == null || !owner.processedGameTick())
 		{
 			return;
 		}
@@ -283,7 +321,7 @@ public class LivelyCitiesDevReportsPlugin extends Plugin
 	void reportFrameTimings()
 	{
 		FrameTimings frameTimings = stopwatch();
-		if (!frameTimings.hasSamples())
+		if (frameTimings == null || !frameTimings.hasSamples())
 		{
 			return;
 		}
