@@ -677,11 +677,12 @@ public class CameoPlacementTest
 	 *
 	 * <p>The half of the old spacing rule that survived the crew, unchanged in substance:
 	 * every cameo is at least {@link #MIN_SEPARATION_TILES} from every other record in the
-	 * Grand Exchange's file, upstream or ours. Mutation: move "Crispin" from 3156,3497 to
-	 * 3158,3495, one tile from Gunnar, and this goes red while the wedge stays green.
-	 * (Until Sludgellama moved in on 2026-10-15 the mutation was 3158,3497, one tile from
-	 * him; that tile is now two from the nearest of the crew and the move stays green, so
-	 * it was re-chosen and re-run.)
+	 * Grand Exchange's file, upstream or ours. Mutation: move "Crispin" from 3168,3492, his
+	 * place in the booth queue's row, to 3162,3495, one tile from Peter, Cazh and MrCream,
+	 * and this goes red while the wedge stays green (re-run 2026-10-15). The note used to
+	 * start from 3156,3497, which was Crispin's tile before the Exchange was re-staged and
+	 * then before the queue was moved off the way in from the north arch; a mutation has to
+	 * start from a tile the record is on, so re-choose it whenever he moves.
 	 */
 	@Test
 	public void theCrewKeepsItsDistanceFromEverybodyElse()

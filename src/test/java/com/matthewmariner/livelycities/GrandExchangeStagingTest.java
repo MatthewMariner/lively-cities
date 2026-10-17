@@ -32,7 +32,7 @@ import static org.junit.Assert.assertTrue;
  * three groups on the Exchange's floor and six walk two loops. Nothing else in the build
  * knows that, so nothing would notice one of them drifting back to standing alone: the
  * placement and route tests ask whether a tile is shared or on a path, not whether the
- * person on it is with anybody. This holds the staging to its four rules.
+ * person on it is with anybody. This holds the staging to its five rules.
  *
  * <ul>
  *   <li><b>Nobody stands alone.</b> Every standing townsperson speaks in a conversation,
@@ -51,6 +51,12 @@ import static org.junit.Assert.assertTrue;
  *   <li><b>No route crowds the crew or crosses the desk.</b> Every tile a lap passes
  *       through (the engine's own {@link CitizenRoute#tileAt}) is at least
  *       {@link #ROUTE_CLEARANCE_FROM_CREW} tiles from every cameo, and off the desk.</li>
+ *   <li><b>Nobody stands where players walk to the booth.</b> The north booth's player
+ *       tiles are reached from the arch's gap by stepping diagonally and then straight,
+ *       the way the plugin's own walkers and the game's both do ({@link #approachTiles}).
+ *       No standing townsperson is on any tile of any of those walks. The queue used to
+ *       stand in a column on the last stretch of them, {@code x = 3165}, and it was a
+ *       queue in everybody's way.</li>
  * </ul>
  *
  * <p>The checklist half reads the table at the end of the Grand Exchange section of
@@ -66,7 +72,7 @@ import static org.junit.Assert.assertTrue;
  * run, because that case looked only for his name and the facing rule says it too, so
  * every case now looks for its own rule's sentence); skipping the
  * all-speakers-stand test fails "Prudence joins the queue"; deleting the queue's booth
- * test fails "the queue faces north"; dropping the 45-degree comparison fails "Tallow
+ * test fails "the queue faces east"; dropping the 45-degree comparison fails "Tallow
  * turns his back"; deleting the partner-lane comparison fails "Ottoline swaps lanes"; the
  * solo check, "Fitch falls in with the couple" (which survived the first run the same way,
  * Prudence's lane check naming him too); the crew and desk comparisons, their two
@@ -80,11 +86,25 @@ import static org.junit.Assert.assertTrue;
  * two tiles from Sludgellama now that he stands straight behind the king at
  * {@code 3160, 3495}; it used {@code 3157, 3497}, two from his old tile, until he moved.
  *
+ * <p>The queue was moved off the way in from the north arch later that day (a column up
+ * {@code x = 3165} became a row along {@code y = 3492}), and the checks were re-broken
+ * against it, each red. The queue case used to face the queue north and look for the word
+ * "booth"; a row facing north is not a queue by that rule at all, so it fell through to the
+ * facing-the-centre rule, whose message names the conversation {@code ge-booth-queue}, and
+ * the word matched there: the case would have passed with the booth test deleted. It now
+ * faces the row east and looks for the booth rule's own sentence, and deleting the booth
+ * test (making its condition {@code false && ...}) turns it red. Deleting the approach
+ * rule turns red the case that puts all four back in the old column (which the facing rule
+ * alone passes, asserted in the same place) and the one that puts Crispin on the
+ * diagonal; and on the shipped file, Crispin back on {@code 3165, 3495} turns all three
+ * tests red.
+ *
  * <p>The neighbouring guards were re-broken against the new tiles the same day, each red:
  * {@link SetPiecePlacementTest#noSetPieceSharesATileAndNothingStandsOnARoute} with
  * Marchant moved onto the east road at {@code 3180, 3489};
  * {@link CameoPlacementTest#theCrewKeepsItsDistanceFromEverybodyElse} with Crispin moved to
- * {@code 3158, 3497}, the mutation its own javadoc names; and
+ * {@code 3158, 3497}, the mutation its own javadoc named then (it names
+ * {@code 3162, 3495} now that the queue has moved, and that was re-run red); and
  * {@link SetPiecePlacementTest#twoCouplesOnOneRouteNeverShareATileOrTradeTiles} with the
  * east road walked out and back along one row, {@code y = 3490}, which puts Fitch on
  * Prudence and Quill's tile.
@@ -128,6 +148,18 @@ public class GrandExchangeStagingTest
 	private static final List<WorldPoint> EXCHANGE_BOOTHS = Arrays.asList(
 		new WorldPoint(3164, 3492, 0), new WorldPoint(3165, 3492, 0),
 		new WorldPoint(3164, 3487, 0), new WorldPoint(3165, 3487, 0));
+
+	/**
+	 * The north arch's gap, {@code x 3162..3167, y 3499..3500}: the tiles between the two
+	 * pillars, which is where a player enters the compound from the north.
+	 */
+	private static final int GAP_MIN_X = 3162;
+	private static final int GAP_MAX_X = 3167;
+	private static final int GAP_MIN_Y = 3499;
+	private static final int GAP_MAX_Y = 3500;
+
+	/** The row of the north booth's two player tiles. */
+	private static final int NORTH_BOOTH_Y = 3492;
 
 	/** cos 45 degrees, rounded down: how squarely a ring member has to face its centre. */
 	private static final double FACING_CONE = 0.70;
@@ -200,12 +232,28 @@ public class GrandExchangeStagingTest
 		assertProblem("Prudence, a walker, joins the queue's conversation",
 			clean.speaking("ge-booth-queue", "Prudence"), "ge-booth-queue");
 
-		Staging north = clean;
+		Staging east = clean;
 		for (String name : Arrays.asList("Winnifred", "Havelock", "Crispin", "Rowe"))
 		{
-			north = north.with(name, f -> f.facing(1024));
+			east = east.with(name, f -> f.facing(1536));
 		}
-		assertProblem("the queue faces north, away from the booth", north, "booth");
+		assertProblem("the queue faces east, away from the booth", east,
+			"is not a player's tile at an Exchange booth");
+		// The queue as it stood until it was moved off the way in: the column up x = 3165, which
+		// is itself a valid queue by the facing rule, so only the approach rule can object.
+		Staging column = clean;
+		int row = 3493;
+		for (String name : Arrays.asList("Winnifred", "Havelock", "Crispin", "Rowe"))
+		{
+			int y = row++;
+			column = column.with(name, f -> f.at(3165, y).facing(0));
+		}
+		assertEquals("the old column is a queue facing a booth, so the facing rule is satisfied",
+			new ArrayList<String>(), facingOnly(problems(column)));
+		assertProblem("the queue stands in the column up x = 3165, in the players' way", column,
+			"walk from the north arch to the north booth");
+		assertProblem("Crispin steps back into the way in on the diagonal",
+			clean.with("Crispin", f -> f.at(3164, 3497)), "Crispin stands on 3164,3497");
 		assertProblem("Tallow turns his back on the group", clean.with("Tallow", f -> f.facing(512)),
 			"Tallow faces 512");
 		assertProblem("Ottoline swaps lanes, so the couple walks in one",
@@ -245,6 +293,17 @@ public class GrandExchangeStagingTest
 		for (Figure figure : staging.figures)
 		{
 			byName.put(figure.name, figure);
+		}
+
+		Set<WorldPoint> approach = approachTiles();
+		for (Figure figure : staging.figures)
+		{
+			if (figure.route == null
+				&& approach.contains(new WorldPoint(figure.x, figure.y, figure.plane)))
+			{
+				problems.add(figure.name + " stands on " + figure.x + "," + figure.y + ", a tile "
+					+ "on the walk from the north arch to the north booth");
+			}
 		}
 
 		for (Figure figure : staging.figures)
@@ -368,6 +427,41 @@ public class GrandExchangeStagingTest
 			}
 		}
 		return problems;
+	}
+
+	/**
+	 * Every tile on a walk from the north arch's gap to a player's tile at the north booth,
+	 * the booth tiles themselves included: from each gap tile, one step a tick by the
+	 * signum of the distance left on each axis (diagonal until one axis is level, then
+	 * straight), which is how {@code ct walk --path} steps and how a player's own walk
+	 * runs when nothing is in the way.
+	 */
+	static Set<WorldPoint> approachTiles()
+	{
+		Set<WorldPoint> tiles = new LinkedHashSet<>();
+		for (WorldPoint booth : EXCHANGE_BOOTHS)
+		{
+			if (booth.getY() != NORTH_BOOTH_Y)
+			{
+				continue;
+			}
+			for (int y = GAP_MIN_Y; y <= GAP_MAX_Y; y++)
+			{
+				for (int x = GAP_MIN_X; x <= GAP_MAX_X; x++)
+				{
+					int atX = x;
+					int atY = y;
+					tiles.add(new WorldPoint(atX, atY, booth.getPlane()));
+					while (atX != booth.getX() || atY != booth.getY())
+					{
+						atX += Integer.signum(booth.getX() - atX);
+						atY += Integer.signum(booth.getY() - atY);
+						tiles.add(new WorldPoint(atX, atY, booth.getPlane()));
+					}
+				}
+			}
+		}
+		return tiles;
 	}
 
 	/** A queue faces the booth it waits for; any other group faces its own centre. */
@@ -500,6 +594,20 @@ public class GrandExchangeStagingTest
 			}
 		}
 		return problems;
+	}
+
+	/** The problems that are about facing, which is every one that is not about the way in. */
+	private static List<String> facingOnly(List<String> problems)
+	{
+		List<String> out = new ArrayList<>();
+		for (String problem : problems)
+		{
+			if (!problem.contains("walk from the north arch to the north booth"))
+			{
+				out.add(problem);
+			}
+		}
+		return out;
 	}
 
 	private static void assertProblem(String what, Staging staging, String mentions)

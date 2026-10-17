@@ -325,7 +325,7 @@ and the teleport spot clear, so you land beside the crowd and not inside it.
       Walk: `ct walk 2966,3382,0` STANDABLE open=NESW walls=---- (2026-10-15)
       Look: the statue's north-east corner. Dressed as NPC 11011 (Protester), placard
       42324 in the right hand, idle `AngryLoop`; the placard held, and not floating while
-      the arms move
+      the arms move.
 
 - [ ] **Clement** — `2963, 3380, 0` facing north-east
       uuid `add30016-ae28-4b9f-a461-9c14227f9ea2`
@@ -333,7 +333,7 @@ and the teleport spot clear, so you land beside the crowd and not inside it.
       Part: conversation `fal-protest`, lines 8, 19 and 30 of 31
       Walk: `ct walk 2963,3380,0` STANDABLE open=NESW walls=---- (2026-10-15)
       Look: south-west of the statue, between Osmund and Rohese. Dressed as NPC 11004
-      (Protester), placard 42324 in the right hand, idle `ProtesterReady`
+      (Protester), placard 42324 in the right hand, idle `ProtesterReady`.
 
 - [ ] **Old protester** — `2964, 3383, 0` facing south-east
       uuid `add30017-ba40-4378-9821-ee5b3f2792b7`
@@ -342,7 +342,7 @@ and the teleport spot clear, so you land beside the crowd and not inside it.
       Walk: `ct walk 2964,3383,0` STANDABLE open=NESW walls=---- (2026-10-15)
       Look: in the back rank, west of the flagpole, looking over Felice's shoulder.
       Dressed as NPC 2987 (the Port Phasmatys ghost protester), placard 5399, idle
-      `ProtestReady`
+      `ProtestReady`.
 
 - [ ] **Benedict** — `2966, 3383, 0` facing south-west
       uuid `add30018-abf5-4d19-ad7f-ed3addbdc357`
@@ -359,7 +359,7 @@ and the teleport spot clear, so you land beside the crowd and not inside it.
       Part: conversation `fal-protest`, lines 11 and 22 of 31
       Walk: `ct walk 2967,3380,0` STANDABLE open=NESW walls=---- (2026-10-15)
       Look: south-east of the statue, between Lambert and Warin. Dressed as NPC 11008
-      (Protester), placard 42324 in the right hand, idle `ProtesterReady`
+      (Protester), placard 42324 in the right hand, idle `ProtesterReady`.
 
 - [ ] **Dwarf multicannon** — `2967, 3375, 0` facing east
       uuid `add30020-af63-42d0-8657-9be149b21828`
@@ -1105,11 +1105,11 @@ they cross, `R` and `E` the walkers' anchors):
 3499 ......r....##......##....r............##...###.
 3498 .....r....##.........#....r...............###..
 3497 ....r......................r.............###...
-3496 ...r......C.C...Q...........r............##....
-3495 ...r...#....C...Q....P.P#...r............#.....
-3494 ...r.##...CCC...Q........##.r............#...##
-3493 ...r.#..........Q........##.r...........###..##
-3492 ...r...........XX...........r............#.....
+3496 ...r......C.C...............r............##....
+3495 ...r...#....C........P.P#...r............#.....
+3494 ...r.##...CCC............##.r............#...##
+3493 ...r.#...................##.r...........###..##
+3492 ...r...........XXQQQQ.......r............#.....
 3491 ...r..........####..........r..................
 3490 ...R..........####B....EeEee+eeeeeeeeeeeeeeee..
 3489 ...r.........B####B.W..eeeeE+eeeeeeeeeeeeeeee..
@@ -1132,19 +1132,25 @@ they cross, `R` and `E` the walkers' anchors):
 **The groups.** Nine stand, in three groups, all inside the ring of arches.
 
 - **The queue at the north Exchange booth** (`ge-booth-queue`, twelve lines, every 11
-  ticks): four in a line along `x = 3165` from `3165, 3493` to `3165, 3496`, all facing
-  south at the booth. The front stands on the tile behind the booth's own, so
+  ticks): four in a row along `y = 3492` from `3166, 3492` to `3169, 3492`, all facing
+  west at the booth's player tile. They used to stand in a column up `x = 3165`, which
+  is the straight line a player takes from the north arch's gap (`3162..3167`,
+  `3499..3500`) to `3165, 3492`, and anyone walking in to use the clerk walked through
+  the queue. The row starts beside that tile, on the end of the desk, and runs east
+  away from the approach, so the way in from the arch is clear all the way down.
   `3165, 3492`, where a player stands to use the clerk, stays free, and whoever is
-  there is who the queue is waiting for. Rowe, at the back, is two tiles short of the
-  north arch and says he is minding it. The cameo crew is four columns west, so the
-  queue reads as its own group and not as the crew's tail.
+  there is who the queue is waiting for. Rowe, at the back, says he is not queueing
+  and is minding the arch; he is seven tiles south of it now, at the far end of the
+  row, with the clear walk to the booth between him and it. The cameo crew is six columns west, so the queue reads as its own group and
+  not as the crew's tail, and the pillar pair's nearest member, Thackeray at
+  `3170, 3495`, is three tiles from Rowe.
 - **Three by the south-east pillar** (`ge-market-talk`, twelve lines, every 13 ticks):
-  Marchant leans on the pillar's inner face at `3172, 3484` (its wall is on his east
+  Marchant stands by the pillar's inner face at `3172, 3484` (its wall is on his east
   edge), Tallow faces him from `3170, 3484` across one empty tile, and Merribold stands
   on `3171, 3485` between them, facing the gap. Marchant explains the market; Merribold
   is still listening.
 - **Two by the north-east pillar** (`ge-pillar-pair`, six lines, every 15 ticks):
-  Pettigrew leans on that pillar's inner face at `3172, 3495`, Thackeray faces him from
+  Pettigrew stands by that pillar's inner face at `3172, 3495`, Thackeray faces him from
   `3170, 3495`. The bank deposit box is at `3174, 3493`, two tiles from Pettigrew, and
   nobody stands beside it.
 
@@ -1187,8 +1193,9 @@ strollers, which never seed one, so the Grand Exchange still derives exactly two
 at that density, both echoes of the Squirrel at `3179, 3457` and `3179, 3459`, outside the
 south wall and nowhere near the groups; the dataset still derives 51.
 
-**What to look for.** The queue facing the booth in a straight line with a player at the
-booth in front of it; the three by the south-east pillar and the two by the north-east
+**What to look for.** The queue standing in a row beside the north booth, facing the
+player tile with a player on it, and nobody standing in the path from the north arch to
+that tile; the three by the south-east pillar and the two by the north-east
 one facing each other rather than past each other, and the two leaners against stone and
 not against air; the ring couple abreast round the outside of the arches with Deverell
 opposite them, and nobody walking through an arch pillar; the road couple coming in
@@ -1198,10 +1205,10 @@ between the south arch and the south booth, which is where players walk.
 
 | Figure | Tile | Facing | Talks in | Walks | Walk |
 |---|---|---|---|---|---|
-| **Winnifred** | `3165, 3493, 0` | south | `ge-booth-queue` | stands | `ct walk 3165,3493,0` STANDABLE open=NESW walls=---- |
-| **Havelock** | `3165, 3494, 0` | south | `ge-booth-queue` | stands | `ct walk 3165,3494,0` STANDABLE open=NESW walls=---- |
-| **Crispin** | `3165, 3495, 0` | south | `ge-booth-queue` | stands | `ct walk 3165,3495,0` STANDABLE open=NESW walls=---- |
-| **Rowe** | `3165, 3496, 0` | south | `ge-booth-queue` | stands | `ct walk 3165,3496,0` STANDABLE open=NESW walls=---- |
+| **Winnifred** | `3166, 3492, 0` | west | `ge-booth-queue` | stands | `ct walk 3166,3492,0` STANDABLE open=NE-W walls=--S- |
+| **Havelock** | `3167, 3492, 0` | west | `ge-booth-queue` | stands | `ct walk 3167,3492,0` STANDABLE open=NESW walls=---- |
+| **Crispin** | `3168, 3492, 0` | west | `ge-booth-queue` | stands | `ct walk 3168,3492,0` STANDABLE open=NESW walls=---- |
+| **Rowe** | `3169, 3492, 0` | west | `ge-booth-queue` | stands | `ct walk 3169,3492,0` STANDABLE open=NESW walls=---- |
 | **Merribold** | `3171, 3485, 0` | south | `ge-market-talk` | stands | `ct walk 3171,3485,0` STANDABLE open=NESW walls=---- |
 | **Tallow** | `3170, 3484, 0` | east | `ge-market-talk` | stands | `ct walk 3170,3484,0` STANDABLE open=NESW walls=---- |
 | **Marchant** | `3172, 3484, 0` | west | `ge-market-talk` | stands | `ct walk 3172,3484,0` STANDABLE open=N-SW walls=-E-- |

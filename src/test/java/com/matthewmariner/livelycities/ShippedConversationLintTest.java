@@ -65,7 +65,7 @@ public class ShippedConversationLintTest
 	 * water queues (2026-10-15), one each in {@code 12850.json}, {@code 13105.json},
 	 * {@code 12342.json} and {@code 10290.json}; twenty-one since the Grand Exchange was
 	 * re-staged (same day), which adds five to {@code 12598.json} (the booth queue, the
-	 * three by the south-west pillar, the two by the south-east one and two couples).
+	 * three by the south-east pillar, the two by the north-east one and two couples).
 	 * Mutation: an over-long line in {@code fal-pump-queue} turned this red on that data
 	 * (2026-10-14), and the same in {@code ge-booth-queue} did on the Grand Exchange's
 	 * (2026-10-15).

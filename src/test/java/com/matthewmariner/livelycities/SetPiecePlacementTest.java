@@ -1,6 +1,7 @@
 package com.matthewmariner.livelycities;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -57,6 +58,23 @@ public class SetPiecePlacementTest
 {
 	/** The set pieces' uuid prefix; {@link AuthoredRecordsTest} owns it. */
 	private static final String MARKER = "add3";
+
+	/**
+	 * Set-piece props that are drawn bigger than the one tile they are placed on, by uuid,
+	 * with how many tiles they reach on each side of it. The Falador multicannon
+	 * ({@code add30020-...}, model 2328, placed on {@code 2967, 3375}) is a 3x3 visual
+	 * centred on its tile, and {@code docs/SET-PIECE-CHECK.md} gives its footprint as
+	 * {@code 2966..2968, 3374..3376}: radius 1. The flagpole (model 2281) is one tile.
+	 */
+	private static final Map<String, Integer> PROP_RADIUS = Collections.singletonMap(
+		"add30020-af63-42d0-8657-9be149b21828", 1);
+
+	/**
+	 * The Statue of Saradomin, a 1x1 game object (gameval {@code falador_statue_saradomin},
+	 * read with {@code ct locs 11828 --near 2965,3381,1}). It is not in the dataset, the
+	 * protest ring is built round it, and a wanderer walking through it walks through stone.
+	 */
+	private static final WorldPoint FALADOR_STATUE = new WorldPoint(2965, 3381, 0);
 
 	@Test
 	public void noSetPieceSharesATileAndNothingStandsOnARoute()
@@ -181,17 +199,50 @@ public class SetPiecePlacementTest
 			}
 		}
 
+		// Every tile a set piece takes, not only its anchor: a prop that is bigger than the
+		// tile it is placed on covers more, and so does the game's own scenery the set pieces
+		// are built round. Both are listed above, with where each number comes from.
+		Map<String, List<WorldPoint>> taken = new LinkedHashMap<>();
+		int multiTileProps = 0;
+		for (EntityDefinition piece : setPieces)
+		{
+			WorldPoint at = piece.getWorldLocation();
+			Integer radius = PROP_RADIUS.get(piece.getUuid().toString());
+			multiTileProps += radius == null ? 0 : 1;
+			int reach = radius == null ? 0 : radius;
+			List<WorldPoint> tiles = new ArrayList<>();
+			for (int dx = -reach; dx <= reach; dx++)
+			{
+				for (int dy = -reach; dy <= reach; dy++)
+				{
+					tiles.add(new WorldPoint(at.getX() + dx, at.getY() + dy, at.getPlane()));
+				}
+			}
+			taken.put(piece.label() + " at " + at.getX() + "," + at.getY(), tiles);
+		}
+		assertEquals("multi-tile props found among the set pieces: if the cannon's uuid changed "
+			+ "its footprint has silently stopped being checked", PROP_RADIUS.size(), multiTileProps);
+		taken.put("the Statue of Saradomin at " + FALADOR_STATUE.getX() + "," + FALADOR_STATUE.getY(),
+			Collections.singletonList(FALADOR_STATUE));
+
 		List<String> problems = new ArrayList<>();
+		int tilesChecked = 0;
+		for (List<WorldPoint> tiles : taken.values())
+		{
+			tilesChecked += tiles.size();
+		}
 		for (EntityDefinition wanderer : wanderers)
 		{
 			EntityDefinition.WanderBox box = wanderer.getWanderBox();
-			for (EntityDefinition piece : setPieces)
+			for (Map.Entry<String, List<WorldPoint>> entry : taken.entrySet())
 			{
-				WorldPoint at = piece.getWorldLocation();
-				if (at.getPlane() == box.getPlane() && box.contains(at.getX(), at.getY()))
+				for (WorldPoint at : entry.getValue())
 				{
-					problems.add(wanderer.label() + " wanders " + box + ", which takes in "
-						+ piece.label() + " at " + at.getX() + "," + at.getY());
+					if (at.getPlane() == box.getPlane() && box.contains(at.getX(), at.getY()))
+					{
+						problems.add(wanderer.label() + " wanders " + box + ", which takes in "
+							+ entry.getKey() + " (tile " + at.getX() + "," + at.getY() + ")");
+					}
 				}
 			}
 		}
@@ -202,6 +253,8 @@ public class SetPiecePlacementTest
 		// his box away (63 before).
 		assertEquals("wander boxes checked", 62, wanderers.size());
 		assertEquals("set pieces checked against them", 77, setPieces.size());
+		// 77 anchors, eight more tiles for the cannon's 3x3, and the statue.
+		assertEquals("tiles checked against them", 77 + 8 + 1, tilesChecked);
 	}
 
 	/**

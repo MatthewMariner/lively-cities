@@ -311,8 +311,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3165,
-                "y": 3494,
+                "x": 3167,
+                "y": 3492,
                 "plane": 0
             },
             "modelIds": [
@@ -324,7 +324,7 @@
                 26630,
                 185
             ],
-            "baseOrientation": 0,
+            "baseOrientation": 512,
             "modelRecolorFind": [
                 8741,
                 25238,
@@ -519,8 +519,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3165,
-                "y": 3493,
+                "x": 3166,
+                "y": 3492,
                 "plane": 0
             },
             "modelIds": [
@@ -533,7 +533,7 @@
                 433,
                 7366
             ],
-            "baseOrientation": 0,
+            "baseOrientation": 512,
             "modelRecolorFind": [
                 6798,
                 4550,
@@ -610,8 +610,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3165,
-                "y": 3495,
+                "x": 3168,
+                "y": 3492,
                 "plane": 0
             },
             "modelIds": [
@@ -624,7 +624,7 @@
                 26630,
                 176
             ],
-            "baseOrientation": 0,
+            "baseOrientation": 512,
             "modelRecolorFind": [
                 25238,
                 8741,
@@ -728,7 +728,7 @@
                 65313,
                 48690
             ],
-            "idleAnimation": "HumanLeanReady"
+            "idleAnimation": "HumanSmugIdle"
         },
         {
             "name": "Ottoline",
@@ -872,8 +872,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3165,
-                "y": 3496,
+                "x": 3169,
+                "y": 3492,
                 "plane": 0
             },
             "modelIds": [
@@ -886,7 +886,7 @@
                 182,
                 9763
             ],
-            "baseOrientation": 0,
+            "baseOrientation": 512,
             "modelRecolorFind": [
                 8741,
                 25238,
@@ -945,7 +945,7 @@
                 1945,
                 37776
             ],
-            "idleAnimation": "HumanLeanReady"
+            "idleAnimation": "ArmsCrossedReady"
         }
     ],
     "sceneryRoster": [

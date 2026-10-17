@@ -310,8 +310,8 @@ Stated plainly, because you will find them anyway.
   the Dark wizard, Nightfire, Dofur and Simon — did have their *walk* corrected, for the
   skeleton reason in [NOTICE](NOTICE); none of them moves, and none of them changed
   position or pose.) Every one is listed with its tile, pose and examine text in
-  [docs/SEATING-CHECK.md](docs/SEATING-CHECK.md), together with sixteen more who *lean*
-  rather than sit and have the same problem in a different shape — forty-five figures on
+  [docs/SEATING-CHECK.md](docs/SEATING-CHECK.md), together with fourteen more who *lean*
+  rather than sit and have the same problem in a different shape — forty-three figures on
   one walk, with a Ground Markers import block covering all of them so the walk is a walk
   rather than a search.
 - **One cameo's costume is an approximation, and it is the one wearing armour.** Peter
