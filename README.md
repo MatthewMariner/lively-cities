@@ -194,7 +194,7 @@ revived. The demand outlived the maintenance by well over a year.
 retained — that data is hundreds of hours of walking around Gielinor deciding where a person
 should stand, and throwing it away would have been vandalism. See [NOTICE](NOTICE) for exactly
 what is derived: the dataset, the animation-name table, the model lighting constants, and the
-seventeen modifications we have made to their data.
+eighteen modifications we have made to their data.
 
 What is new is everything that stops it dying the same way:
 

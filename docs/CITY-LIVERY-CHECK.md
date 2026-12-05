@@ -27,7 +27,7 @@ rather than chosen. `NOTICE` item 12 says which asset, city by city.
 | Al Kharid | `55085` h53/s6/l45 | `55072` h53/s6/l32 | `99` h0/s0/l99 |
 | Draynor | `23351` h22/s6/l55 | `23334` h22/s6/l38 | `54049` h52/s6/l33 |
 | Catherby | `34490` h33/s5/l58 | `34472` h33/s5/l40 | `12845` h12/s4/l45 |
-| Grand Exchange | `48695` h47/s4/l55 | `48678` h47/s4/l38 | `1945` h1/s7/l25 |
+| Grand Exchange | `47415` h46/s2/l55 | `45` h0/s0/l45 | `1945` h1/s7/l25 |
 | Edgeville | — | — | — |
 
 **† Varrock's trim is measured and is worn by nobody.** Varrock's eight figures use
@@ -39,6 +39,20 @@ least one shipped record, and
 `CityLiveryCheckTest.everyPublishedLiveryColourIsWornExceptTheOneNamedHere` is what
 stops that list of exceptions growing quietly. If Varrock ever gains a fourth cut,
 that test goes red and this footnote comes out.
+
+**The Grand Exchange is dressed by a calmer rule (issue #13, 2026-12-05).** Its first
+livery was `48695` h47/s4 on the torso and a darker cut of the same violet on the
+legs, so fifteen of the eighteen figures a stock install shows there wore one
+saturated violet from collar to ankle. Its torso is now the hue and saturation the
+game's own Grand Exchange clerks wear (NPCs 2148 to 2151 paint `47382`, h46/s2) at
+three lightnesses, and its legs are plain trousers that ordinary NPCs in the cache
+wear: `45` mid grey (Banker, Bank guard), `24` charcoal (Barman), `3980` dark brown
+(Man, Woman, Child), `8472` olive brown (Beggar, Fisherman) and `43420` dark blue (the
+sailing captains). Its legs column above is the first of those. Nobody there wears
+one colour on torso and legs, no shirt or trouser colour covers more than five of
+the fifteen, and the trim stays on the two pairs of boots.
+`CityLiveryCheckTest.aCalmCityWearsAQuietShirtOverPlainTrousers` holds it to that,
+with a saturation ceiling of 3, and every other city to the rule below, unchanged.
 
 **Each city keeps its own colour on the torso in every cut.** That is the invariant
 the walk should judge, and it is the one the data actually holds: Falador's torso is
@@ -57,7 +71,8 @@ images of each other:
 Four records, and until 2026-08-30 this section claimed the white-first/blue-first
 split was "enforced by construction", which those four are the counterexample to.
 They are kept rather than repainted, because each still wears its own city's colour
-on the torso and cut 3 does the same thing in all eight liveried cities — but the
+on the torso and cut 3 does the same thing in every other city that has one, the
+Grand Exchange excepted since 2026-12-05 — but the
 safety argument is now the measurement rather than the construction. **The two blues
 are three hue rungs of sixty-four apart — 16.9°, not the nineteen degrees this
 document used to claim** — which is a real but narrow separation, so *whether a
@@ -69,7 +84,8 @@ The separation is pinned by
 **Edgeville deliberately has none.** See its section.
 
 Within a city, four "cuts" vary the lightness of the torso and legs, and cut 3
-swaps the darker leg shade for the city's trim. **They do not vary the boots.** Only
+swaps the darker leg shade for the city's trim. (The Grand Exchange has six: three
+shirt lightnesses, each over two of the plain trousers.) **They do not vary the boots.** Only
 **8 of the 127** carry a boot slot at all, because a record repaints a slot only
 where its donor kit already aimed at one, and 22 of the 24 donor kits never aim at
 the boots base `4626`. The eight come from two donor kits — "Butler Jarvis" (6) and
@@ -480,12 +496,24 @@ checked again with `ct walk` and the old tiles are in each entry's note; nobody'
 kit, colours, pose or examine text changed. Thackeray, the one Grand Exchange row in the
 reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 
+**All fifteen were re-dressed on 2026-12-05 (issue #13)**, and nobody moved. They
+wore one violet on torso and legs; each now wears a greyer violet shirt over plain
+trousers (see the livery section at the top), and every group and couple below is in
+different outfits: the queue is cuts 1, 0, 2 and 3 from the front, the south-east
+pillar 2, 3 and 4, the north-east pillar 5 and 0, the ring 4, 5 and 1, and the east
+road 2, 1 and 0. Upstream's Child, who wanders north of the Exchange, had the same
+near-white `10351` on torso and legs and now wears `3980` dark-brown trousers, the
+colour the game's own Child (NPC 1132) wears on the same legs model `56184` (`NOTICE`
+item 18). **What to look for:** a shirt that reads as muted violet or plum rather than
+bright purple, trousers that read as cloth rather than bare legs, and the two cities
+the walk should not confuse, this one and Al Kharid, still apart.
+
 ### Region 12598 — the Grand Exchange
 
 - [ ] **Havelock** — `3167, 3492, 0`, stationary, facing west
       Examine: "A clerk, off the desk and no happier for it."
       Kit: "Butler Jarvis" (12853) · `ArmsCrossedReady` / `HumanWalk`
-      Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`, boots `1945`
+      Livery: Grand Exchange cut 0 — torso `47415`, legs `45`, boots `1945`
       **Re-staged 2026-10-15.** Was `3166, 3487`, on the desk's corner beside the south booth. Now
       second in the queue at the north Exchange booth. `ct walk 3165,3494,0`
       STANDABLE open=NESW walls=----.
@@ -499,7 +527,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Prudence** — `3172, 3490, 0`, **strolls** `ge-east-road`, facing west
       Examine: "She has been quoted a price and is thinking about it."
       Kit: "Joanne" (11317) · `Think` / `HumanWalk`
-      Livery: Grand Exchange cut 1 — torso `48707`, legs `48690`
+      Livery: Grand Exchange cut 2 — torso `47405`, legs `24`
       **Re-staged 2026-10-15.** Was `3172, 3491`, stationary. Now walks the east road
       with Quill, lane -1; this tile is her anchor, the loop's inner turn.
       `ct walk 3172,3490,0` STANDABLE open=NESW walls=----.
@@ -508,7 +536,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Merribold** — `3171, 3485, 0`, stationary, facing south
       Examine: "Holding a place in a queue that has stopped existing."
       Kit: "Nicholson" (12342) · `HumanIdle` / `HumanWalk`
-      Livery: Grand Exchange cut 2 — torso `48685`, legs `48668`
+      Livery: Grand Exchange cut 2 — torso `47405`, legs `24`
       **Re-based 2026-10-15.** He wore Sefton's kit, a man's body under the female
       hair-and-head kit `391`. Now Nicholson's, the same body under a man's head
       (`217`, jaw `246`) and Nicholson's hat, with the same torso and legs colours.
@@ -521,7 +549,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Quill** — `3174, 3490, 0`, **strolls** `ge-east-road`, facing west
       Examine: "Every figure agrees except one, and he has found it."
       Kit: "Brother Edwy" (10290) · `Think` / `HumanWalk`
-      Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
+      Livery: Grand Exchange cut 1 — torso `47425`, legs `3980`
       **Re-staged 2026-10-15.** Was `3173, 3486`, stationary. Now walks the east road
       with Prudence, lane +1; this tile is his anchor. `ct walk 3174,3490,0`
       STANDABLE open=NESW walls=----.
@@ -530,7 +558,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Tallow** — `3170, 3484, 0`, stationary, facing east
       Examine: "He buys nothing and knows every price."
       Kit: "Emme" (12853) · `HumanSmugIdle` / `HumanWalk`
-      Livery: Grand Exchange cut 3 — torso `48695`, legs `1945`
+      Livery: Grand Exchange cut 3 — torso `47415`, legs `43420`
       **Re-staged 2026-10-15.** Was `3165, 3484`, facing west. Now faces Marchant
       across one tile by the south-east pillar. `ct walk 3170,3484,0` STANDABLE
       open=NESW walls=----.
@@ -539,7 +567,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Winnifred** — `3166, 3492, 0`, stationary, facing west
       Examine: "Waiting on an offer that will not fill today."
       Kit: "Ilsa" (11317) · `SuzieIdle` / `HumanWalk`
-      Livery: Grand Exchange cut 1 — torso `48707`, legs `48690`
+      Livery: Grand Exchange cut 1 — torso `47425`, legs `3980`
       **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
       face and hands rendered that colour. Now `4558`, a fair complexion. **What to
       look for:** a face and hands that are not crimson.
@@ -556,7 +584,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Bosley** — `3152, 3490, 0`, **strolls** `ge-ring`, facing north
       Examine: "He came for one thing and is leaving with four."
       Kit: "Charlie" (12852) · `HumanIdle` / `HumanWalk`
-      Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
+      Livery: Grand Exchange cut 4 — torso `47425`, legs `8472`
       **Re-based 2026-10-15.** He wore Andre's kit, a man's body under the female
       hair-and-head kit `391`. Now Charlie's, the same body under a man's head
       (`217`, jaw `246`), every colour kept. **What to look for:** a man's face.
@@ -568,7 +596,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Crispin** — `3168, 3492, 0`, stationary, facing west
       Examine: "Counting the same coins for the third time."
       Kit: "Bram" (12338) · `Think` / `HumanWalk`
-      Livery: Grand Exchange cut 2 — torso `48685`, legs `48668`
+      Livery: Grand Exchange cut 2 — torso `47405`, legs `24`
       Says: "It was more than this yesterday."
       **Re-staged 2026-10-15.** Was `3156, 3497`, facing north. Now third in the
       queue. `ct walk 3165,3495,0` STANDABLE open=NESW walls=----.
@@ -580,7 +608,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Deverell** — `3160, 3502, 0`, **strolls** `ge-ring`, facing east
       Examine: "Walking the arches because standing still is worse."
       Kit: "H.A.M. Member" (12853) · `HumanIdle` / `HumanWalk`
-      Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
+      Livery: Grand Exchange cut 1 — torso `47425`, legs `3980`
       **Moved 2026-10-15.** He stood on `3160, 3499`, the north-west arch of the Grand
       Exchange, and his box `3158,3497 .. 3163,3501` held six blocked tiles of the
       arcade (arch walls and pillars). He moved two tiles north to `3160, 3501`, with
@@ -594,7 +622,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Marchant** — `3172, 3484, 0`, stationary, facing west
       Examine: "He is explaining the market to somebody who left."
       Kit: "Idris" (10804) · `HumanSmugIdle` / `HumanWalk`
-      Livery: Grand Exchange cut 1 — torso `48707`, legs `48690`
+      Livery: Grand Exchange cut 4 — torso `47425`, legs `8472`
       **Face repainted 2026-10-14.** The skin slot was `43030`, a flat grey, so the
       face and hands rendered that colour. Now `3507`, a ruddy tan. **What to look
       for:** a face and hands that are not grey.
@@ -611,7 +639,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Ottoline** — `3152, 3488, 0`, **strolls** `ge-ring`, facing north
       Examine: "She has the look of somebody who bought at the top."
       Kit: "Nessa" (11828) · `SuzieIdle` / `HumanWalk`
-      Livery: Grand Exchange cut 3 — torso `48695`, legs `1945`
+      Livery: Grand Exchange cut 5 — torso `47405`, legs `43420`
       **Re-staged 2026-10-15.** Was `3170, 3496`, stationary. Now walks the ring with
       Bosley, lane +1; this tile is her anchor. `ct walk 3152,3488,0` STANDABLE
       open=NESW walls=----.
@@ -620,7 +648,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Fitch** — `3176, 3489, 0`, **strolls** `ge-east-road`, facing east
       Examine: "Runner for somebody who does not come here himself."
       Kit: "Wilhelm" (10804) · `NervousIdle` / `HumanWalk`
-      Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`
+      Livery: Grand Exchange cut 0 — torso `47415`, legs `45`
       **Moved 2026-10-15.** He stood on `3175, 3494`, an arch pillar of the Grand
       Exchange, and moved one tile east, clear of it, to `3176, 3494`.
       **Re-staged later the same day.** Now walks the east road alone, half a lap
@@ -632,7 +660,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Thackeray** — `3170, 3495, 0`, stationary, facing east
       Examine: "He has read the whole board and is starting over."
       Kit: "Demon Butler" (12853) · `Think` / `HumanWalk`
-      Livery: Grand Exchange cut 2 — torso `48685`, legs `48668`
+      Livery: Grand Exchange cut 5 — torso `47405`, legs `43420`
       **Re-staged 2026-10-15.** Was `3178, 3503`, out on the north-east lawn and nine
       tiles from anything proven. Now faces Pettigrew across one tile by the
       north-east pillar. `ct walk 3170,3495,0` STANDABLE open=NESW walls=----.
@@ -641,7 +669,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Rowe** — `3169, 3492, 0`, stationary, facing west
       Examine: "Minding the north arch, or standing near it."
       Kit: "Sergeant Damien" (12853) · `ArmsCrossedReady` / `HumanWalk`
-      Livery: Grand Exchange cut 1 — torso `48707`, legs `48690`
+      Livery: Grand Exchange cut 3 — torso `47415`, legs `43420`
       **Re-staged 2026-10-15.** Was `3183, 3509`, by the benches on the north-east
       lawn, nowhere near an arch. Now the back of the queue, two tiles short of the
       north arch, which is as near as he can mind it without standing in it.
@@ -656,7 +684,7 @@ reach table, is off it: he is six tiles from Walt now, not nine from the Child.
 - [ ] **Pettigrew** — `3172, 3495, 0`, stationary, facing west
       Examine: "Out of the crowd on purpose."
       Kit: "Mysterious Old Man" (12853) · `ArmsCrossedReady` / `HumanWalk`
-      Livery: Grand Exchange cut 0 — torso `48695`, legs `48678`, boots `1945`
+      Livery: Grand Exchange cut 0 — torso `47415`, legs `45`, boots `1945`
       **Re-staged 2026-10-15.** Was `3175, 3463`, outside the south wall with
       nothing to lean on. Now leans on the north-east pillar's inner face, two tiles
       from the bank deposit box (`3174, 3493`) rather than beside it.
@@ -684,10 +712,12 @@ anybody has stood on.
 **Al Kharid's magenta is one of three purples in the set, and they are the closest
 colours in it.** `NOTICE` item 12 has the measurements; the short version is that
 Al Kharid's `55085` (h53, `#A310A0`), Draynor's trim `54049` (h52, `#6F0C77`) and the
-Grand Exchange's `48695` (h47, `#6830AB`) are one, six and five hue rungs from each
+Grand Exchange's `47415` (h46, `#644B90`) are one, seven and six hue rungs from each
 other. **Only the one-rung gap is tighter than the Falador/Lumbridge blue pair** every
-other paragraph in this file worries about; at six and five rungs the other two are
+other paragraph in this file worries about; at seven and six rungs the other two are
 wider than it, and this paragraph claimed all three were tighter until 2026-08-31.
+(The Grand Exchange's torso was `48695`, h47/s4 `#6830AB`, until 2026-12-05; at
+saturation 2 it is also far greyer than either.)
 
 **And the pair that actually collides is on the legs, which this file never looked
 at.** Al Kharid's cut-0 legs `55072` (`#740C72`, h53/s6/l32) and Draynor's trim

@@ -139,6 +139,55 @@ public class CityLiveryCheckTest
 	/** How far from a proven tile earns a row in the document's reach table. */
 	private static final int PROVEN_REACH_THRESHOLD = 9;
 
+	/**
+	 * Cities dressed by the calmer rule, which issue #13 asked for after the first
+	 * livery read in game as fifteen people in one saturated violet top to toe.
+	 *
+	 * <p>A city on this list keeps its torso in its own hue, as every city does, but no
+	 * more saturated than {@link #CALM_TORSO_SATURATION_CEILING}; its legs are one of
+	 * {@link #NEUTRAL_TROUSERS} or a darker cut of the torso's own hue; nobody in it wears
+	 * one colour on both; and no single torso or trouser colour covers more than a third
+	 * of its figures. Every other city is held to the original rule, unchanged. The Grand
+	 * Exchange went first because it is where every player passes through; the others
+	 * wait until somebody has looked at it in game.
+	 */
+	private static final TreeSet<String> CALM_CITIES = new TreeSet<>(
+		Collections.singletonList(City.GRAND_EXCHANGE.getLabel()));
+
+	/**
+	 * The most saturated a calm city's torso may be. Three is what the game's own
+	 * Grand Exchange clerks wear: NPC definitions 2148 to 2151 in the cache paint their
+	 * torso and legs {@code 47382} (h46/s2/l22) and {@code 47502} (h46/s3/l14). The
+	 * first livery took that uniform's hue and wore it at saturation 4, a rung louder
+	 * than the clerks themselves.
+	 */
+	private static final int CALM_TORSO_SATURATION_CEILING = 3;
+
+	/**
+	 * Plain trousers a calm city may put on anybody, each a {@code find 25238} legs
+	 * colour that ordinary NPCs wear in the game's own cache (NPC config, index 2 group
+	 * 9, read 2026-12-05). The counts are definitions, not names:
+	 *
+	 * <ul>
+	 *   <li>{@code 45} h0/s0/l45, mid grey: 34 definitions, Banker, Bank guard,
+	 *       Financial Wizard, Citizen, Man;</li>
+	 *   <li>{@code 24} h0/s0/l24, charcoal: 29, Barman, Butler Jones, Wesley;</li>
+	 *   <li>{@code 3980} h3/s7/l12, dark brown: 26, Man, Woman, Child, Eric;</li>
+	 *   <li>{@code 8472} h8/s2/l24, olive brown: 24, Beggar, Fisherman, Flower Girl,
+	 *       Port worker;</li>
+	 *   <li>{@code 43420} h42/s3/l28, dark blue: 24, the sailing captains, Dock worker,
+	 *       Customs officer.</li>
+	 * </ul>
+	 *
+	 * <p>None is inside {@link CitizenEcho#isFlesh}'s gamut, which {@code BodySlotLintTest}
+	 * holds every legs slot to; the commoner browns in the cache ({@code 5652},
+	 * {@code 4769}) are, and would read as bare legs. A neutral trouser is not a livery,
+	 * so two cities wearing the same one is not the collision the overlap check below
+	 * is looking for.
+	 */
+	private static final TreeSet<Integer> NEUTRAL_TROUSERS = new TreeSet<>(
+		Arrays.asList(24, 45, 3980, 8472, 43420));
+
 	@Test
 	public void theChecklistNamesEveryLiveriedFigureExactlyOnce() throws IOException
 	{
@@ -527,6 +576,11 @@ public class CityLiveryCheckTest
 	 * <p>Only lightness moves, which is precisely what a "cut" is, and cut 3 is the case
 	 * the second clause exists for. Editing an entry cannot satisfy any of it.
 	 *
+	 * <p><b>A city on {@link #CALM_CITIES} answers the legs clause differently</b>: its
+	 * legs are one of {@link #NEUTRAL_TROUSERS}, or a darker cut of its own torso's hue,
+	 * and its trim stays off the legs. The rest of the calmer rule is
+	 * {@link #aCalmCityWearsAQuietShirtOverPlainTrousers}.
+	 *
 	 * <p><b>The trim is the exception to the overlap rule and it is deliberate.</b> Three
 	 * cities answer their cut 3 with the same white {@code 99}, so the overlap check
 	 * forgives a colour two cities both publish <i>as their trim</i> and nothing else:
@@ -594,6 +648,15 @@ public class CityLiveryCheckTest
 				sameShade(torso, table.torso));
 
 			int legs = painted(record, LEGS_BASE);
+			if (CALM_CITIES.contains(city.getLabel()))
+			{
+				assertTrue(name + " wears " + describe(legs) + " on its legs, and " + city
+						+ " is dressed by the calmer rule: plain trousers, one of "
+						+ NEUTRAL_TROUSERS + ", or a darker cut of its torso "
+						+ describe(torso),
+					NEUTRAL_TROUSERS.contains(legs) || darkerCutOf(legs, torso));
+				continue;
+			}
 			assertTrue(name + " wears " + describe(legs) + " on its legs, and " + city
 					+ " publishes legs " + describe(table.legs) + " and a trim of "
 					+ describe(table.trim) + " — a cut-3 figure wears the trim exactly, "
@@ -623,6 +686,8 @@ public class CityLiveryCheckTest
 				{
 					shared.remove(published.get(a).trim);
 				}
+				// Plain trousers belong to nobody. See NEUTRAL_TROUSERS.
+				shared.removeAll(NEUTRAL_TROUSERS);
 				assertTrue(a + " and " + b + " wear the same colours: " + shared,
 					shared.isEmpty());
 			}
@@ -641,8 +706,10 @@ public class CityLiveryCheckTest
 			assertEquals(outfit + " is written under more than one cut number",
 				1, cutsByOutfit.get(outfit).size());
 		}
+		// 31 until issue #13, when the Grand Exchange's four cuts became six: three shirt
+		// lightnesses over five plain trousers, so that no two of a group match.
 		assertEquals("city-and-cut pairs, each of which has to name exactly one outfit",
-			31, outfitsByCut.size());
+			33, outfitsByCut.size());
 
 		TreeMap<String, Integer> cutCounts = new TreeMap<>();
 		for (String city : cutsByCity.keySet())
@@ -655,12 +722,107 @@ public class CityLiveryCheckTest
 		expected.put("Catherby", 4);
 		expected.put("Draynor", 4);
 		expected.put("Falador", 4);
-		expected.put("Grand Exchange", 4);
+		expected.put("Grand Exchange", 6);
 		expected.put("Lumbridge", 4);
 		// Varrock's eight figures are three cuts. Its trim is measured and unworn —
 		// see VARROCKS_UNWORN_TRIM.
 		expected.put("Varrock", 3);
 		assertEquals("cuts per city", expected, cutCounts);
+	}
+
+	/**
+	 * <b>A calm city wears a quiet shirt over plain trousers, and not one outfit.</b>
+	 *
+	 * <p>Issue #13: at the Grand Exchange fifteen of the eighteen figures a stock install
+	 * shows wore one saturated violet, torso and legs, so the busiest place in the game
+	 * read as a uniform rather than a crowd. The rule that allowed it was the one above,
+	 * which moves only lightness and lets the legs be the torso's own hue. That rule
+	 * still holds for every city not on {@link #CALM_CITIES}. A calm city must also:
+	 *
+	 * <ul>
+	 *   <li>keep its published torso, and every torso it wears, at or under
+	 *       {@link #CALM_TORSO_SATURATION_CEILING};</li>
+	 *   <li>never put one colour on a figure's torso and legs;</li>
+	 *   <li>spread its figures so no single torso colour, and no single trouser colour,
+	 *       covers more than a third of them.</li>
+	 * </ul>
+	 *
+	 * <p>The legs half (plain trousers or a darker cut of the hue) is asserted in
+	 * {@link #theLiveryIsOneSetPerCityAndNoTwoCitiesShareOne} with the rest of the legs
+	 * rule, so the two rules cannot disagree about which city is calm.
+	 *
+	 * <p>Mutations (issue #13), each made in the data and the document together so the
+	 * entry-by-entry test stays green: every Grand Exchange torso and the table moved up
+	 * to saturation 4 fails the ceiling here and nowhere else; Fitch given trousers the
+	 * colour of his shirt fails here and on the legs rule; Prudence moved onto the
+	 * cut-0 shirt, making six of fifteen, fails the third; taking the Grand Exchange off
+	 * {@link #CALM_CITIES} fails here on the count and on the legs rule at Bosley's olive
+	 * trousers; and a Lumbridge figure in grey {@code 45} trousers still fails the
+	 * original legs rule, so the neutral set is not open to cities that did not opt in.
+	 */
+	@Test
+	public void aCalmCityWearsAQuietShirtOverPlainTrousers() throws IOException
+	{
+		TreeMap<String, Palette> published = published();
+		TreeMap<String, Integer> figures = new TreeMap<>();
+		TreeMap<String, TreeMap<Integer, Integer>> torsoUse = new TreeMap<>();
+		TreeMap<String, TreeMap<Integer, Integer>> legsUse = new TreeMap<>();
+
+		for (String calm : CALM_CITIES)
+		{
+			Palette table = published.get(calm);
+			assertNotNull(calm + " is on the calm list and has no row in the livery table",
+				table);
+			assertTrue(calm + "'s published torso " + describe(table.torso) + " is louder "
+					+ "than the calm ceiling of saturation " + CALM_TORSO_SATURATION_CEILING,
+				saturation(table.torso) <= CALM_TORSO_SATURATION_CEILING);
+		}
+
+		for (EntityDefinition record : ours().values())
+		{
+			City city = City.of(record.getCityRegionId());
+			if (city == null || !CALM_CITIES.contains(city.getLabel()))
+			{
+				continue;
+			}
+			String label = city.getLabel();
+			int torso = painted(record, TORSO_BASE);
+			int legs = painted(record, LEGS_BASE);
+
+			assertTrue(record.label() + " wears " + describe(torso) + " on its torso, "
+					+ "louder than the calm ceiling of saturation "
+					+ CALM_TORSO_SATURATION_CEILING,
+				saturation(torso) <= CALM_TORSO_SATURATION_CEILING);
+			assertTrue(record.label() + " wears " + describe(torso) + " on both its torso "
+				+ "and its legs, which is the one-colour figure the calmer rule exists to "
+				+ "stop", torso != legs);
+
+			figures.merge(label, 1, Integer::sum);
+			torsoUse.computeIfAbsent(label, k -> new TreeMap<>()).merge(torso, 1, Integer::sum);
+			legsUse.computeIfAbsent(label, k -> new TreeMap<>()).merge(legs, 1, Integer::sum);
+		}
+
+		TreeMap<String, Integer> expected = new TreeMap<>();
+		expected.put(City.GRAND_EXCHANGE.getLabel(), 15);
+		assertEquals("liveried figures in each calm city, so a rule that measured nobody "
+			+ "cannot pass", expected, figures);
+
+		for (String calm : figures.keySet())
+		{
+			int total = figures.get(calm);
+			assertAtMostAThird(calm + " torso", torsoUse.get(calm), total);
+			assertAtMostAThird(calm + " legs", legsUse.get(calm), total);
+		}
+	}
+
+	private static void assertAtMostAThird(String what, TreeMap<Integer, Integer> use, int total)
+	{
+		for (int colour : use.keySet())
+		{
+			assertTrue(what + " " + describe(colour) + " is worn by " + use.get(colour)
+					+ " of " + total + ", more than a third of the city in one colour",
+				use.get(colour) * 3 <= total);
+		}
 	}
 
 	/**
@@ -1425,6 +1587,15 @@ public class CityLiveryCheckTest
 	private static boolean sameShade(int a, int b)
 	{
 		return hue(a) == hue(b) && saturation(a) == saturation(b);
+	}
+
+	/**
+	 * @return whether {@code legs} is a darker cut of {@code torso}: the same hue and
+	 * saturation, lower lightness. The one way a calm city's trousers may share its hue.
+	 */
+	private static boolean darkerCutOf(int legs, int torso)
+	{
+		return sameShade(legs, torso) && lightness(legs) < lightness(torso);
 	}
 
 	/** @return a packed colour written the way the document's livery table writes it */

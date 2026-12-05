@@ -14,7 +14,7 @@ The files under src/main/resources/RegionData/ are derived from that project's
 region data (format version 0.8). Redistribution of those files retains the
 copyright notice above as the BSD 2-Clause License requires.
 
-They are no longer byte-identical to upstream, in seventeen ways.
+They are no longer byte-identical to upstream, in eighteen ways.
 
   1. Only a subset ships. This plugin carried 45 of their region files; as of
      2026-08-24 it carries 27, covering nine places. The other eighteen files —
@@ -614,7 +614,7 @@ They are no longer byte-identical to upstream, in seventeen ways.
        Al Kharid        55085 (h53/s6/l45)   55072 (h53/s6/l32)   99    (h0/s0/l99)
        Draynor          23351 (h22/s6/l55)   23334 (h22/s6/l38)   54049 (h52/s6/l33)
        Catherby         34490 (h33/s5/l58)   34472 (h33/s5/l40)   12845 (h12/s4/l45)
-       Grand Exchange   48695 (h47/s4/l55)   48678 (h47/s4/l38)   1945  (h1/s7/l25)
+       Grand Exchange   47415 (h46/s2/l55)   45    (h0/s0/l45)    1945  (h1/s7/l25)
 
      * Varrock's trim is measured and is worn by nobody. A city's trim only ever
      lands on its fourth cut, and Varrock's eight figures use three, so 10050 is a
@@ -634,6 +634,22 @@ They are no longer byte-identical to upstream, in seventeen ways.
      (Misthalin's) green, the Sailing settlement crest for Catherby, and the Grand
      Exchange Clerk's uniform. Those four are choices and are named as choices.
 
+     The Grand Exchange row changed on 2026-12-05 (issue #13). Its torso was 48695
+     (h47/s4/l55) and its legs 48678 (h47/s4/l38), so its fifteen figures wore one
+     saturated violet top to toe. The torso is now the clerks' own hue and
+     saturation, read from NPC definitions 2148 to 2151 in the cache (47382,
+     h46/s2/l22), at lightnesses 45, 55 and 65; the first livery had taken the
+     uniform's hue and worn it a rung louder. The legs are plain trousers that
+     ordinary NPCs in the cache wear: 45 mid grey (Banker, Bank guard), 24 charcoal
+     (Barman), 3980 dark brown (Man, Woman, Child), 8472 olive brown (Beggar,
+     Fisherman) and 43420 dark blue (the sailing captains), none of them inside the
+     flesh gamut of item 11. The legs column above is the first. The trim 1945 is
+     now worn only on boots, by the two figures whose donor kit has a boot slot.
+     The other seven cities are unchanged and wait until somebody has looked at the
+     Grand Exchange in game. CityLiveryCheckTest holds the Grand Exchange to a
+     saturation ceiling of 3 on the torso, plain trousers or a darker cut of its hue
+     on the legs, no figure in one colour, and no colour on more than a third of it.
+
      Falador wears white on the torso and Lumbridge blue, in all four of their cuts,
      which is what the game shows. What this notice used to add — that the
      white-first/blue-first split is enforced by construction — is not true, and the
@@ -641,7 +657,8 @@ They are no longer byte-identical to upstream, in seventeen ways.
      slot, so Falador's cut 3 is a white torso over royal-blue legs (Berengar,
      Editha) and Lumbridge's is a blue torso over white legs (Lisbeth, Peveril):
      mirror images, 50/50 rather than dominant-plus-accent. They are kept, because
-     cut 3 does the same thing in all eight liveried cities and each of the four
+     cut 3 does the same thing in every other city that has one (the Grand Exchange
+     has not, since 2026-12-05) and each of the four
      still carries its own city's colour on the torso — but the argument for them
      being distinguishable is now a measurement rather than a construction, and the
      measurement is that the two blues are three hue rungs of sixty-four apart, which
@@ -699,8 +716,9 @@ They are no longer byte-identical to upstream, in seventeen ways.
      55085 (h53, #A310A0) against Draynor's trim is an RGB distance of 66.3 — this
      notice named that pair as the closest in the set, and it is nearly ten times the
      gap of the pair above it. Al Kharid's torso against the Grand Exchange's 48695
-     (h47, #6830AB) is six hue rungs, 33.75 degrees, at an RGB distance of 68, which
-     was correct as stated. Al Kharid and Draynor's trim being ONE hue rung apart was
+     (h47, #6830AB) was six hue rungs, 33.75 degrees, at an RGB distance of 68, which
+     was correct as stated; against its torso since 2026-12-05, 47415 (h46/s2,
+     #644B90), it is seven hue rungs and an RGB distance of 86. Al Kharid and Draynor's trim being ONE hue rung apart was
      also correct; what was wrong was reading that rung off the torso, where the
      lightnesses are 12 apart, instead of off the legs, where they are 1 apart.
 
@@ -1156,8 +1174,16 @@ They are no longer byte-identical to upstream, in seventeen ways.
      jaw, and every record dressed by "npcAppearanceId" were left as they were. This
      is the one model id the dataset gained since item 14, so the distinct figure is
      329 now.
+ 18. One vendored citizen's trousers were repainted on 2026-12-05. The "Child" who
+     wanders north of the Grand Exchange in 12598.json painted the torso (find 8741),
+     the legs (find 25238) and find 22426 all 10351, a near-white (h10/s0/l111), so
+     he read as one colour top to toe beside fifteen re-dressed figures (item 12).
+     His legs slot is now 3980 (h3/s7/l12), a dark brown, which is what the game's
+     own "Child", NPC 1132, paints on the same legs model 56184. Only that one value
+     changed: his uuid, tile, wander box, models, animations, examine text and the
+     other two near-white slots are untouched.
 
-BSD-2 permits all seventeen modifications, the subsetting at item 1 included — this
+BSD-2 permits all eighteen modifications, the subsetting at item 1 included — this
 note exists so nobody assumes the vendored data still matches the source it came
 from, or that what ships here is all of what they published.
 
