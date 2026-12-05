@@ -344,6 +344,9 @@ appears verbatim in merged hub PRs — it answers the reviewer's actual question
 > figure is. Overhead chatter ships with a global off switch, a per-citizen mute, and
 > configurable cadence — the predecessor's most-complained-about behaviour, whose promised
 > toggle never arrived.
+> Overhead text is magenta by default; an opt-in "Chatter colour" setting draws it in the game's
+> yellow instead, and in that mode a small magenta marker stays in front of every line. The
+> menu label is magenta regardless.
 >
 > On frame cost: the clickbox hull is computed in `MenuOpened` rather than per tick or per
 > frame, so the only per-frame work is interpolating walking figures between tiles. That is

@@ -431,6 +431,7 @@ public class RegionDataLoaderTest
 			"**Show sidebar button** — on by default");
 		documented.put("cameos", "**Friend cameos** — off by default");
 		documented.put("overheadText", "**Overhead text** — a hard off switch");
+		documented.put("chatterColour", "**Chatter colour** — `Magenta`");
 		documented.put("remarkIntervalTicks", "how often anyone speaks");
 		documented.put("remarkDwellTicks", "how long a line stays up");
 		documented.put("chatterRadius", "**Chatter distance** (1 to 30 tiles, default 15)");
@@ -550,7 +551,7 @@ public class RegionDataLoaderTest
 		}
 
 		assertEquals("the scan has to find every @ConfigItem in the file, or this test is "
-			+ "checking a subset it picked for itself", 22, declarations);
+			+ "checking a subset it picked for itself", 23, declarations);
 		return keys;
 	}
 

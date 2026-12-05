@@ -139,6 +139,12 @@ You can also mute one individual by right-clicking them, and
 voice back rather than everybody, use the side panel (turn **Show sidebar button** on if you
 have hidden it).
 
+**Chatter colour** — `Magenta` (default) or `Yellow, like the game`, the first setting under
+Chatter. Magenta is the plugin's own colour, the same as the right-click menu. Yellow draws
+overhead lines in the game's overhead yellow so the street blends in, and keeps a small magenta
+`*` in front of every line so a citizen can still be told from a real player. It applies on the
+next frame, with no restart. The right-click menu stays magenta in both.
+
 **9 city checkboxes** — turn any place off and its citizens vanish on the click, not on the
 next region crossing.
 
