@@ -1,5 +1,6 @@
 package com.matthewmariner.livelycities;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -11,6 +12,7 @@ import net.runelite.api.coords.WorldPoint;
 import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -324,6 +326,150 @@ public class ChatterOverlayTest
 		remarks.say(0, Integer.MAX_VALUE);
 		assertEquals("the fixture's citizen has exactly one thing to say, so this is deterministic",
 			expected, remarks.text());
+	}
+
+	/**
+	 * The default is the plugin's own magenta and nothing else: one line, no marker. A
+	 * player who never opens the setting sees exactly what shipped before it existed.
+	 *
+	 * <p>Mutation: returning YELLOW from the config default turned this red.
+	 */
+	@Test
+	public void theDefaultIsMagentaWithNoMarker()
+	{
+		assertEquals(ChatterColour.MAGENTA, new FakeConfig().chatterColour());
+		assertEquals(ChatterColour.MAGENTA, new LivelyCitiesConfig() {}.chatterColour());
+
+		TextOverlay overlay = talkingOverlay();
+		overlay.render(graphics);
+
+		assertEquals("magenta draws the line and nothing else: " + overlay.texts, 1, overlay.texts.size());
+		assertEquals("Busy today.", overlay.texts.get(0));
+		assertEquals(CitizenLabel.FAKE_COLOUR, overlay.colours.get(0));
+	}
+
+	/**
+	 * Yellow mode: the line is the game's overhead yellow, and a magenta marker is
+	 * drawn before it, to its left and on the same baseline.
+	 *
+	 * <p>Mutation: dropping the {@code hasMarker()} branch in {@code drawRemark} left a
+	 * bare yellow line, indistinguishable from a real NPC, and this went red.
+	 */
+	@Test
+	public void yellowDrawsTheGamesYellowWithAMagentaMarkerBeforeTheLine()
+	{
+		config.setChatterColour(ChatterColour.YELLOW);
+		TextOverlay overlay = talkingOverlay();
+		overlay.render(graphics);
+
+		assertEquals("a line and its marker: " + overlay.texts, 2, overlay.texts.size());
+
+		int line = overlay.texts.indexOf("Busy today.");
+		int marker = overlay.texts.indexOf(ChatterOverlay.MARKER);
+		assertTrue("the line is drawn: " + overlay.texts, line >= 0);
+		assertTrue("the marker is drawn: " + overlay.texts, marker >= 0);
+
+		assertEquals("the game's overhead yellow", new Color(0xFFFF00), overlay.colours.get(line));
+		assertEquals("the marker is the plugin's magenta, never yellow",
+			CitizenLabel.FAKE_COLOUR, overlay.colours.get(marker));
+		assertEquals("same baseline", overlay.points.get(line).getY(), overlay.points.get(marker).getY());
+		assertTrue("the marker sits before the line, not on it",
+			overlay.points.get(marker).getX() < overlay.points.get(line).getX());
+		assertEquals("the line itself does not move when the colour changes",
+			100, overlay.points.get(line).getX());
+	}
+
+	/**
+	 * The setting is read on every frame, so changing it applies on the next one: same
+	 * overlay instance, same citizen, no restart and no re-enable.
+	 *
+	 * <p>Mutation: caching {@code config.chatterColour()} in the overlay's constructor
+	 * left the second render magenta and this went red.
+	 */
+	@Test
+	public void switchingTheSettingTakesEffectOnTheNextFrame()
+	{
+		TextOverlay overlay = talkingOverlay();
+
+		overlay.render(graphics);
+		assertEquals(CitizenLabel.FAKE_COLOUR, overlay.colours.get(0));
+		assertEquals(1, overlay.texts.size());
+
+		overlay.clear();
+		config.setChatterColour(ChatterColour.YELLOW);
+		overlay.render(graphics);
+		assertEquals(2, overlay.texts.size());
+		assertTrue(overlay.colours.contains(new Color(0xFFFF00)));
+
+		overlay.clear();
+		config.setChatterColour(ChatterColour.MAGENTA);
+		overlay.render(graphics);
+		assertEquals("and back again", 1, overlay.texts.size());
+		assertEquals(CitizenLabel.FAKE_COLOUR, overlay.colours.get(0));
+		assertFalse(overlay.colours.contains(new Color(0xFFFF00)));
+	}
+
+	/**
+	 * The choice never reaches the menu: its label and the examine line carry magenta
+	 * and the plugin's name whatever the overhead colour is.
+	 */
+	@Test
+	public void theMenuLabelStaysMagentaInEveryMode()
+	{
+		EntityDefinition definition = regions.talker(VARROCK_NORTH, 3220, 3421, "Busy today.");
+		for (ChatterColour colour : ChatterColour.values())
+		{
+			config.setChatterColour(colour);
+			String target = CitizenLabel.menuTarget(definition);
+			assertTrue(colour + ": " + target, target.startsWith("<col=ff66ff>"));
+			assertFalse(colour + ": " + target, target.toLowerCase().contains("ffff00"));
+		}
+	}
+
+	private TextOverlay talkingOverlay()
+	{
+		EntityDefinition talker = regions.talker(VARROCK_NORTH, 3220, 3421, "Busy today.");
+		spawn(talker);
+		say(talker, "Busy today.");
+		return new TextOverlay();
+	}
+
+	/**
+	 * Projection replaced by a fixed point, and the real {@code drawRemark}, so what is
+	 * recorded is what would have gone to the screen: text, colour and position.
+	 */
+	private final class TextOverlay extends ChatterOverlay
+	{
+		private final List<String> texts = new ArrayList<>();
+		private final List<Color> colours = new ArrayList<>();
+		private final List<Point> points = new ArrayList<>();
+
+		private TextOverlay()
+		{
+			super(null, client, scene, config);
+		}
+
+		private void clear()
+		{
+			texts.clear();
+			colours.clear();
+			points.clear();
+		}
+
+		@Override
+		@Nullable
+		Point textLocation(Graphics2D graphics, LocalPoint at, String text)
+		{
+			return new Point(100, 200);
+		}
+
+		@Override
+		void drawText(Graphics2D graphics, Point at, String text, Color colour)
+		{
+			texts.add(text);
+			colours.add(colour);
+			points.add(at);
+		}
 	}
 
 	/**

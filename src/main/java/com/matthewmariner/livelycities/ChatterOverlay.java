@@ -1,5 +1,6 @@
 package com.matthewmariner.livelycities;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.util.List;
@@ -178,13 +179,42 @@ class ChatterOverlay extends Overlay
 	}
 
 	/**
+	 * The small mark drawn in the plugin's magenta before each line when
+	 * {@link ChatterColour#YELLOW} is chosen. One character, so it stays small and
+	 * is in every glyph set the client's font has.
+	 */
+	static final String MARKER = "*";
+
+	/**
 	 * Draws one remark. Package-private and non-final for the same reason as
 	 * {@link #textLocation}.
+	 *
+	 * <p>The colour is read from the config on every call, which is what makes the
+	 * setting apply on the next frame with no restart and no re-enable.
 	 */
 	void drawRemark(Graphics2D graphics, Point at, String text)
 	{
-		// The same colour as the menu targets, so overhead text is one more place
-		// that says "this is not a real NPC" — see CitizenLabel.
-		OverlayUtil.renderTextLocation(graphics, at, text, CitizenLabel.FAKE_COLOUR);
+		ChatterColour colour = config.chatterColour();
+		drawText(graphics, at, text, colour.getTextColour());
+
+		if (colour.hasMarker())
+		{
+			// To the left of the line, which Perspective.getCanvasTextLocation
+			// has already centred, so the marker hangs just outside the text and the
+			// line itself does not shift when the setting changes.
+			int gap = graphics.getFontMetrics().stringWidth(MARKER + " ");
+			drawText(graphics, new Point(at.getX() - gap, at.getY()), MARKER, CitizenLabel.FAKE_COLOUR);
+		}
+	}
+
+	/**
+	 * The one place a string is put on screen, with the game's own look: the text in
+	 * its colour over a one pixel black drop shadow, which is what
+	 * {@code OverlayUtil.renderTextLocation} draws and what the client's overhead
+	 * text looks like. A seam for tests, for the reason {@link #textLocation} is.
+	 */
+	void drawText(Graphics2D graphics, Point at, String text, Color colour)
+	{
+		OverlayUtil.renderTextLocation(graphics, at, text, colour);
 	}
 }

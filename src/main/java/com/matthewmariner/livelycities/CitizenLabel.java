@@ -13,12 +13,12 @@ import java.awt.Color;
  * plugin pulled, so the menu row, the examine line and the overhead text all
  * carry the same colour and the plugin's name.
  *
- * <p><b>Why {@link #FAKE_RGB} is a constant and not a config item.</b> It would
- * be cheap to expose — RuneLite supports {@code Color} config items — and it is
- * deliberately not exposed. The colour's whole job is to be a colour the game
- * never uses for a real target, and a user-settable colour can be set to
- * {@code ffff00}, which is exactly what a real NPC's menu target is. Making the
- * one legibility guarantee user-defeatable to save a constant is a bad trade. The
+ * <p><b>Why {@link #FAKE_RGB} is a constant and not a config item.</b> The menu
+ * colour, the examine line and the plugin's name are deliberately not exposed. The
+ * colour's whole job is to be a colour the game never uses for a real target, and a
+ * user-settable colour can be set to {@code ffff00}, which is exactly what a real
+ * NPC's menu target is. Making the one legibility guarantee user-defeatable to save a
+ * constant is a bad trade, and the menu is where a mistaken click would happen. The
  * client's own target colours, for the record:
  *
  * <ul>
@@ -27,6 +27,14 @@ import java.awt.Color;
  *   <li>{@code <col=00ffff>} cyan — scene objects</li>
  *   <li>{@code <col=ff9040>} orange — items, on the ground and in the inventory</li>
  * </ul>
+ *
+ * <p><b>The overhead text is the one exception, and it is the player's choice.</b>
+ * {@link ChatterColour} lets a player draw citizens' overhead lines in the game's own
+ * yellow instead. That is opt-in, off by default, and only the overlay reads it. What
+ * stays fixed is everything that is not the line itself: the right-click menu label
+ * and the examine line keep {@link #FAKE_RGB}, and the yellow mode keeps a small
+ * {@link ChatterOverlay#MARKER} in {@link #FAKE_RGB} in front of each line, so the
+ * choice trades a look for a mark rather than for the guarantee.
  *
  * <p>{@code ff66ff} is none of those and is not close to any of them at any
  * brightness, which is the property being bought.
@@ -48,7 +56,7 @@ final class CitizenLabel
 	/** {@link #FAKE_RGB} as the client's colour tag, for menu targets and chat. */
 	static final String COLOUR_TAG = "<col=ff66ff>";
 
-	/** {@link #FAKE_RGB} for the overhead-text overlay, which draws in AWT. */
+	/** {@link #FAKE_RGB} for AWT drawing: the default overhead text and the yellow mode's marker. */
 	static final Color FAKE_COLOUR = new Color(FAKE_RGB);
 
 	/**

@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.13.2-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-701-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-708-brightgreen)](#development)
 
 </div>
 
@@ -132,6 +132,12 @@ You can also mute one individual by right-clicking them, and
 "Unhide all" below, and it unticks itself once it has been acted on. To give one person their
 voice back rather than everybody, use the side panel.
 
+**Chatter colour** — `Magenta` (default) or `Yellow, like the game`, the first setting under
+Chatter. Magenta is the plugin's own colour, the same as the right-click menu. Yellow draws
+overhead lines in the game's overhead yellow so the street blends in, and keeps a small magenta
+`*` in front of every line so a citizen can still be told from a real player. It applies on the
+next frame, with no restart. The right-click menu stays magenta in both.
+
 **9 city checkboxes** — turn any place off and its citizens vanish on the click, not on the
 next region crossing.
 
@@ -219,7 +225,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **701 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **708 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -410,7 +416,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 701 tests
+./gradlew build            # compile and run the 708 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)

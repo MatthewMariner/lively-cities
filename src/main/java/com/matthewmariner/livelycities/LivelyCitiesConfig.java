@@ -69,11 +69,13 @@ import net.runelite.client.config.Units;
  *   <li><b>A density <i>count</i>.</b> The dataset has no density field, so
  *       {@link CrowdDensity} thins proportionally instead of pretending to know
  *       how crowded a street was meant to be.</li>
- *   <li><b>The "this is fake" colour.</b> RuneLite supports {@code Color} config
- *       items, so exposing it would be cheap — and it is deliberately not exposed.
+ *   <li><b>A free "this is fake" colour.</b> RuneLite supports {@code Color} config
+ *       items, so exposing one would be cheap — and it is deliberately not exposed.
  *       Its whole job is to be a colour the game never uses for a real menu
- *       target, and a user-settable one can be set to the yellow real NPCs use.
- *       See {@link CitizenLabel}.</li>
+ *       target, and a free colour can be set to the yellow real NPCs use. The one
+ *       choice there is, {@link #chatterColour()}, is a two-way dropdown for the
+ *       overhead text only, and its yellow keeps a magenta marker. The menu stays
+ *       fixed. See {@link CitizenLabel}.</li>
  *   <li><b>A "mute everyone" switch.</b> {@link #overheadText()} already is one.
  *       Two global switches spelled differently would be the same setting twice,
  *       and no test could tell them apart. The second granularity is per citizen,
@@ -242,6 +244,22 @@ public interface LivelyCitiesConfig extends Config
 	// promised a mute toggle and never shipped one, and upstream issue #35 has been
 	// open since release day. So this is not a settings page for a feature; the
 	// feature is what is left of CitizenChatter once these are all satisfied.
+
+	@ConfigItem(
+		keyName = "chatterColour",
+		name = "Chatter colour",
+		description = "The colour of what citizens say over their heads. \"Magenta\" is the "
+			+ "plugin's own colour and the default. \"Yellow, like the game\" matches the "
+			+ "game's overhead text, with a small magenta marker kept in front of each line "
+			+ "so citizens can still be told apart from real players. The right-click menu "
+			+ "stays magenta either way. Applies immediately.",
+		position = 0,
+		section = chatterSection
+	)
+	default ChatterColour chatterColour()
+	{
+		return ChatterColour.MAGENTA;
+	}
 
 	@ConfigItem(
 		keyName = "overheadText",

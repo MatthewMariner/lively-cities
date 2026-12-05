@@ -55,6 +55,7 @@ final class FakeConfig implements LivelyCitiesConfig
 	private boolean cameos = LivelyCitiesConfig.super.cameos();
 
 	private boolean overheadText = true;
+	private ChatterColour chatterColour = LivelyCitiesConfig.super.chatterColour();
 	private int remarkIntervalTicks = CitizenChatter.DEFAULT_ROLL_INTERVAL_TICKS;
 	private int remarkDwellTicks = CitizenChatter.DEFAULT_DWELL_TICKS;
 	private int chatterRadius = CitizenChatter.DEFAULT_RADIUS_TILES;
@@ -103,6 +104,12 @@ final class FakeConfig implements LivelyCitiesConfig
 	FakeConfig setCameos(boolean cameos)
 	{
 		this.cameos = cameos;
+		return this;
+	}
+
+	FakeConfig setChatterColour(ChatterColour chatterColour)
+	{
+		this.chatterColour = chatterColour;
 		return this;
 	}
 
@@ -220,6 +227,12 @@ final class FakeConfig implements LivelyCitiesConfig
 	public boolean cameos()
 	{
 		return cameos;
+	}
+
+	@Override
+	public ChatterColour chatterColour()
+	{
+		return chatterColour;
 	}
 
 	@Override
