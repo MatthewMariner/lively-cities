@@ -34,7 +34,7 @@ public class CacheIdAuditTest
 	 * {@link ShippedModelIds#distinct()} — two independent readings of the same
 	 * dataset, one through {@link EntityDefinition} (validated, what the render
 	 * core actually uses) and one straight off the raw JSON
-	 * ({@link ModelIdAuditTest} pins the raw one at 328). They have to agree,
+	 * ({@link ModelIdAuditTest} pins the raw one at 329). They have to agree,
 	 * because the shipped dataset has zero skipped records and zero non-positive
 	 * ids — if they ever disagree, either a record started being skipped or a
 	 * non-positive id crept into the corpus, and this is what would notice
@@ -50,8 +50,8 @@ public class CacheIdAuditTest
 		assertEquals("collect() must see exactly the raw dataset's distinct model ids",
 			ShippedModelIds.distinct(), dataset.modelIds);
 		// 324 until the Falador set pieces (NOTICE item 14) brought two buckets, a
-		// multicannon and a flagpole.
-		assertEquals(328, dataset.modelIds.size());
+		// multicannon and a flagpole, and 325 until the women's chin 437 (issue #9).
+		assertEquals(329, dataset.modelIds.size());
 	}
 
 	/**

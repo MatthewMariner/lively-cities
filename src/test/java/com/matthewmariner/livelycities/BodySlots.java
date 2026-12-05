@@ -220,12 +220,22 @@ final class BodySlots
 	static final Set<Integer> OTHER_HELD_PROP = set(
 		238, 2990, 2992, 2993, 7723, 17371, 23179, 24884, 25684, 27650, 31911, 56217);
 
-	/** Body geometry that fills none of the three slots: heads, hair, hats, torsos, arms, capes. */
+	/**
+	 * Body geometry that fills none of the three slots: heads, hair, hats, torsos, arms, capes.
+	 *
+	 * <p>{@code 437}, the women's chin the 2024 game update split out of the female head
+	 * (GitHub issue #9), is here. Decoded from {@code idx7} in the live cache on 2026-12-05
+	 * with the same bounding-box method as the rows above: {@code x -8..8},
+	 * {@code y -175..-167}, {@code z -13..-2}. It straddles the spine, so it is not a held
+	 * prop; it stays above {@code -55}, so it fills no slot; and it does not reach the
+	 * crown ({@code -185}), which is why it is not in {@link #HEAD}. The same decoder
+	 * reproduces the documented {@code 391} bounds ({@code -192..-161}).
+	 */
 	static final Set<Integer> NO_SLOT = set(
 		159, 164, 194, 196, 201, 206, 207, 208, 211, 214, 217, 219, 220, 223,
 		228, 229, 230, 231, 235, 236, 241, 244, 246, 247, 248, 249, 251, 252,
 		253, 281, 283, 295, 296, 299, 306, 308, 315, 324, 337, 364, 376, 377,
-		378, 390, 391, 393, 398, 405, 417, 418, 431, 468, 483, 1239, 2578, 2970,
+		378, 390, 391, 393, 398, 405, 417, 418, 431, 437, 468, 483, 1239, 2578, 2970,
 		2972, 2973, 2974, 2983, 2984, 2986, 3006, 3476, 3848, 4123, 4391, 4392, 4843, 5215,
 		5430, 5433, 5434, 6085, 6086, 6364, 6755, 6848, 7050, 7059, 7061, 7063, 7072, 7611,
 		8798, 8915, 9452, 9619, 9620, 9762, 9763, 10304, 10692, 10723, 10741, 10980, 11115, 11352,

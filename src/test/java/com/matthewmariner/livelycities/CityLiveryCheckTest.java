@@ -1335,6 +1335,11 @@ public class CityLiveryCheckTest
 			}
 		}
 
+		// The women's chin 437 (GitHub issue #9, 2026-12-05) went onto 79 women, some of
+		// them this pass's. It is a later repair and not something this pass added, so it
+		// is left out like the set pieces' ids are.
+		modelIds.remove(437);
+
 		assertTrue("the document has to state the model-id figure",
 			text.contains("**324** distinct"));
 		assertEquals("and it has to be the figure the dataset holds without the later set pieces",

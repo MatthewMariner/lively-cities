@@ -45,7 +45,7 @@ import java.util.TreeSet;
  *
  * <h2>Coverage, and what it deliberately does not cover</h2>
  *
- * <p>This table holds 380 model ids: 340 that appear on at least one NPC, listed
+ * <p>This table holds 381 model ids: 341 that appear on at least one NPC, listed
  * below with the framemap that implies, and 40 that appear on no NPC at all — object
  * geometry (braziers, stalls, planters, a cannon, a flagpole) and two held buckets,
  * which no amount of decoding turns into a rig. Those are named in
@@ -54,16 +54,17 @@ import java.util.TreeSet;
  * Falador set pieces on 2026-10-14 and were read from OpenRS2 cache #2740 rather than
  * the 1.12.36 decode.
  *
- * <h2>Why 380 rows for a 328-id dataset</h2>
+ * <h2>Why 381 rows for a 329-id dataset</h2>
  *
  * <p>376 was the dataset's distinct-model-id count when these numbers were decoded.
  * The nine-city cut on 2026-08-24 took it to 324, leaving 52 rows here describing
  * model ids nothing ships any more. <b>They were deliberately kept.</b> The Falador
  * set pieces then brought four new ids and four new rows with them, which is 328 and
- * 380, and still 52 rows nothing ships.
+ * 380, and still 52 rows nothing ships. The women's chin {@code 437} (2026-12-05) made
+ * it 329 and 381, still 52.
  *
  * <p>The count on each framemap comment below is therefore a count of <i>that row</i>,
- * not of what ships: framemap 0 lists 255 model ids and 218 of them are in the
+ * not of what ships: framemap 0 lists 256 model ids and 219 of them are in the
  * dataset today, and eight of the smaller rows now describe nothing shipped at all.
  * They used to say "shipped model ids" and were left saying it through the cut, which
  * is the reason they say "model ids" now — a row is a reading of the cache, and the
@@ -128,13 +129,13 @@ final class ModelSkeletons
 
 	static
 	{
-		// framemap 0 (human) — 255 model ids
+		// framemap 0 (human) — 256 model ids
 		rig(0,
 			150, 159, 164, 169, 176, 177, 179, 180, 182, 183, 184, 185, 194, 196, 201, 202, 206, 207,
 			208, 211, 214, 217, 219, 220, 223, 228, 229, 230, 231, 235, 236, 238, 241, 246, 247, 248,
 			249, 251, 252, 253, 256, 259, 260, 262, 263, 265, 268, 279, 281, 283, 295, 296, 299, 302,
 			305, 306, 308, 311, 315, 317, 323, 324, 337, 356, 364, 376, 377, 378, 390, 391, 393, 398,
-			405, 417, 418, 432, 433, 444, 448, 468, 479, 483, 491, 509, 510, 534, 539, 540, 546, 562,
+			405, 417, 418, 432, 433, 437, 444, 448, 468, 479, 483, 491, 509, 510, 534, 539, 540, 546, 562,
 			563, 3194, 3476, 3660, 3707, 3711, 3779, 3848, 4045, 4123, 4218, 4226, 4390, 4391, 4392,
 			4591, 4843, 4844, 4924, 5215, 5218, 5221, 5233, 5430, 5433, 5434, 6085, 6086, 6090, 6364,
 			6640, 6642, 6645, 6652, 6654, 6657, 6661, 6663, 6666, 6668, 6671, 6673, 6675, 6677, 6678,
