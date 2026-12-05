@@ -849,8 +849,10 @@ public class RegionDataLoaderTest
 			29, seated);
 		// 17 until the MrCream cameo (2026-10-15) stopped leaning and became a king with his
 		// arms folded; his lean read in game as bending over. 16 until Marchant and Pettigrew
-		// at the Grand Exchange pillars went upright for the same reason.
-		assertEquals("leaning citizens (HumanLeanReady, DwarfLean)", 14, leaning);
+		// at the Grand Exchange pillars went upright for the same reason. 13 now that Sten, by
+		// the Edgeville canoe station, stands with his arms folded (issue #12): nothing behind
+		// him either, so the lean read as a man falling over.
+		assertEquals("leaning citizens (HumanLeanReady, DwarfLean)", 13, leaning);
 
 		String seated_word = spellOut(seated);
 		String leaning_word = spellOut(leaning);

@@ -12,9 +12,10 @@ and none of the fifteen removed places held a seated or leaning figure at all. T
 was within three tiles of any tile below, so not one of those lines moved. Grimefang,
 in the open question at the end, is in Lumbridge and also survives.
 
-**Forty-three now, not thirty-one — the growth is all on the leaning half.** (It
+**Forty-two now, not thirty-one — the growth is all on the leaning half.** (It
 was forty-six until 2026-10-15, when the MrCream cameo stopped leaning, and forty-five
-until Marchant and Pettigrew stopped too; see the Leaning section.) The
+until Marchant and Pettigrew stopped too, and forty-three until Sten by the Edgeville
+canoe station stopped; see the Leaning section.) The
 livery pass on 2026-09-01 added 127 citizens, and it is true that not one of them
 is seated: every pose in it is a standing one, for the same reason given below. But
 a lean is a standing pose too, and thirteen of the 127 use `HumanLeanReady` — the
@@ -60,7 +61,7 @@ one with a note is a work item.
 Every tile below is given as `x, y, plane`. The fastest way to stand on one is
 RuneLite's own **Ground Markers** plugin: copy the JSON block at the bottom of
 this file, then right-click the Ground Markers plugin in the sidebar and choose
-**Import**. All forty-three tiles — the twenty-nine seated figures and the fourteen
+**Import**. All forty-two tiles — the twenty-nine seated figures and the thirteen
 who lean — appear as yellow marked squares labelled with the citizen's name, so the
 check becomes "walk to the yellow tile, look at who is on it".
 
@@ -254,15 +255,16 @@ line is above, on its own entry, and is not repeated here:
   because it is a sit; getting to it is a trip rather than a teleport, which is why it
   has its own section above rather than sitting under Varrock.
 
-Fourteen more figures are *leaning* rather than sitting, and they have exactly the
+Thirteen more figures are *leaning* rather than sitting, and they have exactly the
 same problem in a different shape — a lean with no wall behind it reads as falling
 over. One of them — Kaldrik — predates both later passes; the other
-thirteen were added by the livery pass on 2026-09-01, spread across Ardougne (1),
-Catherby (2), Falador (1), Draynor (1), Edgeville (3), Lumbridge (2), Varrock (1)
+twelve were added by the livery pass on 2026-09-01, spread across Ardougne (1),
+Catherby (2), Falador (1), Draynor (1), Edgeville (2), Lumbridge (2), Varrock (1)
 and Al Kharid (2), and were never added to this list until now. They are on the same
 walk and in the same Ground Markers block, which is why that block has
-forty-three entries and not twenty-nine. (The pass added two more leaners at the Grand
-Exchange, Marchant and Pettigrew, who have since been stood upright; see below.)
+forty-two entries and not twenty-nine. (The pass added two more leaners at the Grand
+Exchange, Marchant and Pettigrew, and a third in Edgeville, Sten; all three have since
+been stood upright; see below.)
 
 There were seventeen until 2026-10-15. The MrCream cameo at the Grand Exchange leaned
 too, on `HumanLeanReady` with nothing behind him, and in game it read as a man bending
@@ -277,13 +279,18 @@ save it. Marchant now stands on `HumanSmugIdle` and Pettigrew on `ArmsCrossedRea
 both upright on the same human rig, on the same tiles and facing the same way. Neither
 needs anything under or behind them any more, so neither is on this walk.
 
-## Leaning — 14
+There were fourteen until Sten, the Edgeville citizen by the canoe station (issue #12), came
+off it as well. He stood in the open on `HumanLeanReady` with nothing behind him, which read
+as a man bending over or falling, so he now stands on `ArmsCrossedReady` on the same tile
+and facing the same way.
+
+## Leaning — 13
 
 - [ ] **Kaldrik** — `3214, 3400, 0` (region 12853), pose `DwarfLean`
       Examine: "A dwarf, possibly waiting for someone?"
       Scenery this dataset places nearby: nothing within three tiles
 
-The thirteen below are from the livery pass (2026-09-01) and have never been walked.
+The twelve below are from the livery pass (2026-09-01) and have never been walked.
 Their own reach from proven ground is in `docs/CITY-LIVERY-CHECK.md`; this is only
 about what is under their tile.
 
@@ -326,10 +333,6 @@ about what is under their tile.
       Examine: "He came south with less than he went north with."
       Scenery this dataset places nearby: nothing within three tiles
 
-- [ ] **Sten** — `3133, 3515, 0` (region 12342), pose `HumanLeanReady`
-      Examine: "He has done this often enough not to hurry."
-      Scenery this dataset places nearby: nothing within three tiles
-
 - [ ] **Ranulf** — `2966, 3389, 0` (region 11828), pose `HumanLeanReady`
       Examine: "The park is his beat and he takes it seriously."
       Scenery this dataset places nearby: nothing within three tiles
@@ -361,9 +364,9 @@ nothing to look at on the Lumbridge leg.
 
 ## Ground markers
 
-Copy this whole line, then Ground Markers → Import. Forty-three tiles: the twenty-nine
-seated figures and the fourteen who lean.
+Copy this whole line, then Ground Markers → Import. Forty-two tiles: the twenty-nine
+seated figures and the thirteen who lean.
 
 ```json
-[{"regionId":10290,"regionX":37,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Brother Keptic"},{"regionId":11317,"regionX":38,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Joanne"},{"regionId":12338,"regionX":27,"regionY":60,"z":0,"color":"#FFFFFF00","label":"Sailor"},{"regionId":12342,"regionX":18,"regionY":40,"z":0,"color":"#FFFFFF00","label":"Andre"},{"regionId":12594,"regionX":46,"regionY":19,"z":0,"color":"#FFFFFF00","label":"Prisoner"},{"regionId":12594,"regionX":46,"regionY":20,"z":0,"color":"#FFFFFF00","label":"Sue"},{"regionId":12850,"regionX":28,"regionY":36,"z":0,"color":"#FFFFFF00","label":"Thalindra"},{"regionId":12850,"regionX":28,"regionY":38,"z":0,"color":"#FFFFFF00","label":"Dark wizard"},{"regionId":12850,"regionX":31,"regionY":37,"z":0,"color":"#FFFFFF00","label":"Limping Locke"},{"regionId":12697,"regionX":55,"regionY":33,"z":0,"color":"#FFFFFF00","label":"Goblin"},{"regionId":12852,"regionX":3,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Nick"},{"regionId":12852,"regionX":4,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Jo"},{"regionId":12852,"regionX":43,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Charlie"},{"regionId":12853,"regionX":15,"regionY":15,"z":0,"color":"#FFFFFF00","label":"Afrah"},{"regionId":12853,"regionX":15,"regionY":27,"z":0,"color":"#FFFFFF00","label":"Nightfire"},{"regionId":12853,"regionX":16,"regionY":10,"z":0,"color":"#FFFFFF00","label":"Alexander"},{"regionId":12853,"regionX":17,"regionY":12,"z":0,"color":"#FFFFFF00","label":"Darren"},{"regionId":12853,"regionX":17,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Ali"},{"regionId":12853,"regionX":18,"regionY":7,"z":0,"color":"#FFFFFF00","label":"H.A.M. Member"},{"regionId":12853,"regionX":18,"regionY":9,"z":0,"color":"#FFFFFF00","label":"Mysterious Old Man"},{"regionId":12853,"regionX":21,"regionY":5,"z":0,"color":"#FFFFFF00","label":"Demon Butler"},{"regionId":12853,"regionX":21,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Butler Jarvis"},{"regionId":12853,"regionX":24,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Guard"},{"regionId":12853,"regionX":38,"regionY":40,"z":0,"color":"#FFFFFF00","label":"Jofridr"},{"regionId":12853,"regionX":39,"regionY":40,"z":0,"color":"#FFFFFF00","label":"Morten"},{"regionId":12853,"regionX":46,"regionY":15,"z":0,"color":"#FFFFFF00","label":"Dofur"},{"regionId":12853,"regionX":50,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Simon"},{"regionId":12854,"regionX":14,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Kors Aertsen"},{"regionId":12854,"regionX":56,"regionY":23,"z":0,"color":"#FFFFFF00","label":"Saradomin wizard"},{"regionId":12853,"regionX":14,"regionY":8,"z":0,"color":"#FFFFFF00","label":"Kaldrik"},{"regionId":13105,"regionX":54,"regionY":4,"z":0,"color":"#FFFFFF00","label":"Karim"},{"regionId":13361,"regionX":16,"regionY":17,"z":0,"color":"#FFFFFF00","label":"Rania"},{"regionId":10804,"regionX":38,"regionY":27,"z":0,"color":"#FFFFFF00","label":"Isabeau"},{"regionId":11317,"regionX":15,"regionY":52,"z":0,"color":"#FFFFFF00","label":"Corwin"},{"regionId":11317,"regionX":23,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Thomasin"},{"regionId":12338,"regionX":33,"regionY":54,"z":0,"color":"#FFFFFF00","label":"Orrick"},{"regionId":12342,"regionX":21,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Hesk"},{"regionId":12342,"regionX":38,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Torvig"},{"regionId":12342,"regionX":61,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Sten"},{"regionId":11828,"regionX":22,"regionY":61,"z":0,"color":"#FFFFFF00","label":"Ranulf"},{"regionId":12850,"regionX":25,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Bramwell"},{"regionId":12595,"regionX":38,"regionY":2,"z":0,"color":"#FFFFFF00","label":"Doggett"},{"regionId":12854,"regionX":16,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Garrick"}]
+[{"regionId":10290,"regionX":37,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Brother Keptic"},{"regionId":11317,"regionX":38,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Joanne"},{"regionId":12338,"regionX":27,"regionY":60,"z":0,"color":"#FFFFFF00","label":"Sailor"},{"regionId":12342,"regionX":18,"regionY":40,"z":0,"color":"#FFFFFF00","label":"Andre"},{"regionId":12594,"regionX":46,"regionY":19,"z":0,"color":"#FFFFFF00","label":"Prisoner"},{"regionId":12594,"regionX":46,"regionY":20,"z":0,"color":"#FFFFFF00","label":"Sue"},{"regionId":12850,"regionX":28,"regionY":36,"z":0,"color":"#FFFFFF00","label":"Thalindra"},{"regionId":12850,"regionX":28,"regionY":38,"z":0,"color":"#FFFFFF00","label":"Dark wizard"},{"regionId":12850,"regionX":31,"regionY":37,"z":0,"color":"#FFFFFF00","label":"Limping Locke"},{"regionId":12697,"regionX":55,"regionY":33,"z":0,"color":"#FFFFFF00","label":"Goblin"},{"regionId":12852,"regionX":3,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Nick"},{"regionId":12852,"regionX":4,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Jo"},{"regionId":12852,"regionX":43,"regionY":53,"z":0,"color":"#FFFFFF00","label":"Charlie"},{"regionId":12853,"regionX":15,"regionY":15,"z":0,"color":"#FFFFFF00","label":"Afrah"},{"regionId":12853,"regionX":15,"regionY":27,"z":0,"color":"#FFFFFF00","label":"Nightfire"},{"regionId":12853,"regionX":16,"regionY":10,"z":0,"color":"#FFFFFF00","label":"Alexander"},{"regionId":12853,"regionX":17,"regionY":12,"z":0,"color":"#FFFFFF00","label":"Darren"},{"regionId":12853,"regionX":17,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Ali"},{"regionId":12853,"regionX":18,"regionY":7,"z":0,"color":"#FFFFFF00","label":"H.A.M. Member"},{"regionId":12853,"regionX":18,"regionY":9,"z":0,"color":"#FFFFFF00","label":"Mysterious Old Man"},{"regionId":12853,"regionX":21,"regionY":5,"z":0,"color":"#FFFFFF00","label":"Demon Butler"},{"regionId":12853,"regionX":21,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Butler Jarvis"},{"regionId":12853,"regionX":24,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Guard"},{"regionId":12853,"regionX":38,"regionY":40,"z":0,"color":"#FFFFFF00","label":"Jofridr"},{"regionId":12853,"regionX":39,"regionY":40,"z":0,"color":"#FFFFFF00","label":"Morten"},{"regionId":12853,"regionX":46,"regionY":15,"z":0,"color":"#FFFFFF00","label":"Dofur"},{"regionId":12853,"regionX":50,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Simon"},{"regionId":12854,"regionX":14,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Kors Aertsen"},{"regionId":12854,"regionX":56,"regionY":23,"z":0,"color":"#FFFFFF00","label":"Saradomin wizard"},{"regionId":12853,"regionX":14,"regionY":8,"z":0,"color":"#FFFFFF00","label":"Kaldrik"},{"regionId":13105,"regionX":54,"regionY":4,"z":0,"color":"#FFFFFF00","label":"Karim"},{"regionId":13361,"regionX":16,"regionY":17,"z":0,"color":"#FFFFFF00","label":"Rania"},{"regionId":10804,"regionX":38,"regionY":27,"z":0,"color":"#FFFFFF00","label":"Isabeau"},{"regionId":11317,"regionX":15,"regionY":52,"z":0,"color":"#FFFFFF00","label":"Corwin"},{"regionId":11317,"regionX":23,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Thomasin"},{"regionId":12338,"regionX":33,"regionY":54,"z":0,"color":"#FFFFFF00","label":"Orrick"},{"regionId":12342,"regionX":21,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Hesk"},{"regionId":12342,"regionX":38,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Torvig"},{"regionId":11828,"regionX":22,"regionY":61,"z":0,"color":"#FFFFFF00","label":"Ranulf"},{"regionId":12850,"regionX":25,"regionY":39,"z":0,"color":"#FFFFFF00","label":"Bramwell"},{"regionId":12595,"regionX":38,"regionY":2,"z":0,"color":"#FFFFFF00","label":"Doggett"},{"regionId":12854,"regionX":16,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Garrick"}]
 ```

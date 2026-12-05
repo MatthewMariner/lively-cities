@@ -446,7 +446,7 @@ this one. If somebody does it, `Saradomin wizard`'s kit dyed dark is where to st
 
 - [ ] **Sten** — `3133, 3515, 0`, stationary, facing east
       Examine: "He has done this often enough not to hurry."
-      Kit: "Mysterious Old Man" (12853) · `HumanLeanReady` / `HumanWalk`
+      Kit: "Mysterious Old Man" (12853) · `ArmsCrossedReady` / `HumanWalk`
       Livery: none — donor's own colours, darkened; boots `43910`
       Placed near: Nicholson, 3 tiles
 
