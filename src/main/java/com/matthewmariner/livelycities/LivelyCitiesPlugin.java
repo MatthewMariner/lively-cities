@@ -202,6 +202,14 @@ public class LivelyCitiesPlugin extends Plugin
 	 */
 	private boolean processedGameTick;
 
+	/**
+	 * Whether this class has put the button in the sidebar and not taken it out since.
+	 * It is what makes "add" idempotent: {@code ClientToolbar} keys off the button
+	 * instance, so a second {@code addNavigation} for the same one is a request this
+	 * class should not be making in the first place.
+	 */
+	private boolean sidebarShown;
+
 	@Override
 	protected void startUp()
 	{
@@ -211,11 +219,14 @@ public class LivelyCitiesPlugin extends Plugin
 		overlayRegistry.add(chatterOverlay);
 		overlayRegistry.add(prayerOverlay);
 
-		// The button, unconditionally. It is the only affordance this plugin has that
-		// announces itself — everything else is a right-click nobody has been told about
-		// or a settings screen you have to already be looking for — so there is no
-		// setting behind it to disagree with.
-		sidePanel.show();
+		// The button, unless the player has switched it off. It is the only affordance
+		// this plugin has that announces itself — everything else is a right-click
+		// nobody has been told about or a settings screen you have to already be
+		// looking for — so it is on by default, and the setting is how a player who
+		// does not want it opts out. With it off, a single hidden citizen can only be
+		// restored by turning it back on; Unhide all and Unmute all stay on the
+		// config screen either way.
+		applySidebarButton(config.showSidebarButton());
 
 		// Enabling the plugin mid-session is the common case in dev. Nothing to
 		// do here beyond letting the next game tick find the scene — but if we
@@ -278,7 +289,11 @@ public class LivelyCitiesPlugin extends Plugin
 		// for the rest of the session. The panel's "somebody is looking" flag is cleared
 		// with it, or the next enable would compose a model for a panel that is not in
 		// the sidebar.
+		//
+		// Always, whatever the setting says: whether it is in the toolbar is this
+		// class's own bookkeeping, and teardown does not trust bookkeeping.
 		sidePanel.hide();
+		sidebarShown = false;
 
 		// The menu holds a reference to whichever citizen the last right-click was
 		// on. Left set, it would keep that wrapper — and its lit model — alive past
@@ -409,6 +424,16 @@ public class LivelyCitiesPlugin extends Plugin
 			return;
 		}
 
+		if (LivelyCitiesConfig.KEY_SHOW_SIDEBAR_BUTTON.equals(event.getKey()))
+		{
+			// Read from the config rather than the event: a profile switch posts this
+			// with a null newValue for a key the new profile never wrote, and the
+			// answer then is the default, which only the config knows. Nothing here
+			// changes who is visible, so no visibility pass.
+			applySidebarButton(config.showSidebarButton());
+			return;
+		}
+
 		if (handleResetButton(event))
 		{
 			// The clear wrote another setting, which posts another ConfigChanged, and
@@ -419,6 +444,25 @@ public class LivelyCitiesPlugin extends Plugin
 
 		log.debug("config changed ({}), re-running the visibility pass", event.getKey());
 		clientThread.invoke(this::refreshVisibility);
+	}
+
+	/** Adds or removes the sidebar button, and only when that is a change. */
+	private void applySidebarButton(boolean wanted)
+	{
+		if (wanted == sidebarShown)
+		{
+			return;
+		}
+
+		if (wanted)
+		{
+			sidePanel.show();
+		}
+		else
+		{
+			sidePanel.hide();
+		}
+		sidebarShown = wanted;
 	}
 
 	/**

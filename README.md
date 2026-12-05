@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.13.2-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-701-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-709-brightgreen)](#development)
 
 </div>
 
@@ -54,8 +54,9 @@ load, and **nothing another player can see**.
 
 ## The side panel
 
-There is a button in RuneLite's sidebar from the moment the plugin is switched on. It shows
-the things a settings screen structurally cannot.
+There is a button in RuneLite's sidebar from the moment the plugin is switched on, unless you
+turn **Show sidebar button** off in the settings. It shows the things a settings screen
+structurally cannot.
 
 <!-- SCREENSHOT: the side panel, taken while standing in Varrock so the header and at least
      one card carry live numbers, with the Places list and the hidden-and-muted section both
@@ -111,6 +112,11 @@ was having none.
 same people are always the ones kept, so a street looks the same every time you walk down it
 rather than reshuffling every login. `Crowded` goes the other way and adds derived extras.
 
+**Show sidebar button** — on by default. Untick it and the button leaves RuneLite's sidebar
+straight away; tick it and it comes back. Nothing else changes. With it off, the one thing you
+cannot do is restore a single hidden or muted citizen, because that list lives in the panel;
+**Unhide all citizens** and **Unmute all citizens** stay on the settings screen either way.
+
 **Render distance** — 5 to 30 tiles, default 25. This is the dial that actually changes what
 you see. Above about 16 tiles distant figures will sometimes pop in as the client recentres
 its scene; that is a limit of how much world the game keeps loaded, not a bug, and the setting
@@ -130,7 +136,8 @@ while the total, script included, is under it.
 You can also mute one individual by right-clicking them, and
 **Unmute all citizens** gives everybody their voice back — the same shape as Hide and
 "Unhide all" below, and it unticks itself once it has been acted on. To give one person their
-voice back rather than everybody, use the side panel.
+voice back rather than everybody, use the side panel (turn **Show sidebar button** on if you
+have hidden it).
 
 **9 city checkboxes** — turn any place off and its citizens vanish on the click, not on the
 next region crossing.
@@ -162,7 +169,8 @@ This is the part that matters more than the citizens, and it is deliberate.
   asserted: the test client throws on every real-action call, so any code path reaching for
   one fails the build.
 - **Don't like someone?** Right-click → **Hide**. It persists, the side panel lists everyone
-  you have hidden with a restore each, and "Unhide all" brings them back in one go.
+  you have hidden with a restore each (it needs **Show sidebar button** on), and "Unhide all" brings them back in one go
+  from the settings screen, with the button on or off.
 - **It measures its own cost rather than promising there isn't one.** The clickbox — the
   expensive part — is computed when you right-click and never per frame, so the only
   per-frame work is sliding walking figures between tiles.
@@ -219,7 +227,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **701 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **709 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -410,7 +418,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 701 tests
+./gradlew build            # compile and run the 709 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)
@@ -435,7 +443,7 @@ audit](docs/MAINTENANCE.md).
   objects or tiles — the test client throws on any real-action call. Nothing is read
   about other players.
 - **Shutdown** deactivates every object and removes both overlays and the sidebar
-  button. Objects the client still reports as registered are retained and retried
+  button, whether or not the setting had already hidden it. Objects the client still reports as registered are retained and retried
   rather than dropped.
 - **Config group** `livelycities`. Keys have moved into named constants with their string
   values unchanged; none has been renamed.

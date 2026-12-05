@@ -427,6 +427,8 @@ public class RegionDataLoaderTest
 		Map<String, String> documented = new TreeMap<>();
 		documented.put("cullRadius", "**Render distance** — 5 to 30 tiles, default 25");
 		documented.put("crowdDensity", "**Crowd density** — `Sparse` · `Normal` · `Full` · `Crowded`");
+		documented.put(LivelyCitiesConfig.KEY_SHOW_SIDEBAR_BUTTON,
+			"**Show sidebar button** — on by default");
 		documented.put("cameos", "**Friend cameos** — off by default");
 		documented.put("overheadText", "**Overhead text** — a hard off switch");
 		documented.put("remarkIntervalTicks", "how often anyone speaks");
@@ -489,6 +491,8 @@ public class RegionDataLoaderTest
 		// Resolved through the constants themselves, so this table cannot drift from
 		// them either.
 		constants.put("KEY_CROWD_DENSITY", LivelyCitiesConfig.KEY_CROWD_DENSITY);
+		// Named once for the plugin's onConfigChanged to match on, not by the panel.
+		constants.put("KEY_SHOW_SIDEBAR_BUTTON", LivelyCitiesConfig.KEY_SHOW_SIDEBAR_BUTTON);
 		for (City city : City.values())
 		{
 			// City.getConfigKey() IS the interface constant, so pairing them here is not
@@ -546,7 +550,7 @@ public class RegionDataLoaderTest
 		}
 
 		assertEquals("the scan has to find every @ConfigItem in the file, or this test is "
-			+ "checking a subset it picked for itself", 21, declarations);
+			+ "checking a subset it picked for itself", 22, declarations);
 		return keys;
 	}
 
