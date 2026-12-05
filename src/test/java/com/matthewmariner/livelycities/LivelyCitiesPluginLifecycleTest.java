@@ -540,8 +540,8 @@ public class LivelyCitiesPluginLifecycleTest
 	 * assertion rather than a reading of the source.
 	 *
 	 * <p>Removed <b>unconditionally</b>, not under whatever condition put it there. There
-	 * is no setting behind the button today; the counts are asserted so that adding one
-	 * cannot quietly make the teardown conditional too.
+	 * is a setting behind the button now; {@code shutDownRemovesTheButtonEvenWhenItIsHidden}
+	 * below is what stops it making the teardown conditional too.
 	 */
 	@Test
 	public void theSidebarButtonIsAddedOnStartUpAndGoneAfterShutDown()
@@ -559,6 +559,156 @@ public class LivelyCitiesPluginLifecycleTest
 		plugin.shutDown();
 		assertFalse("shutdown must leave nothing in the sidebar", sidebar.inSidebar());
 		assertEquals("exactly once", 1, sidebar.getHidden());
+	}
+
+	/**
+	 * The "Show sidebar button" setting, off at startUp: the button is never added.
+	 *
+	 * <p>Mutation: put the {@code startUp} call back to an unconditional
+	 * {@code sidePanel.show()} and this goes red.
+	 */
+	@Test
+	public void startUpLeavesTheButtonOutWhenTheSettingIsOff()
+	{
+		client.setGameState(GameState.LOGIN_SCREEN);
+		LivelyCitiesPlugin plugin = plugin(new RecordingScene(), new FakeConfig().setShowSidebarButton(false));
+
+		plugin.startUp();
+
+		assertFalse(sidebar.inSidebar());
+		assertEquals("never added", 0, sidebar.getShown());
+	}
+
+	/** Unticking removes the button at once, with no visibility pass for it. */
+	@Test
+	public void switchingTheSettingOffRemovesTheButtonAtOnce()
+	{
+		RecordingScene scene = new RecordingScene();
+		client.setGameState(GameState.LOGIN_SCREEN);
+		FakeConfig config = new FakeConfig();
+		LivelyCitiesPlugin plugin = plugin(scene, config);
+		plugin.startUp();
+		int passes = scene.settingsChanges;
+
+		config.setShowSidebarButton(false);
+		plugin.onConfigChanged(configChanged(LivelyCitiesConfig.GROUP, "showSidebarButton", "false"));
+
+		assertFalse(sidebar.inSidebar());
+		assertEquals(1, sidebar.getHidden());
+		assertEquals("a button is not a visibility change", passes, scene.settingsChanges);
+	}
+
+	/** Ticking it again puts the button back, once. */
+	@Test
+	public void switchingTheSettingBackOnAddsTheButtonAgain()
+	{
+		client.setGameState(GameState.LOGIN_SCREEN);
+		FakeConfig config = new FakeConfig().setShowSidebarButton(false);
+		LivelyCitiesPlugin plugin = plugin(new RecordingScene(), config);
+		plugin.startUp();
+
+		config.setShowSidebarButton(true);
+		plugin.onConfigChanged(configChanged(LivelyCitiesConfig.GROUP, "showSidebarButton", "true"));
+
+		assertTrue(sidebar.inSidebar());
+		assertEquals(1, sidebar.getShown());
+	}
+
+	/**
+	 * A profile switch posts the key with a null value when the new profile never wrote
+	 * it. The handler reads the config, so a profile that says nothing gets the default
+	 * (on), and one that says "false" gets it off, whatever the event carried.
+	 */
+	@Test
+	public void aProfileSwitchStyleEventIsReadFromTheConfigNotTheEvent()
+	{
+		client.setGameState(GameState.LOGIN_SCREEN);
+		FakeConfig config = new FakeConfig();
+		LivelyCitiesPlugin plugin = plugin(new RecordingScene(), config);
+		plugin.startUp();
+
+		config.setShowSidebarButton(false);
+		plugin.onConfigChanged(configChanged(LivelyCitiesConfig.GROUP, "showSidebarButton", "false"));
+		assertFalse("off, from a written false", sidebar.inSidebar());
+
+		config.setShowSidebarButton(true);
+		plugin.onConfigChanged(configChanged(LivelyCitiesConfig.GROUP, "showSidebarButton", null));
+		assertTrue("a null newValue means the key is gone, so the default: on", sidebar.inSidebar());
+
+		// And the other way: a stale event that says "true" while the config says off.
+		config.setShowSidebarButton(false);
+		plugin.onConfigChanged(configChanged(LivelyCitiesConfig.GROUP, "showSidebarButton", null));
+		assertFalse("the config is the truth", sidebar.inSidebar());
+	}
+
+	/** An event for another plugin's key of the same name is not ours to act on. */
+	@Test
+	public void anotherGroupsSidebarKeyIsIgnored()
+	{
+		client.setGameState(GameState.LOGIN_SCREEN);
+		FakeConfig config = new FakeConfig().setShowSidebarButton(false);
+		LivelyCitiesPlugin plugin = plugin(new RecordingScene(), config);
+		plugin.startUp();
+
+		config.setShowSidebarButton(true);
+		plugin.onConfigChanged(configChanged("somethingelse", "showSidebarButton", "true"));
+
+		assertEquals(0, sidebar.getShown());
+	}
+
+	/** Shutdown takes the button out even when the setting had already hidden it. */
+	@Test
+	public void shutDownRemovesTheButtonEvenWhenItIsHidden()
+	{
+		client.setGameState(GameState.LOGIN_SCREEN);
+		LivelyCitiesPlugin plugin = plugin(new RecordingScene(), new FakeConfig().setShowSidebarButton(false));
+		plugin.startUp();
+
+		plugin.shutDown();
+
+		assertFalse(sidebar.inSidebar());
+		assertEquals("hide is called regardless of the setting", 1, sidebar.getHidden());
+	}
+
+	/** Re-enabling the plugin after a hidden session adds per the setting, not per history. */
+	@Test
+	public void theSettingStillAppliesAfterAShutDownAndStartUp()
+	{
+		client.setGameState(GameState.LOGIN_SCREEN);
+		FakeConfig config = new FakeConfig();
+		LivelyCitiesPlugin plugin = plugin(new RecordingScene(), config);
+		plugin.startUp();
+		config.setShowSidebarButton(false);
+		plugin.onConfigChanged(configChanged(LivelyCitiesConfig.GROUP, "showSidebarButton", "false"));
+		plugin.shutDown();
+
+		config.setShowSidebarButton(true);
+		plugin.startUp();
+
+		// inSidebar() is shown > hidden, and teardown's hide is deliberately redundant
+		// here (the button was already out), so the counts are the honest assertion.
+		assertEquals("added at the first start and once more at the second", 2, sidebar.getShown());
+		assertEquals("removed by the setting and again, redundantly, by the teardown", 2, sidebar.getHidden());
+	}
+
+	/** Repeated identical events and a redundant tick never add the button twice. */
+	@Test
+	public void theButtonIsNeverAddedTwice()
+	{
+		client.setGameState(GameState.LOGIN_SCREEN);
+		FakeConfig config = new FakeConfig();
+		LivelyCitiesPlugin plugin = plugin(new RecordingScene(), config);
+		plugin.startUp();
+
+		plugin.onConfigChanged(configChanged(LivelyCitiesConfig.GROUP, "showSidebarButton", "true"));
+		plugin.onConfigChanged(configChanged(LivelyCitiesConfig.GROUP, "showSidebarButton", null));
+
+		assertEquals("startUp added it; the two events found it already there", 1, sidebar.getShown());
+
+		config.setShowSidebarButton(false);
+		plugin.onConfigChanged(configChanged(LivelyCitiesConfig.GROUP, "showSidebarButton", "false"));
+		plugin.onConfigChanged(configChanged(LivelyCitiesConfig.GROUP, "showSidebarButton", "false"));
+		assertEquals("and removing twice removes once", 1, sidebar.getHidden());
 	}
 
 	/**

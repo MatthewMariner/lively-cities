@@ -234,6 +234,25 @@ public interface LivelyCitiesConfig extends Config
 		return false;
 	}
 
+	/**
+	 * The sidebar button's own key, named once for the plugin's
+	 * {@code onConfigChanged} to match on. Permanent, like every other {@code keyName}.
+	 */
+	String KEY_SHOW_SIDEBAR_BUTTON = "showSidebarButton";
+
+	@ConfigItem(
+		keyName = KEY_SHOW_SIDEBAR_BUTTON,
+		name = "Show sidebar button",
+		description = "Shows the Lively Cities button in RuneLite's sidebar. Turn it off if you do not "
+			+ "want it there; everything else keeps working, and Unhide all / Unmute all are in "
+			+ "this settings screen.",
+		position = 4
+	)
+	default boolean showSidebarButton()
+	{
+		return true;
+	}
+
 	// --- Chatter -------------------------------------------------------------
 	//
 	// These are here first, and they exist before the feature they control, for a

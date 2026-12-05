@@ -54,6 +54,9 @@ final class FakeConfig implements LivelyCitiesConfig
 	 */
 	private boolean cameos = LivelyCitiesConfig.super.cameos();
 
+	/** The real default, which is on. */
+	private boolean showSidebarButton = LivelyCitiesConfig.super.showSidebarButton();
+
 	private boolean overheadText = true;
 	private int remarkIntervalTicks = CitizenChatter.DEFAULT_ROLL_INTERVAL_TICKS;
 	private int remarkDwellTicks = CitizenChatter.DEFAULT_DWELL_TICKS;
@@ -103,6 +106,12 @@ final class FakeConfig implements LivelyCitiesConfig
 	FakeConfig setCameos(boolean cameos)
 	{
 		this.cameos = cameos;
+		return this;
+	}
+
+	FakeConfig setShowSidebarButton(boolean showSidebarButton)
+	{
+		this.showSidebarButton = showSidebarButton;
 		return this;
 	}
 
@@ -214,6 +223,12 @@ final class FakeConfig implements LivelyCitiesConfig
 	public CrowdDensity crowdDensity()
 	{
 		return crowdDensity;
+	}
+
+	@Override
+	public boolean showSidebarButton()
+	{
+		return showSidebarButton;
 	}
 
 	@Override
