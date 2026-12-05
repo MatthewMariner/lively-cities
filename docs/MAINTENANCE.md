@@ -32,8 +32,9 @@ and `RegionDataLoaderTest` already assert, over the shipped JSON alone:
   weight (the `npcAppearanceId` wins when a record carries both)
 - every `npcAppearanceId` is inside the same plausible range, which bites
   harder there: `gameval.NpcID`'s highest constant in 1.12.36 is 16346
-- the dataset's distinct-model-id count is pinned (currently 328; 324 until the
-  Falador set pieces brought two buckets, a multicannon and a flagpole) and its
+- the dataset's distinct-model-id count is pinned (currently 329; 324 until the
+  Falador set pieces brought two buckets, a multicannon and a flagpole, and 328 until
+  the women's chin 437) and its
   distinct-`npcAppearanceId` count is pinned (currently 16; 7 until the same set
   pieces dressed their protest as nine of the game's protesters) — if either test
   fails after you *intentionally* changed the dataset, update the pinned

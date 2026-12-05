@@ -14,7 +14,7 @@ The files under src/main/resources/RegionData/ are derived from that project's
 region data (format version 0.8). Redistribution of those files retains the
 copyright notice above as the BSD 2-Clause License requires.
 
-They are no longer byte-identical to upstream, in sixteen ways.
+They are no longer byte-identical to upstream, in seventeen ways.
 
   1. Only a subset ships. This plugin carried 45 of their region files; as of
      2026-08-24 it carries 27, covering nine places. The other eighteen files —
@@ -1145,7 +1145,19 @@ They are no longer byte-identical to upstream, in sixteen ways.
      (2970,3390, inside the new box), uuid, name, models, animations, examine text and
      remarks are untouched.
 
-BSD-2 permits all sixteen modifications, the subsetting at item 1 included — this
+ 17. Seventy-nine women had one model id appended to their "modelIds" on 2026-12-05:
+     437, the chin that a 2024 game update split out of the female head models. Every
+     game NPC with a female head (378, 390, 391, 393 or 398) now carries it, usually
+     last in its list, and these records were copied before that, so they rendered a
+     woman whose face stopped at the mouth (GitHub issue #9). The 79 are the women in
+     the roster with a female head, no "npcAppearanceId" and no jaw piece of any kind,
+     female or male. Nothing else on those records changed. Five women who wear the
+     older jaw 431 (Afrah, Halima, Layla, Soraya and Samira), the women with a man's
+     jaw, and every record dressed by "npcAppearanceId" were left as they were. This
+     is the one model id the dataset gained since item 14, so the distinct figure is
+     329 now.
+
+BSD-2 permits all seventeen modifications, the subsetting at item 1 included — this
 note exists so nobody assumes the vendored data still matches the source it came
 from, or that what ships here is all of what they published.
 

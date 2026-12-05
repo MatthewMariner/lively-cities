@@ -194,7 +194,7 @@ revived. The demand outlived the maintenance by well over a year.
 retained — that data is hundreds of hours of walking around Gielinor deciding where a person
 should stand, and throwing it away would have been vandalism. See [NOTICE](NOTICE) for exactly
 what is derived: the dataset, the animation-name table, the model lighting constants, and the
-sixteen modifications we have made to their data.
+seventeen modifications we have made to their data.
 
 What is new is everything that stops it dying the same way:
 
@@ -215,7 +215,7 @@ What is new is everything that stops it dying the same way:
   update, and neither pass added one — see [NOTICE](NOTICE) items 8 and 12. The Falador
   set pieces of 2026-10-14 added four, on purpose and counted: two buckets to carry to the
   pump, and a dwarf multicannon and a flagpole for the protest, because nothing already in
-  the dataset could stand in for them. That figure is now 328 — see item 14.
+  the dataset could stand in for them. That figure is now 328 — see item 14 — and 329 since the women's chin 437, item 17.
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.

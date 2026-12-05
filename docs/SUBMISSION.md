@@ -42,6 +42,7 @@ against your pushed HEAD and shows the plugin as **outdated** the moment they di
 | Compiles under the hub's own build | see [Verifying the hub build](#verifying-the-hub-build) | `BUILD SUCCESSFUL`, 73 classes — re-run 2026-10-17 over `main` after the set pieces merged |
 | Side panel driven in a live client | open the sidebar button, walk between two cities, toggle a card, move the density dial, hide somebody and restore them from the row | **still outstanding** — the panel's live counts and every colour on it need a running client |
 | Side panel opened at the login screen | hide somebody, restart the client, and open the sidebar button before logging in | **still outstanding** — nine named cards with their rosters, a density chip lit, and the hidden-and-muted section carrying the real count. It was blank here until 2026-09-05 |
+| Women wearing the older jaw 431 | stand next to Afrah (Varrock) and Halima, Layla, Soraya and Samira (Al Kharid) and look at the chin | **still outstanding** — the 79 women given chin 437 (issue #9) were fixed by id; these five already wore jaw 431, so were left alone, and nobody has seen whether 431 reads as a full chin or wants 437 as well |
 | Screenshots in the README | — | *deliberately deferred (2026-08-24) — the page ships with placeholders* |
 | Jagex third-party client guidelines | read them in a browser | unchanged from your last read |
 

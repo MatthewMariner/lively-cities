@@ -58,7 +58,8 @@ import static org.junit.Assert.assertTrue;
  * {@link BodySlots#KIT_LEGS}, {@link BodySlots#KIT_HANDS}, {@link BodySlots#KIT_BOOT},
  * {@link BodySlots#KIT_TALL_BOOT} — so the distinct-model-id figure did not move.
  * {@code ModelIdAuditTest} and {@code CacheIdAuditTest} both pinned it at 324 through
- * that repair (328 since the Falador set pieces brought four new ids), which
+ * that repair (328 since the Falador set pieces brought four new ids, and 329 since the
+ * women's chin {@code 437}), which
  * is the check that matters: that figure is how much of this plugin one cache
  * renumbering can break.
  *
@@ -925,9 +926,10 @@ public class BodySlotLintTest
 		}
 
 		// 324 until the Falador set pieces (NOTICE item 14) brought the buckets 543 and
-		// 17371 (held props) and the multicannon 2328 and flagpole 2281 (whole meshes).
+		// 17371 (held props) and the multicannon 2328 and flagpole 2281 (whole meshes);
+		// 329 since the women's chin 437 (GitHub issue #9), which is body geometry.
 		assertEquals("the distinct-model-id figure this table is written against",
-			328, shippedIds.size());
+			329, shippedIds.size());
 		assertEquals("every shipped model id has a row and the table has no row for "
 				+ "anything else", shippedIds, BodySlots.classified());
 
@@ -938,11 +940,11 @@ public class BodySlotLintTest
 		fillsASlot.addAll(BodySlots.HANDS);
 
 		assertEquals("model ids that fill at least one slot", 143, fillsASlot.size());
-		assertEquals("body geometry that fills none of the three", 143, BodySlots.NO_SLOT.size());
+		assertEquals("body geometry that fills none of the three", 144, BodySlots.NO_SLOT.size());
 		assertEquals("held props", 29, BodySlots.HELD_PROP.size());
 		assertEquals("whole-body meshes", 13, BodySlots.WHOLE_FIGURE.size());
-		assertEquals("and the four kinds have to be the 328",
-			328, fillsASlot.size() + BodySlots.NO_SLOT.size()
+		assertEquals("and the four kinds have to be the 329",
+			329, fillsASlot.size() + BodySlots.NO_SLOT.size()
 				+ BodySlots.HELD_PROP.size() + BodySlots.WHOLE_FIGURE.size());
 
 		assertTrue("a model cannot both fill a slot and fill none",
@@ -1191,6 +1193,104 @@ public class BodySlotLintTest
 	private static final TreeSet<String> KNOWN_MEN_UNDER_THE_FEMALE_HEAD = new TreeSet<>(Arrays.asList(
 		"Alexander in 12853", "Andre in 12342", "Jo in 12852", "Sefton in 12853",
 		"Smithing apprentice in 12853"));
+
+	/**
+	 * Every head the game builds a woman on: the female hair-and-head models. {@code 391}
+	 * is the identity kit's ({@link #FEMALE_HEAD_KIT}); {@code 378}, {@code 390},
+	 * {@code 393} and {@code 398} are the other female heads that NPC definitions use.
+	 */
+	private static final Set<Integer> FEMALE_HEADS = new TreeSet<>(Arrays.asList(
+		378, 390, 391, 393, 398));
+
+	/**
+	 * Every female jaw piece, as listed in GitHub issue #9's investigation: the chin and
+	 * lower face that sits under a female head. {@code 437} is the one the 2024 game
+	 * update split out of the head; every game NPC with a female head carries it today,
+	 * usually as the last model in its list (checked on 2026-12-05 against the 1.12.36
+	 * NPC definitions for Jennifer, Katrine, Anne Isaakson, Alexandra and the Wounded
+	 * soldiers, all of them with {@code 437} and none with a male jaw).
+	 */
+	private static final Set<Integer> FEMALE_JAWS = new TreeSet<>(Arrays.asList(
+		346, 348, 351, 419, 421, 428, 431, 437, 438, 456, 460, 469, 470, 471, 474));
+
+	/** Citizens under a female head, as of the issue #9 repair; see the test below. */
+	private static final int WOMEN_CHECKED = 89;
+
+	/**
+	 * <b>No shipped woman is missing her chin.</b> A kit-built citizen that wears a female
+	 * head ({@link #FEMALE_HEADS}) has to wear a jaw piece too, a female one
+	 * ({@link #FEMALE_JAWS}) or a male one ({@link #MALE_JAWS}, the bearded and bare
+	 * chins of identity kits 10 to 17, which {@link #noManWearsTheFemaleHeadKit} already
+	 * knows about).
+	 *
+	 * <h2>What went wrong</h2>
+	 *
+	 * <p>GitHub issue #9: "female citizens missing their jaws". A 2024 game update split
+	 * the women's chins out of their head models into a separate model, {@code 437}, and
+	 * every game NPC with a female head now carries it, usually last in its model list.
+	 * Every record here was copied before that and never gained it, so 79 of the 344
+	 * citizens rendered a woman whose face stopped at the mouth. Nothing in the plugin
+	 * was broken: the records rendered exactly as authored. The fix appended {@code 437}
+	 * to those 79 records; this is what stops the next woman being added without it.
+	 *
+	 * <p>The five women wearing {@code 431} (Afrah, Halima, Layla, Soraya, Samira) pass
+	 * because {@code 431} is a jaw piece. Whether it looks right under their head is a
+	 * pending in-game look, not something a model-id test can answer.
+	 *
+	 * <h2>Mutation, 2026-12-05</h2>
+	 *
+	 * <ul>
+	 *   <li>Taking {@code 437} back off one of the 79 ("Gisele" in 10290) turns this red,
+	 *       naming her.</li>
+	 *   <li>Emptying {@link #FEMALE_JAWS} turns it red on every woman, which proves the
+	 *       jaw set is what is being asked and not a check that cannot fail.</li>
+	 *   <li>Emptying {@link #FEMALE_HEADS} turns the checked-count pin red, because a
+	 *       guard that stops finding women has stopped guarding.</li>
+	 * </ul>
+	 */
+	@Test
+	public void everyShippedWomanWearsAJawPiece()
+	{
+		TreeSet<String> missing = new TreeSet<>();
+		int women = 0;
+		int wearing437 = 0;
+		for (EntityDefinition entity : shipped())
+		{
+			if (!entity.getType().isCitizen() || entity.getNpcAppearanceId() != 0)
+			{
+				continue;
+			}
+
+			boolean femaleHead = false;
+			boolean jaw = false;
+			for (int modelId : entity.getModelIds())
+			{
+				femaleHead |= FEMALE_HEADS.contains(modelId);
+				jaw |= FEMALE_JAWS.contains(modelId) || MALE_JAWS.contains(modelId);
+			}
+			if (!femaleHead)
+			{
+				continue;
+			}
+
+			women++;
+			if (contains(entity.getModelIds(), 437))
+			{
+				wearing437++;
+			}
+			if (!jaw)
+			{
+				missing.add(entity.getName() + " in " + entity.getRegionId());
+			}
+		}
+
+		assertEquals("women under a female head with no jaw piece at all, who would "
+			+ "render without a chin", new TreeSet<String>(), missing);
+		assertEquals("citizens wearing a female head, so the rule is asked of someone",
+			WOMEN_CHECKED, women);
+		assertEquals("of them, the ones given the chin piece 437 in the issue #9 repair",
+			79, wearing437);
+	}
 
 	/**
 	 * <b>Nobody's face is painted a colour that is not skin.</b> Where a record aims a

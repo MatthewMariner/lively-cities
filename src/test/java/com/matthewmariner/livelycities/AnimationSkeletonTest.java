@@ -383,7 +383,7 @@ public class AnimationSkeletonTest
 	 * satisfied by a table of zeroes.
 	 *
 	 * <p>The mirror of {@link #theFramemapTableTellsTheCreaturesApart}, and it is not
-	 * hypothetical for the same reason: 255 of the 340 covered model ids really are on
+	 * hypothetical for the same reason: 256 of the 341 covered model ids really are on
 	 * framemap 0, so a table that rounded the rest off to human would look almost right
 	 * and pass every record in the dataset. The counts and the four spot-checks below
 	 * are what stops that.
@@ -403,7 +403,7 @@ public class AnimationSkeletonTest
 		}
 
 		assertEquals("distinct framemaps across the model table", 28, framemaps.size());
-		assertEquals("shipped model ids with a rig recorded", 340, ModelSkeletons.all().size());
+		assertEquals("shipped model ids with a rig recorded", 341, ModelSkeletons.all().size());
 		// 36 and 7 until the Falador set pieces (NOTICE item 14): four model ids on no NPC
 		// (the two buckets, the multicannon and the flagpole) and nine Protester bodies.
 		assertEquals("shipped model ids no NPC is built out of, so no rig can be inferred",
@@ -485,8 +485,9 @@ public class AnimationSkeletonTest
 		// which would empty impliedRig() and turn the animation rule green everywhere —
 		// fails here rather than passing.
 		// 34 unriggable until the Falador set pieces (NOTICE item 14) shipped the four ids
-		// above that no NPC is built out of; the rigged bucket did not move.
-		assertEquals("shipped model ids with a rig recorded", 290, rigged);
+		// above that no NPC is built out of; the rigged bucket did not move. It went to 291
+		// with the women's chin 437 (GitHub issue #9), which is on the human rig.
+		assertEquals("shipped model ids with a rig recorded", 291, rigged);
 		assertEquals("shipped model ids no NPC is built out of", 38, unriggable);
 		assertEquals("and the two buckets have to account for the whole dataset",
 			ShippedModelIds.distinct().size(), rigged + unriggable);

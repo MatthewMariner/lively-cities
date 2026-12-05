@@ -244,9 +244,11 @@ public class ModelIdAuditTest
 	 * twelve model ids, used by nobody else, left the corpus with him. It went to 324
 	 * when the nine-city cut on 2026-08-24 removed eighteen region files, and 52 model
 	 * ids went with them because nothing in the surviving nine places wears them. It is
-	 * 328 now: the Falador set pieces (NOTICE item 14) on 2026-10-14 brought the buckets
+	 * 328 once the Falador set pieces (NOTICE item 14) on 2026-10-14 brought the buckets
 	 * 543 and 17371, the dwarf multicannon 2328 and the Asgarnia flagpole 2281, each
-	 * measured and given its BodySlots and ModelSkeletons rows. A dataset
+	 * measured and given its BodySlots and ModelSkeletons rows. It is 329 now: 79 women
+ * gained the chin piece {@code 437}, the one the 2024 game update split out of the female
+ * head (GitHub issue #9), with its own BodySlots and ModelSkeletons rows. A dataset
 	 * change that adds or removes model ids has to move this number, which is what makes
 	 * the change visible in review rather than silently changing what the durability
 	 * tooling covers.
@@ -257,7 +259,7 @@ public class ModelIdAuditTest
 		assertEquals("distinct model ids across the shipped dataset — see the L0 audit in "
 				+ "plans/osrs-lively-cities.md; a change here means the durability tooling's "
 				+ "input list changed and should be re-reviewed",
-			328, ShippedModelIds.distinct().size());
+			329, ShippedModelIds.distinct().size());
 	}
 
 	/**
