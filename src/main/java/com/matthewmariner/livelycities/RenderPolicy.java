@@ -16,8 +16,8 @@ public final class RenderPolicy
 	 * Hard ceiling on simultaneously active {@code RuneLiteObject}s.
 	 *
 	 * <p>The densest neighbourhood in the shipped dataset is in Varrock (regions
-	 * 12852/12853, which hold 95 of the 408 entities between them): 73 entities
-	 * inside a 25-tile square, 90 inside a {@link #MAX_CULL_RADIUS}-tile one. So
+	 * 12852/12853, which hold 96 of the 458 entities between them): 74 entities
+	 * inside a 25-tile square, 91 inside a {@link #MAX_CULL_RADIUS}-tile one. So
 	 * this is headroom rather than a routine constraint — it exists so a future
 	 * region file cannot make the client build hundreds of models in one tick.
 	 * {@code RenderPolicyTest} recomputes that density from the shipped files
@@ -37,7 +37,7 @@ public final class RenderPolicy
 	 * <p>Not a config dial: its job is to stop a future region file asking the
 	 * client to build hundreds of models in one tick, which is a guard rather than
 	 * a preference. Do not mistake it for slack — the densest neighbourhood in the
-	 * shipped data holds 90 entities at {@link #MAX_CULL_RADIUS}, eight short of
+	 * shipped data holds 91 entities at {@link #MAX_CULL_RADIUS}, seven short of
 	 * this. An earlier version of this comment justified the constant by claiming
 	 * field runs "peaked at 16 active"; that figure was never recorded and is not
 	 * evidence of anything.
@@ -165,8 +165,8 @@ public final class RenderPolicy
 	 * Varrock.
 	 *
 	 * <p><b>What it costs, and why three was too tight.</b> A cold walk into the densest
-	 * shipped neighbourhood — 90 entities inside {@link #MAX_CULL_RADIUS} — fills over
-	 * {@code ceil(90 / 9)} = 10 passes, about six seconds. At three it was 26 passes,
+	 * shipped neighbourhood — 91 entities inside {@link #MAX_CULL_RADIUS} — fills over
+	 * {@code ceil(91 / 9)} = 11 passes, about seven seconds. At three it was 26 passes,
 	 * and the field measurement bears that out exactly: walking into Varrock square on
 	 * 2026-08-29 held 72 builds over on the first pass and drained them three at a time
 	 * over 24 further passes, so the crowd took <b>fourteen seconds</b> to finish

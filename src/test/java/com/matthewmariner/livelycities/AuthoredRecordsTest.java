@@ -151,6 +151,26 @@ public class AuthoredRecordsTest
 	private static final int SET_PIECES = SET_PIECE_CITIZENS + SET_PIECE_SCENERY;
 
 	/**
+	 * The uuid prefix every <b>town stray</b> carries ({@code NOTICE} item 19): the dogs,
+	 * cats and handful of local animals added to every town on 2026-12-06, listed with
+	 * their tiles, boxes and coats in {@code docs/STRAY-CHECK.md}.
+	 *
+	 * <p>A fourth marker because they make a fourth claim. They are not a kit copied from
+	 * a donor (items 8 and 12) and not a scene (item 14): each is an animal body with a
+	 * coat of its own, and the rules they are held to are the set pieces' record rules
+	 * (citizens only, never a cameo, {@code "noEcho": true}) plus a uuid shape of their
+	 * own, so a stray can never be counted as a set piece or the other way round.
+	 */
+	private static final String STRAY_MARKER = "add4";
+
+	/**
+	 * How many strays ship, all in {@code citizenRoster}: 50 on 2026-12-06, across
+	 * thirteen region files and all nine places. 40 wander a box and 10 lie or stand
+	 * still. None is scenery.
+	 */
+	private static final int STRAYS = 50;
+
+	/**
 	 * The interactive characters of Draynor's quests, by name, with every NPC id the
 	 * cache gives them (ground truth: {@code FACTS.md} section E, read from OpenRS2
 	 * cache #2740, 2026-10-14). A set-piece record may be dressed from an NPC through
@@ -228,6 +248,7 @@ public class AuthoredRecordsTest
 		int upstream = 0;
 		int liveried = 0;
 		int setPieces = 0;
+		int strays = 0;
 		for (ShippedCitizens.Entry citizen : ShippedCitizens.all())
 		{
 			if (citizen.uuid.startsWith(MARKER))
@@ -242,6 +263,10 @@ public class AuthoredRecordsTest
 			{
 				setPieces++;
 			}
+			else if (citizen.uuid.startsWith(STRAY_MARKER))
+			{
+				strays++;
+			}
 			else
 			{
 				upstream++;
@@ -253,15 +278,17 @@ public class AuthoredRecordsTest
 		// before either pass, cameos included, and it must not move again — a later
 		// pass that reached for "add1" or "add2" would show up here as this number
 		// falling rather than as a marker quietly meaning two things. The set pieces
-		// (2026-10-14) have a marker of their own and are counted apart for that reason.
+		// (2026-10-14) have a marker of their own and are counted apart for that reason,
+		// and so do the town strays (2026-12-06, "add4").
 		assertEquals("citizens that predate both passes and must carry neither marker",
 			109, upstream);
 		assertEquals("citizens carrying the '" + LIVERY_MARKER + "' marker", LIVERIED, liveried);
 		assertEquals("citizens carrying the '" + SET_PIECE_MARKER + "' marker",
 			SET_PIECE_CITIZENS, setPieces);
-		assertEquals("and the four parts are the whole roster: 269 before the set pieces, "
-				+ "plus the set pieces' citizens",
-			269 + SET_PIECE_CITIZENS, authored + liveried + setPieces + upstream);
+		assertEquals("citizens carrying the '" + STRAY_MARKER + "' marker", STRAYS, strays);
+		assertEquals("and the five parts are the whole roster: 269 before the set pieces, "
+				+ "plus the set pieces' citizens, plus the strays",
+			269 + SET_PIECE_CITIZENS + STRAYS, authored + liveried + setPieces + strays + upstream);
 	}
 
 	/**
@@ -409,7 +436,8 @@ public class AuthoredRecordsTest
 			List<Record> donors = new ArrayList<>();
 			for (Record candidate : all)
 			{
-				if (candidate.isOurs() || candidate.isLiveried() || candidate.isSetPiece())
+				if (candidate.isOurs() || candidate.isLiveried() || candidate.isSetPiece()
+					|| candidate.isStray())
 				{
 					// A record this project authored is not evidence that a kit predates
 					// it — and that is true of the later pass as well as this one. The
@@ -1278,6 +1306,7 @@ public class AuthoredRecordsTest
 		TreeSet<String> refuse = new TreeSet<>();
 		TreeSet<String> liveried = new TreeSet<>();
 		TreeSet<String> setPieces = new TreeSet<>();
+		TreeSet<String> strays = new TreeSet<>();
 
 		RegionDataLoader loader = new RegionDataLoader(TestGson.injected());
 		List<EntityDefinition> entities = new ArrayList<>();
@@ -1288,8 +1317,9 @@ public class AuthoredRecordsTest
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more;
 		// 364 until the four other water queues added 24 more; 388 until Ardougne's
-		// market square added 20 more (issue #8).
-		assertEquals("the whole shipped roster", 408, entities.size());
+		// market square added 20 more (issue #8); 408 until the town strays (NOTICE
+		// item 19) added 50 more.
+		assertEquals("the whole shipped roster", 458, entities.size());
 
 		for (EntityDefinition entity : entities)
 		{
@@ -1306,6 +1336,10 @@ public class AuthoredRecordsTest
 			{
 				setPieces.add(label);
 			}
+			if (entity.getUuid().toString().startsWith(STRAY_MARKER))
+			{
+				strays.add(label);
+			}
 		}
 
 		// The set pieces carry the flag too (NOTICE item 14), so "exactly the liveried
@@ -1313,10 +1347,16 @@ public class AuthoredRecordsTest
 		// its own count first, so a flag moving from one group to the other still fails.
 		assertEquals("liveried records", LIVERIED, liveried.size());
 		assertEquals("set-piece records", SET_PIECES, setPieces.size());
+		// And the strays (NOTICE item 19, 2026-12-06): an echo of a dog is a second dog
+		// with a human's name, so they refuse to seed one too.
+		assertEquals("stray records", STRAYS, strays.size());
 		TreeSet<String> expected = new TreeSet<>(liveried);
 		expected.addAll(setPieces);
-		assertEquals("records carrying \"noEcho\": true", LIVERIED + SET_PIECES, refuse.size());
-		assertEquals("and they are exactly the liveried ones and the set pieces", expected, refuse);
+		expected.addAll(strays);
+		assertEquals("records carrying \"noEcho\": true", LIVERIED + SET_PIECES + STRAYS,
+			refuse.size());
+		assertEquals("and they are exactly the liveried ones, the set pieces and the strays",
+			expected, refuse);
 	}
 
 	/**
@@ -1343,12 +1383,14 @@ public class AuthoredRecordsTest
 	 * wore Craftsman Jim's kit with exactly "Dunstan"'s palette in Falador, kit, find
 	 * and replace all byte for byte, and a rotation of "Odell"'s three tiles from him.
 	 * He now wears "Eugene"'s kit. This holds every kit-built citizen of {@code add1},
-	 * {@code add2} and {@code add3} to it, against every citizen in the dataset; the
+	 * {@code add2}, {@code add3} and {@code add4} to it, against every citizen in the dataset; the
 	 * twins upstream shipped among its own records (the "Gardener" and "Mike", the three
 	 * "Ali"s) are theirs and are not asked about.
 	 *
 	 * <p>Mutation (2026-10-15): giving "Corliss" Craftsman Jim's kit and "Dunstan"'s
-	 * palette back turned this red, naming the pair.
+	 * palette back turned this red, naming the pair. Mutation (2026-12-06), once the town
+	 * strays ({@code add4}) were asked too: giving the cat "Dozy" (10548) the coat of the
+	 * cat "Sooty" (10290) turned it red, naming them.
 	 */
 	@Test
 	public void noRecordThisProjectAuthoredIsAnExactTwinOfAnother()
@@ -1369,7 +1411,8 @@ public class AuthoredRecordsTest
 		for (Record record : shippedRecords())
 		{
 			if (!"citizenRoster".equals(record.rosterKey) || record.modelIds.length == 0
-				|| !(record.isOurs() || record.isLiveried() || record.isSetPiece()))
+				|| !(record.isOurs() || record.isLiveried() || record.isSetPiece()
+					|| record.isStray()))
 			{
 				continue;
 			}
@@ -1384,8 +1427,9 @@ public class AuthoredRecordsTest
 
 		assertTrue("authored records wearing exactly another record's kit and palette: "
 			+ twins, twins.isEmpty());
-		// 224 until Ardougne's market square added 20 kit-built citizens (issue #8).
-		assertEquals("kit-built citizens this project authored", 244, asked);
+		// 224 until Ardougne's market square added 20 kit-built citizens (issue #8); 244
+		// until the town strays (NOTICE item 19) added 50 animals built from model ids.
+		assertEquals("kit-built citizens this project authored", 294, asked);
 	}
 
 	private static TreeMap<Integer, List<String>> liveriedRecordsByRegion()
@@ -1625,12 +1669,34 @@ public class AuthoredRecordsTest
 		assertTrue("and the grep line that finds them",
 			notice.contains("grep '\"uuid\": \"" + SET_PIECE_MARKER + "'"));
 
-		TreeMap<Integer, List<String>> declared = new TreeMap<>();
-		int declaredTotal = 0;
 		// Item 14 ran to the closing "BSD-2 permits" line until item 15 (Walt's rename)
 		// was added after it; it ends where item 15 begins now, so a table row in item 15
 		// could never be read as one of the set pieces'.
-		Matcher matcher = ROW.matcher(noticeItem(notice, "\n 14. ", "\n 15. "));
+		TreeMap<Integer, List<String>> declared =
+			noticeTable(noticeItem(notice, "\n 14. ", "\n 15. "), "14", SET_PIECES);
+
+		TreeMap<Integer, List<String>> actual = new TreeMap<>();
+		for (Record record : shippedRecords())
+		{
+			if (record.isSetPiece())
+			{
+				actual.computeIfAbsent(record.fileRegionId, k -> new ArrayList<>())
+					.add(record.tableLabel());
+			}
+		}
+		assertNoticeTableIs(declared, actual);
+	}
+
+	/**
+	 * Reads one NOTICE item's "region count names" table, checking each row's count
+	 * against the names on it and the rows' sum against {@code total}.
+	 */
+	private static TreeMap<Integer, List<String>> noticeTable(String item, String itemNumber,
+		int total)
+	{
+		TreeMap<Integer, List<String>> declared = new TreeMap<>();
+		int declaredTotal = 0;
+		Matcher matcher = ROW.matcher(item);
 		while (matcher.find())
 		{
 			int region = Integer.parseInt(matcher.group(1));
@@ -1649,24 +1715,20 @@ public class AuthoredRecordsTest
 				+ " record(s) but claims " + count, count, names.size());
 			assertEquals("NOTICE row for region " + region + " lists a name twice",
 				names.size(), new TreeSet<>(names).size());
-			assertFalse("region " + region + " is listed twice in NOTICE item 14",
+			assertFalse("region " + region + " is listed twice in NOTICE item " + itemNumber,
 				declared.containsKey(region));
 			declared.put(region, names);
 			declaredTotal += count;
 		}
 
-		assertEquals("the row counts have to sum to the total NOTICE claims",
-			SET_PIECES, declaredTotal);
+		assertEquals("the row counts of NOTICE item " + itemNumber
+			+ " have to sum to the total it claims", total, declaredTotal);
+		return declared;
+	}
 
-		TreeMap<Integer, List<String>> actual = new TreeMap<>();
-		for (Record record : shippedRecords())
-		{
-			if (record.isSetPiece())
-			{
-				actual.computeIfAbsent(record.fileRegionId, k -> new ArrayList<>())
-					.add(record.tableLabel());
-			}
-		}
+	private static void assertNoticeTableIs(TreeMap<Integer, List<String>> declared,
+		TreeMap<Integer, List<String>> actual)
+	{
 		assertEquals("the regions NOTICE lists have to be the regions that changed",
 			actual.keySet(), declared.keySet());
 		for (Integer region : actual.keySet())
@@ -1674,6 +1736,95 @@ public class AuthoredRecordsTest
 			assertEquals("records NOTICE lists for " + region,
 				new TreeSet<>(declared.get(region)), new TreeSet<>(actual.get(region)));
 		}
+	}
+
+	/** {@code add4NNNN-xxxx-4xxx-[89ab]xxx-xxxxxxxxxxxx}, shaped as the other three passes'. */
+	private static final Pattern STRAY_UUID = Pattern.compile(
+		"add4\\d{4}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}");
+
+	/**
+	 * <b>The town strays are counted, well formed and held to the record rules.</b>
+	 * Every {@code add4} record is in {@code citizenRoster}, its uuid is
+	 * {@code add4NNNN-xxxx-4xxx-[89ab]xxx-xxxxxxxxxxxx} with no counter twice, and it obeys
+	 * {@link #setPieceOffences}: a citizen type, never a cameo, never a Draynor quest NPC,
+	 * and {@code "noEcho": true}. Those rules are proved to fire by
+	 * {@link #aSetPieceRecordIsHeldToTheRules}; the shape is proved here against uuids it
+	 * must accept and refuse.
+	 *
+	 * <p>Mutation (2026-12-06): dropping {@code "noEcho"} from "Gristle" (12342) turned
+	 * this red, naming him.
+	 */
+	@Test
+	public void theStraysAreCountedWellFormedAndHeldToTheRecordRules()
+	{
+		List<Record> strays = new ArrayList<>();
+		TreeSet<String> counters = new TreeSet<>();
+		List<String> malformed = new ArrayList<>();
+		for (Record record : shippedRecords())
+		{
+			if (!record.isStray())
+			{
+				continue;
+			}
+			strays.add(record);
+			assertEquals(record.describe() + " has to be a citizen", "citizenRoster",
+				record.rosterKey);
+			if (!STRAY_UUID.matcher(record.uuid).matches())
+			{
+				malformed.add(record.describe() + " has uuid " + record.uuid);
+			}
+			assertTrue("uuid counter " + record.uuid.substring(0, 8) + " appears twice",
+				counters.add(record.uuid.substring(0, 8)));
+		}
+
+		assertTrue("stray uuids that are not add4NNNN-xxxx-4xxx-[89ab]xxx-xxxxxxxxxxxx: "
+			+ malformed, malformed.isEmpty());
+		List<String> offences = setPieceOffences(strays);
+		assertTrue("strays that break the record rules: " + offences, offences.isEmpty());
+		assertEquals("every stray has to have been put through the rules", STRAYS, strays.size());
+
+		assertTrue(STRAY_UUID.matcher("add40001-1a2b-4c3d-8e4f-0123456789ab").matches());
+		assertFalse("not version 4", STRAY_UUID.matcher(
+			"add40001-1a2b-1c3d-8e4f-0123456789ab").matches());
+		assertFalse("variant out of range", STRAY_UUID.matcher(
+			"add40001-1a2b-4c3d-ce4f-0123456789ab").matches());
+		assertFalse("counter is not four digits", STRAY_UUID.matcher(
+			"add4001-1a2b-4c3d-8e4f-0123456789ab").matches());
+		assertFalse("upper case", STRAY_UUID.matcher(
+			"add40001-1A2B-4c3d-8e4f-0123456789ab").matches());
+		assertFalse("the set pieces' marker", STRAY_UUID.matcher(
+			"add30001-1a2b-4c3d-8e4f-0123456789ab").matches());
+	}
+
+	/**
+	 * {@code NOTICE} item 19's table, checked as item 14's is: region, count and name
+	 * against the shipped {@code add4} records. Item 19 is the last item, so it ends at
+	 * the "BSD-2 permits" line that closes the list.
+	 */
+	@Test
+	public void theStrayNoticeTableMatchesWhatWasActuallyAdded() throws IOException
+	{
+		String notice = new String(
+			Files.readAllBytes(new File("NOTICE").toPath()), StandardCharsets.UTF_8);
+
+		assertTrue("NOTICE has to state the strays' marker, or a reader cannot find them",
+			notice.contains("beginning \"" + STRAY_MARKER + "\""));
+		assertTrue("and the grep line that finds them",
+			notice.contains("grep '\"uuid\": \"" + STRAY_MARKER + "'"));
+
+		TreeMap<Integer, List<String>> declared =
+			noticeTable(noticeItem(notice, "\n 19. ", "\nBSD-2 permits"), "19", STRAYS);
+
+		TreeMap<Integer, List<String>> actual = new TreeMap<>();
+		for (Record record : shippedRecords())
+		{
+			if (record.isStray())
+			{
+				actual.computeIfAbsent(record.fileRegionId, k -> new ArrayList<>())
+					.add(record.tableLabel());
+			}
+		}
+		assertNoticeTableIs(declared, actual);
 	}
 
 	/**
@@ -2188,6 +2339,11 @@ public class AuthoredRecordsTest
 		boolean isSetPiece()
 		{
 			return uuid != null && uuid.startsWith(SET_PIECE_MARKER);
+		}
+
+		boolean isStray()
+		{
+			return uuid != null && uuid.startsWith(STRAY_MARKER);
 		}
 
 		/** What the NOTICE table calls this record: its name, or for scenery its uuid counter. */

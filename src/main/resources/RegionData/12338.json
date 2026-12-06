@@ -1088,6 +1088,244 @@
                 803
             ],
             "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Gravy",
+            "examineText": "He keeps to the lane behind the bank on the grounds that people there carry sandwiches.",
+            "remarks": [
+                "Woof!"
+            ],
+            "moveAnimation": "DogWalk",
+            "wanderBoxBL": {
+                "x": 3106,
+                "y": 3241,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3109,
+                "y": 3243,
+                "plane": 0
+            },
+            "uuid": "add40022-c054-4396-98d8-edbb8e454610",
+            "regionId": 12338,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3108,
+                "y": 3242,
+                "plane": 0
+            },
+            "modelIds": [
+                18168,
+                18169,
+                18167
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                33,
+                49,
+                24
+            ],
+            "modelRecolorReplace": [
+                6546,
+                6556,
+                6538
+            ],
+            "idleAnimation": "DogIdle"
+        },
+        {
+            "name": "Crumb",
+            "examineText": "A small dog at the village edge, undecided about whether he belongs to anyone.",
+            "remarks": [
+                "Woof!"
+            ],
+            "moveAnimation": "SmallDogWalk",
+            "wanderBoxBL": {
+                "x": 3073,
+                "y": 3236,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3076,
+                "y": 3239,
+                "plane": 0
+            },
+            "uuid": "add40023-6a74-4671-81bc-4ad3c60e30a8",
+            "regionId": 12338,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3074,
+                "y": 3237,
+                "plane": 0
+            },
+            "modelIds": [
+                61976
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "SmallDogIdle"
+        },
+        {
+            "name": "Smudge",
+            "examineText": "She has the village's back lane under what she calls supervision.",
+            "remarks": [
+                "Mrrp?"
+            ],
+            "moveAnimation": "KittenWalk",
+            "wanderBoxBL": {
+                "x": 3108,
+                "y": 3251,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3111,
+                "y": 3254,
+                "plane": 0
+            },
+            "uuid": "add40024-f230-4aea-8f6b-62cb17f934eb",
+            "regionId": 12338,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3110,
+                "y": 3252,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 512,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                8,
+                8,
+                26
+            ],
+            "idleAnimation": "KittenIdle"
+        },
+        {
+            "name": "Kipper",
+            "examineText": "Asleep under the toy stall, which she regards as a tent.",
+            "remarks": [],
+            "moveAnimation": "KittenWalk",
+            "uuid": "add40025-a372-49fe-bf7b-27d43293eae8",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3077,
+                "y": 3247,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 1536,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                100,
+                70,
+                120
+            ],
+            "idleAnimation": "CatSleep"
+        },
+        {
+            "name": "Rascal",
+            "examineText": "He was last seen with a stolen sandwich and still looks proud of it.",
+            "remarks": [
+                "Chitter!"
+            ],
+            "moveAnimation": "RaccoonWalk",
+            "wanderBoxBL": {
+                "x": 3080,
+                "y": 3239,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3082,
+                "y": 3242,
+                "plane": 0
+            },
+            "uuid": "add40026-12bf-4729-b272-06c72964000b",
+            "regionId": 12338,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3081,
+                "y": 3240,
+                "plane": 0
+            },
+            "modelIds": [
+                11724
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                5161,
+                5165,
+                7240
+            ],
+            "modelRecolorReplace": [
+                5282,
+                5286,
+                7360
+            ],
+            "idleAnimation": "RaccoonIdle"
+        },
+        {
+            "name": "Gullible",
+            "examineText": "It has been told there are no chips here and has not believed a word of it.",
+            "remarks": [
+                "Kraa!"
+            ],
+            "moveAnimation": "DuckWalk",
+            "wanderBoxBL": {
+                "x": 3101,
+                "y": 3209,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3104,
+                "y": 3212,
+                "plane": 0
+            },
+            "uuid": "add40027-69c4-4411-8cf8-0210e02535d6",
+            "regionId": 12338,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3103,
+                "y": 3210,
+                "plane": 0
+            },
+            "modelIds": [
+                26874
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "SeagullIdle"
         }
     ],
     "sceneryRoster": [

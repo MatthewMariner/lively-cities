@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.13.2-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-728-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-733-brightgreen)](#development)
 
 </div>
 
@@ -32,19 +32,21 @@ Varrock square has a handful of guards and a general store. Falador's streets ar
 Lumbridge is a castle with nobody in it. The world is beautifully built and almost entirely
 unpopulated, and once you notice it you cannot stop noticing it.
 
-Lively Cities adds **408 hand-placed figures** across **28 regions** — a fletching apprentice
+Lively Cities adds **458 hand-placed figures** across **28 regions** — a fletching apprentice
 working at her bench, a drunken peasant near the tavern, two thieves sitting on a wall in
 Varrock, a squirrel, a rat, someone cooking over a fire. Some stand, some sit, some walk a
-route. They talk occasionally. They are entirely local to your client: no packets, no server
+route. They talk occasionally. Every town also has its strays: a stray dog or two, a few
+cats (some asleep where they lie) and an animal or two that belong to the place, like the
+gulls on the Draynor and Catherby shores or a lizard in Al Kharid. They are entirely local to your client: no packets, no server
 load, and **nothing another player can see**.
 
 | | |
 |---|---|
-| **408 entities** | 364 citizens + 44 pieces of scenery |
-| **62 wander**, 22 stroll, 280 stand still | the twenty-two walk eight fixed loops, two through Falador, two through Varrock, two round the Grand Exchange and two round Ardougne's market square, most of them in couples; 5 of the 280 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
-| **9 places** | Varrock (119), Lumbridge (41), Falador (53), Al Kharid (30), Ardougne (50), Catherby (24), Draynor (37), the Grand Exchange (25), Edgeville (29) |
+| **458 entities** | 414 citizens + 44 pieces of scenery |
+| **102 wander**, 22 stroll, 290 stand still | the twenty-two walk eight fixed loops, two through Falador, two through Varrock, two round the Grand Exchange and two round Ardougne's market square, most of them in couples; 5 of the 280 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
+| **9 places** | Varrock (123), Lumbridge (47), Falador (59), Al Kharid (35), Ardougne (56), Catherby (30), Draynor (43), the Grand Exchange (30), Edgeville (35) |
 | **A colour per city** | Varrock's gold, Falador's white, Lumbridge's blue, Ardougne's red — measured off the game's own banners and armour. The other four liveried cities have no heraldry of their own, so their colours are named choices instead, and Edgeville has no livery at all |
-| **415 at Crowded** | an optional density that adds 51 derived extras on top |
+| **465 at Crowded** | an optional density that adds 51 derived extras on top |
 
 <!-- SCREENSHOT: a close-up of two or three citizens with distinct appearances, ideally one
      mid-walk. Save as docs/img/citizens.png and replace with:
@@ -184,7 +186,8 @@ This is the part that matters more than the citizens, and it is deliberate.
   half a percent of one frame. That figure is from 2026-08-29, at 184 entities; the
   dataset held 311 after the 2026-09-01 livery pass, 388 after the Falador,
   Varrock and Draynor set pieces of 2026-10-14 and the four other water queues of 2026-10-15,
-  and holds 408 since Ardougne's market square of 2026-12-05, and it has not been re-measured — that needs a live client and is
+  held 408 after Ardougne's market square of 2026-12-05, and holds 458 since the town strays
+  of 2026-12-06, and it has not been re-measured — that needs a live client and is
   outstanding.
   `./gradlew runWithTimings` reproduces it.
 
@@ -209,7 +212,7 @@ revived. The demand outlived the maintenance by well over a year.
 retained — that data is hundreds of hours of walking around Gielinor deciding where a person
 should stand, and throwing it away would have been vandalism. See [NOTICE](NOTICE) for exactly
 what is derived: the dataset, the animation-name table, the model lighting constants, and the
-eighteen modifications we have made to their data.
+nineteen modifications we have made to their data.
 
 What is new is everything that stops it dying the same way:
 
@@ -234,7 +237,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **728 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **733 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -244,11 +247,11 @@ What is new is everything that stops it dying the same way:
 Stated plainly, because you will find them anyway.
 
 - **The dataset is still lopsided, and it is nine places rather than twenty-four.**
-  364 citizens for the whole game, 85 of them in Varrock. It is a good deal less lopsided
+  414 citizens for the whole game, 89 of them in Varrock. It is a good deal less lopsided
   than it was — Varrock held 44% of the roster before the 2026-09-01 livery pass and holds
   26% after it — but Varrock is still the flagship, and its centre is the one part of the
   map that pass could not add to: the densest thirty-tile window in the dataset is on
-  Varrock square and already holds 90 authored entities against an object cap of 98. (The
+  Varrock square and already holds 91 authored entities against an object cap of 98. (The
   pass did add eight records to Varrock overall — seven in the church, region 12854, and
   one east of the east gate, region 13109 — just none of them in the square itself.)
 
@@ -307,7 +310,7 @@ Stated plainly, because you will find them anyway.
   executes nothing. There is no script engine here and none is planned. The five records
   (Eugene in Edgeville, the Assistant Apothecary and the Gardener in Varrock, Mike in
   Lumbridge, Emme in Varrock) therefore stand exactly where they were placed, playing their
-  idle animation, indistinguishable in behaviour from the 275 `StationaryCitizen`s. The field
+  idle animation, indistinguishable in behaviour from the 285 `StationaryCitizen`s. The field
   is carried through the loader rather than dropped so that the shipped files stay a faithful
   copy of the format they came from — see `EntityRecord`, which says the same thing at the
   field. Anything a reader might think those five do, they do not.
@@ -387,12 +390,12 @@ Stated plainly, because you will find them anyway.
 - **Figures fill in over a few seconds rather than all at once**, and that is deliberate.
   Walking into a busy square asks the client to build a lot of models in one go, which used
   to cause a visible stutter, so the work is spread across ticks — nearest figures first.
-  The densest corner of Varrock takes about six seconds to finish arriving from cold.
+  The densest corner of Varrock takes about seven seconds to finish arriving from cold.
   The measurements behind that trade, and the thresholds they were judged against, are in
   `FrameTimings`' javadoc and in `docs/SUBMISSION.md`.
 - **Crowded adds derived figures, not authored ones.** They are silent, they do not wander,
   and they wear their source's colours rearranged. They are ambience, not characters.
-  It adds 51 of them against 364 authored citizens, and it adds them unevenly: 21 in
+  It adds 51 of them against 414 authored citizens, and it adds them unevenly: 21 in
   Varrock, 10 in Draynor, 9 in Falador, **none at all in Lumbridge or Ardougne**. That is a
   smaller and patchier setting than it was — it used to add 184 — because most of what it used
   to add was wrong, and it is a smaller share of the crowd than it was again because the
@@ -429,7 +432,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 728 tests
+./gradlew build            # compile and run the 733 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)

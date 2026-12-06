@@ -598,6 +598,88 @@
                 9644
             ],
             "idleAnimation": "ChildStarJump"
+        },
+        {
+            "name": "Scamper",
+            "examineText": "A scruffy mutt that follows the zoo's carts for scraps.",
+            "remarks": [
+                "Yap!"
+            ],
+            "moveAnimation": "SmallDogWalk",
+            "wanderBoxBL": {
+                "x": 2619,
+                "y": 3255,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2622,
+                "y": 3257,
+                "plane": 0
+            },
+            "uuid": "add40046-bdf3-42ab-8a26-85691196c2bf",
+            "regionId": 10290,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2620,
+                "y": 3256,
+                "plane": 0
+            },
+            "modelIds": [
+                61984
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "SmallDogIdle"
+        },
+        {
+            "name": "Sooty",
+            "examineText": "A scruffy dark cat watching the sewer valve for rats.",
+            "remarks": [
+                "Mrrp?"
+            ],
+            "moveAnimation": "KittenWalk",
+            "wanderBoxBL": {
+                "x": 2612,
+                "y": 3241,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2615,
+                "y": 3244,
+                "plane": 0
+            },
+            "uuid": "add40047-7856-4556-899d-2a633d9d4029",
+            "regionId": 10290,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2613,
+                "y": 3242,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 0,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                6292,
+                6282,
+                6306
+            ],
+            "idleAnimation": "KittenIdle"
         }
     ],
     "sceneryRoster": [],

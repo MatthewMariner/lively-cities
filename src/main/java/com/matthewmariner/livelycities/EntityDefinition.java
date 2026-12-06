@@ -38,7 +38,7 @@ public final class EntityDefinition
 	private static final int JAU_FULL_ROTATION = 2048;
 	private static final int MAX_PLANE = 3;
 
-	/** Shared, so 354 of the 408 entities do not each allocate an empty array. */
+	/** Shared, so 365 of the 458 entities do not each allocate an empty array. */
 	private static final String[] NO_REMARKS = new String[0];
 
 	private final UUID uuid;

@@ -437,8 +437,8 @@ public class CityTopUpCheckTest
 	 * was written ("Odell" and "Maud" on 2026-10-14, "Corliss", "Maud" again and
 	 * "Marlow" on 2026-10-15). Nothing compared the line with the data, so an entry that
 	 * kept naming the old kit stayed green. The donor is the shipped record the line
-	 * names that is not one of this project's own ({@code add1}, {@code add2} or
-	 * {@code add3}), and it has to wear the same {@code modelIds} and
+	 * names that is not one of this project's own ({@code add1}, {@code add2},
+	 * {@code add3} or {@code add4}), and it has to wear the same {@code modelIds} and
 	 * {@code modelRecolorFind} as the figure.
 	 *
 	 * <p>Mutation (2026-10-15): putting "Maud"'s entry back to
@@ -456,7 +456,8 @@ public class CityTopUpCheckTest
 			{
 				String uuid = entity.getUuid().toString();
 				if (entity.getName() != null && !uuid.startsWith("add1")
-					&& !uuid.startsWith("add2") && !uuid.startsWith("add3"))
+					&& !uuid.startsWith("add2") && !uuid.startsWith("add3")
+					&& !uuid.startsWith("add4"))
 				{
 					donors.put(entity.getName() + "@" + entity.getRegionId(), entity);
 				}

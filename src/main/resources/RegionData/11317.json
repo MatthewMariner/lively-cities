@@ -713,6 +713,130 @@
                 94
             ],
             "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Haddock",
+            "examineText": "Smells faintly of fish and is proud of it.",
+            "remarks": [
+                "Yap!"
+            ],
+            "moveAnimation": "SmallDogWalk",
+            "wanderBoxBL": {
+                "x": 2830,
+                "y": 3429,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2833,
+                "y": 3432,
+                "plane": 0
+            },
+            "uuid": "add40040-42be-4f68-b127-5b6e8a73051d",
+            "regionId": 11317,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2831,
+                "y": 3430,
+                "plane": 0
+            },
+            "modelIds": [
+                61974
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "SmallDogIdle"
+        },
+        {
+            "name": "Toffee",
+            "examineText": "A ginger cat who knows which stalls sell fish.",
+            "remarks": [
+                "Mrrp?"
+            ],
+            "moveAnimation": "KittenWalk",
+            "wanderBoxBL": {
+                "x": 2826,
+                "y": 3437,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2828,
+                "y": 3439,
+                "plane": 0
+            },
+            "uuid": "add40041-7138-49ca-b025-4b98abbf801c",
+            "regionId": 11317,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2827,
+                "y": 3438,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 1024,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                7078,
+                6040,
+                5798
+            ],
+            "idleAnimation": "KittenIdle"
+        },
+        {
+            "name": "Pilfer",
+            "examineText": "A raccoon helping itself to the fishing shop's bins.",
+            "remarks": [
+                "Chitter!"
+            ],
+            "moveAnimation": "RaccoonWalk",
+            "wanderBoxBL": {
+                "x": 2831,
+                "y": 3450,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2833,
+                "y": 3452,
+                "plane": 0
+            },
+            "uuid": "add40043-d565-4c20-8479-29a60c8e303a",
+            "regionId": 11317,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2832,
+                "y": 3451,
+                "plane": 0
+            },
+            "modelIds": [
+                11724
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                5161,
+                5165,
+                7240
+            ],
+            "modelRecolorReplace": [
+                6436,
+                6440,
+                7372
+            ],
+            "idleAnimation": "RaccoonIdle"
         }
     ],
     "sceneryRoster": []

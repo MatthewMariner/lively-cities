@@ -429,6 +429,40 @@
                 39
             ],
             "idleAnimation": "HumanLeanReady"
+        },
+        {
+            "name": "Pickle",
+            "examineText": "A small dog with a large opinion of the alley.",
+            "remarks": [
+                "Yap!"
+            ],
+            "moveAnimation": "SmallDogWalk",
+            "wanderBoxBL": {
+                "x": 3236,
+                "y": 3463,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3239,
+                "y": 3466,
+                "plane": 0
+            },
+            "uuid": "add40002-c010-4609-87dc-7b3d3cb50e3d",
+            "regionId": 12854,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3237,
+                "y": 3464,
+                "plane": 0
+            },
+            "modelIds": [
+                55847
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "SmallDogIdle"
         }
     ],
     "sceneryRoster": []

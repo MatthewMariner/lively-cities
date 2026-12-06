@@ -214,6 +214,166 @@
                 39
             ],
             "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Mudge",
+            "examineText": "Guards the farm well and nothing else.",
+            "remarks": [
+                "Woof!"
+            ],
+            "moveAnimation": "DogWalk",
+            "wanderBoxBL": {
+                "x": 2641,
+                "y": 3367,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2644,
+                "y": 3369,
+                "plane": 0
+            },
+            "uuid": "add40045-50ab-4792-b761-00bd6a817792",
+            "regionId": 10548,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2642,
+                "y": 3368,
+                "plane": 0
+            },
+            "modelIds": [
+                18169,
+                18168,
+                18167
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                33,
+                49,
+                24
+            ],
+            "modelRecolorReplace": [
+                8,
+                6818,
+                4
+            ],
+            "idleAnimation": "DogIdle"
+        },
+        {
+            "name": "Dozy",
+            "examineText": "A black cat asleep beside the haystack, taking up all the warm bit.",
+            "remarks": [],
+            "moveAnimation": "KittenWalk",
+            "uuid": "add40048-35da-409b-ac2a-ccae04e65f68",
+            "regionId": 10548,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2627,
+                "y": 3383,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 1536,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                14,
+                10,
+                40
+            ],
+            "idleAnimation": "CatSleep"
+        },
+        {
+            "name": "Filch",
+            "examineText": "A raccoon that has found the barn's sacks.",
+            "remarks": [
+                "Chitter!"
+            ],
+            "moveAnimation": "RaccoonWalk",
+            "wanderBoxBL": {
+                "x": 2626,
+                "y": 3389,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2628,
+                "y": 3391,
+                "plane": 0
+            },
+            "uuid": "add40049-e1ca-40fe-b9ce-4a13ce353727",
+            "regionId": 10548,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2627,
+                "y": 3390,
+                "plane": 0
+            },
+            "modelIds": [
+                11724
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                5161,
+                5165,
+                7240
+            ],
+            "modelRecolorReplace": [
+                4254,
+                4258,
+                6206
+            ],
+            "idleAnimation": "RaccoonIdle"
+        },
+        {
+            "name": "Squeak",
+            "examineText": "A rat that has found the farm's grain.",
+            "remarks": [
+                "Squeak!"
+            ],
+            "moveAnimation": "RatWalk",
+            "wanderBoxBL": {
+                "x": 2649,
+                "y": 3368,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2651,
+                "y": 3370,
+                "plane": 0
+            },
+            "uuid": "add40050-97cd-4a49-b868-7e46b9ce3700",
+            "regionId": 10548,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2650,
+                "y": 3369,
+                "plane": 0
+            },
+            "modelIds": [
+                9610
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                8741
+            ],
+            "modelRecolorReplace": [
+                6312
+            ],
+            "idleAnimation": "RatIdle"
         }
     ],
     "sceneryRoster": []

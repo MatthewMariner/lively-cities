@@ -117,7 +117,8 @@ public class SetPiecePlacementTest
 			}
 		}
 		assertEquals("set-piece records checked for a shared tile", 97, setPieces);
-		assertEquals("records checked against the routes", 408, shipped.records.size());
+		// 408 until the town strays (NOTICE item 19) added 50 citizens.
+		assertEquals("records checked against the routes", 458, shipped.records.size());
 		assertEquals("routes walked", 8, shipped.routes.size());
 		int tiles = 0;
 		for (TreeSet<String> path : shipped.routes.values())
@@ -262,7 +263,8 @@ public class SetPiecePlacementTest
 		// The sample, as in the test above: every box and every set piece was looked at.
 		// 62 since the Grand Exchange re-staging made Deverell a StrollingCitizen and took
 		// his box away (63 before).
-		assertEquals("wander boxes checked", 62, wanderers.size());
+		// 62 until the town strays (NOTICE item 19) added 40 wanderers.
+		assertEquals("wander boxes checked", 102, wanderers.size());
 		// 77 until Ardougne's market square added twenty (issue #8).
 		assertEquals("set pieces checked against them", 97, setPieces.size());
 		// 97 anchors, eight more tiles for the cannon's 3x3, and the statue.

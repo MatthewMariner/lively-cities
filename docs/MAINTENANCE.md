@@ -32,15 +32,16 @@ and `RegionDataLoaderTest` already assert, over the shipped JSON alone:
   weight (the `npcAppearanceId` wins when a record carries both)
 - every `npcAppearanceId` is inside the same plausible range, which bites
   harder there: `gameval.NpcID`'s highest constant in 1.12.36 is 16346
-- the dataset's distinct-model-id count is pinned (currently 329; 324 until the
-  Falador set pieces brought two buckets, a multicannon and a flagpole, and 328 until
-  the women's chin 437) and its
+- the dataset's distinct-model-id count is pinned (currently 342; 324 until the
+  Falador set pieces brought two buckets, a multicannon and a flagpole, 328 until
+  the women's chin 437, and 329 until the town strays brought thirteen animal bodies) and its
   distinct-`npcAppearanceId` count is pinned (currently 16; 7 until the same set
   pieces dressed their protest as nine of the game's protesters) — if either test
   fails after you *intentionally* changed the dataset, update the pinned
   number in `ModelIdAuditTest`; if you did not touch the dataset, something
-  else changed it. (The crowd at `Crowded` is 415 — 364 authored citizens
-  plus 51 derived ones. It read 395 until Ardougne's market square added 20 citizens
+  else changed it. (The crowd at `Crowded` is 465 — 414 authored citizens
+  plus 51 derived ones. It read 415 until the town strays added 50 citizens that
+  seed nothing, 395 until Ardougne's market square added 20 citizens
   that seed nothing, 371 until the four other water queues added 24 citizens
   that seed nothing, 358 until the Draynor set pieces added 12 citizens
   that seed nothing and re-based "Corliss" onto a kit whose palette deals two ways

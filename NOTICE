@@ -14,7 +14,7 @@ The files under src/main/resources/RegionData/ are derived from that project's
 region data (format version 0.8). Redistribution of those files retains the
 copyright notice above as the BSD 2-Clause License requires.
 
-They are no longer byte-identical to upstream, in eighteen ways.
+They are no longer byte-identical to upstream, in nineteen ways.
 
   1. Only a subset ships. This plugin carried 45 of their region files; as of
      2026-08-24 it carries 27, covering nine places. The other eighteen files —
@@ -1204,7 +1204,82 @@ They are no longer byte-identical to upstream, in eighteen ways.
      changed: his uuid, tile, wander box, models, animations, examine text and the
      other two near-white slots are untouched.
 
-BSD-2 permits all eighteen modifications, the subsetting at item 1 included — this
+ 19. Fifty citizen records were added on 2026-12-06, spread across thirteen region
+     files and all nine places: the town strays. They are ours, not theirs. Every
+     town now has a stray dog or two, a few cats and one or two animals that belong
+     to the place, so that a street has something living on it that is not a person.
+     Forty wander a small box and ten stay on their tile, nine of them cats asleep.
+
+     How a reader tells ours from theirs, and from items 8's, 12's and 14's. The
+     marker is in the uuid, as it is at those three, and it is a fourth one: every
+     record added in this pass has a "uuid" beginning "add4", and no record from
+     upstream or from the earlier passes begins with it.
+
+         grep '"uuid": "add4' src/main/resources/RegionData/*.json
+
+     returns exactly the records this item counts and nothing else.
+     src/test/java/com/matthewmariner/livelycities/AuthoredRecordsTest.java reads the
+     table below out of this NOTICE and checks it against the shipped data, so a record
+     that is not in it, or one that has moved, fails the build. The table is kept in
+     region-id order.
+
+     Where they went:
+
+       10290   2   Ardougne zoo road     Scamper, Sooty
+       10548   4   Ardougne north farm   Mudge, Dozy, Filch, Squeak
+       11061   3   Catherby dock         Barley, Pippin, Gully
+       11317   3   Catherby shore        Haddock, Toffee, Pilfer
+       11828   6   Falador park          Fudge, Bramble, Mabs, Clover, Ruckus, Waddles
+       12338   6   Draynor village       Gravy, Crumb, Smudge, Kipper, Rascal, Gullible
+       12342   6   Edgeville             Scraps, Truffle, Mackerel, Pewter, Rummage, Gristle
+       12597   2   Varrock west bank     Cobble, Marmalade
+       12598   5   Grand Exchange        Haggle, Biscuit, Sixpence, Dumpling, Hobnob
+       12850   6   Lumbridge             Tatters, Nutmeg, Pudding, Old Tom, Tinker, Mrs Pecks
+       12852   1   Varrock east          Soot
+       12854   1   Varrock north-east    Pickle
+       13105   5   Al Kharid             Dune, Dusty, Saffron, Pasha, Skink
+
+     What they are. Nine stray dogs wear the game's own stray-dog bodies (models 18167
+     to 18170, the NPCs Stray dog 2902, 2922, 3829 and 3830) on the dog stand and walk
+     the dataset already used. Nine small dogs wear the game's Corgi, Pug, Chihuahua
+     and Border Collie bodies and Al Kharid's Jackal, on the 2018 dog rig's own stand
+     and walk. Eighteen cats wear the plain world cat (models 3010 and 3006, Cat 1621,
+     1622, 1624 and Black Cat 4780) at the game's own size, nine wandering on the
+     kitten stand and walk and nine asleep on the cat rig's own sleep. Six raccoons
+     wear model 11724 on the dataset's raccoon animations. The local animals are a red
+     squirrel, a crow, a brown hen, two seagulls, a small lizard, a mallard drake and a
+     rat. Each is a whole animal body from the cache with a coat of its own, a natural
+     colour in the game's 16-bit HSL on that body's own recolour slots, and no two
+     records in the roster wear the same models and colours. docs/STRAY-CHECK.md lists
+     every one with its tile, its box, its coat and the offline evidence for both.
+
+     What these records may be, as rules the build holds them to: citizens and
+     nothing else, never a cameo, never dressed from one of Draynor's interactive
+     quest NPCs, and every one carries "noEcho": true, so the "Crowded" density derives
+     nothing from them. It still derives 51 figures, and now adds up to 465 (414 + 51).
+     None of them speaks in a conversation.
+
+     Nine animation constants were added to LivelyAnimation.java for these records and
+     are listed with the others that are not theirs, below. The strays bring thirteen
+     model ids new to the dataset (the house dogs 55847, 55851, 61972, 61974, 61976,
+     61978, 61984 and 61985, the jackal 26260, the lizard 9831, the crow 26851, the
+     drake 26873 and the seagull 26874) and thirteen animation names new to the data
+     (SmallDogIdle, SmallDogWalk, KittenIdle, CatSleep, RatIdle, RatWalk, SeagullIdle,
+     DuckIdle, DuckWalk, LizardIdle, LizardWalk, CrowPerch and CrowWalk; four of those
+     were already in their table and simply unused), so it now holds 342 distinct
+     model ids and 101 distinct animation names. Those that carry a leg model and aim
+     no slot at it are now 91 of 414 citizens: an animal's legs are part of one body
+     mesh, not a garment, and take the coat colour the rest of it takes.
+
+     What is ours on these records is the writing and the placement: names, examine
+     text, remarks, tiles, orientations and wander boxes. The tiles and every tile of
+     every box have been checked offline on 2026-12-06 against Skretzo's collision map
+     through the cache toolkit, against the same map and cache as item 14's, which says
+     whether a tile can be stood on and nothing about whether an animal looks right
+     there. docs/STRAY-CHECK.md says how, and is the list of what still has to be
+     walked in game. None of them has been.
+
+BSD-2 permits all nineteen modifications, the subsetting at item 1 included — this
 note exists so nobody assumes the vendored data still matches the source it came
 from, or that what ships here is all of what they published.
 
@@ -1212,7 +1287,7 @@ The animation name -> id table in
 src/main/java/com/matthewmariner/livelycities/LivelyAnimation.java is likewise
 derived from that project (its AnimationID enum), because the region data
 addresses animations by those exact names — the names are part of the data
-format, not an implementation choice. Twenty-five constants in it are not theirs, each
+format, not an implementation choice. Thirty-four constants in it are not theirs, each
 added because their table had no name for something a record here needed:
 
   HumanLeanReady    916    AnimationID.HUMAN_LEAN_READY
@@ -1240,6 +1315,15 @@ added because their table had no name for something a record here needed:
   McannonSwTurn     519    AnimationID.MCANNON_SW_TURN
   McannonWTurn      520    AnimationID.MCANNON_W_TURN
   McannonNwTurn     521    AnimationID.MCANNON_NW_TURN
+  CrowPerch         6786   AnimationID.CROW_UPDATE_READY_2
+  SmallDogIdle      6561   AnimationID.DOG_UPDATE_SMALL_DOG_READY
+  SmallDogWalk      6560   AnimationID.DOG_UPDATE_WALK
+  RatWalk           2703   AnimationID.MOUSE_WALK
+  SeagullIdle       6815   AnimationID.DUCK_REWORK_LAND_READY_AND_EXTRA
+  DuckIdle          6813   AnimationID.DUCK_REWORK_LAND_READY_EXTRA
+  DuckWalk          6819   AnimationID.DUCK_REWORK_WALK
+  LizardIdle        2774   AnimationID.SLAYER_LIZARD_READY
+  LizardWalk        2775   AnimationID.SLAYER_LIZARD_WALK
 
 The first four were added as standing poses for the cameo records above (MrCream
 no longer leans, and HumanLeanReady is now the townsfolk's); the next three are
@@ -1253,7 +1337,11 @@ ProtesterWalk is not used by a record yet. TwoHandedReady is the White Knight's 
 stand, added on 2026-10-15 for the cameo Rob, who wears that knight. The last eight are
 the dwarf multicannon's turns, one per eighth of a circle, on the cannon's own skeleton
 rather than the player's; the Falador protest's cannon plays them in that order as its
-"animationCycle" (modification 14), and so turns.
+"animationCycle" (modification 14), and so turns. The nine after those are the town strays' stands and walks
+(modification 19), each the one the game itself gives the NPC whose body the stray
+wears: a crow standing between hops, the 2018 dog rig's stand and walk for the
+small dogs, a rat's walk, a seagull's and a duck's stand on land and the waddle they
+share, and a small lizard's stand and walk. Every one is used by a record that ships.
 
 Nothing was removed from that table when the eighteen region files went. It is a
 name -> id mapping transcribed from theirs, and a name means what it meant whether

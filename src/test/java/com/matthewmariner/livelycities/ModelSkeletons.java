@@ -194,6 +194,10 @@ final class ModelSkeletons
 		rig(790,
 			7363);
 
+		// framemap 814 (small lizard) — 1 model id, added with the town strays
+		rig(814,
+			9831);
+
 		// framemap 1105 (dog) — 4 model ids
 		rig(1105,
 			18167, 18168, 18169, 18170);
@@ -233,6 +237,22 @@ final class ModelSkeletons
 		// framemap 1490 — 3 model ids
 		rig(1490,
 			26177, 26181, 26188);
+
+		// framemap 1491 (the 2018 dog rig) — 9 model ids, added with the town strays
+		// (NOTICE item 19): Jackal 26260 and eight house-breed bodies, Corgi 55847 and
+		// 61978, Pug 55851, 61984 and 61985, Chihuahua 61972 and 61974, Border Collie
+		// 61976. Every NPC in cache #2740 that wears one of them stands and walks on 1491.
+		rig(1491,
+			26260, 55847, 55851, 61972, 61974, 61976, 61978, 61984, 61985);
+
+		// framemap 1534 (crow) — 1 model id, added with the town strays
+		rig(1534,
+			26851);
+
+		// framemap 1539 (duck) — 2 model ids, added with the town strays: the seagull
+		// 26874 and the drake 26873
+		rig(1539,
+			26873, 26874);
 
 		// framemap 1653 — 1 model id
 		rig(1653,

@@ -1215,6 +1215,232 @@
                 11832
             ],
             "idleAnimation": "ChildPlay2"
+        },
+        {
+            "name": "Scraps",
+            "examineText": "Fed by every adventurer who has just survived something.",
+            "remarks": [
+                "Woof!"
+            ],
+            "moveAnimation": "DogWalk",
+            "wanderBoxBL": {
+                "x": 3104,
+                "y": 3505,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3107,
+                "y": 3508,
+                "plane": 0
+            },
+            "uuid": "add40010-89d6-426d-b927-0578ca6fe591",
+            "regionId": 12342,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3105,
+                "y": 3506,
+                "plane": 0
+            },
+            "modelIds": [
+                18168,
+                18170,
+                18167
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                33,
+                49,
+                24
+            ],
+            "modelRecolorReplace": [
+                12,
+                6686,
+                6
+            ],
+            "idleAnimation": "DogIdle"
+        },
+        {
+            "name": "Truffle",
+            "examineText": "Sniffs every boot that comes out of the bank.",
+            "remarks": [
+                "Yap!"
+            ],
+            "moveAnimation": "SmallDogWalk",
+            "wanderBoxBL": {
+                "x": 3087,
+                "y": 3484,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3090,
+                "y": 3486,
+                "plane": 0
+            },
+            "uuid": "add40011-1926-4dba-a761-927486c931df",
+            "regionId": 12342,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3088,
+                "y": 3485,
+                "plane": 0
+            },
+            "modelIds": [
+                55851
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "SmallDogIdle"
+        },
+        {
+            "name": "Mackerel",
+            "examineText": "Keeps an eye on the well queue, mainly the buckets.",
+            "remarks": [
+                "Mrrp?"
+            ],
+            "moveAnimation": "KittenWalk",
+            "wanderBoxBL": {
+                "x": 3079,
+                "y": 3503,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3082,
+                "y": 3505,
+                "plane": 0
+            },
+            "uuid": "add40012-5d21-4302-a048-555c965c1615",
+            "regionId": 12342,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3081,
+                "y": 3504,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 0,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                7724,
+                6804,
+                7616
+            ],
+            "idleAnimation": "KittenIdle"
+        },
+        {
+            "name": "Pewter",
+            "examineText": "Asleep in the sun, well away from the Wilderness ditch.",
+            "remarks": [],
+            "moveAnimation": "KittenWalk",
+            "uuid": "add40013-0bf8-4c77-a7c5-f1c631efe156",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3111,
+                "y": 3504,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 1536,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16
+            ],
+            "modelRecolorReplace": [
+                43175,
+                10304
+            ],
+            "idleAnimation": "CatSleep"
+        },
+        {
+            "name": "Rummage",
+            "examineText": "Has been through every bin in Edgeville and has views on all of them.",
+            "remarks": [
+                "Chitter."
+            ],
+            "moveAnimation": "RaccoonWalk",
+            "wanderBoxBL": {
+                "x": 3117,
+                "y": 3510,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3120,
+                "y": 3513,
+                "plane": 0
+            },
+            "uuid": "add40014-82d9-4dc6-92da-9a017d0dae7a",
+            "regionId": 12342,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3118,
+                "y": 3511,
+                "plane": 0
+            },
+            "modelIds": [
+                11724
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                5161,
+                5165,
+                7240
+            ],
+            "modelRecolorReplace": [
+                5272,
+                5276,
+                2217
+            ],
+            "idleAnimation": "RaccoonIdle"
+        },
+        {
+            "name": "Gristle",
+            "examineText": "Watches the ditch and everyone who steps over it.",
+            "remarks": [
+                "Kraa!"
+            ],
+            "moveAnimation": "CrowWalk",
+            "uuid": "add40015-ed29-4e4a-a266-7dd8bf8f1c07",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3096,
+                "y": 3515,
+                "plane": 0
+            },
+            "modelIds": [
+                26851
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "CrowPerch"
         }
     ],
     "sceneryRoster": [

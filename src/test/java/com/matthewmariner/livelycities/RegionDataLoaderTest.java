@@ -270,7 +270,8 @@ public class RegionDataLoaderTest
 		assertEquals("region file count", 28, files);
 		// 308 until Draynor's set pieces, 320 until the four other water queues (2026-10-15)
 		// added 24 more, 344 until Ardougne's market square added 20 more.
-		assertEquals("citizen count", 364, citizens);
+		// 364 until the town strays (NOTICE item 19) added 50 citizens.
+		assertEquals("citizen count", 414, citizens);
 		assertEquals("scenery count", 44, scenery);
 		assertEquals("nothing in the shipped data should be skipped", 0, skipped);
 	}
@@ -323,17 +324,21 @@ public class RegionDataLoaderTest
 			}
 		}
 
-		assertEquals("wandering citizens", 62, (int) byType.get(EntityType.WanderingCitizen));
+		// 62 until the town strays (NOTICE item 19) added 40 wanderers.
+		assertEquals("wandering citizens", 102, (int) byType.get(EntityType.WanderingCitizen));
 		assertEquals("strolling citizens", 22, (int) byType.get(EntityType.StrollingCitizen));
-		assertEquals("stationary citizens", 275, (int) byType.get(EntityType.StationaryCitizen));
+		// 275 until the town strays (NOTICE item 19) added ten animals that stay put.
+		assertEquals("stationary citizens", 285, (int) byType.get(EntityType.StationaryCitizen));
 		assertEquals("scripted citizens, which behave exactly like stationary ones because "
 			+ "nothing runs their script", 5, (int) byType.get(EntityType.ScriptedCitizen));
 		assertEquals("scenery", 44, (int) byType.get(EntityType.Scenery));
 
-		assertEquals("the five flavours have to be the whole dataset", 408,
+		// 408 until the town strays (NOTICE item 19) added 50 citizens.
+		assertEquals("the five flavours have to be the whole dataset", 458,
 			byType.values().stream().mapToInt(Integer::intValue).sum());
-		assertEquals("and the README's \"280 stand still\" is the two motionless flavours "
-				+ "added together", 280,
+		// 280 until the town strays (NOTICE item 19) added ten animals that stay put.
+		assertEquals("and the README's \"290 stand still\" is the two motionless flavours "
+				+ "added together", 290,
 			byType.get(EntityType.StationaryCitizen) + byType.get(EntityType.ScriptedCitizen));
 	}
 
@@ -646,7 +651,8 @@ public class RegionDataLoaderTest
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more;
 		// 364 until the four other water queues added 24 more; 388 until Ardougne's market
 		// square added 20 more (issue #8).
-		assertEquals("and they have to be the whole dataset", 408, total);
+		// 408 until the town strays (NOTICE item 19) added 50 citizens.
+		assertEquals("and they have to be the whole dataset", 458, total);
 	}
 
 	/**
@@ -682,25 +688,28 @@ public class RegionDataLoaderTest
 		RegionDataLoader shipped = new RegionDataLoader(TestGson.injected());
 
 		Map<City, Integer> expected = new EnumMap<>(City.class);
+		// Every number below was five, four or six lower until the town strays (NOTICE
+		// item 19, 2026-12-06): Al Kharid 30, Ardougne 50, Catherby 24, Draynor 36,
+		// Edgeville 28, Falador 51, Grand Exchange 24, Lumbridge 36 and Varrock 85.
 		// 24 and 24 until the four other water queues (2026-10-15) added six citizens each
 		// to Al Kharid, Ardougne, Edgeville and Lumbridge.
-		expected.put(City.AL_KHARID, 30);
+		expected.put(City.AL_KHARID, 35);
 		// And Ardougne 30 until its market square, 10547.json (issue #8, 2026-12-05), added
 		// twenty: shoppers at the stalls, two groups talking and four walkers.
-		expected.put(City.ARDOUGNE, 50);
-		expected.put(City.CATHERBY, 24);
+		expected.put(City.ARDOUGNE, 56);
+		expected.put(City.CATHERBY, 30);
 		// 24 until Draynor's set pieces (same day) added twelve figures beside the quests:
 		// eight in the village (12338.json) and four at the manor gate (12340.json).
-		expected.put(City.DRAYNOR, 36);
-		expected.put(City.EDGEVILLE, 28);
+		expected.put(City.DRAYNOR, 42);
+		expected.put(City.EDGEVILLE, 34);
 		// 26 until the Falador set pieces (NOTICE item 14) added a water queue of eight, a
 		// protest of eleven and three couples on two loops.
-		expected.put(City.FALADOR, 51);
-		expected.put(City.GRAND_EXCHANGE, 24);
-		expected.put(City.LUMBRIDGE, 36);
+		expected.put(City.FALADOR, 57);
+		expected.put(City.GRAND_EXCHANGE, 29);
+		expected.put(City.LUMBRIDGE, 42);
 		// 71 until Varrock's set pieces (same day) added the fountain queue's eight and three
 		// couples; all fourteen ship in 12853.json.
-		expected.put(City.VARROCK, 85);
+		expected.put(City.VARROCK, 89);
 
 		assertEquals("every city has to be listed, or one could empty out unnoticed",
 			City.values().length, expected.size());
@@ -728,7 +737,8 @@ public class RegionDataLoaderTest
 		// city, and the totals would still pass if a figure moved between two cities.
 		assertEquals("the nine cities between them claim every shipped region file",
 			28, regions);
-		assertEquals("and hold every shipped citizen", 364, total);
+		// 364 until the town strays (NOTICE item 19) added 50 citizens.
+		assertEquals("and hold every shipped citizen", 414, total);
 	}
 
 	private static void assertArrayEqualsInt(int[] expected, int[] actual)

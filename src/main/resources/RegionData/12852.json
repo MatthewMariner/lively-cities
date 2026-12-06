@@ -415,6 +415,54 @@
                 103
             ],
             "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Soot",
+            "examineText": "Keeps to the alley and to its own counsel.",
+            "remarks": [
+                "Mrrp?"
+            ],
+            "moveAnimation": "KittenWalk",
+            "wanderBoxBL": {
+                "x": 3210,
+                "y": 3384,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3212,
+                "y": 3387,
+                "plane": 0
+            },
+            "uuid": "add40003-1075-44a1-a5e0-c172c0b852e1",
+            "regionId": 12852,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3211,
+                "y": 3385,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 512,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                22,
+                10,
+                40
+            ],
+            "idleAnimation": "KittenIdle"
         }
     ],
     "sceneryRoster": [

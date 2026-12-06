@@ -176,6 +176,7 @@ final class AnimationSkeletons
 		// framemap 326
 		put(LivelyAnimation.RatIdle, 326); // MOUSE_READY
 		put(LivelyAnimation.RatBanging, 326); // MOUSE_DEFEND
+		put(LivelyAnimation.RatWalk, 326); // MOUSE_WALK
 
 		// framemap 330
 		put(LivelyAnimation.RaccoonIdle, 330); // FAI_RACOON_READY
@@ -213,6 +214,10 @@ final class AnimationSkeletons
 		// framemap 790
 		put(LivelyAnimation.PigletWalk, 790); // FARMING_PIG_WALK
 		put(LivelyAnimation.PigletIdle, 790); // FARMING_PIG_READY
+
+		// framemap 814 (the small lizards)
+		put(LivelyAnimation.LizardIdle, 814); // SLAYER_LIZARD_READY
+		put(LivelyAnimation.LizardWalk, 814); // SLAYER_LIZARD_WALK
 
 		// framemap 1105 — dog
 		put(LivelyAnimation.DogIdle, DOG); // STRAYDOG_READY
@@ -268,9 +273,19 @@ final class AnimationSkeletons
 		// framemap 1493
 		put(LivelyAnimation.WheatFieldIdle, 1493); // II_MAGIC_WHEAT_M
 
+		// framemap 1491 (the 2018 dog rig: Dog, Jackal, the house and follower breeds)
+		put(LivelyAnimation.SmallDogIdle, 1491); // DOG_UPDATE_SMALL_DOG_READY
+		put(LivelyAnimation.SmallDogWalk, 1491); // DOG_UPDATE_WALK
+
 		// framemap 1534
 		put(LivelyAnimation.CrowIdle, 1534); // CROW_UPDATE_FLY
 		put(LivelyAnimation.CrowWalk, 1534); // CROW_UPDATE_FLY
+		put(LivelyAnimation.CrowPerch, 1534); // CROW_UPDATE_READY_2
+
+		// framemap 1539 (the 2018 duck rig: seagulls, ducks and drakes on land)
+		put(LivelyAnimation.SeagullIdle, 1539); // DUCK_REWORK_LAND_READY_AND_EXTRA
+		put(LivelyAnimation.DuckIdle, 1539); // DUCK_REWORK_LAND_READY_EXTRA
+		put(LivelyAnimation.DuckWalk, 1539); // DUCK_REWORK_WALK
 
 		// framemap 1653
 		put(LivelyAnimation.TanglerootIdle, 1653); // TANGLEROOT_IDLE

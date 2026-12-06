@@ -1574,6 +1574,242 @@
                 9557
             ],
             "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Fudge",
+            "examineText": "Treats the park flowerbeds as his own.",
+            "remarks": [
+                "Woof!"
+            ],
+            "moveAnimation": "DogWalk",
+            "wanderBoxBL": {
+                "x": 2998,
+                "y": 3386,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3001,
+                "y": 3389,
+                "plane": 0
+            },
+            "uuid": "add40033-3af6-4cee-b1c3-07789f43cd7e",
+            "regionId": 11828,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2999,
+                "y": 3387,
+                "plane": 0
+            },
+            "modelIds": [
+                18169,
+                18168,
+                18167
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                33,
+                49,
+                24
+            ],
+            "modelRecolorReplace": [
+                5658,
+                5418,
+                6030
+            ],
+            "idleAnimation": "DogIdle"
+        },
+        {
+            "name": "Bramble",
+            "examineText": "A small, hopeful dog working the street south of the square.",
+            "remarks": [
+                "Yap!"
+            ],
+            "moveAnimation": "SmallDogWalk",
+            "wanderBoxBL": {
+                "x": 2965,
+                "y": 3366,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2968,
+                "y": 3369,
+                "plane": 0
+            },
+            "uuid": "add40034-00fa-4e4b-92da-21711f9ea537",
+            "regionId": 11828,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2966,
+                "y": 3368,
+                "plane": 0
+            },
+            "modelIds": [
+                61985
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "SmallDogIdle"
+        },
+        {
+            "name": "Mabs",
+            "examineText": "A blue-grey cat doing her rounds of the park.",
+            "remarks": [
+                "Mrrp?"
+            ],
+            "moveAnimation": "KittenWalk",
+            "wanderBoxBL": {
+                "x": 2983,
+                "y": 3383,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2986,
+                "y": 3386,
+                "plane": 0
+            },
+            "uuid": "add40035-16da-4c79-9ee3-df65bcec1e5f",
+            "regionId": 11828,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2984,
+                "y": 3384,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 512,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16
+            ],
+            "modelRecolorReplace": [
+                42148,
+                10298
+            ],
+            "idleAnimation": "KittenIdle"
+        },
+        {
+            "name": "Clover",
+            "examineText": "Asleep in the sun and daring anyone to move him.",
+            "remarks": [],
+            "moveAnimation": "KittenWalk",
+            "uuid": "add40036-d6bd-4d10-8e77-e2d15ea1f518",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2996,
+                "y": 3360,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 1536,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                9556,
+                8626,
+                9452
+            ],
+            "idleAnimation": "CatSleep"
+        },
+        {
+            "name": "Ruckus",
+            "examineText": "A raccoon casing the lawn behind the bank.",
+            "remarks": [
+                "Chitter!"
+            ],
+            "moveAnimation": "RaccoonWalk",
+            "wanderBoxBL": {
+                "x": 3004,
+                "y": 3354,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3007,
+                "y": 3357,
+                "plane": 0
+            },
+            "uuid": "add40037-9b55-41f5-928e-97caaa62f932",
+            "regionId": 11828,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3005,
+                "y": 3355,
+                "plane": 0
+            },
+            "modelIds": [
+                11724
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                5161,
+                5165,
+                7240
+            ],
+            "modelRecolorReplace": [
+                38,
+                44,
+                70
+            ],
+            "idleAnimation": "RaccoonIdle"
+        },
+        {
+            "name": "Waddles",
+            "examineText": "Has wandered up from the park pond with opinions about the flowerbeds.",
+            "remarks": [
+                "Quack!"
+            ],
+            "moveAnimation": "DuckWalk",
+            "wanderBoxBL": {
+                "x": 3005,
+                "y": 3377,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3007,
+                "y": 3379,
+                "plane": 0
+            },
+            "uuid": "add40038-ccb7-4f91-969e-2d40c730499d",
+            "regionId": 11828,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3006,
+                "y": 3378,
+                "plane": 0
+            },
+            "modelIds": [
+                26873
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "DuckIdle"
         }
     ],
     "sceneryRoster": [

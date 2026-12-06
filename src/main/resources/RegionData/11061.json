@@ -332,6 +332,126 @@
                 34490
             ],
             "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Barley",
+            "examineText": "Lives off whatever falls off the charter ship's crates.",
+            "remarks": [
+                "Woof!"
+            ],
+            "moveAnimation": "DogWalk",
+            "wanderBoxBL": {
+                "x": 2803,
+                "y": 3432,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2806,
+                "y": 3435,
+                "plane": 0
+            },
+            "uuid": "add40039-33c6-400f-9617-0d7658653e01",
+            "regionId": 11061,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2804,
+                "y": 3433,
+                "plane": 0
+            },
+            "modelIds": [
+                18168,
+                18169,
+                18167
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                33,
+                49,
+                24
+            ],
+            "modelRecolorReplace": [
+                7592,
+                7604,
+                7708
+            ],
+            "idleAnimation": "DogIdle"
+        },
+        {
+            "name": "Pippin",
+            "examineText": "A tabby cat sleeping off a herring.",
+            "remarks": [],
+            "moveAnimation": "KittenWalk",
+            "uuid": "add40042-9d43-4951-919d-e96e81b49059",
+            "regionId": 11061,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2808,
+                "y": 3434,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 0,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                7604,
+                7706,
+                8522
+            ],
+            "idleAnimation": "CatSleep"
+        },
+        {
+            "name": "Gully",
+            "examineText": "Squawks at the bay and at anyone holding a fish.",
+            "remarks": [
+                "Kraa!"
+            ],
+            "moveAnimation": "DuckWalk",
+            "wanderBoxBL": {
+                "x": 2789,
+                "y": 3428,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2792,
+                "y": 3431,
+                "plane": 0
+            },
+            "uuid": "add40044-f0cc-4961-b7b6-e5d65f5004db",
+            "regionId": 11061,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2790,
+                "y": 3429,
+                "plane": 0
+            },
+            "modelIds": [
+                26874
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                10287,
+                10295
+            ],
+            "modelRecolorReplace": [
+                10268,
+                10274
+            ],
+            "idleAnimation": "SeagullIdle"
         }
     ],
     "sceneryRoster": []

@@ -113,7 +113,9 @@ public class ModelIdAuditTest
 		// 334 until Draynor's (same day): twelve more. 346 until the four other water
 		// queues (2026-10-15): twenty-four more kit-built citizens. 370 until Ardougne's
 		// market square (issue #8, 2026-12-05): twenty more.
-		assertEquals("entities dressed from raw model ids", 390, fromModelIds);
+		// 390 until the town strays (NOTICE item 19) added 50 animals dressed from model
+		// ids.
+		assertEquals("entities dressed from raw model ids", 440, fromModelIds);
 		assertEquals("entities dressed from an NPC appearance", 18, fromNpcAppearance);
 	}
 
@@ -247,9 +249,12 @@ public class ModelIdAuditTest
 	 * ids went with them because nothing in the surviving nine places wears them. It is
 	 * 328 once the Falador set pieces (NOTICE item 14) on 2026-10-14 brought the buckets
 	 * 543 and 17371, the dwarf multicannon 2328 and the Asgarnia flagpole 2281, each
-	 * measured and given its BodySlots and ModelSkeletons rows. It is 329 now: 79 women
+	 * measured and given its BodySlots and ModelSkeletons rows. It was 329 when 79 women
  * gained the chin piece {@code 437}, the one the 2024 game update split out of the female
- * head (GitHub issue #9), with its own BodySlots and ModelSkeletons rows. A dataset
+ * head (GitHub issue #9), with its own BodySlots and ModelSkeletons rows. It is 342 now:
+	 * the town strays (NOTICE item 19, 2026-12-06) brought thirteen animal bodies (house
+	 * dogs, a jackal, a lizard, a crow, a drake and a seagull), each measured and given
+	 * its BodySlots and ModelSkeletons rows. A dataset
 	 * change that adds or removes model ids has to move this number, which is what makes
 	 * the change visible in review rather than silently changing what the durability
 	 * tooling covers.
@@ -260,7 +265,7 @@ public class ModelIdAuditTest
 		assertEquals("distinct model ids across the shipped dataset — see the L0 audit in "
 				+ "plans/osrs-lively-cities.md; a change here means the durability tooling's "
 				+ "input list changed and should be re-reviewed",
-			329, ShippedModelIds.distinct().size());
+			342, ShippedModelIds.distinct().size());
 	}
 
 	/**

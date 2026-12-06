@@ -691,6 +691,217 @@
                 8466
             ],
             "idleAnimation": "ChildStarJump"
+        },
+        {
+            "name": "Dune",
+            "examineText": "A dog who has decided the palace wall casts the best shade in town.",
+            "remarks": [
+                "Woof!"
+            ],
+            "moveAnimation": "DogWalk",
+            "wanderBoxBL": {
+                "x": 3277,
+                "y": 3162,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3280,
+                "y": 3166,
+                "plane": 0
+            },
+            "uuid": "add40028-1b46-41ef-8039-7635cae3a9f4",
+            "regionId": 13105,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3278,
+                "y": 3164,
+                "plane": 0
+            },
+            "modelIds": [
+                18168,
+                18170,
+                18167
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                33,
+                49,
+                24
+            ],
+            "modelRecolorReplace": [
+                8498,
+                8510,
+                8614
+            ],
+            "idleAnimation": "DogIdle"
+        },
+        {
+            "name": "Dusty",
+            "examineText": "Half desert jackal and half street dog, and the desert half is losing.",
+            "remarks": [
+                "Yip!"
+            ],
+            "moveAnimation": "SmallDogWalk",
+            "wanderBoxBL": {
+                "x": 3306,
+                "y": 3175,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3309,
+                "y": 3178,
+                "plane": 0
+            },
+            "uuid": "add40029-21f4-41bf-8175-c9af82d62096",
+            "regionId": 13105,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3307,
+                "y": 3176,
+                "plane": 0
+            },
+            "modelIds": [
+                26260
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "SmallDogIdle"
+        },
+        {
+            "name": "Saffron",
+            "examineText": "She walks the market street as if she were owed a cut of the kebabs.",
+            "remarks": [
+                "Mrrp?"
+            ],
+            "moveAnimation": "KittenWalk",
+            "wanderBoxBL": {
+                "x": 3278,
+                "y": 3180,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3281,
+                "y": 3182,
+                "plane": 0
+            },
+            "uuid": "add40030-5ef4-4ead-9317-e568e7db3a68",
+            "regionId": 13105,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3279,
+                "y": 3181,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 0,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                9010,
+                6818,
+                6580
+            ],
+            "idleAnimation": "KittenIdle"
+        },
+        {
+            "name": "Pasha",
+            "examineText": "Asleep in a patch of sun against the wall, ignoring a perfectly good shade.",
+            "remarks": [],
+            "moveAnimation": "KittenWalk",
+            "uuid": "add40031-6876-45e2-be04-c1cb22368438",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3310,
+                "y": 3163,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 1024,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16
+            ],
+            "modelRecolorReplace": [
+                43182,
+                10310
+            ],
+            "idleAnimation": "CatSleep"
+        },
+        {
+            "name": "Skink",
+            "examineText": "A small lizard that does a press-up every time you look at it.",
+            "remarks": [],
+            "moveAnimation": "LizardWalk",
+            "wanderBoxBL": {
+                "x": 3300,
+                "y": 3180,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3303,
+                "y": 3182,
+                "plane": 0
+            },
+            "uuid": "add40032-a8aa-4fd8-8e48-05f524c84a1d",
+            "regionId": 13105,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3301,
+                "y": 3181,
+                "plane": 0
+            },
+            "modelIds": [
+                9831
+            ],
+            "baseOrientation": 0,
+            "scale": [
+                -0.31,
+                -0.31,
+                -0.31
+            ],
+            "modelRecolorFind": [
+                10644,
+                10529,
+                10407,
+                10526,
+                10650,
+                334
+            ],
+            "modelRecolorReplace": [
+                7960,
+                7962,
+                9125,
+                6563,
+                7585,
+                4407
+            ],
+            "idleAnimation": "LizardIdle"
         }
     ],
     "sceneryRoster": [],

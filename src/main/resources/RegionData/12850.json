@@ -955,6 +955,257 @@
                 10816
             ],
             "idleAnimation": "ChildPlay1"
+        },
+        {
+            "name": "Tatters",
+            "examineText": "He has made the alley behind the general store his own and charges nobody rent.",
+            "remarks": [
+                "Woof!"
+            ],
+            "moveAnimation": "DogWalk",
+            "wanderBoxBL": {
+                "x": 3208,
+                "y": 3238,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3210,
+                "y": 3240,
+                "plane": 0
+            },
+            "uuid": "add40016-51c9-4a79-84a2-1dfce423e649",
+            "regionId": 12850,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3209,
+                "y": 3239,
+                "plane": 0
+            },
+            "modelIds": [
+                18169,
+                18168,
+                18167
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                33,
+                49,
+                24
+            ],
+            "modelRecolorReplace": [
+                8720,
+                8481,
+                9096
+            ],
+            "idleAnimation": "DogIdle"
+        },
+        {
+            "name": "Nutmeg",
+            "examineText": "He sits through the whole service from the church lawn and has opinions about the sermon.",
+            "remarks": [
+                "Woof!"
+            ],
+            "moveAnimation": "SmallDogWalk",
+            "wanderBoxBL": {
+                "x": 3234,
+                "y": 3218,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3237,
+                "y": 3221,
+                "plane": 0
+            },
+            "uuid": "add40017-84e0-49f6-8871-c2c661d0e7fe",
+            "regionId": 12850,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3235,
+                "y": 3219,
+                "plane": 0
+            },
+            "modelIds": [
+                61972
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "SmallDogIdle"
+        },
+        {
+            "name": "Pudding",
+            "examineText": "She patrols the castle's back path and has never once been seen using the front door.",
+            "remarks": [
+                "Mrrp?"
+            ],
+            "moveAnimation": "KittenWalk",
+            "wanderBoxBL": {
+                "x": 3216,
+                "y": 3200,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3219,
+                "y": 3201,
+                "plane": 0
+            },
+            "uuid": "add40018-d292-41e5-aea7-d3186e1f5344",
+            "regionId": 12850,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3217,
+                "y": 3200,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 0,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                54,
+                6424,
+                80
+            ],
+            "idleAnimation": "KittenIdle"
+        },
+        {
+            "name": "Old Tom",
+            "examineText": "He sleeps against the farm fence as if he had paid for the spot.",
+            "remarks": [],
+            "moveAnimation": "KittenWalk",
+            "uuid": "add40019-cb24-4e2b-a6a0-88f1b55309b1",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3250,
+                "y": 3258,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 1536,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                7982,
+                5920,
+                5680
+            ],
+            "idleAnimation": "CatSleep"
+        },
+        {
+            "name": "Tinker",
+            "examineText": "She has been washing the same stolen biscuit by the canoe station for some time.",
+            "remarks": [
+                "Chitter!"
+            ],
+            "moveAnimation": "RaccoonWalk",
+            "wanderBoxBL": {
+                "x": 3243,
+                "y": 3235,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3246,
+                "y": 3238,
+                "plane": 0
+            },
+            "uuid": "add40020-a461-48bd-9d58-0e84db62ed30",
+            "regionId": 12850,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3244,
+                "y": 3236,
+                "plane": 0
+            },
+            "modelIds": [
+                11724
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                5161,
+                5165,
+                7240
+            ],
+            "modelRecolorReplace": [
+                5422,
+                5426,
+                6352
+            ],
+            "idleAnimation": "RaccoonIdle"
+        },
+        {
+            "name": "Mrs Pecks",
+            "examineText": "She is fairly sure the farm gate is there for her to wait beside and not to go through.",
+            "remarks": [
+                "Bawk!"
+            ],
+            "moveAnimation": "ChickenWalk",
+            "wanderBoxBL": {
+                "x": 3215,
+                "y": 3259,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3218,
+                "y": 3262,
+                "plane": 0
+            },
+            "uuid": "add40021-aac9-4521-a2cd-b4439e1f1f2e",
+            "regionId": 12850,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3216,
+                "y": 3260,
+                "plane": 0
+            },
+            "modelIds": [
+                23905
+            ],
+            "baseOrientation": 1536,
+            "scale": [
+                -0.66,
+                -0.66,
+                -0.66
+            ],
+            "modelRecolorFind": [
+                6466,
+                6470,
+                6474
+            ],
+            "modelRecolorReplace": [
+                6577,
+                6697,
+                6817
+            ],
+            "idleAnimation": "ChickenIdle"
         }
     ],
     "sceneryRoster": [

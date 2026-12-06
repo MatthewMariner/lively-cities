@@ -223,7 +223,8 @@ public class CrowdDensityTest
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more;
 		// 364 until the four other water queues added 24 more; 388 until Ardougne's
 		// market square added 20 more (issue #8).
-		assertEquals("the whole shipped roster", 408, uuids.size());
+		// 408 until the town strays (NOTICE item 19) added 50 citizens.
+		assertEquals("the whole shipped roster", 458, uuids.size());
 
 		for (CrowdDensity density : CrowdDensity.values())
 		{

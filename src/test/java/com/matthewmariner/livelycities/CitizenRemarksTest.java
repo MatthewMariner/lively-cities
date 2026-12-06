@@ -35,7 +35,7 @@ public class CitizenRemarksTest
 	/**
 	 * All four spellings of silence, side by side.
 	 *
-	 * <p>All four are in the shipped data — 54 citizens carry remarks, 278 carry
+	 * <p>All four are in the shipped data — 93 citizens carry remarks, 289 carry
 	 * {@code "remarks": []}, 32 carry no field at all, and all 44 scenery records
 	 * omit it — so this is a fixture matching reality rather than an invented edge
 	 * case. Flattening them at the validation gate is what lets every later reader
@@ -278,14 +278,17 @@ public class CitizenRemarksTest
 			sceneryWithARemarksField += sceneryRecordsCarryingRemarks(regionId);
 		}
 
-		assertEquals("citizens carrying at least one remark", 54, carryRemarks);
+		// 54 until the town strays (NOTICE item 19) added 39 animals with a remark of
+		// their own.
+		assertEquals("citizens carrying at least one remark", 93, carryRemarks);
 		// 183 and 42 until the Falador set pieces (NOTICE item 14): their 25 citizens
 		// carry "remarks": [] and speak only in their conversations, and their two props
 		// carry no field. 208 until Varrock's (same day): its 14 citizens do the same. 222
 		// until Draynor's (same day): its 12 do the same. 234 until the four other water
 		// queues (2026-10-15): their 24 do the same. 258 until Ardougne's market square
-		// (issue #8, 2026-12-05): its 20 do the same.
-		assertEquals("citizens carrying \"remarks\": []", 278, carryAnEmptyArray);
+		// (issue #8, 2026-12-05): its 20 do the same. 278 until the town strays (NOTICE
+		// item 19): the 11 of its 50 animals that have nothing to say carry it too.
+		assertEquals("citizens carrying \"remarks\": []", 289, carryAnEmptyArray);
 		assertEquals("citizens carrying no remarks field at all", 32, carryNoField);
 		assertEquals("scenery records, none of which carry the field", 44, scenery);
 		assertEquals("and none of them carry it", 0, sceneryWithARemarksField);
@@ -293,16 +296,19 @@ public class CitizenRemarksTest
 		assertEquals("the three citizen spellings have to be the whole roster and nothing "
 				+ "more — a split that does not add up is the failure this test exists for",
 			citizens, carryRemarks + carryAnEmptyArray + carryNoField);
-		assertEquals("and the roster is the shipped one", 364, citizens);
+		// 364 until the town strays (NOTICE item 19) added 50 more.
+		assertEquals("and the roster is the shipped one", 414, citizens);
 
 		assertEquals("every spelling of silence ends up as one empty array, which is what "
 				+ "EntityDefinition.NO_REMARKS is shared across",
 			carryAnEmptyArray + carryNoField + scenery, silent);
+		// 354 of 408 until the town strays (NOTICE item 19) added 50 entities, 11 of them
+		// with nothing to say.
 		assertEquals("and that shared array covers this many of the shipped entities — the "
 				+ "figure EntityDefinition.NO_REMARKS and LivelyEntity.remarks both quote",
-			354, silent);
-		assertEquals("408 shipped entities, and the ones with nothing to say",
-			408, silent + carryRemarks);
+			365, silent);
+		assertEquals("458 shipped entities, and the ones with nothing to say",
+			458, silent + carryRemarks);
 	}
 
 	/**

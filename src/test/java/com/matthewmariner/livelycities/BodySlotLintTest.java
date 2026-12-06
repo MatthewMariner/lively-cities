@@ -219,8 +219,11 @@ public class BodySlotLintTest
 		// "Nicholson"'s, which aims the hair base where "Sefton"'s did not, one more slot
 		// apiece. "Maud", "Corliss", "Marlow", "Rushen" and "Sowerby" changed kits and
 		// aim as many kit-base slots as before. 690 until Ardougne's market square (issue #8,
-		// 2026-12-05): its twenty kit-built adults aim 53 more.
-		assertEquals("kit-base recolour slots the rule was asked about", 743, slotsAsked);
+		// 2026-12-05): its twenty kit-built adults aim 53 more. 743 until the town strays
+		// (NOTICE item 19, 2026-12-06): "Squeak", Ardougne's rat, wears model 9610, whose
+		// fur is authored in the colour 8741, the same number as the kit torso base, so his
+		// one coat slot is asked about too. He paints it 6312, not the skin base.
+		assertEquals("kit-base recolour slots the rule was asked about", 744, slotsAsked);
 	}
 
 	/**
@@ -455,6 +458,33 @@ public class BodySlotLintTest
 	 * "Perkin" to {@code 27044} (hue 26, saturation 3, lightness 36) and {@code 32} (a
 	 * grey at lightness 32). None is inside {@link CitizenEcho#isFlesh}'s gamut (hue 2 to
 	 * 7), so nothing on either of them is painted a complexion by this project.
+	 *
+	 * <h2>The 57th to 91st, decoded</h2>
+	 *
+	 * <p>The town strays (NOTICE item 19, 2026-12-06) added 35 animals whose body model is
+	 * in {@link BodySlots#LEGS}, because the model's own vertices reach the ground, and
+	 * none of them aims a slot at {@link BodySlots#LEGS_BASE}, because an animal's legs
+	 * are not a separate garment: they are part of one mesh and take the coat colour the
+	 * rest of the body takes. By body:
+	 * <ul>
+	 *   <li>18 cats on {@code 3010} (the world cat's body; {@code 3006} is its head),
+	 *       recoloured on the cat's three slots {@code 61}, {@code 16} and {@code 127}.</li>
+	 *   <li>9 stray dogs on {@code 18168} with {@code 18169} or {@code 18170} (the game's
+	 *       Stray dog 2902/2922/3829/3830 bodies; {@code 18167} is the head), recoloured on
+	 *       {@code 33}, {@code 49} and {@code 24}.</li>
+	 *   <li>5 house dogs, one body each: Corgi {@code 55847} and {@code 61978}, Chihuahua
+	 *       {@code 61972} and {@code 61974}, Border Collie {@code 61976}. The two pugs
+	 *       ({@code 55851}, {@code 61984}, {@code 61985}) are measured feet-only and are
+	 *       not here.</li>
+	 *   <li>Al Kharid's jackal {@code 26260}, the small lizard {@code 9831} and
+	 *       Lumbridge's hen {@code 23905}.</li>
+	 * </ul>
+	 * Several coats are browns, gingers and tans, and those sit inside
+	 * {@link CitizenEcho#isFlesh}'s hue band, which is right for fur and is not a
+	 * complexion: there is no human skin on any of these bodies for a colour to be
+	 * mistaken for. By city the 35 are Al Kharid 5, Lumbridge 5, Catherby 4, Draynor 4,
+	 * Grand Exchange 4, Varrock 4, Ardougne 3, Edgeville 3 and Falador 3; Lumbridge's
+	 * five are "Tatters", "Nutmeg", "Pudding", "Old Tom" and "Mrs Pecks" (the hen).
 	 */
 	@Test
 	public void theRecordsWithLegsAndNoLegsSlotAreCountedAndNoneOfThemIsBare()
@@ -484,32 +514,39 @@ public class BodySlotLintTest
 		}
 
 		TreeMap<String, Integer> expected = new TreeMap<>();
+		// Every city moved again with the town strays (NOTICE item 19, 2026-12-06), by the
+		// figures in the javadoc's last section: until then Al Kharid 5, Ardougne 5,
+		// Catherby 4, Draynor 2, Edgeville 1, Falador 4, Grand Exchange 1, Lumbridge 8 and
+		// Varrock 26.
 		// 4 and 4 until the four other water queues (2026-10-15) put "Samir" and "Perkin",
 		// each a whole copy of the same child kit as "Emmot", at Al Kharid's well and
 		// Ardougne's. Their kit has no legs-base slot, and a child of the other child kit
 		// ("Jankin", "Jory") aims it, so Lumbridge and Edgeville do not move.
-		expected.put("Al Kharid", 5);
-		expected.put("Ardougne", 5);
-		expected.put("Catherby", 4);
-		expected.put("Draynor", 2);
-		expected.put("Edgeville", 1);
-		expected.put("Falador", 4);
-		expected.put("Grand Exchange", 1);
-		expected.put("Lumbridge", 8);
+		expected.put("Al Kharid", 10);
+		expected.put("Ardougne", 8);
+		expected.put("Catherby", 8);
+		expected.put("Draynor", 6);
+		expected.put("Edgeville", 4);
+		expected.put("Falador", 7);
+		expected.put("Grand Exchange", 5);
+		expected.put("Lumbridge", 13);
 		// 25 until Varrock's set pieces (same day) added "Tamsin", a whole copy of the same
 		// child kit as "Emmot" and "Liam".
-		expected.put("Varrock", 26);
+		expected.put("Varrock", 30);
 
 		// 52 until the Falador set pieces (NOTICE item 14) added "Emmot", decoded above;
 		// 53 until Varrock's added "Tamsin", who wears the same kit; 54 until the four other
-		// water queues added "Samir" and "Perkin" on it too.
+		// water queues added "Samir" and "Perkin" on it too; 56 until the town strays
+		// (NOTICE item 19) added the 35 animals decoded in the javadoc's last section.
 		assertEquals("citizens carrying a leg model that no recolour pair aims at, so "
-			+ "neither rule above has an opinion about their colour", 56, blind);
+			+ "neither rule above has an opinion about their colour", 91, blind);
 		assertEquals("and the city they are in, because Lumbridge's eight are the ones "
 			+ "the 2026-08-31 report was about", expected, byCity);
-		assertEquals("the Lumbridge eight, each of them decoded in this test's javadoc",
+		// The eight, and since the town strays (2026-12-06) Lumbridge's five strays too.
+		assertEquals("the Lumbridge thirteen, each of them decoded in this test's javadoc",
 			new TreeSet<>(Arrays.asList("Drunken dwarf", "Grimefang", "Limping Locke",
-				"Prisoner", "Rick", "Scruffy", "Sludgenose", "Sue")), inLumbridge);
+				"Prisoner", "Rick", "Scruffy", "Sludgenose", "Sue",
+				"Tatters", "Nutmeg", "Pudding", "Old Tom", "Mrs Pecks")), inLumbridge);
 
 		// The other half of the correction: six pre-existing Lumbridge records DO aim a
 		// slot at the legs base, and the figure had been given as four.
@@ -520,6 +557,7 @@ public class BodySlotLintTest
 				&& City.of(entity.getCityRegionId()) == City.LUMBRIDGE
 				&& !entity.getUuid().toString().startsWith("add2")
 				&& !entity.getUuid().toString().startsWith("add3")
+				&& !entity.getUuid().toString().startsWith("add4")
 				&& paints(entity, BodySlots.LEGS_BASE))
 			{
 				withALegsSlot.add(entity.getName());
@@ -590,8 +628,11 @@ public class BodySlotLintTest
 			}
 		}
 
+		// 14 until the town strays (NOTICE item 19): "Squeak", Ardougne's rat, paints his
+		// model's fur colour 8741 (which is the kit torso base's number, not a torso) a rat
+		// brown, 6312 (hue 6, saturation 1, lightness 40).
 		assertEquals("torso slots painted a flesh-gamut colour — tan and leather jerkins, "
-			+ "left alone deliberately", 14, torso);
+			+ "left alone deliberately", 15, torso);
 		// 27 until "Maud" was re-based: her old kit had no hair slot, her new one paints
 		// the hair 5904, a dark brown, which is what hair is. Nobody was repainted.
 		// 28 until "Corliss" was re-based on 2026-10-15 onto "Eugene"'s kit, rotated so
@@ -668,12 +709,14 @@ public class BodySlotLintTest
 					continue;
 				}
 
-				// All three markers, or the livery pass's 127 records (or the set pieces')
+				// All four markers, or the livery pass's 127 records (or the set pieces', or
+				// the strays')
 				// would be filed as upstream's and an offender among them would fail this
 				// test by growing a list of *their* names — which is the one report that
 				// could not be acted on. See AuthoredRecordsTest for what each prefix means.
 				String uuid = entity.getUuid().toString();
-				if (uuid.startsWith("add1") || uuid.startsWith("add2") || uuid.startsWith("add3"))
+				if (uuid.startsWith("add1") || uuid.startsWith("add2") || uuid.startsWith("add3")
+					|| uuid.startsWith("add4"))
 				{
 					ours.add(entity.label() + " slot " + i + " find=" + (find[i] & 0xFFFF));
 				}
@@ -858,12 +901,15 @@ public class BodySlotLintTest
 		// are twelve kit-built humans and nothing else (261 of the 364). The four other
 		// water queues (2026-10-15) add four children on the small-humanoid rig (40) and
 		// twenty kit-built adults (281 of the 388). Ardougne's market square (issue #8,
-		// 2026-12-05) adds twenty kit-built adults and nothing else (301 of the 408).
-		assertEquals("citizens that are not on the human skeleton", 40, notOnTheHumanRig);
+		// 2026-12-05) adds twenty kit-built adults and nothing else (301 of the 408). The
+		// town strays (NOTICE item 19, 2026-12-06) add fifty animals, none of them on the
+		// human skeleton (90), and no kit-built human (still 301, now of the 458).
+		assertEquals("citizens that are not on the human skeleton", 90, notOnTheHumanRig);
 		assertEquals("citizens that are one whole-body mesh rather than a kit", 5, wholeFigure);
 		assertEquals("leaving the citizens the rule is asked about", 301, checked);
+		// 408 until the town strays (NOTICE item 19) added 50 animals.
 		assertEquals("and the five have to be the whole shipped dataset",
-			408, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
+			458, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
 	}
 
 	/**
@@ -933,9 +979,11 @@ public class BodySlotLintTest
 
 		// 324 until the Falador set pieces (NOTICE item 14) brought the buckets 543 and
 		// 17371 (held props) and the multicannon 2328 and flagpole 2281 (whole meshes);
-		// 329 since the women's chin 437 (GitHub issue #9), which is body geometry.
+		// 329 since the women's chin 437 (GitHub issue #9), which is body geometry; 342
+		// since the town strays (NOTICE item 19) brought thirteen animal bodies, each with a
+		// measured row in BodySlots (seven LEGS and FEET, six FEET only).
 		assertEquals("the distinct-model-id figure this table is written against",
-			329, shippedIds.size());
+			342, shippedIds.size());
 		assertEquals("every shipped model id has a row and the table has no row for "
 				+ "anything else", shippedIds, BodySlots.classified());
 
@@ -945,12 +993,14 @@ public class BodySlotLintTest
 		fillsASlot.addAll(BodySlots.FEET);
 		fillsASlot.addAll(BodySlots.HANDS);
 
-		assertEquals("model ids that fill at least one slot", 143, fillsASlot.size());
+		// 143 until the town strays' thirteen animal bodies (NOTICE item 19), every one of
+		// which reaches the ground.
+		assertEquals("model ids that fill at least one slot", 156, fillsASlot.size());
 		assertEquals("body geometry that fills none of the three", 144, BodySlots.NO_SLOT.size());
 		assertEquals("held props", 29, BodySlots.HELD_PROP.size());
 		assertEquals("whole-body meshes", 13, BodySlots.WHOLE_FIGURE.size());
-		assertEquals("and the four kinds have to be the 329",
-			329, fillsASlot.size() + BodySlots.NO_SLOT.size()
+		assertEquals("and the four kinds have to be the 342",
+			342, fillsASlot.size() + BodySlots.NO_SLOT.size()
 				+ BodySlots.HELD_PROP.size() + BodySlots.WHOLE_FIGURE.size());
 
 		assertTrue("a model cannot both fill a slot and fill none",
@@ -1900,7 +1950,8 @@ public class BodySlotLintTest
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more;
 		// 364 until the four other water queues added 24 more; 388 until Ardougne's
 		// market square added 20 more (issue #8).
-		assertEquals("the whole shipped roster", 408, out.size());
+		// 408 until the town strays (NOTICE item 19) added 50 citizens.
+		assertEquals("the whole shipped roster", 458, out.size());
 		return out;
 	}
 }
