@@ -312,11 +312,12 @@ public class CityLiveryCheckTest
 		TreeMap<String, Integer> donors = new TreeMap<>();
 		for (EntityDefinition entity : shipped())
 		{
-			// Not the set pieces either: they came after this pass, so nothing in it can
-			// have been dressed from one, and a donor named like one of them must not
-			// resolve.
+			// Not the set pieces either, nor the town strays ("add4"): they came after this
+			// pass, so nothing in it can have been dressed from one, and a donor named like
+			// one of them must not resolve.
 			String uuid = entity.getUuid().toString();
-			if (entity.getName() != null && !uuid.startsWith(MARKER) && !uuid.startsWith("add3"))
+			if (entity.getName() != null && !uuid.startsWith(MARKER) && !uuid.startsWith("add3")
+				&& !uuid.startsWith("add4"))
 			{
 				donors.put(entity.getName(), entity.getRegionId());
 			}
@@ -1326,10 +1327,12 @@ public class CityLiveryCheckTest
 			String uuid = entity.getUuid().toString();
 			// The set pieces' "add3" tiles are this project's guesses too (checked
 			// offline, walked by nobody yet), so they prove nothing. Before this line
-			// excluded them, the Falador queue and protest made "Adela" look proven.
+			// excluded them, the Falador queue and protest made "Adela" look proven. The
+			// town strays' "add4" tiles (2026-12-06) are the same kind of guess, and Falador's
+			// strays made her look proven again until they were excluded too.
 			if (entity.getType().isCitizen()
 				&& !uuid.startsWith("add1") && !uuid.startsWith(MARKER)
-				&& !uuid.startsWith("add3"))
+				&& !uuid.startsWith("add3") && !uuid.startsWith("add4"))
 			{
 				proven.add(entity);
 			}
@@ -1551,12 +1554,14 @@ public class CityLiveryCheckTest
 		// The six cameos are left out for the same reason. This pass never touched them,
 		// and on 2026-10-15 their crew re-pose gave Rob TwoHandedReady, a name no other
 		// record uses; counting them would put 73 here for a pass that added nothing.
-		// Without them the figure is still the 72 the document states.
+		// Without them the figure is still the 72 the document states. The town strays
+		// ("add4", NOTICE item 20) came later still and are left out for the same reason.
 		TreeSet<Integer> modelIds = new TreeSet<>();
 		TreeSet<String> animations = new TreeSet<>();
 		for (EntityDefinition entity : shipped())
 		{
-			if (entity.getUuid().toString().startsWith("add3") || entity.isCameo())
+			if (entity.getUuid().toString().startsWith("add3")
+				|| entity.getUuid().toString().startsWith("add4") || entity.isCameo())
 			{
 				continue;
 			}

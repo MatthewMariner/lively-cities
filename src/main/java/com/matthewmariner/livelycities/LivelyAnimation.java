@@ -6,14 +6,15 @@
  * plugin (BSD 2-Clause, see NOTICE), because the region dataset this plugin
  * loads stores animations by those exact names.
  *
- * Twenty-five constants are not theirs: HumanLeanReady, ArmsCrossedReady, MageReady,
+ * Thirty-four constants are not theirs: HumanLeanReady, ArmsCrossedReady, MageReady,
  * HumanSmugIdle, DrunkPlayerReady, VarrockTrampReady, NervousIdle,
  * GnomeChildReady and GnomeChildWalk, added here for records this project
  * authored, re-posed or moved onto the skeleton their models are rigged to,
  * ProtestReady, ProtesterReady, ProtesterWalk, CheerLoop, AngryLoop, WaveLoop and
  * HumanPumpSink, added for the set pieces, the eight McannonTurn constants, added
- * for a turning multicannon, and TwoHandedReady, added for the cameo crew. See their
- * javadoc.
+ * for a turning multicannon, TwoHandedReady, added for the cameo crew, and
+ * SmallDogIdle, SmallDogWalk, RatWalk, SeagullIdle, DuckIdle, DuckWalk, LizardIdle,
+ * LizardWalk and CrowPerch, added for the town strays. See their javadoc.
  */
 package com.matthewmariner.livelycities;
 
@@ -445,6 +446,88 @@ public enum LivelyAnimation
 
 	CrowIdle(6784),
 	CrowWalk(6784),
+
+	// The town strays (NOTICE item 20) brought the constants below: each is the stand
+	// or walk the game itself gives the NPC whose models the stray wears, read off
+	// OpenRS2 cache #2740 on 2026-12-06 with the framemap of its frames, and each name
+	// in the comments is the runelite-api 1.13.2 gameval constant for that id.
+
+	/**
+	 * A crow standing on the ground between hops.
+	 *
+	 * <p>{@code AnimationID.CROW_UPDATE_READY_2 = 6786}, framemap 1534 (the crow rig
+	 * {@link #CrowWalk} is already on). The {@code stand} of {@code Crow} (2070), whose
+	 * model 26851 the Edgeville crow wears.
+	 */
+	CrowPerch(6786),
+
+	/**
+	 * The standing pose of the game's 2018 dog rig.
+	 *
+	 * <p>{@code AnimationID.DOG_UPDATE_SMALL_DOG_READY = 6561}, framemap 1491. The
+	 * {@code stand} of {@code Dog} (111), {@code Jackal} (4185) and every house and
+	 * follower Corgi, Pug, Chihuahua and Border Collie (16364-16381, 16543-16560), the
+	 * models the small strays wear. Not {@link #DogIdle}, which is the older stray-dog
+	 * rig (1105) and does not move these bodies.
+	 */
+	SmallDogIdle(6561),
+
+	/**
+	 * The matching walk.
+	 *
+	 * <p>{@code AnimationID.DOG_UPDATE_WALK = 6560}, framemap 1491, and the {@code walk}
+	 * of the same NPCs.
+	 */
+	SmallDogWalk(6560),
+
+	/**
+	 * A rat on the move.
+	 *
+	 * <p>{@code AnimationID.MOUSE_WALK = 2703}, framemap 326 (the rig {@link #RatIdle}
+	 * is on). The {@code walk} of {@code Rat} (2492, 2854), model 9610.
+	 */
+	RatWalk(2703),
+
+	/**
+	 * A seagull standing on land.
+	 *
+	 * <p>{@code AnimationID.DUCK_REWORK_LAND_READY_AND_EXTRA = 6815}, framemap 1539. The
+	 * {@code stand} of {@code Seagull} (1338, 1339), model 26874. The swimming stand of
+	 * the same rig, 6818, is on RuneLite's smoothing denylist and is not used.
+	 */
+	SeagullIdle(6815),
+
+	/**
+	 * A duck standing on land.
+	 *
+	 * <p>{@code AnimationID.DUCK_REWORK_LAND_READY_EXTRA = 6813}, framemap 1539. The
+	 * {@code stand} of {@code Duck} (2003) and {@code Drake} (2004), models 26870 and
+	 * 26873.
+	 */
+	DuckIdle(6813),
+
+	/**
+	 * The waddle the seagulls and ducks share.
+	 *
+	 * <p>{@code AnimationID.DUCK_REWORK_WALK = 6819}, framemap 1539, the {@code walk} of
+	 * every seagull, duck and drake above.
+	 */
+	DuckWalk(6819),
+
+	/**
+	 * A small lizard at rest.
+	 *
+	 * <p>{@code AnimationID.SLAYER_LIZARD_READY = 2774}, framemap 814. The {@code stand}
+	 * of {@code Small Lizard} (462, 463), model 9831.
+	 */
+	LizardIdle(2774),
+
+	/**
+	 * The matching walk.
+	 *
+	 * <p>{@code AnimationID.SLAYER_LIZARD_WALK = 2775}, framemap 814.
+	 */
+	LizardWalk(2775),
 
 	GoblinFishIdle(6061),
 	GoblinFishWalk(6062),

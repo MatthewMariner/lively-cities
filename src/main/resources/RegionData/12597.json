@@ -157,6 +157,86 @@
                 2235
             ],
             "idleAnimation": "RaccoonIdle"
+        },
+        {
+            "name": "Cobble",
+            "examineText": "Patrols the bank plaza and has never once made a deposit.",
+            "remarks": [
+                "Woof!"
+            ],
+            "moveAnimation": "DogWalk",
+            "wanderBoxBL": {
+                "x": 3172,
+                "y": 3432,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3175,
+                "y": 3435,
+                "plane": 0
+            },
+            "uuid": "add40001-38f9-40e1-9161-e04f2de2d884",
+            "regionId": 12597,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3173,
+                "y": 3434,
+                "plane": 0
+            },
+            "modelIds": [
+                18168,
+                18170,
+                18167
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                33,
+                49,
+                24
+            ],
+            "modelRecolorReplace": [
+                5652,
+                5413,
+                6028
+            ],
+            "idleAnimation": "DogIdle"
+        },
+        {
+            "name": "Marmalade",
+            "examineText": "Asleep at the foot of the tree and in no hurry to be anywhere else.",
+            "remarks": [],
+            "moveAnimation": "KittenWalk",
+            "uuid": "add40004-ccff-4f84-9333-24c05ab9b3cd",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3170,
+                "y": 3443,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 0,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                8105,
+                5916,
+                5673
+            ],
+            "idleAnimation": "CatSleep"
         }
     ],
     "sceneryRoster": [

@@ -135,6 +135,22 @@ import java.util.TreeSet;
  * "not legs". {@code 54275} is in it, and that is the whole of the biggest single bug
  * this table found: see {@link BodySlotLintTest}.
  *
+ * <p><b>The town strays (NOTICE item 20)</b> brought thirteen animal bodies, decoded
+ * from {@code idx7} of OpenRS2 cache #2740 on 2026-12-06 with the same bounding-box
+ * method. The decoder was first run over rows already in this table and reproduced
+ * them: {@code 28285} {@code -114..-18}, {@code 9386} {@code -109..-57},
+ * {@code 11723} {@code -53..0}, {@code 437} {@code -175..-167}, {@code 3010} all three
+ * slots and {@code 3006} none. The new rows, as {@code y} ranges: the lizard
+ * {@code 9831} {@code -57..1}; the jackal {@code 26260} {@code -62..0}; the corgis
+ * {@code 55847} and {@code 61978} {@code -58..0}; the chihuahuas {@code 61972} and
+ * {@code 61974} {@code -67..0}; the collie {@code 61976} {@code -109..0}, at
+ * {@code |x| <= 19}, so not hands. All of those cover the shin height and reach the
+ * floor, so they are {@link #LEGS} and {@link #FEET}: an animal's legs are its body,
+ * which is what the lint means by a leg model. The pugs {@code 55851}, {@code 61984}
+ * and {@code 61985} ({@code -54..0}), the crow {@code 26851} ({@code -22..8}), the
+ * drake {@code 26873} ({@code -31..8}) and the seagull {@code 26874}
+ * ({@code -36..8}) stop above {@code -55}, so they are {@link #FEET} only.
+ *
  * <p>The three slot sets deliberately <b>overlap</b> — 143 model ids fill at least one
  * slot and several fill two or three. A long robe like {@code 12144} covers the shin
  * and reaches the floor and has sleeves at hand height; a full-length garment is
@@ -150,7 +166,9 @@ final class BodySlots
 		7045, 7363, 8925, 9388, 9622, 9761, 10742, 11357, 12138, 12144, 12147, 12752, 13405, 13409,
 		13446, 13925, 14380, 14395, 14397, 14421, 18131, 18168, 18169, 18170, 18958, 19995, 20040, 20273,
 		21812, 23905, 24472, 24476, 24840, 25668, 25669, 26125, 27628, 27639, 28285, 28346, 28512, 31783,
-		32204, 36939, 54165, 56179, 56184, 56218);
+		32204, 36939, 54165, 56179, 56184, 56218,
+		// The town strays (NOTICE item 20), measured below.
+		9831, 26260, 55847, 61972, 61974, 61976, 61978);
 
 	/** Reaches the tile plane: a boot, a shoe, a sandal, a hem that is on the floor. */
 	static final Set<Integer> FEET = set(
@@ -158,7 +176,9 @@ final class BodySlots
 		2491, 2676, 2815, 2830, 2985, 3010, 4218, 5218, 7121, 7363, 7366, 9610, 10326, 11723,
 		11724, 12144, 12147, 13409, 13446, 14186, 18128, 18129, 18169, 18170, 19268, 19891, 19945, 19947,
 		19950, 19995, 20040, 20273, 23905, 24441, 24443, 24840, 25650, 25651, 25858, 26119, 27628, 31783,
-		32204, 32751, 36939, 41886, 56179, 56184);
+		32204, 32751, 36939, 41886, 56179, 56184,
+		// The town strays (NOTICE item 20), measured below.
+		9831, 26260, 26851, 26873, 26874, 55847, 55851, 61972, 61974, 61976, 61978, 61984, 61985);
 
 	/** Fills {@code y = -95} out at {@code |x| >= 25}: a hand, a gauntlet, a long sleeve. */
 	static final Set<Integer> HANDS = set(

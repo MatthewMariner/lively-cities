@@ -283,8 +283,9 @@ public class LivelyAnimationTest
 		// nothing had used. Both counts read the cycle, the raw JSON one through
 		// ShippedAnimationNames and the resolved one through getAnimationCycle; mutation,
 		// red when it was written: dropping the cycle from either left that count at 80.
-		assertEquals("distinct animation names in the dataset", 88, ShippedAnimationNames.all().size());
-		assertEquals("distinct animations resolved onto definitions", 88, seen.size());
+		// Both were 88 until the town strays (NOTICE item 20) brought 13 new animation names.
+		assertEquals("distinct animation names in the dataset", 101, ShippedAnimationNames.all().size());
+		assertEquals("distinct animations resolved onto definitions", 101, seen.size());
 	}
 
 	/**

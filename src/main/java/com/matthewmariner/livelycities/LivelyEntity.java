@@ -158,8 +158,8 @@ final class LivelyEntity
 	private final CitizenStroll stroll;
 
 	/**
-	 * What this citizen can say and what it is saying; {@code null} for the 354 of
-	 * 408 shipped entities with nothing authored.
+	 * What this citizen can say and what it is saying; {@code null} for the 365 of
+	 * 458 shipped entities with nothing authored.
 	 *
 	 * <p>Owned here, on the wrapper, rather than in the overlay — see
 	 * {@link CitizenRemarks}. The consequence that matters is one line down in

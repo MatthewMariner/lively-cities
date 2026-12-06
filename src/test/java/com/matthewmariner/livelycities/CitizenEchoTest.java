@@ -260,11 +260,14 @@ public class CitizenEchoTest
 		// Varrock's added 14 more; 308 until Draynor's added 12 more; 320 until the four
 		// other water queues (2026-10-15) added 24 more; 344 until Ardougne's market square
 		// (issue #8, 2026-12-05) added 20 more.
-		assertEquals("the citizen roster", 364, citizens);
+		// 364 until the town strays (NOTICE item 20) added 50 more.
+		assertEquals("the citizen roster", 414, citizens);
 		// 48 until Draynor's set pieces (same day): "Ralf" whittles stakes with the
 		// Fletching apprentice's knife in his hand. He carries "noEcho" too, so this costs
-		// the crowd nothing; it is the rule recognising a body at work.
-		assertEquals("citizens whose body is doing something", 49, refusedCount);
+		// the crowd nothing; it is the rule recognising a body at work. 49 until the town
+		// strays (NOTICE item 20) added twenty animals drawn at a scale of their own: the
+		// eighteen cats, the lizard and the hen. All carry "noEcho" as well.
+		assertEquals("citizens whose body is doing something", 69, refusedCount);
 	}
 
 	// --- The flesh rule -------------------------------------------------------
@@ -500,11 +503,15 @@ public class CitizenEchoTest
 		// 549 to 582: its twenty kit-built palettes admit 67 rotations and the rule refuses
 		// 33 of them. All twenty are "noEcho" or strollers, so none of it is a cost. Seven
 		// of the twenty have every rotation refused, which is the 125 to 132.
+		// Moved again by the town strays (NOTICE item 20, 2026-12-06), 1145 to 1219 and 582
+		// to 607: the fifty animal coats admit 74 rotations and the rule refuses 25 of them.
+		// Every stray carries "noEcho", so none of it is a cost. Eleven strays have every
+		// rotation refused, which is the 132 to 143.
 		assertEquals("distinct re-deals the palette rule refuses across the dataset — "
-				+ "582 of the 1145 the shipped citizen palettes admit",
-			582, refused);
+				+ "607 of the 1219 the shipped citizen palettes admit",
+			607, refused);
 		assertEquals("citizens whose whole wardrobe is refused by it",
-			132, citizensLeftWithNothing);
+			143, citizensLeftWithNothing);
 
 		assertNotNull("the worked example has to still be in the dataset", mary);
 		assertArray("Mary's authored find slots",
@@ -1361,7 +1368,8 @@ public class CitizenEchoTest
 	/**
 	 * The headline claim, recomputed from the shipped files.
 	 *
-	 * <p>364 authored citizens and 51 echoes, i.e. 415 in total, 1.14× (it was 142 and 46, 188
+	 * <p>414 authored citizens and 51 echoes, i.e. 465 in total, 1.12× (364 and 415, 1.14×,
+	 * until the town strays of 2026-12-06, all "noEcho"; it was 142 and 46, 188
 	 * and 1.32× when the flesh rule landed, which is the figure the paragraphs below argue
 	 * from).
 	 *
@@ -1439,7 +1447,8 @@ public class CitizenEchoTest
 		// day), all of them "noEcho"; and 320 until the four other water queues (2026-10-15)
 		// added 24 more, the same again; 344 until Ardougne's market square (issue #8,
 		// 2026-12-05) added 20, every one "noEcho" or a stroller, the same once more.
-		assertEquals("the authored citizen roster", 364, citizens);
+		// 364 until the town strays (NOTICE item 20) added 50 more.
+		assertEquals("the authored citizen roster", 414, citizens);
 		assertEquals("citizens that seeded at least one echo", 28, seeds.size());
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
@@ -1471,7 +1480,7 @@ public class CitizenEchoTest
 				+ " against " + atFull,
 			atCrowded > atFull);
 
-		// The ceiling, per city, which is the claim that means something at 1.14×.
+		// The ceiling, per city, which is the claim that means something at 1.12×.
 		// Grouped by the region whose checkbox governs the entity — an echo answers to
 		// its source's city, not to the tile it stands on — so this is the mix a player
 		// who has that one city ticked would be standing in.
@@ -1521,7 +1530,9 @@ public class CitizenEchoTest
 		// instead of drifting quietly upwards inside the ceiling. It is Draynor's, and it
 		// read 0.2727 (9 against 24) until Draynor's set pieces (2026-10-14) added twelve
 		// authored figures and "Corliss"'s new palette gave him a second echo: 10 against 36.
-		assertEquals("the worst city's derived share", 0.2174, worstShare, 0.0001);
+		// It read 0.2174 until the town strays (NOTICE item 20) added six more authored
+		// figures there and none derived: 10 against 42.
+		assertEquals("the worst city's derived share", 0.1923, worstShare, 0.0001);
 
 		// There used to be a `total/authored` assertion here pinning the ratio to four
 		// decimal places. It could not fail: `citizens` and `echoes` are both pinned
@@ -1657,11 +1668,12 @@ public class CitizenEchoTest
 		// Exchange's re-staging (same day) put six of the liveried townsfolk on routes: they
 		// still carry the flag, but the stroller gate above refuses them first. 184 until
 		// Ardougne's market square (issue #8, 2026-12-05): sixteen more standing figures,
-		// every one "noEcho"; its four strollers are refused by type.
+		// every one "noEcho"; its four strollers are refused by type. 200 until the town
+		// strays (NOTICE item 20, 2026-12-06): fifty animals, every one "noEcho".
 		assertEquals("records that refuse the derivation outright, which is the 127 "
-				+ "liveried townsfolk of 2026-09-01 and the set pieces' standing figures, "
-				+ "less the six of those who now walk, and nothing else — see "
-				+ "EntityRecord.noEcho", 200, refusedByTheirOwnRecord);
+				+ "liveried townsfolk of 2026-09-01, the set pieces' standing figures "
+				+ "less the six of those who now walk, and the town strays, and nothing "
+				+ "else — see EntityRecord.noEcho", 250, refusedByTheirOwnRecord);
 		assertEquals("sitting on something, miming a tool, welded to a bench, scaled or "
 				+ "nudged — a body an anonymous passer-by cannot have", 48, bodyIsDoingSomething);
 		assertEquals("citizens that get as far as the palette check", 87, reachThePaletteCheck);
@@ -1680,9 +1692,10 @@ public class CitizenEchoTest
 		assertEquals("and the gates between them account for every citizen in the dataset "
 				+ "exactly once — a set of counts that does not add up is the drift this "
 				+ "test exists to catch",
-			364, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
+			414, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
 				+ reachThePaletteCheck);
-		assertEquals("citizens that seed nothing", 22 + 22 + 1 + 36 + 48 + 6 + 1 + 200, 364 - seeds);
+		// 364 and 200 until the town strays (NOTICE item 20) added 50 "noEcho" animals.
+		assertEquals("citizens that seed nothing", 22 + 22 + 1 + 36 + 48 + 6 + 1 + 250, 414 - seeds);
 	}
 
 	/**
@@ -1722,10 +1735,13 @@ public class CitizenEchoTest
 		// 63 until the Grand Exchange's re-staging (same day) put Deverell, who paced a box
 		// along the outside of the arches, on the ring round them instead. 344 until
 		// Ardougne's market square (issue #8, 2026-12-05) added 20, none with a box (282 to 302).
-		assertEquals("the authored citizen roster", 364, citizens);
+		// 364 until the town strays (NOTICE item 20) added 50 citizens, 40 with a box and 10
+		// without (302 to 312).
+		assertEquals("the authored citizen roster", 414, citizens);
 		assertEquals("citizens with no authored box, for whom the ring is the only source "
-				+ "of candidate ground", 302, withNoBox);
-		assertEquals("the rest carry one", 62, citizens - withNoBox);
+				+ "of candidate ground", 312, withNoBox);
+		// 62 until the town strays (NOTICE item 20) added 40 wanderers.
+		assertEquals("the rest carry one", 102, citizens - withNoBox);
 
 		int toppedUpFromTheRing = 0;
 		int echoesPushedOffABox = 0;
@@ -1839,7 +1855,9 @@ public class CitizenEchoTest
 		// when "Corliss"'s new palette also gave him a second echo (50 to 51); 364 until the
 		// four other water queues (2026-10-15) added 24 more citizens, all "noEcho"; 388
 		// until Ardougne's market square (issue #8) added 20 more, all "noEcho" too.
-		assertEquals("408 authored entities plus 51 echoes", 459, seen.size());
+		// 459 until the town strays (NOTICE item 20) added 50 citizens, all noEcho, so
+		// the echoes stay 51.
+		assertEquals("458 authored entities plus 51 echoes", 509, seen.size());
 	}
 
 	/**
@@ -1930,7 +1948,8 @@ public class CitizenEchoTest
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more; 364
 		// until the four other water queues added 24 more; 388 until Ardougne's market
 		// square added 20 more (issue #8).
-		assertEquals("the fixture has to be the whole authored roster", 408, authoredCount);
+		// 408 until the town strays (NOTICE item 20) added 50 citizens.
+		assertEquals("the fixture has to be the whole authored roster", 458, authoredCount);
 		assertTrue("separation violation(s) involving a derived citizen: " + violations,
 			violations.isEmpty());
 		// 42 until the Falador set pieces (NOTICE item 14): a queue and a protest are people
@@ -2280,7 +2299,8 @@ public class CitizenEchoTest
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more; 364
 		// until the four other water queues added 24 more; 388 until Ardougne's market
 		// square added 20 more (issue #8).
-		assertEquals("the whole shipped roster", 408, out.size());
+		// 408 until the town strays (NOTICE item 20) added 50 citizens.
+		assertEquals("the whole shipped roster", 458, out.size());
 		return out;
 	}
 

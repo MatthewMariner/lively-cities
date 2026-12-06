@@ -950,6 +950,210 @@
                 37776
             ],
             "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Haggle",
+            "examineText": "Haggles for scraps with everyone who walks past, and wins.",
+            "remarks": [
+                "Woof!"
+            ],
+            "moveAnimation": "DogWalk",
+            "wanderBoxBL": {
+                "x": 3145,
+                "y": 3504,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3148,
+                "y": 3507,
+                "plane": 0
+            },
+            "uuid": "add40005-456a-4d97-bb24-43dd1679052b",
+            "regionId": 12598,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3146,
+                "y": 3505,
+                "plane": 0
+            },
+            "modelIds": [
+                18168,
+                18169,
+                18167
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                33,
+                49,
+                24
+            ],
+            "modelRecolorReplace": [
+                40,
+                58,
+                30
+            ],
+            "idleAnimation": "DogIdle"
+        },
+        {
+            "name": "Biscuit",
+            "examineText": "Waiting for an owner who has gone off to trade something.",
+            "remarks": [
+                "Yap!"
+            ],
+            "moveAnimation": "SmallDogWalk",
+            "wanderBoxBL": {
+                "x": 3180,
+                "y": 3482,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3183,
+                "y": 3485,
+                "plane": 0
+            },
+            "uuid": "add40006-d118-428b-a480-06d50da38feb",
+            "regionId": 12598,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3181,
+                "y": 3483,
+                "plane": 0
+            },
+            "modelIds": [
+                61978
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "SmallDogIdle"
+        },
+        {
+            "name": "Sixpence",
+            "examineText": "Walks the south edge of the plaza as though it held the lease.",
+            "remarks": [
+                "Mrrp?"
+            ],
+            "moveAnimation": "KittenWalk",
+            "wanderBoxBL": {
+                "x": 3160,
+                "y": 3470,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3163,
+                "y": 3473,
+                "plane": 0
+            },
+            "uuid": "add40007-e011-4467-87f4-ba3dc13e73db",
+            "regionId": 12598,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3161,
+                "y": 3471,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 1024,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                12,
+                12,
+                33
+            ],
+            "idleAnimation": "KittenIdle"
+        },
+        {
+            "name": "Dumpling",
+            "examineText": "Asleep on the warm stone, and not for sale.",
+            "remarks": [],
+            "moveAnimation": "KittenWalk",
+            "uuid": "add40008-cb1f-46be-b117-42817ef84910",
+            "regionId": 12598,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3189,
+                "y": 3508,
+                "plane": 0
+            },
+            "modelIds": [
+                3010,
+                3006
+            ],
+            "baseOrientation": 1536,
+            "scale": [
+                -0.47,
+                -0.47,
+                -0.47
+            ],
+            "modelRecolorFind": [
+                61,
+                16,
+                127
+            ],
+            "modelRecolorReplace": [
+                8410,
+                8380,
+                8430
+            ],
+            "idleAnimation": "CatSleep"
+        },
+        {
+            "name": "Hobnob",
+            "examineText": "Checks the plaza's trees for a bargain.",
+            "remarks": [],
+            "moveAnimation": "SquirrelWalk",
+            "wanderBoxBL": {
+                "x": 3155,
+                "y": 3511,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3158,
+                "y": 3514,
+                "plane": 0
+            },
+            "uuid": "add40009-3780-4a3e-a5d1-cc7c57492eb5",
+            "regionId": 12598,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3157,
+                "y": 3512,
+                "plane": 0
+            },
+            "modelIds": [
+                11723
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                4300,
+                7240,
+                61,
+                5173
+            ],
+            "modelRecolorReplace": [
+                5169,
+                7227,
+                49,
+                5161
+            ],
+            "idleAnimation": "SquirrelIdle"
         }
     ],
     "sceneryRoster": [

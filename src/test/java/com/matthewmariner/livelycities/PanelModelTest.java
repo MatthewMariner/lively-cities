@@ -109,19 +109,21 @@ public class PanelModelTest
 		PanelModel model = model(config, IN_VARROCK,
 			new SceneCensus(41, 190, 12, 2, active), directory());
 
-		assertEquals("Varrock's roster", 85, row(model, City.VARROCK).getCitizens());
+		// Varrock 85 and Edgeville 28 until the town strays (NOTICE item 20) added four and six.
+		assertEquals("Varrock's roster", 89, row(model, City.VARROCK).getCitizens());
 		assertEquals("and what is on screen of it", 34, row(model, City.VARROCK).getActive());
 
 		// The Grand Exchange is a region away, so it is not where the player is and its
 		// figures are still up. A card that only reported the live count for the city
 		// the player stands in would lose this, and it is exactly the thing no config
 		// screen can show.
-		assertEquals(24, row(model, City.GRAND_EXCHANGE).getCitizens());
+		// 24 and 24 until the town strays (NOTICE item 20) added five here and six at Catherby.
+		assertEquals(29, row(model, City.GRAND_EXCHANGE).getCitizens());
 		assertEquals(7, row(model, City.GRAND_EXCHANGE).getActive());
 		assertFalse(row(model, City.GRAND_EXCHANGE).isHere());
 
 		assertEquals("a city with nothing up says so", 0, row(model, City.CATHERBY).getActive());
-		assertEquals("but still knows its roster", 24, row(model, City.CATHERBY).getCitizens());
+		assertEquals("but still knows its roster", 30, row(model, City.CATHERBY).getCitizens());
 	}
 
 	/**
@@ -140,8 +142,9 @@ public class PanelModelTest
 		assertNull("nowhere to be", model.getHere());
 		assertEquals(0, model.getRegionId());
 		assertEquals(City.values().length, model.getCities().size());
+		// Varrock 85 and Edgeville 28 until the town strays (NOTICE item 20) added four and six.
 		assertEquals("the roster is a fact about the jar, not the session",
-			85, row(model, City.VARROCK).getCitizens());
+			89, row(model, City.VARROCK).getCitizens());
 		assertEquals("what is on screen is a fact about the session",
 			0, row(model, City.VARROCK).getActive());
 		assertTrue("and nobody is overridden by default", model.getOverrides().isEmpty());

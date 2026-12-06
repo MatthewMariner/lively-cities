@@ -69,10 +69,11 @@ public class LivelyCitiesPanelTest
 			assertTrue(city.getLabel() + " has no card: " + text, text.contains(city.getLabel()));
 		}
 
+		// Varrock 85 and Edgeville 28 until the town strays (NOTICE item 20) added four and six.
 		assertTrue("Varrock's roster has to be on its card: " + text,
-			text.contains("85 citizens"));
+			text.contains("89 citizens"));
 		assertTrue("and Edgeville's, which is a different number",
-			text.contains("28 citizens"));
+			text.contains("34 citizens"));
 	}
 
 	/**
@@ -97,10 +98,11 @@ public class LivelyCitiesPanelTest
 		drain();
 
 		List<String> text = labels(panel);
+		// Varrock 85 and Edgeville 28 until the town strays (NOTICE item 20) added four and six.
 		assertTrue("Varrock's card has to carry both numbers and the marker: " + text,
-			text.contains("85 citizens · 34 on screen · you are here"));
+			text.contains("89 citizens · 34 on screen · you are here"));
 		assertTrue("and a city a region away still reports what is up there",
-			text.contains("24 citizens · 7 on screen"));
+			text.contains("29 citizens · 7 on screen"));
 		assertTrue("the header names where the player is", text.contains("Varrock"));
 		assertTrue("and the total", text.contains("41"));
 		assertTrue("with the breakdown under it",
@@ -164,8 +166,9 @@ public class LivelyCitiesPanelTest
 
 		assertEquals("every card has to say whether its city is on",
 			City.values().length, count(text, "on"));
-		assertTrue("with the dataset's own count on it: " + text, text.contains("85 citizens"));
-		assertTrue("and Edgeville's, which is a different number", text.contains("28 citizens"));
+		// Varrock 85 and Edgeville 28 until the town strays (NOTICE item 20) added four and six.
+		assertTrue("with the dataset's own count on it: " + text, text.contains("89 citizens"));
+		assertTrue("and Edgeville's, which is a different number", text.contains("34 citizens"));
 		assertTrue("the overrides section says something rather than nothing: " + text,
 			text.contains("Nobody is hidden or muted."));
 		assertTrue("and its header counts them",

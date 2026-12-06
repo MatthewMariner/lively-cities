@@ -41,22 +41,25 @@ public class CitizenDirectoryTest
 	public void everyCardsCitizenCountIsWhatTheDatasetHolds()
 	{
 		Map<City, Integer> expected = new EnumMap<>(City.class);
+		// Every number below was five, four or six lower until the town strays (NOTICE
+		// item 20, 2026-12-06): Al Kharid 30, Ardougne 50, Catherby 24, Draynor 36,
+		// Edgeville 28, Falador 51, Grand Exchange 24, Lumbridge 36 and Varrock 85.
 		// 24 and 24 until the four other water queues (2026-10-15) added six citizens each
 		// to Al Kharid, Ardougne, Edgeville and Lumbridge.
-		expected.put(City.AL_KHARID, 30);
+		expected.put(City.AL_KHARID, 35);
 		// And Ardougne 30 until its market square (issue #8, 2026-12-05) added twenty.
-		expected.put(City.ARDOUGNE, 50);
-		expected.put(City.CATHERBY, 24);
+		expected.put(City.ARDOUGNE, 56);
+		expected.put(City.CATHERBY, 30);
 		// 24 until Draynor's set pieces (same day) added eight in the village and four at
 		// the manor gate.
-		expected.put(City.DRAYNOR, 36);
-		expected.put(City.EDGEVILLE, 28);
+		expected.put(City.DRAYNOR, 42);
+		expected.put(City.EDGEVILLE, 34);
 		// 26 until the Falador set pieces (NOTICE item 14) added 25 citizens.
-		expected.put(City.FALADOR, 51);
-		expected.put(City.GRAND_EXCHANGE, 24);
-		expected.put(City.LUMBRIDGE, 36);
+		expected.put(City.FALADOR, 57);
+		expected.put(City.GRAND_EXCHANGE, 29);
+		expected.put(City.LUMBRIDGE, 42);
 		// 71 until Varrock's set pieces (same day) added the fountain queue and three couples.
-		expected.put(City.VARROCK, 85);
+		expected.put(City.VARROCK, 89);
 		assertEquals("every city has to be listed, or one could empty out unnoticed",
 			City.values().length, expected.size());
 
@@ -70,9 +73,10 @@ public class CitizenDirectoryTest
 			total += directory.citizenCount(city);
 		}
 
+		// 364 until the town strays (NOTICE item 20) added 50 more.
 		assertEquals("and the nine cards between them account for every shipped citizen",
-			364, total);
-		assertEquals("which is also how many the index holds", 364, directory.size());
+			414, total);
+		assertEquals("which is also how many the index holds", 414, directory.size());
 	}
 
 	/**
@@ -119,7 +123,8 @@ public class CitizenDirectoryTest
 		// 269 until the Falador set pieces (NOTICE item 14) added 25 citizens; 294 until
 		// Varrock's added 14 more; 308 until Draynor's added 12 more; 320 until the four
 		// other water queues added 24 more.
-		assertEquals("a walk that checked nothing would pass", 364, checked);
+		// 364 until the town strays (NOTICE item 20) added 50 more.
+		assertEquals("a walk that checked nothing would pass", 414, checked);
 	}
 
 	/**
@@ -179,10 +184,11 @@ public class CitizenDirectoryTest
 		{
 			assertNotNull(directory.find(uuid));
 		}
-		assertEquals("the fixture has to have asked about something", 364,
+		// 364 until the town strays (NOTICE item 20) added 50 more.
+		assertEquals("the fixture has to have asked about something", 414,
 			directory.authoredUuids().size());
 
-		assertFalse("364 authored lookups must not have derived a single echo",
+		assertFalse("414 authored lookups must not have derived a single echo",
 			directory.hasBuiltEchoIndex());
 	}
 
@@ -334,7 +340,8 @@ public class CitizenDirectoryTest
 
 		assertEquals("a uuid in two files is a row that names whichever city won: "
 			+ duplicates, 0, duplicates.size());
-		assertEquals(364, seen.size());
+		// 364 until the town strays (NOTICE item 20) added 50 more.
+		assertEquals(414, seen.size());
 	}
 
 	private static CitizenDirectory shipped()

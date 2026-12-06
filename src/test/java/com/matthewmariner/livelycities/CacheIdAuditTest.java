@@ -52,7 +52,8 @@ public class CacheIdAuditTest
 			ShippedModelIds.distinct(), dataset.modelIds);
 		// 324 until the Falador set pieces (NOTICE item 14) brought two buckets, a
 		// multicannon and a flagpole, and 325 until the women's chin 437 (issue #9).
-		assertEquals(329, dataset.modelIds.size());
+		// 329 until the town strays (NOTICE item 20) brought 13 new model ids.
+		assertEquals(342, dataset.modelIds.size());
 	}
 
 	/**
@@ -129,7 +130,8 @@ public class CacheIdAuditTest
 		// Exchange cameo crew (2026-10-15) gave Rob his White Knight's TwoHandedReady; 80
 		// until the Falador protest's cannon (same day) turned through the eight
 		// McannonTurn names in its animationCycle.
-		assertEquals(88, dataset.animationIdsByName.size());
+		// 88 until the town strays (NOTICE item 20) brought 13 new animation names.
+		assertEquals(101, dataset.animationIdsByName.size());
 		assertTrue("BeeIdle is used by the dataset and must be one of the collected names",
 			dataset.animationIdsByName.containsKey("BeeIdle"));
 		assertEquals(0, (int) dataset.animationIdsByName.get("BeeIdle"));

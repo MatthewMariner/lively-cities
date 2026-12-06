@@ -98,8 +98,12 @@ public class AnimationSkeletonTest
 	 *
 	 * <p>300 of 344 until Ardougne's market square (issue #8, 2026-12-05) added 20 more,
 	 * every one of them a kit-built adult carrying both.
+	 *
+	 * <p>320 of 364 until the town strays (NOTICE item 20, 2026-12-06) added 50 more,
+	 * every one of them an animal carrying a stand and a walk (the sleeping cats walk
+	 * on {@code KittenWalk} when anything asks them to move).
 	 */
-	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 320;
+	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 370;
 
 	/**
 	 * The one that would have caught all thirteen.
@@ -185,8 +189,11 @@ public class AnimationSkeletonTest
 	 * the livery pass on 2026-09-01. Every one of the 160 citizens those two passes
 	 * added wears a body already in this table, so all 160 landed in the traceable
 	 * bucket and the other side of the split did not move at all.
+	 *
+	 * <p>368 until the town strays (NOTICE item 20, 2026-12-06) added 50, all on animal
+	 * bodies an NPC in the cache is built from, so all 50 landed here too.
 	 */
-	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 368;
+	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 418;
 
 	/**
 	 * The other side of that split, pinned so it cannot quietly grow.
@@ -408,8 +415,11 @@ public class AnimationSkeletonTest
 			framemaps.addAll(rigs);
 		}
 
-		assertEquals("distinct framemaps across the model table", 28, framemaps.size());
-		assertEquals("shipped model ids with a rig recorded", 341, ModelSkeletons.all().size());
+		// 28 until the town strays (NOTICE item 20) brought bodies on the lizard (814), 2018
+		// dog (1491), crow (1534) and duck (1539) rigs.
+		assertEquals("distinct framemaps across the model table", 32, framemaps.size());
+		// 341 until the town strays (NOTICE item 20) brought thirteen animal bodies.
+		assertEquals("shipped model ids with a rig recorded", 354, ModelSkeletons.all().size());
 		// 36 and 7 until the Falador set pieces (NOTICE item 14): four model ids on no NPC
 		// (the two buckets, the multicannon and the flagpole) and nine Protester bodies.
 		assertEquals("shipped model ids no NPC is built out of, so no rig can be inferred",
@@ -493,7 +503,9 @@ public class AnimationSkeletonTest
 		// 34 unriggable until the Falador set pieces (NOTICE item 14) shipped the four ids
 		// above that no NPC is built out of; the rigged bucket did not move. It went to 291
 		// with the women's chin 437 (GitHub issue #9), which is on the human rig.
-		assertEquals("shipped model ids with a rig recorded", 291, rigged);
+		// 291 until the town strays (NOTICE item 20) brought 13 new model ids, each
+		// rigged.
+		assertEquals("shipped model ids with a rig recorded", 304, rigged);
 		assertEquals("shipped model ids no NPC is built out of", 38, unriggable);
 		assertEquals("and the two buckets have to account for the whole dataset",
 			ShippedModelIds.distinct().size(), rigged + unriggable);
@@ -568,9 +580,11 @@ public class AnimationSkeletonTest
 
 		// And the whole table, so a wholesale flattening cannot hide behind the seven
 		// spot-checks above. 33 until the eight multicannon turns (2026-10-15) brought
-		// framemap 759 into the table; they share it, so the count moved by one.
+		// framemap 759 into the table; they share it, so the count moved by one. 34 until
+		// the town strays (NOTICE item 20) brought the lizard's (814), the 2018 dog's
+		// (1491) and the duck and seagull's (1539).
 		assertEquals("distinct framemaps across the animation table",
-			34, new TreeSet<>(AnimationSkeletons.all().values()).size());
+			37, new TreeSet<>(AnimationSkeletons.all().values()).size());
 	}
 
 	/**
