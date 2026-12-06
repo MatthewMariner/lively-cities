@@ -43,6 +43,7 @@ against your pushed HEAD and shows the plugin as **outdated** the moment they di
 | Side panel driven in a live client | open the sidebar button, walk between two cities, toggle a card, move the density dial, hide somebody and restore them from the row | **still outstanding** — the panel's live counts and every colour on it need a running client |
 | Side panel opened at the login screen | hide somebody, restart the client, and open the sidebar button before logging in | **still outstanding** — nine named cards with their rosters, a density chip lit, and the hidden-and-muted section carrying the real count. It was blank here until 2026-09-05 |
 | Women wearing the older jaw 431 | stand next to Afrah (Varrock) and Halima, Layla, Soraya and Samira (Al Kharid) and look at the chin | **still outstanding** — the 79 women given chin 437 (issue #9) were fixed by id; these five already wore jaw 431, so were left alone, and nobody has seen whether 431 reads as a full chin or wants 437 as well |
+| Water queues complain in a live client | fill a bucket at each queue's water (the `Complaints:` lines in `docs/SET-PIECE-CHECK.md`), again within five minutes, then at Varrock's other three fountain pieces and Lumbridge's north fountain | **still outstanding** — added 2026-12-06 and only tested offline. Expected: the front of the line says a complaint overhead and the next one along a different line about two seconds later; the second visit opens with a repeat; nothing at the other pieces; nothing with Overhead text off. Also unverified offline: that a fill at each of the six objects really arrives as one inventory change per container |
 | Screenshots in the README | — | *deliberately deferred (2026-08-24) — the page ships with placeholders* |
 | Jagex third-party client guidelines | read them in a browser | unchanged from your last read |
 
@@ -291,8 +292,12 @@ appears verbatim in merged hub PRs — it answers the reviewer's actual question
 > removes anything from the loaded scene. The `removedObject` field the vendored dataset
 > carries is parsed and deliberately discarded.
 >
-> Distinct from the "Dynamic Puro-Puro Spawns" rejection: nothing here reveals game state.
-> Every figure is static authored content shipped in the jar.
+> Distinct from the "Dynamic Puro-Puro Spawns" rejection: nothing here reveals game state the
+> player cannot already see. Every figure is static authored content shipped in the jar. The
+> one live game state it reads beyond the player's tile is the player's own inventory, for the
+> counts of six kinds of water container, so that a citizen queueing at one of six town water
+> sources can grumble overhead when the player fills a bucket there. That tells the player
+> nothing they did not just do; only the last counts are kept, and nothing is stored or sent.
 >
 > On the failure that got Citizens disabled — an OSRS update renumbering model cache ids, and
 > a player reporting a figure with no legs — two things are different here. Partial model
