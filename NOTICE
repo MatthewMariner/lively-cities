@@ -899,7 +899,7 @@ They are no longer byte-identical to upstream, in eighteen ways.
 
      None of the thirty-three has been verified in game.
 
- 14. Records were added on 2026-10-14 and 2026-10-15 for the set pieces, and two
+ 14. Records were added on 2026-10-14, 2026-10-15 and 2026-12-05 for the set pieces, and two
      optional keys are written into the region files. They are ours, not theirs. The
      owner asked for "little things that make the city feel alive", and the answer is
      four small scenes
@@ -927,12 +927,14 @@ They are no longer byte-identical to upstream, in eighteen ways.
      constants below) goes in first, so that the first record to carry the marker is
      already being checked by it. Each commit that adds records fills the table and the
      count in the same commit; the Falador, Varrock and Draynor records filled their
-     rows on 2026-10-14, and the four other water queues theirs on 2026-10-15. The table
-     is kept in region-id order.
+     rows on 2026-10-14, the four other water queues theirs on 2026-10-15, and
+     Ardougne's market square its own on 2026-12-05. The table is kept in region-id
+     order.
 
      Where they went:
 
        10290   6   Ardougne well           Joyce, Osbern, Petra, Oswin, Rosamund, Perkin
+       10547   20   Ardougne market        Tancred, Amabel, Fulk, Basilia, Clarice, Yvette, Hamelin, Bartram, Gunnora, Drogo, Lorcan, Nicolette, Eustace, Roswitha, Ulric, Serlo, Jowan, Griselda, Walkelin, Emeline
        11828   27   Falador square         Hodge, Margery, Walter, Cecily, Piers, Avice, Tibb, Emmot, Ivo, Rohese, Osmund, Felice, Warin, Wymond, Lambert, Clement, Old protester, Benedict, Mabel, Gilbert, Hawise, Reynold, Matilda, Elias, Sabine, add30020, add30021
        12338   8   Draynor village         Wymar, Agnes, Ralf, Mirabel, Tibby, Simkin, Herve, Ysmay
        12340   4   Draynor Manor gate      Ebba, Godwin, Joan, Hob
@@ -1080,6 +1082,24 @@ They are no longer byte-identical to upstream, in eighteen ways.
      evidence are in docs/SET-PIECE-CHECK.md. "Crowded" derives the same two figures at
      the Grand Exchange as before, and 51 in all.
 
+     Ardougne's market square, 2026-12-05 (GitHub issue #8, "Ardougne: nothing renders
+     in the city centre"): twenty figures in a new file, 10547.json, the region that
+     holds East Ardougne's market and that no file covered until now, so the city's
+     centre was empty. Twelve stand at the stalls as shoppers, three of them talking at
+     the north silk stall ("ard-silk-stall") and two haggling at the gem stall
+     ("ard-gem-stall"); three gossip in the middle of the square
+     ("ard-plaza-gossip"); one stands counting his coins; a couple walks
+     "ard-plaza-ring", a loop round the open middle of the square, talking as they go
+     ("ard-stroll-ring"); and two walk "ard-market-round", a wider loop round the
+     stall blocks, half a lap apart. City.ARDOUGNE claims 10547 alongside 10290, 10548
+     and 10804. Every figure is a whole copy of a shipped kit, the women among them
+     with the chin piece 437, and wears Ardougne's livery as item 12 publishes it (a
+     torso of Ardougne's red at one of its three lightnesses, legs of its darker red or
+     its white trim), so they bring no model id and no animation name the dataset did
+     not already hold, and the 328 and 88 given below stand. All twenty carry "noEcho",
+     so "Crowded" still derives 51 figures, and now adds up to 415 (364 + 51). The
+     castle and the zoo, in 10291, are not covered yet.
+
      What these records may be, as rules the build holds them to. They are citizens or
      scenery and nothing else: an "add3" record in citizenRoster is a citizen type, and
      one in sceneryRoster is scenery, which is where a banner, a cannon or a bucket on
@@ -1144,7 +1164,8 @@ They are no longer byte-identical to upstream, in eighteen ways.
      examine text, remarks and conversation lines, tiles, orientations and routes. The
      tiles have been checked offline against Skretzo's collision map through the cache
      toolkit on 2026-10-14 (Draynor's and the four other water queues' on
-     2026-10-15), which says whether a tile can be stood on and nothing about whether
+     2026-10-15, and Ardougne's market square's on 2026-12-05 with the rebuilt
+     toolkit, against the same map and cache), which says whether a tile can be stood on and nothing about whether
      a figure looks right there. docs/SET-PIECE-CHECK.md says how, and is the list of
      what still has to be walked in game. None of them has been.
 

@@ -379,6 +379,10 @@ farm and the guild path feel inhabited, and the market square is exactly as empt
 as it was. Fixing that means a new region file, which is a bigger decision than a
 top-up pass.
 
+*That new region file landed on 2026-12-05 (issue #8):* `10547.json` puts twenty
+set-piece figures in the market square, and their tiles are listed in
+`docs/SET-PIECE-CHECK.md`. The castle and the zoo (10291) are still uncovered.
+
 ### Region 10290 — the monastery
 
 - [ ] **Anselm** — `2594, 3216, 0`, stationary, facing north

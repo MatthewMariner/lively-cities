@@ -1,0 +1,1027 @@
+{
+    "version": 0.8,
+    "regionId": 10547,
+    "routes": [
+        {
+            "id": "ard-plaza-ring",
+            "waypoints": [
+                {
+                    "x": 2659,
+                    "y": 3301,
+                    "plane": 0
+                },
+                {
+                    "x": 2665,
+                    "y": 3301,
+                    "plane": 0
+                },
+                {
+                    "x": 2665,
+                    "y": 3312,
+                    "plane": 0
+                },
+                {
+                    "x": 2659,
+                    "y": 3312,
+                    "plane": 0
+                }
+            ]
+        },
+        {
+            "id": "ard-market-round",
+            "waypoints": [
+                {
+                    "x": 2653,
+                    "y": 3300,
+                    "plane": 0
+                },
+                {
+                    "x": 2670,
+                    "y": 3300,
+                    "plane": 0
+                },
+                {
+                    "x": 2670,
+                    "y": 3313,
+                    "plane": 0
+                },
+                {
+                    "x": 2667,
+                    "y": 3313,
+                    "plane": 0
+                },
+                {
+                    "x": 2667,
+                    "y": 3317,
+                    "plane": 0
+                },
+                {
+                    "x": 2653,
+                    "y": 3317,
+                    "plane": 0
+                }
+            ]
+        }
+    ],
+    "citizenRoster": [
+        {
+            "name": "Tancred",
+            "examineText": "He agreed to one turn round the market, and that was three turns ago.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30078-2c7a-4b38-83aa-e6049bf3a000",
+            "regionId": 10547,
+            "entityType": "StrollingCitizen",
+            "route": "ard-plaza-ring",
+            "routePhaseTicks": 0,
+            "routeLane": -1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2659,
+                "y": 3301,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                1962,
+                1977,
+                8744,
+                20,
+                10,
+                11048
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Amabel",
+            "examineText": "She is not buying anything. She is looking, which takes longer.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30079-c800-4fb9-87f4-6432ef60952b",
+            "regionId": 10547,
+            "entityType": "StrollingCitizen",
+            "route": "ard-plaza-ring",
+            "routePhaseTicks": 0,
+            "routeLane": 1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2660,
+                "y": 3301,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1962,
+                9439,
+                1977,
+                4558,
+                1822
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Fulk",
+            "examineText": "He walks the long way round the stalls so that nobody can sell him anything.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30080-8dbb-48f6-bedc-22b90a9d4dd4",
+            "regionId": 10547,
+            "entityType": "StrollingCitizen",
+            "route": "ard-market-round",
+            "routePhaseTicks": 0,
+            "routeLane": 0,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2653,
+                "y": 3300,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                247,
+                302,
+                27139,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                6798,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1940,
+                7236,
+                1955
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Basilia",
+            "examineText": "She does a lap of the square before she lets herself spend anything.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30081-2e40-467c-8a11-4e356d60796a",
+            "regionId": 10547,
+            "entityType": "StrollingCitizen",
+            "route": "ard-market-round",
+            "routePhaseTicks": 34,
+            "routeLane": 0,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2670,
+                "y": 3306,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366,
+                437
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                34213,
+                4562,
+                1955,
+                1940,
+                4558,
+                13859
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Clarice",
+            "examineText": "She has felt every bolt of silk on the stall and is starting again.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30082-c60a-48a8-a63e-06bbca551b0b",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2662,
+                "y": 3313,
+                "plane": 0
+            },
+            "modelIds": [
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                5532,
+                4550,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1950,
+                6808,
+                4565,
+                1965
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Yvette",
+            "examineText": "Her mother is choosing the silk. She is choosing which one to argue for.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30083-b8fb-4e13-a965-00f329151346",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2663,
+                "y": 3313,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                437
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                1962,
+                1977,
+                8598,
+                10308,
+                10279,
+                61
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Hamelin",
+            "examineText": "He was told the silk would not take long, and believed it the first time.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30084-03bf-4aab-a902-ded209081185",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2664,
+                "y": 3313,
+                "plane": 0
+            },
+            "modelIds": [
+                223,
+                26630,
+                246,
+                299,
+                26619,
+                176,
+                260,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1962,
+                1977
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Bartram",
+            "examineText": "He is pricing a silver ring and has not yet decided who it is for.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30085-8a45-4e61-866f-1b5b4a492173",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2658,
+                "y": 3313,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1950,
+                1965,
+                40485,
+                39
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Gunnora",
+            "examineText": "She came for bread, and is now choosing the cake she did not come for.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30086-2f53-4999-90bc-af277335bb8b",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2657,
+                "y": 3312,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                1955,
+                1940,
+                322,
+                8472
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Drogo",
+            "examineText": "He watches the baker's hands the way the baker watches his.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30087-368a-45bd-bc70-405282e95509",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2666,
+                "y": 3311,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                5215,
+                5221,
+                26619,
+                176,
+                5217,
+                26630,
+                241,
+                5233,
+                185
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                7281,
+                4550,
+                6798,
+                25238
+            ],
+            "modelRecolorReplace": [
+                1977,
+                5565,
+                3507,
+                65313,
+                1962
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Lorcan",
+            "examineText": "He is haggling with the gem merchant, and losing at a steady pace.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30088-c266-47f5-8300-77ceb453403c",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2666,
+                "y": 3304,
+                "plane": 0
+            },
+            "modelIds": [
+                230,
+                246,
+                28515,
+                26619,
+                176,
+                256
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1940,
+                1955,
+                8736
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Nicolette",
+            "examineText": "She told him the price was fair before he started, and is waiting to be right.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30089-e422-465e-b98a-04fcd155447e",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2666,
+                "y": 3303,
+                "plane": 0
+            },
+            "modelIds": [
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                5532,
+                4550,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1962,
+                13894,
+                4562,
+                1977
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Eustace",
+            "examineText": "He is checking the silk for moth, finding none, and checking again.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30090-c82e-4762-b4d8-a2b0ba6f0a25",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2658,
+                "y": 3303,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                247,
+                28515,
+                26619,
+                28285,
+                185,
+                176
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                4550
+            ],
+            "modelRecolorReplace": [
+                1965,
+                1950,
+                5677
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Roswitha",
+            "examineText": "She can name every spice on the stall and has bought none of them yet.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30091-62b4-4d85-806d-40e047b6aa78",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2659,
+                "y": 3299,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366,
+                437
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                34213,
+                4558,
+                1965,
+                99,
+                4558,
+                13859
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Ulric",
+            "examineText": "He wants a fur for the winter and an excuse for the price.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30092-3638-465a-a21a-abae2b4618f4",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2663,
+                "y": 3298,
+                "plane": 0
+            },
+            "modelIds": [
+                223,
+                26630,
+                246,
+                299,
+                26619,
+                176,
+                260,
+                185
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1940,
+                1955
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Serlo",
+            "examineText": "He knows who was caught at the cake stall this morning, and is telling everyone.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30093-616e-4e08-8611-8f619d73867e",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2661,
+                "y": 3307,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                99,
+                1965,
+                8472,
+                8481
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Jowan",
+            "examineText": "He has heard this story twice today, and it was a different stall each time.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30094-4e34-4468-8f8d-487ccd2a4997",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2663,
+                "y": 3307,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                1950,
+                1965,
+                35908,
+                11146,
+                8481,
+                8472
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Griselda",
+            "examineText": "She was there when it happened, and it did not happen like that.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30095-5e18-402a-866e-63319419d98a",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2662,
+                "y": 3308,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1950,
+                8472,
+                1965,
+                2524,
+                22
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Walkelin",
+            "examineText": "He has counted his coins twice since he came into the square.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30096-e7da-41c7-983b-f31a2e424aa0",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2661,
+                "y": 3303,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                247,
+                302,
+                27139,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                6798,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1950,
+                7236,
+                1965
+            ],
+            "idleAnimation": "NervousIdle"
+        },
+        {
+            "name": "Emeline",
+            "examineText": "She is waiting at a stall nobody is keeping, in case somebody comes back.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add30097-ca0d-4747-a7b5-2b28c00ce19c",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2657,
+                "y": 3309,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                1940,
+                1955,
+                6817,
+                10308,
+                10279,
+                61
+            ],
+            "idleAnimation": "HumanIdle"
+        }
+    ],
+    "sceneryRoster": [],
+    "conversations": [
+        {
+            "id": "ard-stroll-ring",
+            "everyTicks": 13,
+            "lines": [
+                {
+                    "speaker": "add30079-c800-4fb9-87f4-6432ef60952b",
+                    "text": "Once more round, and then we can go home."
+                },
+                {
+                    "speaker": "add30078-2c7a-4b38-83aa-e6049bf3a000",
+                    "text": "You said that at the silk stall."
+                },
+                {
+                    "speaker": "add30079-c800-4fb9-87f4-6432ef60952b",
+                    "text": "I meant it at the silk stall."
+                },
+                {
+                    "speaker": "add30078-2c7a-4b38-83aa-e6049bf3a000",
+                    "text": "Mind your purse by the baker's."
+                },
+                {
+                    "speaker": "add30079-c800-4fb9-87f4-6432ef60952b",
+                    "text": "I always mind my purse by the baker's."
+                },
+                {
+                    "speaker": "add30078-2c7a-4b38-83aa-e6049bf3a000",
+                    "text": "Once more round, then."
+                }
+            ]
+        },
+        {
+            "id": "ard-silk-stall",
+            "everyTicks": 11,
+            "lines": [
+                {
+                    "speaker": "add30082-c60a-48a8-a63e-06bbca551b0b",
+                    "text": "Feel this one. Feel it."
+                },
+                {
+                    "speaker": "add30083-b8fb-4e13-a965-00f329151346",
+                    "text": "It is the same as the last one, Mother."
+                },
+                {
+                    "speaker": "add30082-c60a-48a8-a63e-06bbca551b0b",
+                    "text": "It is a different colour."
+                },
+                {
+                    "speaker": "add30084-03bf-4aab-a902-ded209081185",
+                    "text": "Is it a different price?"
+                },
+                {
+                    "speaker": "add30082-c60a-48a8-a63e-06bbca551b0b",
+                    "text": "Nobody asked you, Hamelin."
+                },
+                {
+                    "speaker": "add30083-b8fb-4e13-a965-00f329151346",
+                    "text": "The merchant says it came from Al Kharid."
+                },
+                {
+                    "speaker": "add30084-03bf-4aab-a902-ded209081185",
+                    "text": "Then it can go back to Al Kharid."
+                },
+                {
+                    "speaker": "add30082-c60a-48a8-a63e-06bbca551b0b",
+                    "text": "We will take the blue."
+                },
+                {
+                    "speaker": "add30083-b8fb-4e13-a965-00f329151346",
+                    "text": "You said the red a moment ago."
+                },
+                {
+                    "speaker": "add30082-c60a-48a8-a63e-06bbca551b0b",
+                    "text": "And now I say the blue."
+                }
+            ]
+        },
+        {
+            "id": "ard-gem-stall",
+            "everyTicks": 9,
+            "lines": [
+                {
+                    "speaker": "add30088-c266-47f5-8300-77ceb453403c",
+                    "text": "Forty for the sapphire, and not a coin more."
+                },
+                {
+                    "speaker": "add30089-e422-465e-b98a-04fcd155447e",
+                    "text": "He has not said a price yet."
+                },
+                {
+                    "speaker": "add30088-c266-47f5-8300-77ceb453403c",
+                    "text": "Then he has not refused it yet either."
+                },
+                {
+                    "speaker": "add30089-e422-465e-b98a-04fcd155447e",
+                    "text": "He is laughing, Lorcan."
+                },
+                {
+                    "speaker": "add30088-c266-47f5-8300-77ceb453403c",
+                    "text": "That is how they haggle in Ardougne."
+                },
+                {
+                    "speaker": "add30089-e422-465e-b98a-04fcd155447e",
+                    "text": "That is how they laugh in Ardougne."
+                }
+            ]
+        },
+        {
+            "id": "ard-plaza-gossip",
+            "everyTicks": 12,
+            "lines": [
+                {
+                    "speaker": "add30093-616e-4e08-8611-8f619d73867e",
+                    "text": "Did you hear? Somebody at the cake stall again."
+                },
+                {
+                    "speaker": "add30094-4e34-4468-8f8d-487ccd2a4997",
+                    "text": "I heard it was the silk stall."
+                },
+                {
+                    "speaker": "add30095-5e18-402a-866e-63319419d98a",
+                    "text": "It was the baker's. I was standing right there."
+                },
+                {
+                    "speaker": "add30093-616e-4e08-8611-8f619d73867e",
+                    "text": "The guard chased him round the square twice."
+                },
+                {
+                    "speaker": "add30095-5e18-402a-866e-63319419d98a",
+                    "text": "Once. And the guard fell over the fur stall."
+                },
+                {
+                    "speaker": "add30094-4e34-4468-8f8d-487ccd2a4997",
+                    "text": "This morning it was the silver stall, I was told."
+                },
+                {
+                    "speaker": "add30093-616e-4e08-8611-8f619d73867e",
+                    "text": "They will put a wall round the market next."
+                },
+                {
+                    "speaker": "add30095-5e18-402a-866e-63319419d98a",
+                    "text": "Then they will have to watch the wall."
+                },
+                {
+                    "speaker": "add30094-4e34-4468-8f8d-487ccd2a4997",
+                    "text": "I am keeping my hands in my pockets till I get home."
+                }
+            ]
+        }
+    ]
+}

@@ -44,7 +44,8 @@ public class CitizenDirectoryTest
 		// 24 and 24 until the four other water queues (2026-10-15) added six citizens each
 		// to Al Kharid, Ardougne, Edgeville and Lumbridge.
 		expected.put(City.AL_KHARID, 30);
-		expected.put(City.ARDOUGNE, 30);
+		// And Ardougne 30 until its market square (issue #8, 2026-12-05) added twenty.
+		expected.put(City.ARDOUGNE, 50);
 		expected.put(City.CATHERBY, 24);
 		// 24 until Draynor's set pieces (same day) added eight in the village and four at
 		// the manor gate.
@@ -70,8 +71,8 @@ public class CitizenDirectoryTest
 		}
 
 		assertEquals("and the nine cards between them account for every shipped citizen",
-			344, total);
-		assertEquals("which is also how many the index holds", 344, directory.size());
+			364, total);
+		assertEquals("which is also how many the index holds", 364, directory.size());
 	}
 
 	/**
@@ -80,7 +81,7 @@ public class CitizenDirectoryTest
 	 *
 	 * <p>Walks the dataset rather than sampling it: an index built from a loop over
 	 * {@code City.values()} can miss a whole region — a city naming a file that does not
-	 * parse is skipped rather than fatal, deliberately — and 343 of 344 is a defect no
+	 * parse is skipped rather than fatal, deliberately — and 363 of 364 is a defect no
 	 * total would show, because the total is what the same loop produced.
 	 */
 	@Test
@@ -118,7 +119,7 @@ public class CitizenDirectoryTest
 		// 269 until the Falador set pieces (NOTICE item 14) added 25 citizens; 294 until
 		// Varrock's added 14 more; 308 until Draynor's added 12 more; 320 until the four
 		// other water queues added 24 more.
-		assertEquals("a walk that checked nothing would pass", 344, checked);
+		assertEquals("a walk that checked nothing would pass", 364, checked);
 	}
 
 	/**
@@ -178,10 +179,10 @@ public class CitizenDirectoryTest
 		{
 			assertNotNull(directory.find(uuid));
 		}
-		assertEquals("the fixture has to have asked about something", 344,
+		assertEquals("the fixture has to have asked about something", 364,
 			directory.authoredUuids().size());
 
-		assertFalse("344 authored lookups must not have derived a single echo",
+		assertFalse("364 authored lookups must not have derived a single echo",
 			directory.hasBuiltEchoIndex());
 	}
 
@@ -333,7 +334,7 @@ public class CitizenDirectoryTest
 
 		assertEquals("a uuid in two files is a row that names whichever city won: "
 			+ duplicates, 0, duplicates.size());
-		assertEquals(344, seen.size());
+		assertEquals(364, seen.size());
 	}
 
 	private static CitizenDirectory shipped()

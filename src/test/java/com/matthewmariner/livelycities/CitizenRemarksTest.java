@@ -35,7 +35,7 @@ public class CitizenRemarksTest
 	/**
 	 * All four spellings of silence, side by side.
 	 *
-	 * <p>All four are in the shipped data — 54 citizens carry remarks, 258 carry
+	 * <p>All four are in the shipped data — 54 citizens carry remarks, 278 carry
 	 * {@code "remarks": []}, 32 carry no field at all, and all 44 scenery records
 	 * omit it — so this is a fixture matching reality rather than an invented edge
 	 * case. Flattening them at the validation gate is what lets every later reader
@@ -283,8 +283,9 @@ public class CitizenRemarksTest
 		// carry "remarks": [] and speak only in their conversations, and their two props
 		// carry no field. 208 until Varrock's (same day): its 14 citizens do the same. 222
 		// until Draynor's (same day): its 12 do the same. 234 until the four other water
-		// queues (2026-10-15): their 24 do the same.
-		assertEquals("citizens carrying \"remarks\": []", 258, carryAnEmptyArray);
+		// queues (2026-10-15): their 24 do the same. 258 until Ardougne's market square
+		// (issue #8, 2026-12-05): its 20 do the same.
+		assertEquals("citizens carrying \"remarks\": []", 278, carryAnEmptyArray);
 		assertEquals("citizens carrying no remarks field at all", 32, carryNoField);
 		assertEquals("scenery records, none of which carry the field", 44, scenery);
 		assertEquals("and none of them carry it", 0, sceneryWithARemarksField);
@@ -292,16 +293,16 @@ public class CitizenRemarksTest
 		assertEquals("the three citizen spellings have to be the whole roster and nothing "
 				+ "more — a split that does not add up is the failure this test exists for",
 			citizens, carryRemarks + carryAnEmptyArray + carryNoField);
-		assertEquals("and the roster is the shipped one", 344, citizens);
+		assertEquals("and the roster is the shipped one", 364, citizens);
 
 		assertEquals("every spelling of silence ends up as one empty array, which is what "
 				+ "EntityDefinition.NO_REMARKS is shared across",
 			carryAnEmptyArray + carryNoField + scenery, silent);
 		assertEquals("and that shared array covers this many of the shipped entities — the "
 				+ "figure EntityDefinition.NO_REMARKS and LivelyEntity.remarks both quote",
-			334, silent);
-		assertEquals("388 shipped entities, and the ones with nothing to say",
-			388, silent + carryRemarks);
+			354, silent);
+		assertEquals("408 shipped entities, and the ones with nothing to say",
+			408, silent + carryRemarks);
 	}
 
 	/**

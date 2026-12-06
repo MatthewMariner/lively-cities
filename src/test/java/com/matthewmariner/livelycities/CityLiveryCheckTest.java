@@ -731,6 +731,83 @@ public class CityLiveryCheckTest
 	}
 
 	/**
+	 * <b>Ardougne's market square wears Ardougne's livery.</b> The twenty set-piece figures
+	 * in {@code 10547.json} (issue #8) are {@code add3} records, so nothing above measures
+	 * them: every rule in this class reads the {@code add2} records this document lists.
+	 * They were dressed by Ardougne's rule as it stands, and this holds them to it, against
+	 * the same published table row: a torso that shares Ardougne's torso hue and
+	 * saturation, and legs that share its legs hue and saturation or are its trim exactly.
+	 * When Ardougne gets a calmer rule, as the Grand Exchange did, this is the test that
+	 * moves with it.
+	 *
+	 * <p>Mutations (2026-12-05), each red: Clarice's torso repainted Varrock's gold
+	 * {@code 10034}; Roswitha's white legs {@code 99} made a grey {@code 90}; and Ardougne
+	 * taken out of the table lookup, so the rule reads Falador's row, which fails every one
+	 * of the twenty. The fixture half is {@link #ardougneLiveryOffences}'s own cases below.
+	 */
+	@Test
+	public void ardougnesMarketSquareWearsArdougnesLivery() throws IOException
+	{
+		Palette ardougne = published().get(City.ARDOUGNE.getLabel());
+		assertNotNull("the livery table has an Ardougne row", ardougne);
+
+		TreeMap<String, int[]> market = new TreeMap<>();
+		for (EntityDefinition entity : shipped())
+		{
+			if (entity.getRegionId() == 10547 && entity.getUuid().toString().startsWith("add3"))
+			{
+				Integer torso = painted(entity, TORSO_BASE);
+				Integer legs = painted(entity, LEGS_BASE);
+				market.put(entity.getName(), new int[]{
+					torso == null ? -1 : torso, legs == null ? -1 : legs});
+			}
+		}
+
+		assertEquals("market figures off Ardougne's livery", new ArrayList<String>(),
+			ardougneLiveryOffences(market, ardougne));
+		assertEquals("market figures measured", 20, market.size());
+
+		// The rule fires, one way at a time.
+		Palette table = new Palette(1965, 1950, 99);
+		TreeMap<String, int[]> fixture = new TreeMap<>();
+		fixture.put("cut 0", new int[]{1965, 1950});
+		fixture.put("a lighter cut", new int[]{1977, 1962});
+		fixture.put("the trim on the legs", new int[]{1965, 99});
+		assertEquals(new ArrayList<String>(), ardougneLiveryOffences(fixture, table));
+		fixture.put("Varrock's torso", new int[]{10034, 1950});
+		fixture.put("grey legs", new int[]{1965, 90});
+		fixture.put("no torso slot", new int[]{-1, 1950});
+		fixture.put("no legs slot", new int[]{1965, -1});
+		assertEquals(4, ardougneLiveryOffences(fixture, table).size());
+	}
+
+	/**
+	 * @param figures name to {@code {torso, legs}}, {@code -1} for a slot the record does
+	 * not paint
+	 * @return one sentence per figure off the livery; empty if all of them are on it
+	 */
+	private static List<String> ardougneLiveryOffences(TreeMap<String, int[]> figures,
+		Palette table)
+	{
+		List<String> offences = new ArrayList<>();
+		for (String name : figures.keySet())
+		{
+			int torso = figures.get(name)[0];
+			int legs = figures.get(name)[1];
+			if (torso < 0 || !sameShade(torso, table.torso))
+			{
+				offences.add(name + " wears torso " + torso + ", not a cut of " + table.torso);
+			}
+			else if (legs < 0 || !(sameShade(legs, table.legs) || legs == table.trim))
+			{
+				offences.add(name + " wears legs " + legs + ", neither a cut of " + table.legs
+					+ " nor the trim " + table.trim);
+			}
+		}
+		return offences;
+	}
+
+	/**
 	 * <b>A calm city wears a quiet shirt over plain trousers, and not one outfit.</b>
 	 *
 	 * <p>Issue #13: at the Grand Exchange fifteen of the eighteen figures a stock install

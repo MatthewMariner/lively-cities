@@ -137,8 +137,13 @@ public class AuthoredRecordsTest
 	 * with buckets and a child) at Lumbridge's south fountain in {@code 12850.json}, at
 	 * Al Kharid's well in {@code 13105.json}, at Edgeville's well in {@code 12342.json}
 	 * and at the well south of Ardougne's zoo in {@code 10290.json}. No props.
+	 *
+	 * <p>Ardougne's market square, 2026-12-05 (issue #8): 20 more citizens, all in a new
+	 * file, {@code 10547.json}: shoppers at the stalls, two groups talking in the
+	 * middle of the square, a couple on a loop round it and two walkers on a loop round
+	 * the stall blocks. No props.
 	 */
-	private static final int SET_PIECE_CITIZENS = 75;
+	private static final int SET_PIECE_CITIZENS = 95;
 
 	/** @see #SET_PIECE_CITIZENS */
 	private static final int SET_PIECE_SCENERY = 2;
@@ -1282,8 +1287,9 @@ public class AuthoredRecordsTest
 		}
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more;
-		// 364 until the four other water queues added 24 more.
-		assertEquals("the whole shipped roster", 388, entities.size());
+		// 364 until the four other water queues added 24 more; 388 until Ardougne's
+		// market square added 20 more (issue #8).
+		assertEquals("the whole shipped roster", 408, entities.size());
 
 		for (EntityDefinition entity : entities)
 		{
@@ -1378,7 +1384,8 @@ public class AuthoredRecordsTest
 
 		assertTrue("authored records wearing exactly another record's kit and palette: "
 			+ twins, twins.isEmpty());
-		assertEquals("kit-built citizens this project authored", 224, asked);
+		// 224 until Ardougne's market square added 20 kit-built citizens (issue #8).
+		assertEquals("kit-built citizens this project authored", 244, asked);
 	}
 
 	private static TreeMap<Integer, List<String>> liveriedRecordsByRegion()

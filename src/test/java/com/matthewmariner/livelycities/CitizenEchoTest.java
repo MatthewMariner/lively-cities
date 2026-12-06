@@ -258,8 +258,9 @@ public class CitizenEchoTest
 
 		// 269 until the Falador set pieces (NOTICE item 14) added 25 citizens; 294 until
 		// Varrock's added 14 more; 308 until Draynor's added 12 more; 320 until the four
-		// other water queues (2026-10-15) added 24 more.
-		assertEquals("the citizen roster", 344, citizens);
+		// other water queues (2026-10-15) added 24 more; 344 until Ardougne's market square
+		// (issue #8, 2026-12-05) added 20 more.
+		assertEquals("the citizen roster", 364, citizens);
 		// 48 until Draynor's set pieces (same day): "Ralf" whittles stakes with the
 		// Fletching apprentice's knife in his hand. He carries "noEcho" too, so this costs
 		// the crowd nothing; it is the rule recognising a body at work.
@@ -495,11 +496,15 @@ public class CitizenEchoTest
 		// "Maud" went from one six-colour kit to another, 5 either way but 5 refused where
 		// it was 4 (+1). Maud started being wholly refused and Marlow stopped, so the 125
 		// does not move.
+		// Moved again by Ardougne's market square (issue #8, 2026-12-05), 1078 to 1145 and
+		// 549 to 582: its twenty kit-built palettes admit 67 rotations and the rule refuses
+		// 33 of them. All twenty are "noEcho" or strollers, so none of it is a cost. Seven
+		// of the twenty have every rotation refused, which is the 125 to 132.
 		assertEquals("distinct re-deals the palette rule refuses across the dataset — "
-				+ "549 of the 1078 the shipped citizen palettes admit",
-			549, refused);
+				+ "582 of the 1145 the shipped citizen palettes admit",
+			582, refused);
 		assertEquals("citizens whose whole wardrobe is refused by it",
-			125, citizensLeftWithNothing);
+			132, citizensLeftWithNothing);
 
 		assertNotNull("the worked example has to still be in the dataset", mary);
 		assertArray("Mary's authored find slots",
@@ -622,8 +627,10 @@ public class CitizenEchoTest
 		// painted a complexion. 442 until the re-bases of 2026-10-15: the nine men moved
 		// onto "Nicholson"'s kit gained two surviving deals each (+18), "Marlow" gained
 		// five (+5), and "Rushen" (-3), "Sowerby" (-1), "Corliss" (-1) and "Maud" (-1)
-		// lost some, none of them a complexion on the trousers.
-		assertEquals("legs slots across every surviving deal", 459, legsSlotsChecked);
+		// lost some, none of them a complexion on the trousers. 459 until Ardougne's market
+		// square (issue #8, 2026-12-05): its palettes' surviving deals add 34, again all
+		// asked and none painted a complexion.
+		assertEquals("legs slots across every surviving deal", 493, legsSlotsChecked);
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
 		// Sefton's had one, so he asks for and gets a second echo. The re-bases of
@@ -1208,7 +1215,7 @@ public class CitizenEchoTest
 	 * an echo carry its source's {@code remarks} array left the whole suite green
 	 * until this fixture existed, because no other fixture had a source with both a
 	 * palette and a line to speak. 24 of the 142 shipped citizens had both when this was
-	 * written (34 of the 344 do now), so the
+	 * written (34 of the 364 do now), so the
 	 * gap was in the fixtures rather than in the dataset.
 	 *
 	 * <p>(That sentence used to read "34 of the 109", which was the count of citizens
@@ -1354,7 +1361,7 @@ public class CitizenEchoTest
 	/**
 	 * The headline claim, recomputed from the shipped files.
 	 *
-	 * <p>344 authored citizens and 51 echoes, i.e. 395 in total, 1.15× (it was 142 and 46, 188
+	 * <p>364 authored citizens and 51 echoes, i.e. 415 in total, 1.14× (it was 142 and 46, 188
 	 * and 1.32× when the flesh rule landed, which is the figure the paragraphs below argue
 	 * from).
 	 *
@@ -1430,8 +1437,9 @@ public class CitizenEchoTest
 		// of them "noEcho" or a stroller, so the seeds and echoes below did not move; 294
 		// until Varrock's 14 (same day), which are the same; 308 until Draynor's 12 (same
 		// day), all of them "noEcho"; and 320 until the four other water queues (2026-10-15)
-		// added 24 more, the same again.
-		assertEquals("the authored citizen roster", 344, citizens);
+		// added 24 more, the same again; 344 until Ardougne's market square (issue #8,
+		// 2026-12-05) added 20, every one "noEcho" or a stroller, the same once more.
+		assertEquals("the authored citizen roster", 364, citizens);
 		assertEquals("citizens that seeded at least one echo", 28, seeds.size());
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
@@ -1463,7 +1471,7 @@ public class CitizenEchoTest
 				+ " against " + atFull,
 			atCrowded > atFull);
 
-		// The ceiling, per city, which is the claim that means something at 1.15×.
+		// The ceiling, per city, which is the claim that means something at 1.14×.
 		// Grouped by the region whose checkbox governs the entity — an echo answers to
 		// its source's city, not to the tile it stands on — so this is the mix a player
 		// who has that one city ticked would be standing in.
@@ -1632,9 +1640,11 @@ public class CitizenEchoTest
 
 		// 0 until the Falador set pieces (NOTICE item 14): three couples on two loops; 6 until
 		// Varrock's (same day), three more couples on two more; 12 until the Grand Exchange's
-		// re-staging (2026-10-15) put six of its own townsfolk on two loops of its own.
+		// re-staging (2026-10-15) put six of its own townsfolk on two loops of its own; 18
+		// until Ardougne's market square (issue #8, 2026-12-05) put a couple on one loop and
+		// two walkers on another.
 		assertEquals("strollers, refused by type before anything else is asked",
-			18, strollers);
+			22, strollers);
 		assertEquals("cameos, refused before anything else is asked", 6, cameos);
 		assertEquals("dressed from a composition, so there is no palette to re-deal",
 			1, dressedFromAnNpc);
@@ -1645,11 +1655,13 @@ public class CitizenEchoTest
 		// twelve standing figures, every one "noEcho". 166 until the four other water queues
 		// (2026-10-15): 24 more standing figures, every one "noEcho". 190 until the Grand
 		// Exchange's re-staging (same day) put six of the liveried townsfolk on routes: they
-		// still carry the flag, but the stroller gate above refuses them first.
+		// still carry the flag, but the stroller gate above refuses them first. 184 until
+		// Ardougne's market square (issue #8, 2026-12-05): sixteen more standing figures,
+		// every one "noEcho"; its four strollers are refused by type.
 		assertEquals("records that refuse the derivation outright, which is the 127 "
 				+ "liveried townsfolk of 2026-09-01 and the set pieces' standing figures, "
 				+ "less the six of those who now walk, and nothing else — see "
-				+ "EntityRecord.noEcho", 184, refusedByTheirOwnRecord);
+				+ "EntityRecord.noEcho", 200, refusedByTheirOwnRecord);
 		assertEquals("sitting on something, miming a tool, welded to a bench, scaled or "
 				+ "nudged — a body an anonymous passer-by cannot have", 48, bodyIsDoingSomething);
 		assertEquals("citizens that get as far as the palette check", 87, reachThePaletteCheck);
@@ -1668,9 +1680,9 @@ public class CitizenEchoTest
 		assertEquals("and the gates between them account for every citizen in the dataset "
 				+ "exactly once — a set of counts that does not add up is the drift this "
 				+ "test exists to catch",
-			344, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
+			364, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
 				+ reachThePaletteCheck);
-		assertEquals("citizens that seed nothing", 18 + 22 + 1 + 36 + 48 + 6 + 1 + 184, 344 - seeds);
+		assertEquals("citizens that seed nothing", 22 + 22 + 1 + 36 + 48 + 6 + 1 + 200, 364 - seeds);
 	}
 
 	/**
@@ -1708,10 +1720,11 @@ public class CitizenEchoTest
 		// same; 308 and 245 until Draynor's added 12 more, the same again; 320 and 257 until
 		// the four other water queues (2026-10-15) added 24 more, the same once more. 281 and
 		// 63 until the Grand Exchange's re-staging (same day) put Deverell, who paced a box
-		// along the outside of the arches, on the ring round them instead.
-		assertEquals("the authored citizen roster", 344, citizens);
+		// along the outside of the arches, on the ring round them instead. 344 until
+		// Ardougne's market square (issue #8, 2026-12-05) added 20, none with a box (282 to 302).
+		assertEquals("the authored citizen roster", 364, citizens);
 		assertEquals("citizens with no authored box, for whom the ring is the only source "
-				+ "of candidate ground", 282, withNoBox);
+				+ "of candidate ground", 302, withNoBox);
 		assertEquals("the rest carry one", 62, citizens - withNoBox);
 
 		int toppedUpFromTheRing = 0;
@@ -1790,7 +1803,7 @@ public class CitizenEchoTest
 	}
 
 	/**
-	 * Every uuid in play — 344 authored citizens, 44 scenery records and 51 echoes —
+	 * Every uuid in play — 364 authored citizens, 44 scenery records and 51 echoes —
 	 * has to be distinct.
 	 *
 	 * <p>A collision would mean two entities the user cannot tell apart in the
@@ -1824,8 +1837,9 @@ public class CitizenEchoTest
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more,
 		// when "Corliss"'s new palette also gave him a second echo (50 to 51); 364 until the
-		// four other water queues (2026-10-15) added 24 more citizens, all "noEcho".
-		assertEquals("388 authored entities plus 51 echoes", 439, seen.size());
+		// four other water queues (2026-10-15) added 24 more citizens, all "noEcho"; 388
+		// until Ardougne's market square (issue #8) added 20 more, all "noEcho" too.
+		assertEquals("408 authored entities plus 51 echoes", 459, seen.size());
 	}
 
 	/**
@@ -1857,9 +1871,10 @@ public class CitizenEchoTest
 	 * of hand-placed entities are closer than the minimum (42 before the Falador set
 	 * pieces stood a queue and a protest shoulder to shoulder, 70 after them, 112 once
 	 * Varrock, Draynor and the four other water queues had stood theirs, 117 once the
-	 * Grand Exchange cameos stood as a crew, and 130 once the crew closed up, the
+	 * Grand Exchange cameos stood as a crew, 130 once the crew closed up, the
 	 * Falador protest moved round its statue and the rest of the Grand Exchange stood
-	 * in groups) and eight of those
+	 * in groups, and 137 once Ardougne's market square stood its shoppers and gossips
+	 * side by side) and eight of those
 	 * share a tile exactly: seven pairs of upstream's scenery props on five tiles in Varrock
 	 * (one tile holds three) and two citizens, Elara and Rufus, on one. A human chose those
 	 * and this feature has no vote on them; what it must not do is add to them. The
@@ -1913,8 +1928,9 @@ public class CitizenEchoTest
 
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more; 364
-		// until the four other water queues added 24 more.
-		assertEquals("the fixture has to be the whole authored roster", 388, authoredCount);
+		// until the four other water queues added 24 more; 388 until Ardougne's market
+		// square added 20 more (issue #8).
+		assertEquals("the fixture has to be the whole authored roster", 408, authoredCount);
 		assertTrue("separation violation(s) involving a derived citizen: " + violations,
 			violations.isEmpty());
 		// 42 until the Falador set pieces (NOTICE item 14): a queue and a protest are people
@@ -1944,8 +1960,12 @@ public class CitizenEchoTest
 		// three round the south-east pillar stand two tiles apart with the third on the
 		// diagonal between them, two pairs. Its other pair faces across a gap and its six
 		// walkers are anchored two tiles from anyone (GrandExchangeStagingTest).
+		// Ardougne's market square (issue #8, 2026-12-05) added 7: the three at the north
+		// silk stall stand in a row (two pairs), the gem stall's two side by side, the
+		// three gossips in a triangle (two diagonal pairs), the baker's customer one
+		// diagonal from the silver stall's, and the ring couple's two anchors side by side.
 		assertEquals("hand-placed entities closer than the minimum to each other, which is "
-				+ "authored content and none of this feature's business", 130, authoredPairs);
+				+ "authored content and none of this feature's business", 137, authoredPairs);
 		assertEquals("of which this many share a tile exactly", 8, authoredCollisions);
 	}
 
@@ -2258,8 +2278,9 @@ public class CitizenEchoTest
 
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more; 364
-		// until the four other water queues added 24 more.
-		assertEquals("the whole shipped roster", 388, out.size());
+		// until the four other water queues added 24 more; 388 until Ardougne's market
+		// square added 20 more (issue #8).
+		assertEquals("the whole shipped roster", 408, out.size());
 		return out;
 	}
 

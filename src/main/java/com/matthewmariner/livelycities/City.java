@@ -74,7 +74,7 @@ public enum City
 				return config.cityAlKharid();
 			}
 		},
-	ARDOUGNE("Ardougne", LivelyCitiesConfig.KEY_ARDOUGNE, 10290, 10548, 10804)
+	ARDOUGNE("Ardougne", LivelyCitiesConfig.KEY_ARDOUGNE, 10290, 10547, 10548, 10804)
 		{
 			@Override
 			boolean enabledIn(LivelyCitiesConfig config)

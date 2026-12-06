@@ -859,6 +859,12 @@ square** — that is region 10547 and there is no file for it. So this is the
 monastery, the farm and the guild path, more densely, and the market square is
 exactly as empty as it was.
 
+*Since 2026-12-05 (issue #8) that is no longer true of the plugin, though it is
+still true of this pass:* `10547.json` holds twenty set-piece figures in the market
+square, in this table's Ardougne livery, and their tiles are in
+`docs/SET-PIECE-CHECK.md`, not here. The castle and the zoo (10291) are still
+uncovered.
+
 ### Region 10290 — the monastery
 
 - [ ] **Aurele** — `2600, 3215, 0`, stationary, facing east
@@ -1675,7 +1681,8 @@ eight are north of the city or outside its east gate, where the window is empty.
   since the Falador set pieces' two props).
 - **No new region files, and no changes to the `City` enum.** Ardougne's market
   square, Al Kharid's market and Falador's streets are still unpopulated because
-  this plugin ships no proven ground in them.
+  this plugin ships no proven ground in them. (Ardougne's market square has its own
+  file since 2026-12-05, issue #8, with the set pieces in `docs/SET-PIECE-CHECK.md`.)
 - **Nothing sits down, though fifteen figures lean.** Every pose here is a standing
   one from the set `CitizenEcho.NOT_AN_ANONYMOUS_POSE` does *not* refuse — sitting
   never appears — but `HumanLeanReady` is on fifteen of the 127, and a lean has the

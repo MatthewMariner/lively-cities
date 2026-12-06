@@ -38,7 +38,7 @@ public final class EntityDefinition
 	private static final int JAU_FULL_ROTATION = 2048;
 	private static final int MAX_PLANE = 3;
 
-	/** Shared, so 334 of the 388 entities do not each allocate an empty array. */
+	/** Shared, so 354 of the 408 entities do not each allocate an empty array. */
 	private static final String[] NO_REMARKS = new String[0];
 
 	private final UUID uuid;
@@ -745,9 +745,9 @@ public final class EntityDefinition
 	 * The one-liners this entity may say, with the four ways of having nothing to
 	 * say flattened into one empty array.
 	 *
-	 * <p>All four occur in the shipped data: 54 citizens carry remarks, 258 carry
-	 * {@code "remarks": []}, 32 carry no {@code remarks} field at all — 54 + 258 + 32
-	 * being the 344 shipped citizens — and all 44 scenery records omit it.
+	 * <p>All four occur in the shipped data: 54 citizens carry remarks, 278 carry
+	 * {@code "remarks": []}, 32 carry no {@code remarks} field at all — 54 + 278 + 32
+	 * being the 364 shipped citizens — and all 44 scenery records omit it.
 	 * {@link CitizenRemarks#forDefinition} then has one condition to check rather
 	 * than four, and {@link CitizenChatter} never has to ask what kind of silence it
 	 * is looking at. {@code CitizenRemarksTest} recomputes the partition from the

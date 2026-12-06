@@ -65,7 +65,10 @@ public class ShippedConversationLintTest
 	 * water queues (2026-10-15), one each in {@code 12850.json}, {@code 13105.json},
 	 * {@code 12342.json} and {@code 10290.json}; twenty-one since the Grand Exchange was
 	 * re-staged (same day), which adds five to {@code 12598.json} (the booth queue, the
-	 * three by the south-east pillar, the two by the north-east one and two couples).
+	 * three by the south-east pillar, the two by the north-east one and two couples);
+	 * twenty-five since Ardougne's market square (issue #8, 2026-12-05), which adds four
+	 * in a new file, {@code 10547.json} (the silk stall, the gem stall, the gossip in the
+	 * middle of the square and the couple on its ring).
 	 * Mutation: an over-long line in {@code fal-pump-queue} turned this red on that data
 	 * (2026-10-14), and the same in {@code ge-booth-queue} did on the Grand Exchange's
 	 * (2026-10-15).
@@ -83,7 +86,7 @@ public class ShippedConversationLintTest
 
 		assertTrue(conversations + " shipped conversation(s) checked; broken: " + violations,
 			violations.isEmpty());
-		assertEquals("shipped conversations checked", 21, conversations);
+		assertEquals("shipped conversations checked", 25, conversations);
 	}
 
 	/**
@@ -138,8 +141,8 @@ public class ShippedConversationLintTest
 			couples += coupleCadenceClashes(root, regionId + ".json", violations);
 		}
 		assertTrue("couples sharing a cadence: " + violations, violations.isEmpty());
-		assertEquals("couple conversations checked: Falador's three, Varrock's three and the "
-			+ "Grand Exchange's two", 8, couples);
+		assertEquals("couple conversations checked: Falador's three, Varrock's three, the "
+			+ "Grand Exchange's two and Ardougne's market's one", 9, couples);
 
 		// The rule fires, and only on couples.
 		List<String> fixture = new ArrayList<>();

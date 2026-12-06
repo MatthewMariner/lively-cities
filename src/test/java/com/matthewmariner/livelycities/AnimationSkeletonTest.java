@@ -72,7 +72,7 @@ public class AnimationSkeletonTest
 	 * <p>Pinned, and load-bearing. The comparison below skips a record with only one
 	 * animation, so a bug that made {@link EntityDefinition} drop move animations
 	 * entirely would empty the sample and turn every assertion green. This is the
-	 * number that stops that: 300 of the 344 shipped citizens have both.
+	 * number that stops that: 320 of the 364 shipped citizens have both.
 	 *
 	 * <p>It was 73 of 109 before the top-up pass on 2026-08-29 added 33 citizens to the
 	 * five thin cities, and 106 of 142 before the livery pass on 2026-09-01 added 127
@@ -95,8 +95,11 @@ public class AnimationSkeletonTest
 	 * <p>280 of 320 until the four other water queues (2026-10-15) added 24 more: twenty
 	 * adults carry both, and the four children carry an idle only, as the earlier
 	 * queues' do.
+	 *
+	 * <p>300 of 344 until Ardougne's market square (issue #8, 2026-12-05) added 20 more,
+	 * every one of them a kit-built adult carrying both.
 	 */
-	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 300;
+	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 320;
 
 	/**
 	 * The one that would have caught all thirteen.
@@ -147,8 +150,8 @@ public class AnimationSkeletonTest
 	 * skips a record whose models nothing in the cache is built out of, so a bug that
 	 * emptied {@link ModelSkeletons} would turn every assertion green.
 	 *
-	 * <p>The arithmetic: 388 shipped records, 15 of them carrying no animation at all,
-	 * leaves 373 this rule could apply to. 348 of those have a body the cache can put a
+	 * <p>The arithmetic: 408 shipped records, 15 of them carrying no animation at all,
+	 * leaves 393 this rule could apply to. 368 of those have a body the cache can put a
 	 * rig on and 25 do not — see {@link #RECORDS_WITH_NO_RIG_EVIDENCE}.
 	 *
 	 * <p>It read 347 of 372 until the Falador protest's multicannon (2026-10-15) carried
@@ -159,6 +162,9 @@ public class AnimationSkeletonTest
 	 * taking the cycle off the shipped cannon put this back at 347; and slipping
 	 * {@code HumanIdle} into the shipped cycle turned the rule itself red, naming the
 	 * cannon, which is the shipped sweep asking the question of a real cycle.
+	 *
+	 * <p>It read 348 of 373 until Ardougne's market square (issue #8, 2026-12-05): its 20
+	 * citizens wear shipped kits, so all 20 landed in the traceable bucket.
 	 *
 	 * <p>It read 323 of 348 until the four other water queues (2026-10-15): their 24
 	 * citizens wear shipped kits and the child kits, so all 24 landed in the traceable
@@ -180,7 +186,7 @@ public class AnimationSkeletonTest
 	 * added wears a body already in this table, so all 160 landed in the traceable
 	 * bucket and the other side of the split did not move at all.
 	 */
-	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 348;
+	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 368;
 
 	/**
 	 * The other side of that split, pinned so it cannot quietly grow.

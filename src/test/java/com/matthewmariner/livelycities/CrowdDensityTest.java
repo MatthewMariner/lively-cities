@@ -210,7 +210,7 @@ public class CrowdDensityTest
 	}
 
 	/**
-	 * And the same thing on the roster that actually ships, where 388 samples (184 when
+	 * And the same thing on the roster that actually ships, where 408 samples (184 when
 	 * this was written) make the band much wider — one standard deviation is about 2.4
 	 * points at the sparse level (3.5 at 184). Loose on purpose: what this catches is the dataset's uuids
 	 * clustering pathologically, not a small deviation.
@@ -221,8 +221,9 @@ public class CrowdDensityTest
 		List<UUID> uuids = shippedUuids();
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more;
-		// 364 until the four other water queues added 24 more.
-		assertEquals("the whole shipped roster", 388, uuids.size());
+		// 364 until the four other water queues added 24 more; 388 until Ardougne's
+		// market square added 20 more (issue #8).
+		assertEquals("the whole shipped roster", 408, uuids.size());
 
 		for (CrowdDensity density : CrowdDensity.values())
 		{

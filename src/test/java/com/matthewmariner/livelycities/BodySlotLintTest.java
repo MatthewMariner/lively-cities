@@ -120,7 +120,9 @@ public class BodySlotLintTest
 		// every one of them a whole copy of a shipped one-headed kit. 281 until the four
 		// other water queues (2026-10-15) added twenty more, the adults on five whole
 		// copies of shipped kits each; their four children are on the small-humanoid rig.
-		assertEquals("kit-built human citizens the rule was asked about", 281, checked);
+		// 301 since Ardougne's market square (issue #8, 2026-12-05) added twenty more, all
+		// adults on whole copies of shipped kits.
+		assertEquals("kit-built human citizens the rule was asked about", 301, checked);
 	}
 
 	/**
@@ -216,8 +218,9 @@ public class BodySlotLintTest
 		// moved off the female head kit (seven liveried, and "Elias" and "Odo") onto
 		// "Nicholson"'s, which aims the hair base where "Sefton"'s did not, one more slot
 		// apiece. "Maud", "Corliss", "Marlow", "Rushen" and "Sowerby" changed kits and
-		// aim as many kit-base slots as before.
-		assertEquals("kit-base recolour slots the rule was asked about", 690, slotsAsked);
+		// aim as many kit-base slots as before. 690 until Ardougne's market square (issue #8,
+		// 2026-12-05): its twenty kit-built adults aim 53 more.
+		assertEquals("kit-base recolour slots the rule was asked about", 743, slotsAsked);
 	}
 
 	/**
@@ -240,7 +243,7 @@ public class BodySlotLintTest
 	 * the shape of this rule rather than a record it missed.</b> Every rule in this class
 	 * reads a recolour <i>pair</i>. A record that carries a leg model and aims no slot at
 	 * it has no pair, renders that model in whatever colours it was authored in, and this
-	 * rule has no opinion about it at all. <b>56 of the 344 citizens are in that
+	 * rule has no opinion about it at all. <b>56 of the 364 citizens are in that
 	 * position, eight of them in Lumbridge.</b> All eight were decoded and none renders a
 	 * leg in anything a player would read as skin —
 	 * {@link #theRecordsWithLegsAndNoLegsSlotAreCountedAndNoneOfThemIsBare} carries the
@@ -342,8 +345,9 @@ public class BodySlotLintTest
 		// 14): each of their twelve kit-built humans aims one legs-base slot. 208 until
 		// Varrock's twelve (same day), which aim one apiece too, and 220 until Draynor's
 		// twelve (same day), which do the same. 232 until the four other water queues
-		// (2026-10-15): their twenty kit-built adults aim one apiece too.
-		assertEquals("legs-base recolour slots the rule was asked about", 252, slotsAsked);
+		// (2026-10-15): their twenty kit-built adults aim one apiece too. 252 until
+		// Ardougne's market square (issue #8, 2026-12-05): its twenty aim one apiece too.
+		assertEquals("legs-base recolour slots the rule was asked about", 272, slotsAsked);
 	}
 
 	/**
@@ -357,7 +361,7 @@ public class BodySlotLintTest
 	 * <b>pair</b>. A record that carries a model in {@link BodySlots#LEGS} and aims no
 	 * {@code find} slot at {@link BodySlots#LEGS_BASE} has no pair for either to inspect:
 	 * those legs render in whatever colours the model file itself is authored in, and
-	 * both rules pass it in silence having asked nothing. <b>56 of the 344 citizens are
+	 * both rules pass it in silence having asked nothing. <b>56 of the 364 citizens are
 	 * in that position.</b>
 	 *
 	 * <p>That is the most plausible remaining explanation for the half of the 2026-08-31
@@ -593,9 +597,10 @@ public class BodySlotLintTest
 		// 28 until "Corliss" was re-based on 2026-10-15 onto "Eugene"'s kit, rotated so
 		// his hair is 5532, a mid brown; "Maud" moved too and her hair stays a brown
 		// (5421 for 5904), and the nine men moved onto "Nicholson"'s kit paint the hair
-		// 39, 61 or 8481, none of them in the gamut.
+		// 39, 61 or 8481, none of them in the gamut. 29 until Ardougne's market square
+		// (issue #8, 2026-12-05): "Emeline" wears "Odile"'s kit and her brown hair, 6817.
 		assertEquals("hair slots — blond, auburn and brown, which is what the gamut is "
-			+ "made of and why the rule cannot reach here", 29, hair);
+			+ "made of and why the rule cannot reach here", 30, hair);
 		assertEquals("footwear slots — the boots base is itself inside the gamut", 1, footwear);
 
 		// And the legs column of the same table, which is the rule.
@@ -852,12 +857,13 @@ public class BodySlotLintTest
 		// kit-built humans the rule is asked about (249 of the 352). Draynor's (same day)
 		// are twelve kit-built humans and nothing else (261 of the 364). The four other
 		// water queues (2026-10-15) add four children on the small-humanoid rig (40) and
-		// twenty kit-built adults (281 of the 388).
+		// twenty kit-built adults (281 of the 388). Ardougne's market square (issue #8,
+		// 2026-12-05) adds twenty kit-built adults and nothing else (301 of the 408).
 		assertEquals("citizens that are not on the human skeleton", 40, notOnTheHumanRig);
 		assertEquals("citizens that are one whole-body mesh rather than a kit", 5, wholeFigure);
-		assertEquals("leaving the citizens the rule is asked about", 281, checked);
+		assertEquals("leaving the citizens the rule is asked about", 301, checked);
 		assertEquals("and the five have to be the whole shipped dataset",
-			388, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
+			408, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
 	}
 
 	/**
@@ -1096,8 +1102,8 @@ public class BodySlotLintTest
 		// would pass this having asked nothing. 225 until the Falador set pieces (NOTICE
 		// item 14) added twelve kit-built humans, each with one head; 237 until Varrock's
 		// twelve (same day), each with one head too; 249 until Draynor's twelve (same day),
-		// the same.
-		assertEquals("kit-built human citizens the rule was asked about", 281, checked);
+		// the same; 301 since Ardougne's market square's twenty (issue #8), the same.
+		assertEquals("kit-built human citizens the rule was asked about", 301, checked);
 	}
 
 	/**
@@ -1181,7 +1187,7 @@ public class BodySlotLintTest
 
 		assertEquals("men under the female head kit, which can only be removed from this "
 			+ "list", KNOWN_MEN_UNDER_THE_FEMALE_HEAD, found);
-		assertEquals("kit-built human citizens the rule was asked about", 281, checked);
+		assertEquals("kit-built human citizens the rule was asked about", 301, checked);
 	}
 
 	/**
@@ -1213,8 +1219,11 @@ public class BodySlotLintTest
 	private static final Set<Integer> FEMALE_JAWS = new TreeSet<>(Arrays.asList(
 		346, 348, 351, 419, 421, 428, 431, 437, 438, 456, 460, 469, 470, 471, 474));
 
-	/** Citizens under a female head, as of the issue #9 repair; see the test below. */
-	private static final int WOMEN_CHECKED = 89;
+	/**
+	 * Citizens under a female head: 89 as of the issue #9 repair, 98 since the nine women
+	 * of Ardougne's market square (issue #8, 2026-12-05). See the test below.
+	 */
+	private static final int WOMEN_CHECKED = 98;
 
 	/**
 	 * <b>No shipped woman is missing her chin.</b> A kit-built citizen that wears a female
@@ -1288,8 +1297,10 @@ public class BodySlotLintTest
 			+ "render without a chin", new TreeSet<String>(), missing);
 		assertEquals("citizens wearing a female head, so the rule is asked of someone",
 			WOMEN_CHECKED, women);
-		assertEquals("of them, the ones given the chin piece 437 in the issue #9 repair",
-			79, wearing437);
+		// 79 given it in the issue #9 repair, and the nine women of Ardougne's market
+		// square (issue #8), who were authored with it.
+		assertEquals("of them, the ones wearing the chin piece 437",
+			88, wearing437);
 	}
 
 	/**
@@ -1471,8 +1482,10 @@ public class BodySlotLintTest
 		// twelve (same day) as well (88), and seven of the four other water queues' twenty
 		// adults (2026-10-15) re-deal the face, each inside the gamut and above the floor.
 		// 95 until "Marlow" was re-based the same day onto "Charlie"'s kit, which has no
-		// skin slot, so his face is the game's own.
-		assertEquals("face slots the rule was asked about", 94, slotsAsked);
+		// skin slot, so his face is the game's own. 94 until Ardougne's market square
+		// (issue #8, 2026-12-05): eight of its twenty re-deal the face, each inside the
+		// gamut and above the floor.
+		assertEquals("face slots the rule was asked about", 102, slotsAsked);
 
 		// The measurement the floor rests on, taken from the data on every run so that it
 		// cannot be a number in a javadoc that stopped being true. See
@@ -1885,8 +1898,9 @@ public class BodySlotLintTest
 
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more;
-		// 364 until the four other water queues added 24 more.
-		assertEquals("the whole shipped roster", 388, out.size());
+		// 364 until the four other water queues added 24 more; 388 until Ardougne's
+		// market square added 20 more (issue #8).
+		assertEquals("the whole shipped roster", 408, out.size());
 		return out;
 	}
 }

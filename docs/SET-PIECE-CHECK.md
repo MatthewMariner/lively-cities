@@ -1,8 +1,9 @@
 # Set-piece check
 
-**Status: 77 figures to walk, none walked yet: 27 in Falador, 14 in Varrock, 12 in Draynor and 24 at
-the water queues of Lumbridge, Al Kharid, Edgeville and Ardougne; and the Grand Exchange's
-fifteen townsfolk, re-staged into groups and routes on 2026-10-15, at the end.** This file says how the
+**Status: 97 figures to walk, none walked yet: 27 in Falador, 14 in Varrock, 12 in Draynor and 24 at
+the water queues of Lumbridge, Al Kharid, Edgeville and Ardougne; the Grand Exchange's
+fifteen townsfolk, re-staged into groups and routes on 2026-10-15; and, at the end, the
+twenty in Ardougne's market square, added on 2026-12-05 and walked offline only.** This file says how the
 tiles were checked before they were shipped, what that check cannot tell you, and
 then lists every set-piece figure with its tile. Each commit that adds `add3` records
 adds one entry per record in the same commit, and `SetPieceCheckTest` turns the build
@@ -1219,3 +1220,277 @@ between the south arch and the south booth, which is where players walk.
 | **Quill** | `3174, 3490, 0` | west | `ge-stroll-road` | `ge-east-road`, phase 0, lane 1 | `ct walk 3174,3490,0` STANDABLE open=NESW walls=---- |
 | **Fitch** | `3176, 3489, 0` | east | none | `ge-east-road`, phase 24, lane 0 | `ct walk 3176,3489,0` STANDABLE open=NESW walls=---- |
 | **Deverell** | `3160, 3502, 0` | east | none | `ge-ring`, phase 38, lane 0 | `ct walk 3160,3502,0` STANDABLE open=NESW walls=---- |
+
+### Ardougne: the market square (region 10547)
+
+**Twenty figures, walked offline only on 2026-12-05; the in-game walk is pending.**
+GitHub issue #8: East Ardougne's market square is region 10547, and until this commit no
+file covered it, so the city's centre was empty while its monastery, farm and guild path
+were not. `City.ARDOUGNE` now claims 10547 with its other three regions. The castle and
+the zoo, in 10291, are still not covered; `CityLandmarkTest` names that gap.
+
+Every tile below was checked with the toolkit rebuilt on 2026-12-05 against the same
+collision map (Skretzo, commit `7c2a8115`) and cache (OpenRS2 #2740) as the rest of this
+file; its validator re-runs every `Walk:` line here and agrees with all of them. The
+square is a plaza about seven tiles by twelve, ringed by sixteen 2x2 stalls: four along
+the north side (`y = 3314..3315`), four down the west side (`x = 2655..2657`), four down
+the east side (`x = 2667..2668`) and four along the south side (`y = 3296..3298`). Half of
+them are the game's thieving stalls (silver, silk twice, baker's twice, gem, spice, fur)
+and half are plain "Market stall" scenery with no actions.
+
+The floor, one character per tile, north up (`.` standable, with house walls not drawn;
+`#` blocked; `S` a stall's footprint; `D` a door; `r` the plaza ring and `m` the round of
+the stall blocks; `R` and `M` their walkers' anchors; `K` the three at the silk stall,
+`G` the two at the gem stall, `P` the three gossiping, `W` Walkelin, `o` a lone shopper):
+
+```
+       012345678901234567890123   (last digit of x; x runs 2650..2673)
+ 3319  ...#####...#.#....#...##
+ 3318  .......................#
+ 3317  ...mmmmmmmmmmmmmmm#.....
+ 3316  ...m...#.........m.D...#
+ 3315  ...m...SSSS.SSSS.m..#..#
+ 3314  ..#m...SSSS.SSSS.m.....#
+ 3313  ..#m....o...KKK..mmmm...
+ 3312  ..#m.SSo.rrrrrrr....m...
+ 3311  ...m.SS..r.....roSS#m...
+ 3310  .#.m.SS..r.....r.SS.m...
+ 3309  ...m.SSo.r.....r.SS#m...
+ 3308  ...m.....r..P..r.SS#m...
+ 3307  ...m.....r.P.P.r....m..#
+ 3306  ...m.....r.....r....M..#
+ 3305  ...m.SS..r.....r....m...
+ 3304  D..m.SS..r.....rGSS.m...
+ 3303  ...m.#SSor.W...rGSS.m...
+ 3302  .#.m.#SS.r.....r.SS.m.#.
+ 3301  ...m.....RRrrrrr.SS.m..#
+ 3300  .#.Mmmmmmmmmmmmmmmmmm..#
+ 3299  ....#....o..............
+ 3298  .##.....SSSS.o..........
+ 3297  D..#....SSSS.SSSS#......
+ 3296  ...D.........SSSS#..#...
+ 3295  .....#..................
+```
+
+**The shoppers.** Each stands on the tile touching a stall on the square's side of it,
+with that stall edge closed and the other three open, facing the stall. Which side of a
+stall is its counter is not in the cache, so "the square's side" is a choice: the real
+stallholders, who are not in the map data, are expected on the far side, behind their
+stalls. The three at the north silk stall talk in `ard-silk-stall` (ten lines, every 11
+ticks); the pair at the gem stall in `ard-gem-stall` (six lines, every 9 ticks). The
+other seven shop alone and say nothing.
+
+**The middle of the square.** Three gossip in a triangle at `2661..2663, 3307..3308`,
+facing its centre, about whoever was caught at the cake stall this morning
+(`ard-plaza-gossip`, nine lines, every 12 ticks). Walkelin stands alone a few tiles
+south, counting his coins. All four are inside the ring and clear of it.
+
+**The routes.** Two, stepped with `ct walk --path --loop` on 2026-12-05.
+
+- `ard-plaza-ring`: `2659,3301 2665,3301 2665,3312 2659,3312`, round the open middle of
+  the square one tile in from the stalls. `PASS total steps=34
+  maxChebyshevFromStart(path)=11 tightSteps=0`, so a couple can walk it abreast all the
+  way round. Tancred and Amabel walk it (phase 0, lanes -1 and +1) and talk in
+  `ard-stroll-ring` (six lines, every 13 ticks). It runs one row inside the survey's
+  first candidate loop so that it never shares the south row, `y = 3300`, with the
+  route below.
+- `ard-market-round`: `2653,3300 2670,3300 2670,3313 2667,3313 2667,3317 2653,3317`,
+  along the south row, up the lane east of the east stalls, round behind the north
+  stalls and back down the west street. `PASS total steps=68
+  maxChebyshevFromStart(path)=17 tightSteps=11`; the tight steps are where it passes the
+  boxes at `2654,3299`, the stall corners at `2667..2668, 3300`, the barrel and boxes
+  behind the east stalls (`2670, 3308..3311`), the north-east corner and the sacks
+  (`2667,3317`, `2657,3317`) and the narrow foot of the west street (`2653, 3312..3314`).
+  Single walkers only: Fulk at phase 0 and Basilia at phase 34, half a lap apart.
+
+The two routes never share a tile. Nobody standing is on either route, on another
+figure's tile, inside a stall, counter or crate footprint, or within two tiles of a door
+(the closest any of them comes is four tiles: Ulric, from the door at `2666,3294`
+south of the fur stall). Each route
+also passes `ct locs` with no named object on any tile of its lap.
+
+**What only a walk can say.** The thieving stalls have their own stallholders and the
+square has guards and knights who walk it; none of them is in the cache's map data, so
+whether one of them stands on, or walks through, a tile here is unknown. Players thieve
+from these stalls all day, and the shoppers stand where a thief would stand. All twenty
+wear Ardougne's livery (`docs/CITY-LIVERY-CHECK.md`), red at three lightnesses over red
+or white legs, which is the rule as the build holds it today; a calmer pass like the
+Grand Exchange's is a separate change.
+
+**What to look for.** Every shopper standing at a stall's open face rather than inside
+it, and facing it; the three at the north silk stall reading as a family (two at the
+cloth, the man at the end with his arms crossed, facing them); the gem pair side by side;
+the gossips facing into their triangle; the ring couple walking abreast round the
+middle of the square without clipping a stall corner; Fulk and Basilia on the outer round
+passing behind the east and north stalls without walking through a barrel, a stallholder
+or a guard; and nobody standing where the game's own stallholders stand.
+
+#### The north stalls
+
+- [ ] **Bartram** — `2658, 3313, 0` facing north
+      uuid `add30085-8a45-4e61-866f-1b5b4a492173`
+      Examine: "He is pricing a silver ring and has not yet decided who it is for."
+      Part: none
+      Walk: `ct walk 2658,3313,0` STANDABLE open=-ESW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `Think`; at the silver stall's front, facing it; the sacks at
+      2657,3316 are behind the stall, not beside him.
+
+- [ ] **Clarice** — `2662, 3313, 0` facing north
+      uuid `add30082-c60a-48a8-a63e-06bbca551b0b`
+      Examine: "She has felt every bolt of silk on the stall and is starting again."
+      Part: conversation `ard-silk-stall`, lines 1, 3, 5, 8 and 10 of 10
+      Walk: `ct walk 2662,3313,0` STANDABLE open=-ESW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `Think`; on the square side of the north silk stall, facing the
+      cloth.
+
+- [ ] **Yvette** — `2663, 3313, 0` facing north
+      uuid `add30083-b8fb-4e13-a965-00f329151346`
+      Examine: "Her mother is choosing the silk. She is choosing which one to argue for."
+      Part: conversation `ard-silk-stall`, lines 2, 6 and 9 of 10
+      Walk: `ct walk 2663,3313,0` STANDABLE open=-ESW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `SuzieIdle`; beside her mother, facing the stall.
+
+- [ ] **Hamelin** — `2664, 3313, 0` facing west
+      uuid `add30084-03bf-4aab-a902-ded209081185`
+      Examine: "He was told the silk would not take long, and believed it the first time."
+      Part: conversation `ard-silk-stall`, lines 4 and 7 of 10
+      Walk: `ct walk 2664,3313,0` STANDABLE open=-ESW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `ArmsCrossedReady`; at the end of the row, in front of the plain
+      market stall, facing his wife and daughter rather than the cloth.
+
+#### The west stalls
+
+- [ ] **Gunnora** — `2657, 3312, 0` facing west
+      uuid `add30086-2f53-4999-90bc-af277335bb8b`
+      Examine: "She came for bread, and is now choosing the cake she did not come for."
+      Part: none
+      Walk: `ct walk 2657,3312,0` STANDABLE open=NES- walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `SuzieIdle`; at the east face of the west baker's stall, facing
+      it.
+
+- [ ] **Emeline** — `2657, 3309, 0` facing west
+      uuid `add30097-ca0d-4747-a7b5-2b28c00ce19c`
+      Examine: "She is waiting at a stall nobody is keeping, in case somebody comes back."
+      Part: none
+      Walk: `ct walk 2657,3309,0` STANDABLE open=NES- walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `HumanIdle`; at the east face of the plain market stall on the
+      west side, which sells nothing, facing it.
+
+- [ ] **Eustace** — `2658, 3303, 0` facing west
+      uuid `add30090-c82e-4762-b4d8-a2b0ba6f0a25`
+      Examine: "He is checking the silk for moth, finding none, and checking again."
+      Part: none
+      Walk: `ct walk 2658,3303,0` STANDABLE open=NES- walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `Think`; at the east face of the south silk stall, facing it;
+      the crates at 2655,3302..3303 are on its far side.
+
+#### The east stalls
+
+- [ ] **Drogo** — `2666, 3311, 0` facing east
+      uuid `add30087-368a-45bd-bc70-405282e95509`
+      Examine: "He watches the baker's hands the way the baker watches his."
+      Part: none
+      Walk: `ct walk 2666,3311,0` STANDABLE open=N-SW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `HumanIdle`; at the west face of the east baker's stall, facing
+      it; the boxes at 2669,3311 are behind the stall.
+
+- [ ] **Lorcan** — `2666, 3304, 0` facing east
+      uuid `add30088-c266-47f5-8300-77ceb453403c`
+      Examine: "He is haggling with the gem merchant, and losing at a steady pace."
+      Part: conversation `ard-gem-stall`, lines 1, 3 and 5 of 6
+      Walk: `ct walk 2666,3304,0` STANDABLE open=N-SW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `HumanSmugIdle`; at the west face of the gem stall, facing it,
+      beside his wife.
+
+- [ ] **Nicolette** — `2666, 3303, 0` facing east
+      uuid `add30089-e422-465e-b98a-04fcd155447e`
+      Examine: "She told him the price was fair before he started, and is waiting to be right."
+      Part: conversation `ard-gem-stall`, lines 2, 4 and 6 of 6
+      Walk: `ct walk 2666,3303,0` STANDABLE open=N-SW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `ArmsCrossedReady`; beside her husband at the gem stall, arms
+      crossed.
+
+#### The south stalls
+
+- [ ] **Roswitha** — `2659, 3299, 0` facing south
+      uuid `add30091-62b4-4d85-806d-40e047b6aa78`
+      Examine: "She can name every spice on the stall and has bought none of them yet."
+      Part: none
+      Walk: `ct walk 2659,3299,0` STANDABLE open=NE-W walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `HumanSmugIdle`; at the north face of the spice stall, facing
+      it.
+
+- [ ] **Ulric** — `2663, 3298, 0` facing south
+      uuid `add30092-3638-465a-a21a-abae2b4618f4`
+      Examine: "He wants a fur for the winter and an excuse for the price."
+      Part: none
+      Walk: `ct walk 2663,3298,0` STANDABLE open=NE-W walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `HumanIdle`; at the north face of the fur stall, facing it.
+
+#### The middle of the square
+
+- [ ] **Serlo** — `2661, 3307, 0` facing east
+      uuid `add30093-616e-4e08-8611-8f619d73867e`
+      Examine: "He knows who was caught at the cake stall this morning, and is telling everyone."
+      Part: conversation `ard-plaza-gossip`, lines 1, 4 and 7 of 9
+      Walk: `ct walk 2661,3307,0` STANDABLE open=NESW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `ArmsCrossedReady`; west of the gossiping three, facing east
+      into the group.
+
+- [ ] **Jowan** — `2663, 3307, 0` facing west
+      uuid `add30094-4e34-4468-8f8d-487ccd2a4997`
+      Examine: "He has heard this story twice today, and it was a different stall each time."
+      Part: conversation `ard-plaza-gossip`, lines 2, 6 and 9 of 9
+      Walk: `ct walk 2663,3307,0` STANDABLE open=NESW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `HumanSmugIdle`; east of the gossiping three, facing west into
+      the group.
+
+- [ ] **Griselda** — `2662, 3308, 0` facing south
+      uuid `add30095-5e18-402a-866e-63319419d98a`
+      Examine: "She was there when it happened, and it did not happen like that."
+      Part: conversation `ard-plaza-gossip`, lines 3, 5 and 8 of 9
+      Walk: `ct walk 2662,3308,0` STANDABLE open=NESW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `Think`; north of the gossiping three, facing south into the
+      group.
+
+- [ ] **Walkelin** — `2661, 3303, 0` facing west
+      uuid `add30096-e7da-41c7-983b-f31a2e424aa0`
+      Examine: "He has counted his coins twice since he came into the square."
+      Part: none
+      Walk: `ct walk 2661,3303,0` STANDABLE open=NESW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Look: kit-built, idle `NervousIdle`; alone in the square, facing the south silk stall
+      four tiles off, counting his coins.
+
+#### The walkers
+
+- [ ] **Tancred** — `2659, 3301, 0` facing east
+      uuid `add30078-2c7a-4b38-83aa-e6049bf3a000`
+      Examine: "He agreed to one turn round the market, and that was three turns ago."
+      Part: conversation `ard-stroll-ring`, lines 2, 4 and 6 of 6
+      Walk: `ct walk 2659,3301,0` STANDABLE open=NESW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Route: `ard-plaza-ring`, phase 0, lane -1 (left); this tile is its anchor, a tile of
+      the loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`
+
+- [ ] **Amabel** — `2660, 3301, 0` facing east
+      uuid `add30079-c800-4fb9-87f4-6432ef60952b`
+      Examine: "She is not buying anything. She is looking, which takes longer."
+      Part: conversation `ard-stroll-ring`, lines 1, 3 and 5 of 6
+      Walk: `ct walk 2660,3301,0` STANDABLE open=NESW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Route: `ard-plaza-ring`, phase 0, lane 1 (right); this tile is its anchor, a tile of
+      the loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`
+
+- [ ] **Fulk** — `2653, 3300, 0` facing east
+      uuid `add30080-8dbb-48f6-bedc-22b90a9d4dd4`
+      Examine: "He walks the long way round the stalls so that nobody can sell him anything."
+      Part: none
+      Walk: `ct walk 2653,3300,0` STANDABLE open=NESW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Route: `ard-market-round`, phase 0, lane 0; this tile is its anchor, a tile of the
+      loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`
+
+- [ ] **Basilia** — `2670, 3306, 0` facing north
+      uuid `add30081-2e40-467c-8a11-4e356d60796a`
+      Examine: "She does a lap of the square before she lets herself spend anything."
+      Part: none
+      Walk: `ct walk 2670,3306,0` STANDABLE open=NESW walls=---- (2026-12-05, offline only; in-game walk pending)
+      Route: `ard-market-round`, phase 34, lane 0; this tile is its anchor, a tile of the
+      loop, not where it is drawn. Look: kit-built, `HumanWalk` / `HumanIdle`

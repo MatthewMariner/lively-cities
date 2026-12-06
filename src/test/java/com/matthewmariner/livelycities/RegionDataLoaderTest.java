@@ -25,7 +25,7 @@ import static org.junit.Assert.assertTrue;
 
 /**
  * Fixtures live in {@code src/test/resources/TestRegionData/} so the loader can
- * be pointed at deliberately broken data without touching the 27 shipped files.
+ * be pointed at deliberately broken data without touching the 28 shipped files.
  */
 public class RegionDataLoaderTest
 {
@@ -236,10 +236,11 @@ public class RegionDataLoaderTest
 
 	/**
 	 * The shipped dataset, loaded through the real resource prefix. Audited by
-	 * hand: 27 files, 344 citizens (103 vendored, plus the six cameos, the 33
+	 * hand: 28 files, 364 citizens (103 vendored, plus the six cameos, the 33
 	 * townsfolk authored for the five thin cities on 2026-08-29, the 127 liveried
 	 * townsfolk authored on 2026-09-01 and the 25 Falador, 14 Varrock and 12 Draynor
-	 * set-piece figures of 2026-10-14, and the 24 water-queue figures of 2026-10-15), 44
+	 * set-piece figures of 2026-10-14, the 24 water-queue figures of 2026-10-15, and the
+	 * 20 in Ardougne's market square of 2026-12-05), 44
 	 * scenery (42, and the set pieces' two props),
 	 * every record valid.
 	 */
@@ -265,10 +266,11 @@ public class RegionDataLoaderTest
 			assertEquals(RegionDataLoader.EXPECTED_VERSION, region.getVersion(), 0.0001f);
 		}
 
-		assertEquals("region file count", 27, files);
+		// 27 until Ardougne's market square, 10547.json (issue #8, 2026-12-05).
+		assertEquals("region file count", 28, files);
 		// 308 until Draynor's set pieces, 320 until the four other water queues (2026-10-15)
-		// added 24 more.
-		assertEquals("citizen count", 344, citizens);
+		// added 24 more, 344 until Ardougne's market square added 20 more.
+		assertEquals("citizen count", 364, citizens);
 		assertEquals("scenery count", 44, scenery);
 		assertEquals("nothing in the shipped data should be skipped", 0, skipped);
 	}
@@ -281,10 +283,10 @@ public class RegionDataLoaderTest
 	 * nowhere (see {@code ShippedSourceTest.noShippedClassReadsTheStartScriptField}), so
 	 * the five {@code ScriptedCitizen}s stand as still as the stationary ones. The row
 	 * read "63 wander, 6 stroll, 225 stand still" when Falador's set pieces landed (233 and
-	 * 12 stroll after Varrock's, and 62, 18 and 264 now, below), with the five named as a
+	 * 12 stroll after Varrock's, and 62, 22 and 280 now, below), with the five named as a
 	 * limitation, and this is what stops the numbers behind it drifting again. It is also
 	 * the count that would notice a {@code ScriptedCitizen} quietly becoming something
-	 * else, which the 344 total would not.
+	 * else, which the 364 total would not.
 	 *
 	 * <p>"206 stand still" and no strollers until the Falador set pieces (NOTICE item 14)
 	 * on 2026-10-14 added nineteen standing figures, three couples walking a loop and two
@@ -296,6 +298,9 @@ public class RegionDataLoaderTest
 	 * five scripted ones. The Grand Exchange's re-staging (same day) added nobody and set
 	 * six of its townsfolk walking two loops of its own, five who stood and Deverell, who
 	 * wandered: 62 wander, 18 stroll, 259 standing and 264 with the scripted five.
+	 * Ardougne's market square (issue #8, 2026-12-05) added sixteen standing figures, a
+	 * couple and two single walkers: 62 wander, 22 stroll, 275 standing and 280 with the
+	 * scripted five.
 	 */
 	@Test
 	public void theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes()
@@ -319,16 +324,16 @@ public class RegionDataLoaderTest
 		}
 
 		assertEquals("wandering citizens", 62, (int) byType.get(EntityType.WanderingCitizen));
-		assertEquals("strolling citizens", 18, (int) byType.get(EntityType.StrollingCitizen));
-		assertEquals("stationary citizens", 259, (int) byType.get(EntityType.StationaryCitizen));
+		assertEquals("strolling citizens", 22, (int) byType.get(EntityType.StrollingCitizen));
+		assertEquals("stationary citizens", 275, (int) byType.get(EntityType.StationaryCitizen));
 		assertEquals("scripted citizens, which behave exactly like stationary ones because "
 			+ "nothing runs their script", 5, (int) byType.get(EntityType.ScriptedCitizen));
 		assertEquals("scenery", 44, (int) byType.get(EntityType.Scenery));
 
-		assertEquals("the five flavours have to be the whole dataset", 388,
+		assertEquals("the five flavours have to be the whole dataset", 408,
 			byType.values().stream().mapToInt(Integer::intValue).sum());
-		assertEquals("and the README's \"264 stand still\" is the two motionless flavours "
-				+ "added together", 264,
+		assertEquals("and the README's \"280 stand still\" is the two motionless flavours "
+				+ "added together", 280,
 			byType.get(EntityType.StationaryCitizen) + byType.get(EntityType.ScriptedCitizen));
 	}
 
@@ -639,17 +644,18 @@ public class RegionDataLoaderTest
 		assertEquals("the README's per-city entity counts", actual, declared);
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more;
-		// 364 until the four other water queues added 24 more.
-		assertEquals("and they have to be the whole dataset", 388, total);
+		// 364 until the four other water queues added 24 more; 388 until Ardougne's market
+		// square added 20 more (issue #8).
+		assertEquals("and they have to be the whole dataset", 408, total);
 	}
 
 	/**
 	 * How many citizens each city holds, city by city.
 	 *
 	 * <p><b>The total is not this claim.</b>
-	 * {@link #theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes} pins 344
-	 * citizens across 27 files, and 344 is a sum: deleting a figure from Draynor and adding one to
-	 * Varrock leaves it at 344 and leaves every other count in the suite — the echo
+	 * {@link #theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes} pins 364
+	 * citizens across 28 files, and 364 is a sum: deleting a figure from Draynor and adding one to
+	 * Varrock leaves it at 364 and leaves every other count in the suite — the echo
 	 * figures, the remarks partition, the wander-box count — reachable by luck. What
 	 * the 2026-08-29 top-up actually claims is that five thin cities were brought to
 	 * <b>ten citizens each</b>, and that is a per-city claim which nothing was
@@ -679,7 +685,9 @@ public class RegionDataLoaderTest
 		// 24 and 24 until the four other water queues (2026-10-15) added six citizens each
 		// to Al Kharid, Ardougne, Edgeville and Lumbridge.
 		expected.put(City.AL_KHARID, 30);
-		expected.put(City.ARDOUGNE, 30);
+		// And Ardougne 30 until its market square, 10547.json (issue #8, 2026-12-05), added
+		// twenty: shoppers at the stalls, two groups talking and four walkers.
+		expected.put(City.ARDOUGNE, 50);
 		expected.put(City.CATHERBY, 24);
 		// 24 until Draynor's set pieces (same day) added twelve figures beside the quests:
 		// eight in the village (12338.json) and four at the manor gate (12340.json).
@@ -719,8 +727,8 @@ public class RegionDataLoaderTest
 		// per-city rows would still pass if a tenth region file went unclaimed by any
 		// city, and the totals would still pass if a figure moved between two cities.
 		assertEquals("the nine cities between them claim every shipped region file",
-			27, regions);
-		assertEquals("and hold every shipped citizen", 344, total);
+			28, regions);
+		assertEquals("and hold every shipped citizen", 364, total);
 	}
 
 	private static void assertArrayEqualsInt(int[] expected, int[] actual)
@@ -736,7 +744,8 @@ public class RegionDataLoaderTest
 	 * The "86 {@code StationaryCitizen}s" aside in the README's Known limitations
 	 * section, about the five {@code ScriptedCitizen}s that behave no differently
 	 * from an ordinary stationary one. It drifted 115 away from the real count
-	 * (then 201, 220 since the Falador set pieces, 228 since Varrock's) — the same figure {@link #theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes}
+	 * (then 201, 220 since the Falador set pieces, 228 since Varrock's, 275 since
+	 * Ardougne's market square) — the same figure {@link #theShippedRosterSplitsIntoTheThreeCitizenFlavoursTheReadmeQuotes}
 	 * pins two methods up — because that guard checks the headline table's row and
 	 * this is a second, independent sentence about the same number, three sections
 	 * later, that nothing was reading.

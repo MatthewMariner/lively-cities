@@ -104,7 +104,10 @@ public class SetPiecePlacementTest
 		// The Grand Exchange's re-staging (2026-10-15) added two routes and no set piece: the
 		// ring outside the arches (76 steps, all distinct) and the east road in from the
 		// Varrock gate, out along one row and back along the next (44 distinct tiles, a lap
-		// of 48 with its pause).
+		// of 48 with its pause). Ardougne's market square (issue #8, 2026-12-05) added
+		// twenty set pieces and two routes: the ring round the open middle of the square
+		// (34 steps, all distinct) and the round of the stall blocks (68 steps, all
+		// distinct): 97 set pieces, 408 records, eight routes.
 		int setPieces = 0;
 		for (Placed record : shipped.records)
 		{
@@ -113,15 +116,16 @@ public class SetPiecePlacementTest
 				setPieces++;
 			}
 		}
-		assertEquals("set-piece records checked for a shared tile", 77, setPieces);
-		assertEquals("records checked against the routes", 388, shipped.records.size());
-		assertEquals("routes walked", 6, shipped.routes.size());
+		assertEquals("set-piece records checked for a shared tile", 97, setPieces);
+		assertEquals("records checked against the routes", 408, shipped.records.size());
+		assertEquals("routes walked", 8, shipped.routes.size());
 		int tiles = 0;
 		for (TreeSet<String> path : shipped.routes.values())
 		{
 			tiles += path.size();
 		}
-		assertEquals("distinct tiles across all six loops", 88 + 81 + 85 + 83 + 76 + 44, tiles);
+		assertEquals("distinct tiles across all eight loops",
+			88 + 81 + 85 + 83 + 76 + 44 + 34 + 68, tiles);
 	}
 
 	@Test
@@ -259,9 +263,10 @@ public class SetPiecePlacementTest
 		// 62 since the Grand Exchange re-staging made Deverell a StrollingCitizen and took
 		// his box away (63 before).
 		assertEquals("wander boxes checked", 62, wanderers.size());
-		assertEquals("set pieces checked against them", 77, setPieces.size());
-		// 77 anchors, eight more tiles for the cannon's 3x3, and the statue.
-		assertEquals("tiles checked against them", 77 + 8 + 1, tilesChecked);
+		// 77 until Ardougne's market square added twenty (issue #8).
+		assertEquals("set pieces checked against them", 97, setPieces.size());
+		// 97 anchors, eight more tiles for the cannon's 3x3, and the statue.
+		assertEquals("tiles checked against them", 97 + 8 + 1, tilesChecked);
 	}
 
 	/**
@@ -346,8 +351,11 @@ public class SetPiecePlacementTest
 		// one each, and walkers in one phase are a couple, not a collision. The Grand
 		// Exchange's two (2026-10-15) each carry a couple and a solo walker half a lap behind
 		// it, the ring at phases 0 and 38 and the east road at 0 and 24, which the rule
-		// treats the same way: two phases on one loop.
-		assertEquals("pairs of phases checked on a shared route", 4, pairs);
+		// treats the same way: two phases on one loop. Ardougne's market square (issue #8,
+		// 2026-12-05) puts two solo walkers half a lap apart on its round of the stall
+		// blocks, phases 0 and 34 of a 68-tick lap, which is a fifth pair; its plaza ring
+		// carries one couple.
+		assertEquals("pairs of phases checked on a shared route", 5, pairs);
 	}
 
 	/**

@@ -46,7 +46,8 @@ public class CacheIdAuditTest
 		RegionDataLoader loader = new RegionDataLoader(TestGson.injected());
 		CacheIdAudit.DatasetIds dataset = CacheIdAudit.collect(loader);
 
-		assertEquals("every City-claimed region has to load", 27, dataset.regionsLoaded);
+		// 27 until Ardougne claimed its market square, 10547 (issue #8).
+		assertEquals("every City-claimed region has to load", 28, dataset.regionsLoaded);
 		assertEquals("collect() must see exactly the raw dataset's distinct model ids",
 			ShippedModelIds.distinct(), dataset.modelIds);
 		// 324 until the Falador set pieces (NOTICE item 14) brought two buckets, a

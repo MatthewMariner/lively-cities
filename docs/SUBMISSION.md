@@ -32,7 +32,7 @@ against your pushed HEAD and shows the plugin as **outdated** the moment they di
 
 | Check | Command | Expected |
 |---|---|---|
-| Tests | `./gradlew clean test` | all green (724) |
+| Tests | `./gradlew clean test` | all green (728) |
 | Every new placement walked in game | `docs/CITY-TOP-UP-CHECK.md` · `docs/CITY-LIVERY-CHECK.md` · `docs/SET-PIECE-CHECK.md` | 57 + 151 markers imported, all 33 + 127 + 77 boxes ticked (the 77 set-piece tiles and routes have been walked offline only) — **still outstanding** |
 | Offline dataset audit | *(part of the above)* | green |
 | No filesystem API in `src/main` | *(part of the above — `ShippedSourceTest`)* | green; see [below](#no-filesystem-writes-in-the-shipped-jar) |
@@ -368,7 +368,7 @@ appears verbatim in merged hub PRs — it answers the reviewer's actual question
 
 **The frame-cost figures above are as submitted, and are now stale by entity count.**
 They were measured 2026-08-29 at 184 entities; the dataset has since grown to 311 after
-the 2026-09-01 livery pass, to 338 with the Falador set pieces of 2026-10-14, to 352 with Varrock's, to 364 with Draynor's and to 388 with the four other water queues'. The table in [Before you file an
+the 2026-09-01 livery pass, to 338 with the Falador set pieces of 2026-10-14, to 352 with Varrock's, to 364 with Draynor's, to 388 with the four other water queues' and to 408 with Ardougne's market square of 2026-12-05. The table in [Before you file an
 update](#before-you-file-an-update) carries the re-measure as outstanding rather than
 guessing a new number — that needs a live client, which this document cannot supply.
 

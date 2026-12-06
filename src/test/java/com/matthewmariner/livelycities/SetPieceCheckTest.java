@@ -66,8 +66,9 @@ public class SetPieceCheckTest
 	 * and the bank loop. 53 since Draynor's (same day): eight beside the village's quest
 	 * doors, the bank and the market, and four at the manor gate. 77 since the four other
 	 * water queues (2026-10-15): six each at Lumbridge, Al Kharid, Edgeville and Ardougne.
+	 * 97 since Ardougne's market square (issue #8, 2026-12-05): twenty in {@code 10547.json}.
 	 */
-	private static final int FIGURES = 77;
+	private static final int FIGURES = 97;
 
 	/** A fenced block, which is where the format's worked example lives. */
 	private static final Pattern FENCE = Pattern.compile("```.*?```", Pattern.DOTALL);
