@@ -646,7 +646,25 @@
                     "speaker": "add30072-7f10-4aa7-b21e-feaba9019582",
                     "text": "It is always the thieves. Even when it is monkeys."
                 }
-            ]
+            ],
+            "waterQueue": {
+                "objectId": 884,
+                "footprintBL": {"x": 2612, "y": 3254, "plane": 0},
+                "footprintTR": {"x": 2613, "y": 3255, "plane": 0},
+                "complaints": [
+                    "Excuse me! There is a queue for that well.",
+                    "Back of the line. Even the thieves queue here.",
+                    "Oi! I walked from the market for that water!",
+                    "Pushing in, in Ardougne. Whatever next?",
+                    "That is not how a queue works, adventurer.",
+                    "Mind the line, please. We are all waiting."
+                ],
+                "repeatComplaints": [
+                    "Again?! Not even the monkeys do that.",
+                    "You again. I am keeping an eye on my bucket.",
+                    "Twice now. The whole market will hear of it."
+                ]
+            }
         }
     ]
 }

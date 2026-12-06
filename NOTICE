@@ -14,7 +14,7 @@ The files under src/main/resources/RegionData/ are derived from that project's
 region data (format version 0.8). Redistribution of those files retains the
 copyright notice above as the BSD 2-Clause License requires.
 
-They are no longer byte-identical to upstream, in eighteen ways.
+They are no longer byte-identical to upstream, in nineteen ways.
 
   1. Only a subset ships. This plugin carried 45 of their region files; as of
      2026-08-24 it carries 27, covering nine places. The other eighteen files —
@@ -1203,8 +1203,18 @@ They are no longer byte-identical to upstream, in eighteen ways.
      own "Child", NPC 1132, paints on the same legs model 56184. Only that one value
      changed: his uuid, tile, wander box, models, animations, examine text and the
      other two near-white slots are untouched.
+ 19. One optional key was written into six conversations on 2026-12-06. Each of the
+     six water queues at item 14 (fal-pump-queue in 11828.json, var-fountain-queue in
+     12853.json, lum-fountain-queue in 12850.json, alk-well-queue in 13105.json,
+     edge-well-queue in 12342.json and ard-well-queue in 10290.json) gained a
+     "waterQueue" object: the game object the queue stands at, its footprint as two
+     corner tiles, six complaints and three repeat complaints. The plugin uses it to
+     have the queue grumble overhead when the player fills a water container there. It
+     is ours, like the conversations it sits in; it is not in their format 0.8, the
+     "version" stays at 0.8, a reader that does not know the key still loads the files,
+     and no vendored record changed.
 
-BSD-2 permits all eighteen modifications, the subsetting at item 1 included — this
+BSD-2 permits all nineteen modifications, the subsetting at item 1 included — this
 note exists so nobody assumes the vendored data still matches the source it came
 from, or that what ships here is all of what they published.
 

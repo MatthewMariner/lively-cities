@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.13.2-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-728-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-757-brightgreen)](#development)
 
 </div>
 
@@ -145,6 +145,17 @@ overhead lines in the game's overhead yellow so the street blends in, and keeps 
 `*` in front of every line so a citizen can still be told from a real player. It applies on the
 next frame, with no restart. The right-click menu stays magenta in both.
 
+**The water queues notice queue-jumpers.** Six towns have a queue at their water: Falador's
+pump, the south-west piece of Varrock square's fountain, Lumbridge's south fountain, and the
+wells in Al Kharid, Edgeville and Ardougne. Fill a bucket, jug, vial, bowl, waterskin or
+watering can there and the front of the line complains overhead, with the next person along
+chiming in a moment later; come back within five minutes and they say it again, with feeling.
+Each queue grumbles at most once every 30 seconds, only overhead in the chatter colour, never in
+the chat box and never by name, and only when chatter could speak anyway: Overhead text off, a
+mute, a hide, an unticked city or the chatter distance silences it too. Water anywhere else,
+including Varrock's other three fountain pieces and Lumbridge's north fountain, gets no
+reaction.
+
 **9 city checkboxes** — turn any place off and its citizens vanish on the click, not on the
 next region crossing.
 
@@ -209,7 +220,7 @@ revived. The demand outlived the maintenance by well over a year.
 retained — that data is hundreds of hours of walking around Gielinor deciding where a person
 should stand, and throwing it away would have been vandalism. See [NOTICE](NOTICE) for exactly
 what is derived: the dataset, the animation-name table, the model lighting constants, and the
-eighteen modifications we have made to their data.
+nineteen modifications we have made to their data.
 
 What is new is everything that stops it dying the same way:
 
@@ -234,7 +245,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **728 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **757 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -429,7 +440,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 728 tests
+./gradlew build            # compile and run the 757 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)
@@ -447,11 +458,17 @@ audit](docs/MAINTENANCE.md).
   one for overhead text and one for the overhead prayer icons a few citizens wear (the
   game's own headicon sprites, through `SpriteManager`); one `NavigationButton` with a `PluginPanel`; settings through `ConfigManager`; a
   local `GAMEMESSAGE` through `addChatMessage` for what a citizen's own right-click
-  options print.
+  options print. And one read of live game state beyond the player's tile: the inventory's
+  `ItemContainerChanged`, for the counts of six kinds of water container, so that when one
+  is filled within a tile of one of the six water queues' water, that queue can complain
+  overhead. Only the last counts are kept, nothing is stored or sent, and the counts are
+  forgotten on login, hop and logout.
 - **What it does not do.** No network access; no file I/O in the shipped jar (a test
   scans `src/main` for filesystem APIs; the dataset is read off the classpath); no
-  reflection; no threads of its own; no input events; no interaction with real NPCs,
-  objects or tiles — the test client throws on any real-action call. Nothing is read
+  reflection; no threads of its own; no input generated or injected (the one game event
+  it reads beyond the scene is the inventory change above); no interaction with real NPCs,
+  objects or tiles — the test client throws on any real-action call, and on any request for
+  an item container, so that event is the only way the inventory is seen. Nothing is read
   about other players.
 - **Shutdown** deactivates every object and removes both overlays and the sidebar
   button, whether or not the setting had already hidden it. Objects the client still reports as registered are retained and retried

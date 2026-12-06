@@ -144,6 +144,10 @@ of it, on the small-humanoid rig. They talk in `fal-pump-queue`, fourteen lines,
 every 10 ticks. Look for: everyone facing the pump, the buckets hanging at the hand
 rather than floating or buried in a leg, and the children clear of the line.
 
+Complaints: `waterQueue` on `fal-pump-queue`, object 24004, footprint `2947, 3382, 0` to
+`2948, 3383, 0`, 6 complaints and 3 repeats. Look for: fill a bucket at the pump and Hodge,
+at the front, grumbles, then Margery behind him three ticks later.
+
 - [ ] **Hodge** — `2949, 3382, 0` facing west
       uuid `add30001-a21b-45cb-9fe6-5a0076089afe`
       Examine: "First in the queue, and so, by a rule nobody wrote down, the one who pumps."
@@ -514,6 +518,11 @@ talk in `var-fountain-queue`, fourteen lines, one every 10 ticks. Look for: ever
 north at the fountain and not at the cat, the buckets hanging at the hand, the line not
 fighting the pigeon or Emme for the same square of ground, and the children clear of it.
 
+Complaints: `waterQueue` on `var-fountain-queue`, object 7143, footprint `3210, 3426, 0` to
+`3211, 3427, 0`, 6 complaints and 3 repeats. Look for: fill a bucket at the south-west piece
+and Odo, at the front, grumbles, then Edith three ticks later; at the other three pieces
+nobody does.
+
 - [ ] **Odo** — `3210, 3425, 0` facing north
       uuid `add30028-54fa-4bab-9d9e-d871eaca8d62`
       Examine: "He reached the front an hour ago and is in no hurry to use it."
@@ -844,6 +853,10 @@ queue in a thoroughfare. The north fountain is left alone: Mike the gardener sta
 line at `3223, 3214` and faces it. They talk in `lum-fountain-queue`, ten lines, about the
 castle, the goblins by the river and the new adventurers; Jankin asks about the toes.
 
+Complaints: `waterQueue` on `lum-fountain-queue`, object 879, footprint `3221, 3210, 0` to
+`3222, 3211, 0`, 6 complaints and 3 repeats. Look for: fill a bucket at the south fountain
+and Wulfric grumbles, then Osanna three ticks later; at the north fountain nobody does.
+
 - [ ] **Wulfric** — `3221, 3212, 0` facing south
       uuid `add30054-32cc-4896-b614-24b1ea125c50`
       Examine: "He is first in line and in no hurry to find out what that earns him."
@@ -907,6 +920,10 @@ that a desert-tagged citizen stand in a desert city, and these are simply people
 the lint passes them as generic. They talk in `alk-well-queue`, ten lines, about the heat
 and the ten-coin toll gate.
 
+Complaints: `waterQueue` on `alk-well-queue`, object 878, footprint `3293, 3183, 0` to
+`3293, 3183, 0`, 6 complaints and 3 repeats. Look for: fill a bucket at the well and Jabir
+grumbles, then Soraya three ticks later.
+
 - [ ] **Jabir** — `3292, 3183, 0` facing east
       uuid `add30060-fec2-4632-a695-0292a732c6f1`
       Examine: "He is first at the well and keeps glancing north, as though the toll gate might follow him."
@@ -963,6 +980,10 @@ tiles wide between the building wall at `x = 3083` and the bank's wall at `x = 3
 stands at `3087, 3500`, two columns east of the line, and Rand at `3088, 3493`, below the
 end of it; neither is on it. The child, Jory, stands west of the line at `3084, 3499`. They
 talk in `edge-well-queue`, eleven lines, about the ditch and the bank.
+
+Complaints: `waterQueue` on `edge-well-queue`, object 884, footprint `3084, 3502, 0` to
+`3085, 3503, 0`, 6 complaints and 3 repeats. Look for: fill a bucket at the well and Edric
+grumbles, then Hild three ticks later.
 
 - [ ] **Edric** — `3085, 3501, 0` facing north
       uuid `add30066-4521-48b5-bce7-fcb2ee1d8531`
@@ -1021,6 +1042,10 @@ everyone facing east; FACTS's line is `2611,3254 .. 2605,3254` and is trimmed to
 The boulder at `2599..2600, 3255..3256` and the trees to the north and south are clear of
 it. The child, Perkin, stands south of the line at `2609, 3253`. They talk in
 `ard-well-queue`, ten lines, about the market thieves and the zoo's monkeys.
+
+Complaints: `waterQueue` on `ard-well-queue`, object 884, footprint `2612, 3254, 0` to
+`2613, 3255, 0`, 6 complaints and 3 repeats. Look for: fill a bucket at the well and Joyce
+grumbles, then Osbern three ticks later.
 
 - [ ] **Joyce** — `2611, 3254, 0` facing east
       uuid `add30072-7f10-4aa7-b21e-feaba9019582`

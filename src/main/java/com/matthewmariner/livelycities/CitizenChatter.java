@@ -438,25 +438,66 @@ final class CitizenChatter
 			return false;
 		}
 
+		if (!eligible(speaker, playerLocation, muted, radius))
+		{
+			return false;
+		}
+
 		CitizenRemarks remarks = speaker.getRemarks();
-		if (remarks == null || !speaker.isActive())
-		{
-			return false;
-		}
-
-		if (muted.contains(speaker.getDefinition().getUuid()))
-		{
-			return false;
-		}
-
-		if (distanceFromPlayer(playerLocation, speaker) > radius)
-		{
-			return false;
-		}
-
 		boolean already = remarks.isTalking();
 		remarks.sayLine(conversation.textOf(line), tick, conversationDwellTicks(dwell, step));
 		return !already;
+	}
+
+	/**
+	 * Whether a citizen may say a line now, by every rule a scripted line answers to:
+	 * it has a remarks holder, it is on screen (which a hidden, thinned, unticked or
+	 * out-of-range citizen is not), it is not muted, and it is inside the chatter
+	 * radius. The hard off switch is the caller's: {@link #onGameTick} has already
+	 * returned when it is off, and {@link #maySpeak} asks it first.
+	 */
+	private static boolean eligible(LivelyEntity speaker, WorldPoint playerLocation, Set<UUID> muted, int radius)
+	{
+		return speaker.getRemarks() != null
+			&& speaker.isActive()
+			&& !muted.contains(speaker.getDefinition().getUuid())
+			&& distanceFromPlayer(playerLocation, speaker) <= radius;
+	}
+
+	/**
+	 * Whether a citizen may say something right now, outside the tick: the hard off
+	 * switch, then {@link #eligible} with the dials as they are now.
+	 *
+	 * <p>For {@link QueueComplaints}, which reacts to the player between ticks and
+	 * must be silent in exactly the cases a conversation line would be.
+	 */
+	boolean maySpeak(LivelyEntity speaker, WorldPoint playerLocation)
+	{
+		if (!config.overheadText())
+		{
+			return false;
+		}
+		int radius = clamp(config.chatterRadius(), MIN_RADIUS_TILES, RenderPolicy.MAX_CULL_RADIUS);
+		return eligible(speaker, playerLocation, overrides.mutedUuids(), radius);
+	}
+
+	/**
+	 * Puts a line over a citizen's head now, if {@link #maySpeak} lets it, for the
+	 * user's dwell, through the same {@link CitizenRemarks#sayLine} a scripted line
+	 * uses — so it is drawn by {@link ChatterOverlay} like any other, and the speaker's
+	 * next scripted line replaces it as it would any other.
+	 *
+	 * @return true if the line went up; false, and nothing changed, if any gate failed
+	 */
+	boolean sayNow(LivelyEntity speaker, String text, WorldPoint playerLocation)
+	{
+		if (!maySpeak(speaker, playerLocation))
+		{
+			return false;
+		}
+		int dwell = effectiveDwellTicks(config.remarkDwellTicks(), config.remarkIntervalTicks());
+		speaker.getRemarks().sayLine(text, tick, dwell);
+		return true;
 	}
 
 	/**
