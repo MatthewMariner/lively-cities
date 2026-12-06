@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
@@ -18,8 +20,11 @@ import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.BeforeRender;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
+import net.runelite.api.events.ItemContainerChanged;
 import net.runelite.api.events.MenuOpened;
 import net.runelite.api.events.MenuOptionClicked;
+import net.runelite.api.gameval.InventoryID;
+import net.runelite.api.gameval.ItemID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.ui.overlay.Overlay;
@@ -1258,6 +1263,130 @@ public class LivelyCitiesPluginLifecycleTest
 
 	// --- helpers -------------------------------------------------------------
 
+	// --- the water queues: the inventory read --------------------------------
+
+	/**
+	 * A fill in the inventory reaches the scene once, with the player's tile, and on
+	 * the posting thread; any other inventory change, any other container, and a fill
+	 * with no player tile yet do not.
+	 *
+	 * <p>Mutations: deleting the {@code InventoryID.INV} test let the bank's change
+	 * through and this went red; deleting the {@code scene.onWaterFill} call — red;
+	 * deleting the null-tile return handed the scene a null and the recording scene's
+	 * assertion went red.
+	 */
+	@Test
+	public void aFillInTheInventoryReachesTheSceneAndNothingElseDoes()
+	{
+		RecordingScene scene = new RecordingScene();
+		LivelyCitiesPlugin plugin = plugin(scene);
+
+		inventory(plugin, FakeItemContainer.inventory().with(ItemID.BUCKET_EMPTY, 3));
+		assertEquals("the first reading", 0, scene.waterFills.size());
+
+		inventory(plugin, FakeItemContainer.inventory().with(ItemID.BUCKET_EMPTY, 2).with(ItemID.BUCKET_WATER, 1));
+		assertEquals("one fill", 1, scene.waterFills.size());
+		assertEquals("at the player's tile", PLAYER, scene.waterFills.get(0));
+
+		inventory(plugin, FakeItemContainer.inventory().with(ItemID.BUCKET_EMPTY, 2).with(ItemID.BUCKET_WATER, 1)
+			.with(ItemID.BUCKET_MILK, 1));
+		assertEquals("not a fill", 1, scene.waterFills.size());
+
+		// Read against the inventory, this would be a fill: one empty gone, one full more.
+		plugin.onItemContainerChanged(new ItemContainerChanged(InventoryID.BANK,
+			FakeItemContainer.container(InventoryID.BANK).with(ItemID.BUCKET_EMPTY, 1).with(ItemID.BUCKET_WATER, 2)));
+		assertEquals("the bank is never read", 1, scene.waterFills.size());
+
+		player.setWorldLocation(null);
+		inventory(plugin, FakeItemContainer.inventory().with(ItemID.BUCKET_EMPTY, 1).with(ItemID.BUCKET_WATER, 2));
+		assertEquals("no tile, no fill", 1, scene.waterFills.size());
+	}
+
+	/**
+	 * The inventory the game sends after a login, a hop or a reconnect is a first
+	 * reading and never a fill, however it differs from the last one before. A loading
+	 * screen inside a session forgets nothing.
+	 *
+	 * <p>Walks every {@link GameState}, so a state added to the client has to be
+	 * classified here.
+	 *
+	 * <p>Mutations: deleting {@code waterFills.forget()} from the state handler made
+	 * every forgetting state's arrival a fill and this went red; forgetting on LOADING
+	 * as well turned the LOADING case red.
+	 */
+	@Test
+	public void theInventoryAfterALoginOrAHopIsNeverAFill()
+	{
+		Set<GameState> forgets = EnumSet.copyOf(MUST_INVALIDATE);
+		forgets.remove(GameState.LOADING);
+
+		for (GameState state : GameState.values())
+		{
+			RecordingScene scene = new RecordingScene();
+			LivelyCitiesPlugin plugin = plugin(scene);
+			inventory(plugin, FakeItemContainer.inventory().with(ItemID.JUG_EMPTY, 5));
+
+			GameStateChanged event = new GameStateChanged();
+			event.setGameState(state);
+			plugin.onGameStateChanged(event);
+
+			inventory(plugin, FakeItemContainer.inventory().with(ItemID.JUG_EMPTY, 4).with(ItemID.JUG_WATER, 1));
+			assertEquals(state + (forgets.contains(state) ? " forgets the counts" : " keeps them"),
+				forgets.contains(state) ? 0 : 1, scene.waterFills.size());
+		}
+
+		RecordingScene scene = new RecordingScene();
+		LivelyCitiesPlugin plugin = plugin(scene);
+		inventory(plugin, FakeItemContainer.inventory().with(ItemID.JUG_EMPTY, 5));
+		plugin.shutDown();
+		inventory(plugin, FakeItemContainer.inventory().with(ItemID.JUG_EMPTY, 4).with(ItemID.JUG_WATER, 1));
+		assertEquals("and so does turning the plugin off", 0, scene.waterFills.size());
+	}
+
+	/**
+	 * End to end, through the real scene: a queue at the player's water hears the
+	 * fill and its front member says one of its complaints overhead; the same fill on
+	 * the first reading after a hop says nothing.
+	 *
+	 * <p>Mutation: deleting {@code complaints.onFill} from {@code EntityScene.onWaterFill}
+	 * — red.
+	 */
+	@Test
+	public void aQueueHearsTheFillThroughTheWholeChain()
+	{
+		FakeRegions regions = new FakeRegions();
+		FakeConfig config = new FakeConfig();
+		EntityDefinition front = regions.citizen(REGION, 3225, 3358, 0);
+		EntityDefinition second = regions.citizen(REGION, 3225, 3357, 0);
+		WaterQueue water = new WaterQueue(884, new WorldPoint(3224, 3359, 0), new WorldPoint(3225, 3359, 0),
+			Collections.singletonList("Oi!"), Collections.singletonList("Again?!"));
+		regions.file(REGION, new ArrayList<>(Arrays.asList(front, second)), Collections.singletonList(
+			new ConversationDefinition("q", 100, Arrays.asList(
+				FakeRegions.line(front, "Morning."), FakeRegions.line(second, "Is it?")), water)));
+
+		EntityScene scene = new EntityScene(client, regions, config, config.overrides());
+		LivelyCitiesPlugin plugin = plugin(scene, config);
+		VisibilityPasses.settle(() -> plugin.onGameTick(new GameTick()));
+		assertEquals(2, scene.countActive());
+		assertEquals(0, scene.countTalking());
+
+		inventory(plugin, FakeItemContainer.inventory().with(ItemID.VIAL_EMPTY, 2));
+		GameStateChanged hop = new GameStateChanged();
+		hop.setGameState(GameState.HOPPING);
+		plugin.onGameStateChanged(hop);
+		VisibilityPasses.settle(() -> plugin.onGameTick(new GameTick()));
+		inventory(plugin, FakeItemContainer.inventory().with(ItemID.VIAL_EMPTY, 1).with(ItemID.VIAL_WATER, 1));
+		assertEquals("the first reading after the hop", 0, scene.countTalking());
+
+		inventory(plugin, FakeItemContainer.inventory().with(ItemID.VIAL_WATER, 2));
+		assertEquals("Oi!", scene.wrapperFor(front).getRemarks().text());
+	}
+
+	private static void inventory(LivelyCitiesPlugin plugin, FakeItemContainer container)
+	{
+		plugin.onItemContainerChanged(new ItemContainerChanged(InventoryID.INV, container));
+	}
+
 	private LivelyCitiesPlugin plugin(EntityScene scene)
 	{
 		return plugin(scene, new FakeConfig());
@@ -1470,6 +1599,7 @@ public class LivelyCitiesPluginLifecycleTest
 		private int settingsChanges;
 		private int frames;
 		private int shutdowns;
+		private final List<WorldPoint> waterFills = new ArrayList<>();
 
 		RecordingScene()
 		{
@@ -1504,6 +1634,13 @@ public class LivelyCitiesPluginLifecycleTest
 			assertNotNull(worldView);
 			frames++;
 			fractions.add(fraction);
+		}
+
+		@Override
+		void onWaterFill(@Nullable WorldPoint playerLocation)
+		{
+			assertNotNull("the plugin must never hand the scene a null player tile", playerLocation);
+			waterFills.add(playerLocation);
 		}
 
 		@Override

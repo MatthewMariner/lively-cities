@@ -1685,7 +1685,25 @@
                     "speaker": "add30007-9171-4cd9-b61a-898b4f258dab",
                     "text": "Everyone. That's the problem."
                 }
-            ]
+            ],
+            "waterQueue": {
+                "objectId": 24004,
+                "footprintBL": {"x": 2947, "y": 3382, "plane": 0},
+                "footprintTR": {"x": 2948, "y": 3383, "plane": 0},
+                "complaints": [
+                    "Oi! There's a queue for that pump!",
+                    "Back of the line, adventurer. We've all got buckets.",
+                    "Some of us have been stood here since breakfast!",
+                    "I'll fetch a white knight, I will.",
+                    "The pump doesn't work any faster for queue-jumpers.",
+                    "Excuse me! We were all waiting for that!"
+                ],
+                "repeatComplaints": [
+                    "Again?! Unbelievable.",
+                    "Back again? The knights will hear about this.",
+                    "That's twice now. I'm writing it down."
+                ]
+            }
         },
         {
             "id": "fal-protest",

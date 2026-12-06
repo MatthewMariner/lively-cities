@@ -424,7 +424,9 @@ public class CitizenMenuTest
 	 * {@code LivelyEntity.joinConversation} left such a citizen with no holder, so no
 	 * Mute entry, and this went red. Deleting the mute check from
 	 * {@code CitizenChatter.placeLine} let the muted speaker say its line, and this went
-	 * red too.
+	 * red too; since 2026-12-06 that check lives in {@code CitizenChatter.eligible},
+	 * which {@code placeLine} and the water queues' complaints share, and deleting it
+	 * there is still red here.
 	 */
 	@Test
 	public void aConversationSpeakerWithNoRemarksIsOfferedMuteAndMutingSilencesItsLines()

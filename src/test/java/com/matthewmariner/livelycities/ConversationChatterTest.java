@@ -176,8 +176,9 @@ public class ConversationChatterTest
 	 * its own slot rather than moving up to fill the gap.
 	 *
 	 * <p>Mutations: deleting the {@code muted.contains} check from
-	 * {@code CitizenChatter.placeLine} put the muted citizen's line on screen and this
-	 * went red; the advance-only-when-shown cursor described on
+	 * {@code CitizenChatter.placeLine} (in {@code CitizenChatter.eligible} since
+	 * 2026-12-06, shared with the water queues' complaints; re-run there, still red) put
+	 * the muted citizen's line on screen and this went red; the advance-only-when-shown cursor described on
 	 * {@link #theHardOffSwitchSilencesAConversationAndTheScriptKeepsTime} retried the
 	 * muted line on every slot and this went red.
 	 */
@@ -203,7 +204,9 @@ public class ConversationChatterTest
 	 * <p>Mutations: deleting the radius check from {@code CitizenChatter.placeLine}
 	 * gave the far speaker its line and this went red. Deleting
 	 * {@code !speaker.isActive()} there gave the hidden speaker a bubble over an
-	 * empty tile and this went red too.
+	 * empty tile and this went red too. Both checks moved into
+	 * {@code CitizenChatter.eligible} on 2026-12-06, shared with the water queues'
+	 * complaints, and both mutations were re-run there: still red.
 	 */
 	@Test
 	public void aSpeakerOutOfRangeOrOffScreenIsSkippedAndTheScriptKeepsTime()

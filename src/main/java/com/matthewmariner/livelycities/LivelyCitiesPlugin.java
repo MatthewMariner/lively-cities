@@ -15,8 +15,10 @@ import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.BeforeRender;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
+import net.runelite.api.events.ItemContainerChanged;
 import net.runelite.api.events.MenuOpened;
 import net.runelite.api.events.MenuOptionClicked;
+import net.runelite.api.gameval.InventoryID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
@@ -163,6 +165,14 @@ public class LivelyCitiesPlugin extends Plugin
 	FrameTimings frameTimings;
 
 	/**
+	 * The last water-container counts in the player's inventory, so a change can be
+	 * told apart as a fill. Not injected: it has no collaborators, and holding it here
+	 * is what lets the game-state handler forget it on login, hop and logout. See
+	 * {@link #onItemContainerChanged}.
+	 */
+	final WaterFills waterFills = new WaterFills();
+
+	/**
 	 * {@code getGameCycle()} at the last game tick we processed.
 	 *
 	 * <p>The frame handler needs to know how far through the current game tick it
@@ -218,6 +228,9 @@ public class LivelyCitiesPlugin extends Plugin
 
 		overlayRegistry.add(chatterOverlay);
 		overlayRegistry.add(prayerOverlay);
+
+		// Enabled mid-session, the first inventory change is a first reading.
+		waterFills.forget();
 
 		// The button, unless the player has switched it off. It is the only affordance
 		// this plugin has that announces itself — everything else is a right-click
@@ -305,6 +318,8 @@ public class LivelyCitiesPlugin extends Plugin
 		// nobody is measuring any more.
 		processedGameTick = false;
 
+		waterFills.forget();
+
 		// Not blocking: invoke() runs inline on the client thread and defers
 		// otherwise. The count lands in the log either way.
 		//
@@ -342,6 +357,14 @@ public class LivelyCitiesPlugin extends Plugin
 			case LOGIN_SCREEN:
 			case LOGIN_SCREEN_AUTHENTICATOR:
 			case CONNECTION_LOST:
+				// The game sends the whole inventory again after a login or a hop, and
+				// it is a first reading, never a fill. A loading screen inside a session
+				// sends nothing new, so the counts it would have kept stay true.
+				if (state != GameState.LOADING)
+				{
+					waterFills.forget();
+				}
+
 				// The remembered right-click target is about to be a wrapper the
 				// scene has forgotten.
 				citizenMenu.forget();
@@ -536,6 +559,44 @@ public class LivelyCitiesPlugin extends Plugin
 	public void onMenuOptionClicked(MenuOptionClicked event)
 	{
 		citizenMenu.onMenuOptionClicked(event);
+	}
+
+	/**
+	 * Reads the player's own inventory for one thing: whether a container was just
+	 * filled with water ({@link WaterFills}). If it was, the scene asks the water
+	 * queues whether the player is at their water ({@link EntityScene#onWaterFill}),
+	 * and nothing happens anywhere else. Every other container, and every other
+	 * inventory change, is ignored; nothing is kept beyond the last counts and nothing
+	 * is sent anywhere.
+	 *
+	 * <p>Posted on the client thread by the client's container update. The counts are
+	 * read inline, while the container is the one the event describes; the scene call
+	 * goes through {@link ClientThread#invoke} like every other handler's.
+	 */
+	@Subscribe
+	public void onItemContainerChanged(ItemContainerChanged event)
+	{
+		if (event.getContainerId() != InventoryID.INV)
+		{
+			return;
+		}
+
+		if (!waterFills.onInventoryChanged(event.getItemContainer()))
+		{
+			return;
+		}
+
+		final WorldPoint playerLocation = playerLocation();
+		if (playerLocation == null)
+		{
+			return;
+		}
+
+		// A block lambda, for the reason startUp()'s is: only Runnable may fit.
+		clientThread.invoke(() ->
+		{
+			scene.onWaterFill(playerLocation);
+		});
 	}
 
 	/**

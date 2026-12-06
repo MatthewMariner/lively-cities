@@ -32,6 +32,12 @@ import lombok.extern.slf4j.Slf4j;
  * {@link CitizenChatter} is what decides which line is up on a given tick; this is
  * only the validated script.
  *
+ * <p>A queue's conversation may also carry a {@code waterQueue} block naming the
+ * water it queues for and what its speakers say when the player uses that water
+ * without queueing; see {@link WaterQueue}, which reads it, and
+ * {@link QueueComplaints}, which says it. A malformed block is dropped with a warn
+ * and costs the conversation nothing.
+ *
  * <p><b>Validation degrades, never throws</b>, in the same spirit as
  * {@link EntityDefinition#fromRecord}: a line whose speaker is not a citizen of the
  * same file, or whose text is blank, is dropped with a warn; an {@code everyTicks}
@@ -93,15 +99,25 @@ public final class ConversationDefinition
 	private final int everyTicks;
 	private final List<Line> lines;
 
+	@Nullable
+	private final WaterQueue waterQueue;
+
 	/**
 	 * Takes values that are already valid; {@link #readAll} is what validates. Package
 	 * visible so a test can build a script without writing JSON.
 	 */
 	ConversationDefinition(String id, int everyTicks, List<Line> lines)
 	{
+		this(id, everyTicks, lines, null);
+	}
+
+	/** The same, for a queue that complains: see {@link WaterQueue}. */
+	ConversationDefinition(String id, int everyTicks, List<Line> lines, @Nullable WaterQueue waterQueue)
+	{
 		this.id = id;
 		this.everyTicks = everyTicks;
 		this.lines = Collections.unmodifiableList(new ArrayList<>(lines));
+		this.waterQueue = waterQueue;
 	}
 
 	public String getId()
@@ -119,6 +135,17 @@ public final class ConversationDefinition
 	public List<Line> getLines()
 	{
 		return lines;
+	}
+
+	/**
+	 * @return the water this conversation's speakers queue for and their complaints,
+	 * or {@code null} for every conversation that is not a water queue (and for one
+	 * whose block was malformed)
+	 */
+	@Nullable
+	WaterQueue getWaterQueue()
+	{
+		return waterQueue;
 	}
 
 	/**
@@ -236,7 +263,11 @@ public final class ConversationDefinition
 			return null;
 		}
 
-		return new ConversationDefinition(id, everyTicks, lines);
+		// Read last, and only for a conversation that is being kept: a malformed block
+		// is dropped on its own and the script runs without it.
+		WaterQueue waterQueue = WaterQueue.read(object.get("waterQueue"), id, regionId);
+
+		return new ConversationDefinition(id, everyTicks, lines, waterQueue);
 	}
 
 	private static int everyTicks(@Nullable JsonElement element, String id, int regionId)
@@ -336,6 +367,7 @@ public final class ConversationDefinition
 	@Override
 	public String toString()
 	{
-		return "ConversationDefinition{" + id + ", every " + everyTicks + ", " + lines.size() + " line(s)}";
+		return "ConversationDefinition{" + id + ", every " + everyTicks + ", " + lines.size() + " line(s)"
+			+ (waterQueue == null ? "" : ", " + waterQueue) + "}";
 	}
 }

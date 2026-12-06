@@ -10,6 +10,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -175,6 +176,9 @@ class EntityScene
 	 */
 	private final CitizenChatter chatter;
 
+	/** The water queues' complaints; see {@link #onWaterFill}. */
+	private final QueueComplaints complaints;
+
 	/** Parsed region files, keyed by region id. */
 	private final Map<Integer, RegionDefinition> parsed = new HashMap<>();
 
@@ -310,6 +314,7 @@ class EntityScene
 		this.overrides = overrides;
 		this.timings = timings;
 		this.chatter = new CitizenChatter(config, overrides);
+		this.complaints = new QueueComplaints(chatter, new Random());
 	}
 
 	/**
@@ -459,6 +464,22 @@ class EntityScene
 		// so a citizen deactivated this tick cannot start talking on it, and one that
 		// has just spawned is asked from the position the player can already see.
 		chatter.onGameTick(inScope, playerLocation);
+
+		// After the chatter pass, so a second complaint due on a scripted slot is the
+		// line left showing rather than the one replaced.
+		complaints.onGameTick(playerLocation);
+	}
+
+	/**
+	 * The player has just filled a container with water ({@link WaterFills}). A water
+	 * queue whose water they are standing at grumbles about it, if anybody in it may
+	 * speak; anywhere else nothing happens. See {@link QueueComplaints}.
+	 *
+	 * @param playerLocation the local player's tile, never null
+	 */
+	void onWaterFill(WorldPoint playerLocation)
+	{
+		complaints.onFill(inScope, playerLocation);
 	}
 
 	/**
@@ -875,6 +896,10 @@ class EntityScene
 		// everybody; this is the clock.
 		chatter.reset();
 
+		// A second complaint waiting for its tick belongs to the scene that is going.
+		// What each queue remembers stays: a loading screen is not an apology.
+		complaints.dropPending();
+
 		if (cleared > 0)
 		{
 			log.debug("invalidated on {}: deactivated {} entity(ies)", reason, cleared);
@@ -930,6 +955,7 @@ class EntityScene
 		prayerCarriers.clear();
 		unmappedReported.clear();
 		chatter.reset();
+		complaints.reset();
 		scopeGeneration = 0;
 		reportNextPass = false;
 		instanceReported = false;
@@ -1033,6 +1059,12 @@ class EntityScene
 	int getChatterTick()
 	{
 		return chatter.getTick();
+	}
+
+	/** @return the water queues' clock, so a test can say how long ago a complaint was */
+	int getComplaintsClock()
+	{
+		return complaints.getClock();
 	}
 
 	/** @return the strollers' clock, so a test can say where a walker should be */

@@ -2700,7 +2700,25 @@
                     "speaker": "add30032-9879-42cf-ab4d-df9ffc7cd9bc",
                     "text": "She is counting. She will say when it is our turn."
                 }
-            ]
+            ],
+            "waterQueue": {
+                "objectId": 7143,
+                "footprintBL": {"x": 3210, "y": 3426, "plane": 0},
+                "footprintTR": {"x": 3211, "y": 3427, "plane": 0},
+                "complaints": [
+                    "Excuse me! There is a queue for that fountain.",
+                    "Back of the line, adventurer. It starts down there.",
+                    "Oi! We have been here since the museum opened!",
+                    "The palace has taps. Go and push in there.",
+                    "Forty buckets, and you go first. Lovely.",
+                    "There is a queue. It is us. We are the queue."
+                ],
+                "repeatComplaints": [
+                    "Again?! In the middle of the square?",
+                    "You again. Even the cat saw that.",
+                    "That is twice. I am telling the guards."
+                ]
+            }
         },
         {
             "id": "var-stroll-palace",

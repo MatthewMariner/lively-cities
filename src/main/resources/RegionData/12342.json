@@ -1294,7 +1294,25 @@
                     "speaker": "add30068-d091-4a6e-b006-b9c20ba36864",
                     "text": "That is the real danger up there. No queues."
                 }
-            ]
+            ],
+            "waterQueue": {
+                "objectId": 884,
+                "footprintBL": {"x": 3084, "y": 3502, "plane": 0},
+                "footprintTR": {"x": 3085, "y": 3503, "plane": 0},
+                "complaints": [
+                    "Oi! There is a queue. This is not the Wilderness.",
+                    "Back of the line. Save that for past the ditch.",
+                    "Excuse me! Some of us queued for that well.",
+                    "Pushing in. You have been up past the ditch, I see.",
+                    "We queue here. That is what makes it Edgeville.",
+                    "There is a line, adventurer. It is made of us."
+                ],
+                "repeatComplaints": [
+                    "Again?! Were you raised past the ditch?",
+                    "Back again. I am going to try the bank queue instead.",
+                    "Twice! Not even the skeletons up there do that."
+                ]
+            }
         }
     ]
 }

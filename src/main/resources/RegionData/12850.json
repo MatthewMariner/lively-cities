@@ -1032,7 +1032,25 @@
                     "speaker": "add30054-32cc-4896-b614-24b1ea125c50",
                     "text": "Every hero starts by being told off at this fountain."
                 }
-            ]
+            ],
+            "waterQueue": {
+                "objectId": 879,
+                "footprintBL": {"x": 3221, "y": 3210, "plane": 0},
+                "footprintTR": {"x": 3222, "y": 3211, "plane": 0},
+                "complaints": [
+                    "Excuse me, young hero. There is a queue.",
+                    "Every hero starts at the back of this line.",
+                    "They do not teach queueing at the castle, then.",
+                    "Back of the line. Even the goblins wait their turn.",
+                    "Oi! That was our water, that was.",
+                    "Little sword or not, you wait like the rest of us."
+                ],
+                "repeatComplaints": [
+                    "Again?! Did nobody tell you off last time?",
+                    "Back so soon? The fountain is not going anywhere.",
+                    "Twice now. I shall write to the castle."
+                ]
+            }
         }
     ]
 }

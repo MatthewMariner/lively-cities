@@ -739,7 +739,25 @@
                     "speaker": "add30060-fec2-4632-a695-0292a732c6f1",
                     "text": "You can have the well when I have had my turn."
                 }
-            ]
+            ],
+            "waterQueue": {
+                "objectId": 878,
+                "footprintBL": {"x": 3293, "y": 3183, "plane": 0},
+                "footprintTR": {"x": 3293, "y": 3183, "plane": 0},
+                "complaints": [
+                    "Excuse me! There is a queue, and it is hot in it.",
+                    "We are all waiting in this heat, you know.",
+                    "Back of the line. The water is free, not the manners.",
+                    "I paid ten coins at the gate to stand in this queue!",
+                    "Oi! The sun has been on my head for an hour!",
+                    "There is a queue. It is the people melting here."
+                ],
+                "repeatComplaints": [
+                    "Again?! In this heat?",
+                    "You again. They should charge you twice at the gate.",
+                    "Twice! I hope the sand gets in your boots."
+                ]
+            }
         }
     ]
 }
