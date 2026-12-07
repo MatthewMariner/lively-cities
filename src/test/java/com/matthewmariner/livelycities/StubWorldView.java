@@ -10,6 +10,9 @@ package com.matthewmariner.livelycities;
  * 18: a method this plugin has never used fails loudly the first time a test
  * reaches it, instead of quietly returning {@code null}.
  *
+ * <p>Brought up to 1.13.9 by a javap diff: that release added
+ * {@code getAmbientSoundEffects()}, which the plugin does not call.
+ *
  * <p>One method per line on purpose. This is a lookup table, not code to read.
  */
 class StubWorldView implements net.runelite.api.WorldView
@@ -24,6 +27,7 @@ class StubWorldView implements net.runelite.api.WorldView
 	@Override public boolean contains(net.runelite.api.coords.LocalPoint a0) { throw unsupported("contains"); }
 	@Override public boolean contains(net.runelite.api.coords.WorldPoint a0) { throw unsupported("contains"); }
 	@Override public net.runelite.api.Projectile createProjectile(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, net.runelite.api.Actor a10, int a11, int a12) { throw unsupported("createProjectile"); }
+	@Override public net.runelite.api.Deque<net.runelite.api.AmbientSoundEffect> getAmbientSoundEffects() { throw unsupported("getAmbientSoundEffects"); }
 	@Override public net.runelite.api.IndexedObjectSet<? extends net.runelite.api.NPC> npcs() { throw unsupported("npcs"); }
 	@Override public net.runelite.api.IndexedObjectSet<? extends net.runelite.api.Player> players() { throw unsupported("players"); }
 	@Override public net.runelite.api.IndexedObjectSet<? extends net.runelite.api.WorldEntity> worldEntities() { throw unsupported("worldEntities"); }

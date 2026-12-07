@@ -7,7 +7,7 @@
 Cosmetic townsfolk who stand, sit, work and wander through the streets of Old School
 RuneScape — client-side, purely visual, and gone the moment you switch it off.
 
-[![RuneLite](https://img.shields.io/badge/RuneLite-1.13.2-blue)](https://runelite.net)
+[![RuneLite](https://img.shields.io/badge/RuneLite-1.13.9-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-762-brightgreen)](#development)
@@ -436,7 +436,7 @@ usually decisive, and pasting it saves a round trip.
 
 ## Development
 
-Built against RuneLite client **1.13.2**, targeting Java 11 bytecode. Requires a JDK ≥ 11;
+Built against RuneLite client **1.13.9**, targeting Java 11 bytecode. Requires a JDK ≥ 11;
 the Gradle wrapper handles the rest. The version is pinned in `build.gradle` rather than
 left as `latest.release`, so this number and the ones in `./gradlew test` stay true between
 builds; bump it deliberately after an OSRS update, alongside the [cache id

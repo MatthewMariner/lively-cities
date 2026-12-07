@@ -24,7 +24,7 @@ repositories {
 // client version regardless of what this file says — see
 // docs/SUBMISSION.md#verifying-the-hub-build — so this pin affects local dev and
 // test builds only, never what actually ships.
-def runeLiteVersion = '1.13.2'
+def runeLiteVersion = '1.13.9'
 def pluginMainClass = 'com.matthewmariner.livelycities.LivelyCitiesPluginTest'
 
 dependencies {

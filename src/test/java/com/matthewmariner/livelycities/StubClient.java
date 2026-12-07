@@ -17,6 +17,10 @@ package com.matthewmariner.livelycities;
  * {@code getVarpLongValue}, {@code getServerVarpLongValue}, {@code setVarpLongValue}).
  * None of them is one the plugin calls.
  *
+ * <p>Brought up to 1.13.9 the same way: that release added {@code getAmbientSound},
+ * {@code setAmbientSound} and {@code switchJagexAccount}, and removed nothing. None
+ * of them is one the plugin calls either.
+ *
  * <p>One method per line on purpose. This is a lookup table, not code to read.
  */
 class StubClient implements net.runelite.api.Client
@@ -53,6 +57,7 @@ class StubClient implements net.runelite.api.Client
 	@Override public int get3dZoom() { throw unsupported("get3dZoom"); }
 	@Override public net.runelite.api.vars.AccountType getAccountType() { throw unsupported("getAccountType"); }
 	@Override public java.util.List<net.runelite.api.MidiRequest> getActiveMidiRequests() { throw unsupported("getActiveMidiRequests"); }
+	@Override public net.runelite.api.AmbientSoundComposition getAmbientSound() { throw unsupported("getAmbientSound"); }
 	@Override public net.runelite.api.Deque<net.runelite.api.AmbientSoundEffect> getAmbientSoundEffects() { throw unsupported("getAmbientSoundEffects"); }
 	@Override public net.runelite.api.NodeCache getAnimationCache() { throw unsupported("getAnimationCache"); }
 	@Override public java.util.function.IntPredicate getAnimationInterpolationFilter() { throw unsupported("getAnimationInterpolationFilter"); }
@@ -215,6 +220,7 @@ class StubClient implements net.runelite.api.Client
 	@Override public java.lang.String getVarcStrValue(int a0) { throw unsupported("getVarcStrValue"); }
 	@Override public long[] getVarpsLong() { throw unsupported("getVarpsLong"); }
 	@Override public long[] getServerVarpsLong() { throw unsupported("getServerVarpsLong"); }
+	@Override public void setAmbientSound(net.runelite.api.AmbientSoundComposition a0) { throw unsupported("setAmbientSound"); }
 	@Override public void setVarpValue(int a0, int a1) { throw unsupported("setVarpValue"); }
 	@Override public long getVarpLongValue(int a0) { throw unsupported("getVarpLongValue"); }
 	@Override public long getServerVarpLongValue(int a0) { throw unsupported("getServerVarpLongValue"); }
@@ -353,6 +359,7 @@ class StubClient implements net.runelite.api.Client
 	@Override public boolean isClientThread() { throw unsupported("isClientThread"); }
 	@Override public void resizeCanvas() { throw unsupported("resizeCanvas"); }
 	@Override public void setConfiguration(net.runelite.api.ClientConfiguration a0) { throw unsupported("setConfiguration"); }
+	@Override public void switchJagexAccount(java.lang.String a0, java.lang.String a1, java.lang.String a2) { throw unsupported("switchJagexAccount"); }
 	@Override public void unblockStartup() { throw unsupported("unblockStartup"); }
 
 	// --- com.jagex.oldscape.pub.OAuthApi ---
