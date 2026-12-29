@@ -109,7 +109,9 @@ public enum City
 				return config.cityEdgeville();
 			}
 		},
-	FALADOR("Falador", LivelyCitiesConfig.KEY_FALADOR, 11828, 11829, 12083, 11571)
+	// 12084 is the east bank's side of the city and holds nothing but the nostalgia
+	// market's eastern stalls.
+	FALADOR("Falador", LivelyCitiesConfig.KEY_FALADOR, 11828, 11829, 12083, 11571, 12084)
 		{
 			@Override
 			boolean enabledIn(LivelyCitiesConfig config)

@@ -68,7 +68,9 @@ public class ShippedConversationLintTest
 	 * three by the south-east pillar, the two by the north-east one and two couples);
 	 * twenty-five since Ardougne's market square (issue #8, 2026-12-05), which adds four
 	 * in a new file, {@code 10547.json} (the silk stall, the gem stall, the gossip in the
-	 * middle of the square and the couple on its ring).
+	 * middle of the square and the couple on its ring); thirty-one since the nostalgia
+	 * markets (NOTICE item 21, 2026-12-28), whose six haggles are one in {@code 11828.json}, two in
+	 * {@code 12084.json} and three in {@code 12597.json}.
 	 * Mutation: an over-long line in {@code fal-pump-queue} turned this red on that data
 	 * (2026-10-14), and the same in {@code ge-booth-queue} did on the Grand Exchange's
 	 * (2026-10-15).
@@ -86,7 +88,7 @@ public class ShippedConversationLintTest
 
 		assertTrue(conversations + " shipped conversation(s) checked; broken: " + violations,
 			violations.isEmpty());
-		assertEquals("shipped conversations checked", 25, conversations);
+		assertEquals("shipped conversations checked", 31, conversations);
 	}
 
 	/**

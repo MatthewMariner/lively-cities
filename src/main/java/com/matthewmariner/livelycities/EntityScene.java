@@ -596,6 +596,7 @@ class EntityScene
 
 		// Read once per pass like the other dials. Default false — see the config item.
 		boolean cameosAllowed = config.cameos();
+		boolean marketsAllowed = config.nostalgiaMarkets();
 
 		List<LivelyEntity> candidates = new ArrayList<>();
 		int offByConfig = 0;
@@ -614,7 +615,7 @@ class EntityScene
 			{
 				continue;
 			}
-			if (!allowedByConfig(entity, density, hiddenUuids, cameosAllowed))
+			if (!allowedByConfig(entity, density, hiddenUuids, cameosAllowed, marketsAllowed))
 			{
 				// Not a candidate, so the deactivate pass below despawns it. That
 				// is the whole mechanism behind "unticking a city takes effect
@@ -822,7 +823,7 @@ class EntityScene
 				// a log.
 				String summary = "Lively Cities: player at {} (region {}) — regions {}, "
 					+ "{} definitions in scope ({} of them echoes), {} active ({} echoes), {} walking, "
-					+ "{} switched off by the city/density/cameo settings, "
+					+ "{} switched off by the city/density/cameo/market settings, "
 					+ "{} entity(ies) skipped because the collision map would not vouch for their tile, "
 					+ "{} beyond the {}-tile cull or off-plane, {} deferred by the {}-object cap, "
 					+ "{} model build(s) held over by the {}-per-pass build budget, {} unbuildable";
@@ -1252,7 +1253,8 @@ class EntityScene
 		LivelyEntity entity,
 		CrowdDensity density,
 		Set<UUID> hiddenUuids,
-		boolean cameosAllowed)
+		boolean cameosAllowed,
+		boolean marketsAllowed)
 	{
 		EntityDefinition definition = entity.getDefinition();
 
@@ -1288,6 +1290,13 @@ class EntityScene
 			return false;
 		}
 
+		// The third opt-in, gated apart from the city for the same reason: a market
+		// figure is player-shaped too.
+		if (definition.isMarket() && !marketsAllowed)
+		{
+			return false;
+		}
+
 		int regionId = definition.getCityRegionId();
 		if (City.of(regionId) == null && unmappedReported.add(regionId))
 		{
@@ -1303,14 +1312,16 @@ class EntityScene
 	}
 
 	/**
-	 * Whether the crowd-density dial keeps this wrapper: by its conversation's key if it
-	 * has a line in one, by its own uuid otherwise. Static and package-visible so
+	 * Whether the crowd-density dial keeps this wrapper: a nostalgia-market figure by the
+	 * level it names, and that wins over any conversation it is in; anything else by its
+	 * conversation's key if it has a line in one, by its own uuid otherwise. Static and package-visible so
 	 * {@code ConversationThinningTest} can put every shipped record through the same
 	 * call the visibility pass makes.
 	 */
 	static boolean keptByDensity(LivelyEntity entity, CrowdDensity density)
 	{
-		return density.keeps(entity.thinningHash());
+		CrowdDensity from = entity.getDefinition().getMarketDensity();
+		return from != null ? density.reaches(from) : density.keeps(entity.thinningHash());
 	}
 
 	/**
@@ -1318,7 +1329,7 @@ class EntityScene
 	 * only of the entities whose tile <b>this plugin</b> chose rather than a human
 	 * standing on it in game.
 	 *
-	 * <p>Two such kinds, and they are disjoint:
+	 * <p>Three such kinds, and they are disjoint:
 	 * <ul>
 	 *   <li><b>An echo</b>, whose tile is arithmetic. {@link CitizenEcho#isPlaceable}
 	 *       owns that case, including its wander-box fallback for
@@ -1331,6 +1342,9 @@ class EntityScene
 	 *       before. In practice that is the tick the scene finishes building, because
 	 *       an entity outside the loaded scene has already failed
 	 *       {@code LocalPoint.fromWorld} in {@code LivelyEntity.spawn}.</li>
+	 *   <li><b>A market seller</b>, whose tile was read off a drawn map of the 2007
+	 *       market, on the cameo's terms. A buyer is not asked: it walks a route, and
+	 *       the tile here would be its anchor rather than where it is.</li>
 	 * </ul>
 	 *
 	 * <p>The failure mode this buys is the right one: a cameo standing inside a bank
@@ -1343,7 +1357,7 @@ class EntityScene
 	 */
 	private static boolean groundIsUsable(WorldView worldView, EntityDefinition definition)
 	{
-		if (definition.isCameo())
+		if (definition.isCameo() || (definition.isMarket() && definition.getRoute() == null))
 		{
 			return StandableGround.verdict(worldView, definition.getWorldLocation())
 				== StandableGround.Verdict.STANDABLE;

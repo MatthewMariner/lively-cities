@@ -74,9 +74,14 @@ public class CitizenDirectoryTest
 		}
 
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals("and the nine cards between them account for every shipped citizen",
+		// The market figures are counted apart (NOTICE item 21), so this did not move.
+		assertEquals("and the nine cards between them account for every ordinary citizen",
 			414, total);
-		assertEquals("which is also how many the index holds", 414, directory.size());
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("Falador's market", 60, directory.marketCount(City.FALADOR));
+		assertEquals("Varrock's market", 29, directory.marketCount(City.VARROCK));
+		assertEquals("and nowhere else has one", 0, directory.marketCount(City.LUMBRIDGE));
+		assertEquals("the index holds both", 503, directory.size());
 	}
 
 	/**
@@ -124,7 +129,8 @@ public class CitizenDirectoryTest
 		// Varrock's added 14 more; 308 until Draynor's added 12 more; 320 until the four
 		// other water queues added 24 more.
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals("a walk that checked nothing would pass", 414, checked);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("a walk that checked nothing would pass", 503, checked);
 	}
 
 	/**
@@ -185,7 +191,8 @@ public class CitizenDirectoryTest
 			assertNotNull(directory.find(uuid));
 		}
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals("the fixture has to have asked about something", 414,
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("the fixture has to have asked about something", 503,
 			directory.authoredUuids().size());
 
 		assertFalse("414 authored lookups must not have derived a single echo",
@@ -341,7 +348,8 @@ public class CitizenDirectoryTest
 		assertEquals("a uuid in two files is a row that names whichever city won: "
 			+ duplicates, 0, duplicates.size());
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals(414, seen.size());
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals(503, seen.size());
 	}
 
 	private static CitizenDirectory shipped()

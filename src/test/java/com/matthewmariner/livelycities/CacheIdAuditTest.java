@@ -47,13 +47,15 @@ public class CacheIdAuditTest
 		CacheIdAudit.DatasetIds dataset = CacheIdAudit.collect(loader);
 
 		// 27 until Ardougne claimed its market square, 10547 (issue #8).
-		assertEquals("every City-claimed region has to load", 28, dataset.regionsLoaded);
+		// 28 until Falador claimed 12084 for its market (NOTICE item 21).
+		assertEquals("every City-claimed region has to load", 29, dataset.regionsLoaded);
 		assertEquals("collect() must see exactly the raw dataset's distinct model ids",
 			ShippedModelIds.distinct(), dataset.modelIds);
 		// 324 until the Falador set pieces (NOTICE item 14) brought two buckets, a
 		// multicannon and a flagpole, and 325 until the women's chin 437 (issue #9).
 		// 329 until the town strays (NOTICE item 20) brought 13 new model ids.
-		assertEquals(342, dataset.modelIds.size());
+		// 342 until the markets (NOTICE item 21) brought eleven armour and weapon models.
+		assertEquals(353, dataset.modelIds.size());
 	}
 
 	/**
@@ -99,8 +101,10 @@ public class CacheIdAuditTest
 			ShippedModelIds.distinctNpcAppearanceIds(), dataset.npcAppearanceIds);
 		// 7 until the Falador set pieces (NOTICE item 14) dressed their protest as eight
 		// of the game's Protesters and one ghost protester.
-		assertEquals("the six cameos' NPC ids, the one \"Rufus\" wears and the protest's nine",
-			16, dataset.npcAppearanceIds.size());
+		// 16 until the nostalgia markets (NOTICE item 21) wore 33 more.
+		assertEquals("the six cameos' NPC ids, the one \"Rufus\" wears, the protest's nine and "
+				+ "the markets' thirty-three",
+			49, dataset.npcAppearanceIds.size());
 		// Collections.disjoint, not containsAll: the message claims a property of every
 		// element, and containsAll() only says "not all of them" — one stray id landing
 		// in modelIds would have gone on passing as long as a second one did not.

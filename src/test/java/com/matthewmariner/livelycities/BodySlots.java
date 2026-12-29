@@ -168,7 +168,9 @@ final class BodySlots
 		21812, 23905, 24472, 24476, 24840, 25668, 25669, 26125, 27628, 27639, 28285, 28346, 28512, 31783,
 		32204, 36939, 54165, 56179, 56184, 56218,
 		// The town strays (NOTICE item 20), measured below.
-		9831, 26260, 55847, 61972, 61974, 61976, 61978);
+		9831, 26260, 55847, 61972, 61974, 61976, 61978,
+		// The markets' dragon platelegs (NOTICE item 21), y -114..-18 like 28285.
+		5024);
 
 	/** Reaches the tile plane: a boot, a shoe, a sandal, a hem that is on the floor. */
 	static final Set<Integer> FEET = set(
@@ -178,7 +180,9 @@ final class BodySlots
 		19950, 19995, 20040, 20273, 23905, 24441, 24443, 24840, 25650, 25651, 25858, 26119, 27628, 31783,
 		32204, 32751, 36939, 41886, 56179, 56184,
 		// The town strays (NOTICE item 20), measured below.
-		9831, 26260, 26851, 26873, 26874, 55847, 55851, 61972, 61974, 61976, 61978, 61984, 61985);
+		9831, 26260, 26851, 26873, 26874, 55847, 55851, 61972, 61974, 61976, 61978, 61984, 61985,
+		// The markets' boots (NOTICE item 21), y -19..6.
+		4954);
 
 	/** Fills {@code y = -95} out at {@code |x| >= 25}: a hand, a gauntlet, a long sleeve. */
 	static final Set<Integer> HANDS = set(
@@ -211,7 +215,10 @@ final class BodySlots
 		// The set pieces' buckets (2026-10-14, `ct model` against OpenRS2 cache #2740): 543
 		// is the bucket in the right hand, X -58..-21, and 17371 its mirror in the left,
 		// X 21..58. Neither crosses the spine.
-		543, 17371);
+		543, 17371,
+		// The markets (NOTICE item 21, 2026-12-28): the abyssal whip 5409, X -38..-22, and
+		// two shields on the left arm, 565 X 24..51 and 486 X 23..48.
+		486, 565, 5409);
 
 	/**
 	 * The {@link #HELD_PROP}s that ride the <b>right hand</b>, so a pose that lifts the
@@ -227,7 +234,9 @@ final class BodySlots
 	 */
 	static final Set<Integer> RIGHT_HAND_PROP = set(
 		491, 509, 510, 539, 540, 543, 546, 562, 563, 4045, 4591, 7368, 18541, 23178,
-		25685, 31889, 46747);
+		25685, 31889, 46747,
+		// The whip is label 50 to 64: the hand and the lash hanging off it.
+		5409);
 
 	/**
 	 * The rest of {@link #HELD_PROP}, listed so that a new held prop has to be put on one
@@ -238,7 +247,9 @@ final class BodySlots
 	 * scenery model 24884 has no labels at all.
 	 */
 	static final Set<Integer> OTHER_HELD_PROP = set(
-		238, 2990, 2992, 2993, 7723, 17371, 23179, 24884, 25684, 27650, 31911, 56217);
+		238, 2990, 2992, 2993, 7723, 17371, 23179, 24884, 25684, 27650, 31911, 56217,
+		// Both shields are label 28 throughout.
+		486, 565);
 
 	/**
 	 * Body geometry that fills none of the three slots: heads, hair, hats, torsos, arms, capes.
@@ -262,7 +273,11 @@ final class BodySlots
 		11766, 11809, 11811, 12137, 12735, 14373, 15007, 15103, 15939, 16519, 18086, 18167, 18546, 18554,
 		18914, 20276, 20281, 21886, 23957, 24456, 24458, 24482, 24484, 25643, 25675, 25676, 26120, 26130,
 		26619, 26630, 26632, 26634, 27139, 27154, 27619, 28515, 31794, 31805, 34283, 41801, 41802, 54275,
-		56095, 56138, 56187);
+		56095, 56138, 56187,
+		// The markets' armour (NOTICE item 21): platebody 3379 and its trim 3330, chainbody
+		// 3820, arms 156, the med helm's horns 239 (y -204..-190, no skin) and the full helm
+		// 218 (y -210..-164, no skin), which is one of FULL_HELMS.
+		156, 218, 239, 3330, 3379, 3820);
 
 	/**
 	 * A head: the model that carries a citizen's face. A <b>subset of {@link #NO_SLOT}</b>
@@ -375,6 +390,12 @@ final class BodySlots
 	 * that as the one legitimate zero.
 	 */
 	static final int FULL_HELM = 229;
+
+	/**
+	 * {@link #FULL_HELM}, and the rune full helm the markets' trimmed-armour sellers wear
+	 * (NOTICE item 21): {@code -210..-164}, no skin in it, so it replaces a head too.
+	 */
+	static final Set<Integer> FULL_HELMS = set(218, FULL_HELM);
 
 	/**
 	 * @return the colour a record must aim a {@code modelRecolorFind} slot at to repaint

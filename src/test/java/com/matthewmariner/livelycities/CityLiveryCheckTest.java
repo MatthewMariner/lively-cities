@@ -317,7 +317,7 @@ public class CityLiveryCheckTest
 			// one of them must not resolve.
 			String uuid = entity.getUuid().toString();
 			if (entity.getName() != null && !uuid.startsWith(MARKER) && !uuid.startsWith("add3")
-				&& !uuid.startsWith("add4"))
+				&& !uuid.startsWith("add4") && !entity.isMarket())
 			{
 				donors.put(entity.getName(), entity.getRegionId());
 			}
@@ -1332,7 +1332,7 @@ public class CityLiveryCheckTest
 			// strays made her look proven again until they were excluded too.
 			if (entity.getType().isCitizen()
 				&& !uuid.startsWith("add1") && !uuid.startsWith(MARKER)
-				&& !uuid.startsWith("add3") && !uuid.startsWith("add4"))
+				&& !uuid.startsWith("add3") && !uuid.startsWith("add4") && !entity.isMarket())
 			{
 				proven.add(entity);
 			}
@@ -1561,7 +1561,8 @@ public class CityLiveryCheckTest
 		for (EntityDefinition entity : shipped())
 		{
 			if (entity.getUuid().toString().startsWith("add3")
-				|| entity.getUuid().toString().startsWith("add4") || entity.isCameo())
+				|| entity.getUuid().toString().startsWith("add4") || entity.isMarket()
+				|| entity.isCameo())
 			{
 				continue;
 			}

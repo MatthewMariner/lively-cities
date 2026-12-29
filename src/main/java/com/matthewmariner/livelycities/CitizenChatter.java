@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import javax.annotation.Nullable;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Constants;
 import net.runelite.api.coords.WorldPoint;
@@ -211,6 +212,29 @@ final class CitizenChatter
 	 */
 	static final int REMARK_CHANCE_PERCENT = 25;
 
+	/**
+	 * Game ticks between a <b>nostalgia-market</b> figure's chances to call out, at the
+	 * default cadence: 20, i.e. 12 seconds. With {@link #MARKET_CHANCE_PERCENT} that is a
+	 * call about every 15 seconds each. A street market was loud, and at the ordinary
+	 * cadence a seller would speak once in four minutes. Scaled by the same dial as
+	 * everything else, see {@link #marketIntervalTicks}.
+	 */
+	static final int MARKET_INTERVAL_TICKS = 20;
+
+	/**
+	 * The chance a market figure calls out on its due tick. Under 100 on purpose: the
+	 * slots below are short of the crowd, and with a fixed turn the same few sellers
+	 * would win them on every lap and the rest would never be heard.
+	 */
+	static final int MARKET_CHANCE_PERCENT = 80;
+
+	/**
+	 * Market lines on screen at once: 5, counted apart from
+	 * {@code maxConcurrentRemarks}. Apart, because sharing one budget would let a loud
+	 * market silence the townsfolk around it for good.
+	 */
+	static final int MARKET_MAX_CONCURRENT = 5;
+
 	private final LivelyCitiesConfig config;
 	private final CitizenOverrides overrides;
 
@@ -227,6 +251,9 @@ final class CitizenChatter
 	 * than one per pass. The pass runs every game tick over every entity in scope.
 	 */
 	private final List<LivelyEntity> candidates = new ArrayList<>();
+
+	/** {@link #candidates}, for the market figures, which fill slots of their own. */
+	private final List<LivelyEntity> marketCandidates = new ArrayList<>();
 
 	/**
 	 * The conversations with a speaker in this pass's entity list, each once.
@@ -269,8 +296,13 @@ final class CitizenChatter
 
 		Set<UUID> muted = overrides.mutedUuids();
 
+		int marketInterval = marketIntervalTicks(config.remarkIntervalTicks());
+		int marketDwell = Math.min(dwell, marketInterval - 1);
+
 		int talking = 0;
+		int marketTalking = 0;
 		candidates.clear();
+		marketCandidates.clear();
 		scheduled.clear();
 
 		// Expire and count everybody first. A remark ending this tick must not hold a
@@ -297,7 +329,14 @@ final class CitizenChatter
 
 			if (remarks.isTalking())
 			{
-				talking++;
+				if (entity.getDefinition().isMarket())
+				{
+					marketTalking++;
+				}
+				else
+				{
+					talking++;
+				}
 			}
 
 			// Each conversation once, however many of its speakers are in scope.
@@ -318,9 +357,17 @@ final class CitizenChatter
 		int lines = 0;
 		for (int i = 0; i < scheduled.size(); i++)
 		{
-			if (placeLine(scheduled.get(i), playerLocation, muted, radius, dwell))
+			LivelyEntity started = placeLine(scheduled.get(i), playerLocation, muted, radius, dwell);
+			if (started != null)
 			{
-				talking++;
+				if (started.getDefinition().isMarket())
+				{
+					marketTalking++;
+				}
+				else
+				{
+					talking++;
+				}
 				lines++;
 			}
 		}
@@ -351,7 +398,8 @@ final class CitizenChatter
 				continue;
 			}
 
-			if (!remarks.dueAt(tick, interval))
+			boolean market = entity.getDefinition().isMarket();
+			if (!remarks.dueAt(tick, market ? marketInterval : interval))
 			{
 				continue;
 			}
@@ -363,9 +411,9 @@ final class CitizenChatter
 
 			// Rolled for every eligible citizen, before the cap — see
 			// CitizenRemarks.rolls.
-			if (remarks.rolls(REMARK_CHANCE_PERCENT))
+			if (remarks.rolls(market ? MARKET_CHANCE_PERCENT : REMARK_CHANCE_PERCENT))
 			{
-				candidates.add(entity);
+				(market ? marketCandidates : candidates).add(entity);
 			}
 		}
 
@@ -375,6 +423,23 @@ final class CitizenChatter
 				lines, talking, cap);
 		}
 
+		return fill(candidates, talking, cap, dwell, playerLocation)
+			+ fill(marketCandidates, marketTalking, MARKET_MAX_CONCURRENT, marketDwell, playerLocation);
+	}
+
+	/**
+	 * Starts remarks until a budget is full.
+	 *
+	 * @param talking how many of this kind are already up
+	 * @return how many are up when this returns
+	 */
+	private int fill(
+		List<LivelyEntity> candidates,
+		int talking,
+		int cap,
+		int dwell,
+		WorldPoint playerLocation)
+	{
 		if (candidates.isEmpty() || talking >= cap)
 		{
 			return talking;
@@ -414,10 +479,11 @@ final class CitizenChatter
 	 * to the next line. The script keeps time whoever is listening. A full cap is not
 	 * a reason to skip one: see the class javadoc.
 	 *
-	 * @return true if this put a new bubble on screen; a speaker already talking has
-	 * its bubble replaced, which adds none
+	 * @return the speaker, if this put a new bubble on screen, or {@code null}; a speaker
+	 * already talking has its bubble replaced, which adds none
 	 */
-	private boolean placeLine(
+	@Nullable
+	private LivelyEntity placeLine(
 		Conversation conversation,
 		WorldPoint playerLocation,
 		Set<UUID> muted,
@@ -428,25 +494,25 @@ final class CitizenChatter
 			conversation.getDefinition().getEveryTicks(), config.remarkIntervalTicks());
 		if (Math.floorMod(tick, step) != 0)
 		{
-			return false;
+			return null;
 		}
 
 		int line = lineIndexAt(tick, step, conversation.size());
 		LivelyEntity speaker = conversation.speakerOf(line);
 		if (speaker == null)
 		{
-			return false;
+			return null;
 		}
 
 		if (!eligible(speaker, playerLocation, muted, radius))
 		{
-			return false;
+			return null;
 		}
 
 		CitizenRemarks remarks = speaker.getRemarks();
 		boolean already = remarks.isTalking();
 		remarks.sayLine(conversation.textOf(line), tick, conversationDwellTicks(dwell, step));
-		return !already;
+		return already ? null : speaker;
 	}
 
 	/**
@@ -547,6 +613,7 @@ final class CitizenChatter
 	{
 		tick = 0;
 		candidates.clear();
+		marketCandidates.clear();
 		scheduled.clear();
 	}
 
@@ -568,6 +635,18 @@ final class CitizenChatter
 	static int effectiveIntervalTicks(int requested)
 	{
 		return clamp(requested, MIN_ROLL_INTERVAL_TICKS, MAX_ROLL_INTERVAL_TICKS);
+	}
+
+	/**
+	 * {@link #MARKET_INTERVAL_TICKS} scaled by the user's dial, like a conversation's
+	 * step, so "Chance every" quiets a market along with everything else. Floored at
+	 * {@link #MIN_ROLL_INTERVAL_TICKS}, which leaves room for a readable dwell.
+	 */
+	static int marketIntervalTicks(int requestedInterval)
+	{
+		int scaled = Math.round((float) MARKET_INTERVAL_TICKS
+			* effectiveIntervalTicks(requestedInterval) / DEFAULT_ROLL_INTERVAL_TICKS);
+		return Math.max(MIN_ROLL_INTERVAL_TICKS, scaled);
 	}
 
 	/**

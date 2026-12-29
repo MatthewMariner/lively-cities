@@ -457,7 +457,8 @@ final class CitizenEcho
 			return NONE;
 		}
 
-		if (source.isCameo())
+		// A market figure is opt-in on the same terms, so it seeds nothing either.
+		if (source.isCameo() || source.isMarket())
 		{
 			// A cameo is opt-in content behind its own checkbox, and an echo is not:
 			// it is gated on the crowd density and on its source's city, and nothing

@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.13.9-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-762-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-782-brightgreen)](#development)
 
 </div>
 
@@ -32,21 +32,22 @@ Varrock square has a handful of guards and a general store. Falador's streets ar
 Lumbridge is a castle with nobody in it. The world is beautifully built and almost entirely
 unpopulated, and once you notice it you cannot stop noticing it.
 
-Lively Cities adds **458 hand-placed figures** across **28 regions** — a fletching apprentice
+Lively Cities adds **547 hand-placed figures** across **29 regions** — a fletching apprentice
 working at her bench, a drunken peasant near the tavern, two thieves sitting on a wall in
 Varrock, a squirrel, a rat, someone cooking over a fire. Some stand, some sit, some walk a
 route. They talk occasionally. Every town also has its strays: a stray dog or two, a few
 cats (some asleep where they lie) and an animal or two that belong to the place, like the
-gulls on the Draynor and Catherby shores or a lizard in Al Kharid. They are entirely local to your client: no packets, no server
+gulls on the Draynor and Catherby shores or a lizard in Al Kharid. 89 of them are the
+[2007 street markets](#settings), hidden until you ask for them. They are entirely local to your client: no packets, no server
 load, and **nothing another player can see**.
 
 | | |
 |---|---|
-| **458 entities** | 414 citizens + 44 pieces of scenery |
-| **102 wander**, 22 stroll, 290 stand still | the twenty-two walk eight fixed loops, two through Falador, two through Varrock, two round the Grand Exchange and two round Ardougne's market square, most of them in couples; 5 of the 290 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
-| **9 places** | Varrock (123), Lumbridge (47), Falador (59), Al Kharid (35), Ardougne (56), Catherby (30), Draynor (43), the Grand Exchange (30), Edgeville (35) |
+| **547 entities** | 414 citizens + 89 market traders + 44 pieces of scenery |
+| **102 wander**, 26 stroll, 375 stand still | the twenty-six walk twelve fixed loops, two through Falador, two through Varrock, two round the Grand Exchange, two round Ardougne's market square and four through the markets, most of them in couples; 5 of the 375 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
+| **9 places** | Varrock (152), Lumbridge (47), Falador (119), Al Kharid (35), Ardougne (56), Catherby (30), Draynor (43), the Grand Exchange (30), Edgeville (35) |
 | **A colour per city** | Varrock's gold, Falador's white, Lumbridge's blue, Ardougne's red — measured off the game's own banners and armour. The other four liveried cities have no heraldry of their own, so their colours are named choices instead, and Edgeville has no livery at all |
-| **465 at Crowded** | an optional density that adds 51 derived extras on top |
+| **465 at Crowded** | the 414 citizens at an optional density that adds 51 derived extras on top |
 
 <!-- SCREENSHOT: a close-up of two or three citizens with distinct appearances, ideally one
      mid-walk. Save as docs/img/citizens.png and replace with:
@@ -114,6 +115,16 @@ was having none.
 same people are always the ones kept, so a street looks the same every time you walk down it
 rather than reshuffling every login. `Crowded` goes the other way and adds derived extras.
 
+**Nostalgia markets** — off by default. Brings back the 2007 street markets: 58 sellers in
+Falador, from the park to the east bank, and 27 around Varrock's west bank, with a buyer
+walking each from `Normal` and a second from `Full`. They stand in dragon, trimmed rune, Barrows and dragonhide, a few in a party hat
+or a santa hat, and call out goods at the prices of October and November 2007, haggling with each other
+now and then. How many turn up follows **Crowd density**: 12, 24, 42 or 58 sellers in Falador and 6,
+10, 20 or 27 in Varrock, and the goods each market was famous for are the last to go. They are off
+by default because a crowd in player gear could be taken for one. Their names are their trade
+("Whip seller"), Examine says what the item went for and that it is not a real player, and
+none of them can be traded with. The side panel's Falador and Varrock cards have the same switch.
+
 **Show sidebar button** — on by default. Untick it and the button leaves RuneLite's sidebar
 straight away; tick it and it comes back. Nothing else changes. With it off, the one thing you
 cannot do is restore a single hidden or muted citizen, because that list lives in the panel;
@@ -146,6 +157,12 @@ Chatter. Magenta is the plugin's own colour, the same as the right-click menu. Y
 overhead lines in the game's overhead yellow so the street blends in, and keeps a small magenta
 `*` in front of every line so a citizen can still be told from a real player. It applies on the
 next frame, with no restart. The right-click menu stays magenta in both.
+
+**Flashing market colours** — off by default. Lets some market sellers call out in the old red,
+green, cyan, flashing and glowing text. The magenta `*` stays in front of every coloured line.
+The old wave, shake, scroll and slide are there with this off or on. The market has its own
+limit of five random calls at once, apart from **At most on screen** (a haggle can add a line), and **Chance every** slows it down
+with everybody else.
 
 **The water queues notice queue-jumpers.** Six towns have a queue at their water: Falador's
 pump, the south-west piece of Varrock square's fountain, Lumbridge's south fountain, and the
@@ -197,8 +214,8 @@ This is the part that matters more than the citizens, and it is deliberate.
   half a percent of one frame. That figure is from 2026-08-29, at 184 entities; the
   dataset held 311 after the 2026-09-01 livery pass, 388 after the Falador,
   Varrock and Draynor set pieces of 2026-10-14 and the four other water queues of 2026-10-15,
-  held 408 after Ardougne's market square of 2026-12-05, and holds 458 since the town strays
-  of 2026-12-06, and it has not been re-measured — that needs a live client and is
+  held 408 after Ardougne's market square of 2026-12-05, and held 458 after the town strays
+  of 2026-12-06 and holds 547 with the nostalgia markets, and it has not been re-measured — that needs a live client and is
   outstanding.
   `./gradlew runWithTimings` reproduces it.
 
@@ -223,7 +240,7 @@ revived. The demand outlived the maintenance by well over a year.
 retained — that data is hundreds of hours of walking around Gielinor deciding where a person
 should stand, and throwing it away would have been vandalism. See [NOTICE](NOTICE) for exactly
 what is derived: the dataset, the animation-name table, the model lighting constants, and the
-twenty modifications we have made to their data.
+twenty-one modifications we have made to their data.
 
 What is new is everything that stops it dying the same way:
 
@@ -248,7 +265,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **762 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **782 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -258,11 +275,12 @@ What is new is everything that stops it dying the same way:
 Stated plainly, because you will find them anyway.
 
 - **The dataset is still lopsided, and it is nine places rather than twenty-four.**
-  414 citizens for the whole game, 89 of them in Varrock. It is a good deal less lopsided
+  414 citizens for the whole game (the market traders aside), 89 of them in Varrock. It is a good deal less lopsided
   than it was — Varrock held 44% of the roster before the 2026-09-01 livery pass and holds
   26% after it — but Varrock is still the flagship, and its centre is the one part of the
   map that pass could not add to: the densest thirty-tile window in the dataset is on
-  Varrock square and already holds 91 authored entities against an object cap of 98. (The
+  Varrock square and already holds 91 authored entities against an object cap of 98 (all 98 with the markets on at
+  `Crowded`). (The
   pass did add eight records to Varrock overall — seven in the church, region 12854, and
   one east of the east gate, region 13109 — just none of them in the square itself.)
 
@@ -321,7 +339,7 @@ Stated plainly, because you will find them anyway.
   executes nothing. There is no script engine here and none is planned. The five records
   (Eugene in Edgeville, the Assistant Apothecary and the Gardener in Varrock, Mike in
   Lumbridge, Emme in Varrock) therefore stand exactly where they were placed, playing their
-  idle animation, indistinguishable in behaviour from the 285 `StationaryCitizen`s. The field
+  idle animation, indistinguishable in behaviour from the 370 `StationaryCitizen`s. The field
   is carried through the loader rather than dropped so that the shipped files stay a faithful
   copy of the format they came from — see `EntityRecord`, which says the same thing at the
   field. Anything a reader might think those five do, they do not.
@@ -416,6 +434,10 @@ Stated plainly, because you will find them anyway.
   be rearranged without moving a skin tone onto a garment or moving the game's own face
   colour off the slot the author put it on, and if its source is not sitting on
   something, holding something, or lined up against a piece of scenery.
+- **The market tiles have not been walked on either.** All 85 sellers were checked offline
+  against the game's collision map, and a seller whose tile the live map will not vouch for is
+  not shown. Prices come from archived 2007 price guides; an item with no price on
+  record says "offer" rather than a made-up number.
 - **The cameo tiles have not been walked on.** The six were first placed off the Grand
   Exchange's wiki map, and their crew's wedge (2026-10-15) has been checked offline against the
   game's collision map tile by tile, but nobody has stood there to look. To stop that becoming a figure inside a bank booth, a cameo
@@ -443,7 +465,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 762 tests
+./gradlew build            # compile and run the 782 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)

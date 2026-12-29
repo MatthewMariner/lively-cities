@@ -103,7 +103,7 @@ public class AnimationSkeletonTest
 	 * every one of them an animal carrying a stand and a walk (the sleeping cats walk
 	 * on {@code KittenWalk} when anything asks them to move).
 	 */
-	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 370;
+	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 374;
 
 	/**
 	 * The one that would have caught all thirteen.
@@ -193,7 +193,7 @@ public class AnimationSkeletonTest
 	 * <p>368 until the town strays (NOTICE item 20, 2026-12-06) added 50, all on animal
 	 * bodies an NPC in the cache is built from, so all 50 landed here too.
 	 */
-	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 418;
+	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 507;
 
 	/**
 	 * The other side of that split, pinned so it cannot quietly grow.
@@ -419,12 +419,14 @@ public class AnimationSkeletonTest
 		// dog (1491), crow (1534) and duck (1539) rigs.
 		assertEquals("distinct framemaps across the model table", 32, framemaps.size());
 		// 341 until the town strays (NOTICE item 20) brought thirteen animal bodies.
-		assertEquals("shipped model ids with a rig recorded", 354, ModelSkeletons.all().size());
+		// 354 until the nostalgia markets (NOTICE item 21) brought eleven human models.
+		assertEquals("shipped model ids with a rig recorded", 365, ModelSkeletons.all().size());
 		// 36 and 7 until the Falador set pieces (NOTICE item 14): four model ids on no NPC
 		// (the two buckets, the multicannon and the flagpole) and nine Protester bodies.
 		assertEquals("shipped model ids no NPC is built out of, so no rig can be inferred",
 			40, ModelSkeletons.NO_NPC_EVIDENCE.size());
-		assertEquals("npcAppearanceId bodies", 16, ModelSkeletons.bodies().size());
+		// 16 until the nostalgia markets (NOTICE item 21) wore 33 more.
+		assertEquals("npcAppearanceId bodies", 49, ModelSkeletons.bodies().size());
 
 		// One per record that was actually found wrong by this table, so a flattening
 		// fails with the name of the thing it would have stopped catching.
@@ -505,7 +507,8 @@ public class AnimationSkeletonTest
 		// with the women's chin 437 (GitHub issue #9), which is on the human rig.
 		// 291 until the town strays (NOTICE item 20) brought 13 new model ids, each
 		// rigged.
-		assertEquals("shipped model ids with a rig recorded", 304, rigged);
+		// 304 until the markets' eleven (NOTICE item 21), all human.
+		assertEquals("shipped model ids with a rig recorded", 315, rigged);
 		assertEquals("shipped model ids no NPC is built out of", 38, unriggable);
 		assertEquals("and the two buckets have to account for the whole dataset",
 			ShippedModelIds.distinct().size(), rigged + unriggable);

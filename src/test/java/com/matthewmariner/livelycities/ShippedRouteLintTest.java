@@ -81,7 +81,9 @@ public class ShippedRouteLintTest
 	 * and the east road in from the Varrock gate, and six of its own townsfolk to walk them,
 	 * in {@code 12598.json}; eight and twenty-two since Ardougne's market square
 	 * (issue #8, 2026-12-05), which adds a ring round the open middle of the square and a
-	 * round of the stall blocks, and a couple and two solo walkers, in {@code 10547.json}.
+	 * round of the stall blocks, and a couple and two solo walkers, in {@code 10547.json};
+	 * twelve and twenty-six since the nostalgia markets (NOTICE item 21, 2026-12-28), one buyer each
+	 * on two loops in {@code 11828.json} and two in {@code 12597.json}.
 	 * Mutation: moving Sabine's anchor 30 tiles east, out of reach of
 	 * the west loop's first waypoint, turned this red on that data (2026-10-14); moving
 	 * Deverell's anchor from 3160,3502 to 3130,3502, 47 tiles from the ring's east side, did
@@ -102,8 +104,8 @@ public class ShippedRouteLintTest
 
 		assertTrue(checked[0] + " shipped route(s) and " + checked[1] + " walker(s) checked; broken: "
 			+ violations, violations.isEmpty());
-		assertEquals("shipped routes checked", 8, checked[0]);
-		assertEquals("shipped walkers checked", 22, checked[1]);
+		assertEquals("shipped routes checked", 12, checked[0]);
+		assertEquals("shipped walkers checked", 26, checked[1]);
 	}
 
 	/**

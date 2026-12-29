@@ -770,6 +770,17 @@ public class LivelyCitiesPlugin extends Plugin
 		configWriter.write(LivelyCitiesConfig.KEY_CROWD_DENSITY, density.name());
 	}
 
+	/** Turns the nostalgia markets on or off, from the panel. Same rules as {@link #setCityEnabled}. */
+	void setNostalgiaMarkets(boolean enabled)
+	{
+		if (config.nostalgiaMarkets() == enabled)
+		{
+			return;
+		}
+
+		configWriter.write(LivelyCitiesConfig.KEY_NOSTALGIA_MARKETS, Boolean.toString(enabled));
+	}
+
 	/**
 	 * Brings one hidden citizen back, from the panel.
 	 *

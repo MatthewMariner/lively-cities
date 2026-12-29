@@ -105,6 +105,7 @@ final class FakeClient extends StubClient
 	private int mergeCalls;
 	private int lastMergePartCount;
 	private FakeModelData lastMerged;
+	private final Map<Integer, FakeModelData> lastLoaded = new HashMap<>();
 
 	@Override
 	public RuneLiteObject createRuneLiteObject()
@@ -209,7 +210,15 @@ final class FakeClient extends StubClient
 			return null;
 		}
 
-		return new FakeModelData();
+		FakeModelData loaded = new FakeModelData();
+		lastLoaded.put(id, loaded);
+		return loaded;
+	}
+
+	/** The last copy of model {@code id} handed out, for what was done to it before the merge. */
+	FakeModelData lastLoaded(int id)
+	{
+		return lastLoaded.get(id);
 	}
 
 	@Override

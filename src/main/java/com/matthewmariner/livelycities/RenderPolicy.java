@@ -16,7 +16,7 @@ public final class RenderPolicy
 	 * Hard ceiling on simultaneously active {@code RuneLiteObject}s.
 	 *
 	 * <p>The densest neighbourhood in the shipped dataset is in Varrock (regions
-	 * 12852/12853, which hold 96 of the 458 entities between them): 74 entities
+	 * 12852/12853, which hold 96 of the 547 entities between them): 74 entities
 	 * inside a 25-tile square, 91 inside a {@link #MAX_CULL_RADIUS}-tile one. So
 	 * this is headroom rather than a routine constraint — it exists so a future
 	 * region file cannot make the client build hundreds of models in one tick.

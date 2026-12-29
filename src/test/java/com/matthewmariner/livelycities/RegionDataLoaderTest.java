@@ -267,11 +267,13 @@ public class RegionDataLoaderTest
 		}
 
 		// 27 until Ardougne's market square, 10547.json (issue #8, 2026-12-05).
-		assertEquals("region file count", 28, files);
+		// 28 until the park side of Falador's market, 12084.json (NOTICE item 21).
+		assertEquals("region file count", 29, files);
 		// 308 until Draynor's set pieces, 320 until the four other water queues (2026-10-15)
 		// added 24 more, 344 until Ardougne's market square added 20 more.
 		// 364 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("citizen count", 414, citizens);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("citizen count", 503, citizens);
 		assertEquals("scenery count", 44, scenery);
 		assertEquals("nothing in the shipped data should be skipped", 0, skipped);
 	}
@@ -325,20 +327,21 @@ public class RegionDataLoaderTest
 		}
 
 		// 62 until the town strays (NOTICE item 20) added 40 wanderers.
+		// 22 and 285 below until the nostalgia markets (NOTICE item 21): 4 buyers, 85 sellers.
 		assertEquals("wandering citizens", 102, (int) byType.get(EntityType.WanderingCitizen));
-		assertEquals("strolling citizens", 22, (int) byType.get(EntityType.StrollingCitizen));
+		assertEquals("strolling citizens", 26, (int) byType.get(EntityType.StrollingCitizen));
 		// 275 until the town strays (NOTICE item 20) added ten animals that stay put.
-		assertEquals("stationary citizens", 285, (int) byType.get(EntityType.StationaryCitizen));
+		assertEquals("stationary citizens", 370, (int) byType.get(EntityType.StationaryCitizen));
 		assertEquals("scripted citizens, which behave exactly like stationary ones because "
 			+ "nothing runs their script", 5, (int) byType.get(EntityType.ScriptedCitizen));
 		assertEquals("scenery", 44, (int) byType.get(EntityType.Scenery));
 
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("the five flavours have to be the whole dataset", 458,
+		assertEquals("the five flavours have to be the whole dataset", 547,
 			byType.values().stream().mapToInt(Integer::intValue).sum());
 		// 280 until the town strays (NOTICE item 20) added ten animals that stay put.
-		assertEquals("and the README's \"290 stand still\" is the two motionless flavours "
-				+ "added together", 290,
+		assertEquals("and the README's \"375 stand still\" is the two motionless flavours "
+				+ "added together", 375,
 			byType.get(EntityType.StationaryCitizen) + byType.get(EntityType.ScriptedCitizen));
 	}
 
@@ -440,6 +443,9 @@ public class RegionDataLoaderTest
 		documented.put(LivelyCitiesConfig.KEY_SHOW_SIDEBAR_BUTTON,
 			"**Show sidebar button** — on by default");
 		documented.put("cameos", "**Friend cameos** — off by default");
+		documented.put(LivelyCitiesConfig.KEY_NOSTALGIA_MARKETS,
+			"**Nostalgia markets** — off by default");
+		documented.put("marketColours", "**Flashing market colours** — off by default");
 		documented.put("overheadText", "**Overhead text** — a hard off switch");
 		documented.put("chatterColour", "**Chatter colour** — `Magenta`");
 		documented.put("remarkIntervalTicks", "how often anyone speaks");
@@ -503,6 +509,7 @@ public class RegionDataLoaderTest
 		// them either.
 		constants.put("KEY_CROWD_DENSITY", LivelyCitiesConfig.KEY_CROWD_DENSITY);
 		// Named once for the plugin's onConfigChanged to match on, not by the panel.
+		constants.put("KEY_NOSTALGIA_MARKETS", LivelyCitiesConfig.KEY_NOSTALGIA_MARKETS);
 		constants.put("KEY_SHOW_SIDEBAR_BUTTON", LivelyCitiesConfig.KEY_SHOW_SIDEBAR_BUTTON);
 		for (City city : City.values())
 		{
@@ -561,7 +568,7 @@ public class RegionDataLoaderTest
 		}
 
 		assertEquals("the scan has to find every @ConfigItem in the file, or this test is "
-			+ "checking a subset it picked for itself", 23, declarations);
+			+ "checking a subset it picked for itself", 25, declarations);
 		return keys;
 	}
 
@@ -652,7 +659,7 @@ public class RegionDataLoaderTest
 		// 364 until the four other water queues added 24 more; 388 until Ardougne's market
 		// square added 20 more (issue #8).
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("and they have to be the whole dataset", 458, total);
+		assertEquals("and they have to be the whole dataset", 547, total);
 	}
 
 	/**
@@ -703,13 +710,15 @@ public class RegionDataLoaderTest
 		expected.put(City.DRAYNOR, 42);
 		expected.put(City.EDGEVILLE, 34);
 		// 26 until the Falador set pieces (NOTICE item 14) added a water queue of eight, a
-		// protest of eleven and three couples on two loops.
-		expected.put(City.FALADOR, 57);
+		// protest of eleven and three couples on two loops. 57 until its market (NOTICE item
+		// 21): 58 sellers and 2 buyers, who only show with the markets on.
+		expected.put(City.FALADOR, 117);
 		expected.put(City.GRAND_EXCHANGE, 29);
 		expected.put(City.LUMBRIDGE, 42);
 		// 71 until Varrock's set pieces (same day) added the fountain queue's eight and three
-		// couples; all fourteen ship in 12853.json.
-		expected.put(City.VARROCK, 89);
+		// couples; all fourteen ship in 12853.json. 89 until its market, 27 sellers and 2
+		// buyers in 12597.json.
+		expected.put(City.VARROCK, 118);
 
 		assertEquals("every city has to be listed, or one could empty out unnoticed",
 			City.values().length, expected.size());
@@ -736,9 +745,10 @@ public class RegionDataLoaderTest
 		// per-city rows would still pass if a tenth region file went unclaimed by any
 		// city, and the totals would still pass if a figure moved between two cities.
 		assertEquals("the nine cities between them claim every shipped region file",
-			28, regions);
+			29, regions);
 		// 364 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("and hold every shipped citizen", 414, total);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("and hold every shipped citizen", 503, total);
 	}
 
 	private static void assertArrayEqualsInt(int[] expected, int[] actual)

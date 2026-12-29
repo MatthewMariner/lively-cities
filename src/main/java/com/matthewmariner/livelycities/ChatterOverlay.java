@@ -2,7 +2,9 @@ package com.matthewmariner.livelycities;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.FontMetrics;
 import java.awt.Graphics2D;
+import java.awt.Shape;
 import java.util.List;
 import javax.annotation.Nullable;
 import javax.inject.Inject;
@@ -154,10 +156,94 @@ class ChatterOverlay extends Overlay
 				on = new Point(on.getX(), on.getY() - OverheadPrayerOverlay.TEXT_LIFT);
 			}
 
-			drawRemark(graphics, on, text);
+			// A market figure's own lines move and may be coloured. A haggle is a scripted
+			// line and is drawn like anybody else's, so an answer can be read.
+			if (entity.getDefinition().isMarket() && !remarks.isScripted())
+			{
+				int cycle = client.getGameCycle();
+				drawMarketRemark(graphics, on, text, entity.getDefinition(), cycle,
+					remarks.cyclesShown(cycle), remarks.dwellCycles());
+			}
+			else
+			{
+				drawRemark(graphics, on, text);
+			}
 		}
 
 		return null;
+	}
+
+	/**
+	 * Draws one market figure's line: the {@link ChatterEffect} its record names, always,
+	 * and the {@link MarketColour} it names, only while the player has
+	 * {@link LivelyCitiesConfig#marketColours()} on.
+	 *
+	 * <p>The {@link #MARKER} goes in front whenever the text is not the plugin's own
+	 * magenta, and it never moves: with the colours on it is all that says "not a player".
+	 *
+	 * @param shown cycles this line has been drawn for
+	 * @param dwell cycles it was given
+	 */
+	void drawMarketRemark(
+		Graphics2D graphics,
+		Point at,
+		String text,
+		EntityDefinition seller,
+		int cycle,
+		int shown,
+		int dwell)
+	{
+		ChatterEffect effect = seller.getChatEffect();
+		int progress = ChatterEffect.progress(shown, dwell);
+
+		ChatterColour chatter = config.chatterColour();
+		MarketColour own = config.marketColours() ? seller.getMarketColour() : null;
+		Color colour = own != null ? own.at(cycle, progress) : chatter.getTextColour();
+
+		FontMetrics metrics = graphics.getFontMetrics();
+		int width = metrics.stringWidth(text);
+		int left = at.getX();
+
+		if (effect.isPerCharacter())
+		{
+			for (int i = 0; i < text.length(); i++)
+			{
+				// Measured from the start of the line rather than added up character by
+				// character, so the letters stand where the whole string would put them.
+				int x = left + metrics.stringWidth(text.substring(0, i));
+				drawText(graphics,
+					new Point(x + effect.characterX(i, cycle), at.getY() + effect.characterY(i, cycle, shown)),
+					String.valueOf(text.charAt(i)), colour);
+			}
+		}
+		else if (effect == ChatterEffect.SCROLL || effect == ChatterEffect.SLIDE)
+		{
+			boolean scroll = effect == ChatterEffect.SCROLL;
+			int centre = left + width / 2;
+			if (scroll)
+			{
+				left = centre - ChatterEffect.SCROLL_HALF_WIDTH;
+				width = 2 * ChatterEffect.SCROLL_HALF_WIDTH;
+			}
+
+			// One pixel spare on the right and the bottom, for the drop shadow.
+			Shape clip = graphics.getClip();
+			graphics.clipRect(left, at.getY() - metrics.getAscent(), width + 1,
+				metrics.getAscent() + metrics.getDescent() + 1);
+			drawText(graphics, scroll
+				? new Point(centre + ChatterEffect.scrollX(progress, metrics.stringWidth(text)), at.getY())
+				: new Point(left, at.getY() + ChatterEffect.slideY(progress)), text, colour);
+			graphics.setClip(clip);
+		}
+		else
+		{
+			drawText(graphics, at, text, colour);
+		}
+
+		if (own != null || chatter.hasMarker())
+		{
+			drawMarker(graphics, new Point(left, at.getY()));
+		}
 	}
 
 	/**
@@ -202,9 +288,14 @@ class ChatterOverlay extends Overlay
 			// To the left of the line, which Perspective.getCanvasTextLocation
 			// has already centred, so the marker hangs just outside the text and the
 			// line itself does not shift when the setting changes.
-			int gap = graphics.getFontMetrics().stringWidth(MARKER + " ");
-			drawText(graphics, new Point(at.getX() - gap, at.getY()), MARKER, CitizenLabel.FAKE_COLOUR);
+			drawMarker(graphics, at);
 		}
+	}
+
+	private void drawMarker(Graphics2D graphics, Point at)
+	{
+		int gap = graphics.getFontMetrics().stringWidth(MARKER + " ");
+		drawText(graphics, new Point(at.getX() - gap, at.getY()), MARKER, CitizenLabel.FAKE_COLOUR);
 	}
 
 	/**

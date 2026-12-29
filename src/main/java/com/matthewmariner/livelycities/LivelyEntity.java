@@ -1100,6 +1100,19 @@ final class LivelyEntity
 				part.cloneVertices();
 				part.rotateY90Ccw();
 			}
+
+			// The part's own paint, on its own copy of the colours: loadModelData shares
+			// them with every other user of the model. Before the merge, so it reaches
+			// this part and nothing else.
+			short[] find = entry.getRecolorFind();
+			if (find.length > 0)
+			{
+				part.cloneColors();
+				for (int i = 0; i < find.length; i++)
+				{
+					part.recolor(find[i], entry.getRecolorReplace()[i]);
+				}
+			}
 			parts.add(part);
 		}
 

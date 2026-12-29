@@ -114,9 +114,10 @@ public class ProtestPlacementTest
 		assertTrue("the Falador teleport spot is not clear: " + problems, problems.isEmpty());
 		// The sample: a loop that met no cannon and no Falador record would pass having
 		// looked at nothing. One cannon ships, the protest's, among Falador's 49 records
-		// (43 until the town strays, NOTICE item 20, added six in 11828.json).
+		// (43 until the town strays, NOTICE item 20, added six in 11828.json, and 49
+		// until the nostalgia market, NOTICE item 21, added 34).
 		assertEquals("multicannons checked", 1, cannons);
-		assertEquals("Falador records checked", 49, falador);
+		assertEquals("Falador records checked", 83, falador);
 	}
 
 	/**

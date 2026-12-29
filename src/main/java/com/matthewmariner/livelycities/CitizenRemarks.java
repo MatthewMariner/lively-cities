@@ -2,6 +2,7 @@ package com.matthewmariner.livelycities;
 
 import java.util.Random;
 import javax.annotation.Nullable;
+import net.runelite.api.Constants;
 
 /**
  * One citizen's authored one-liners, and whichever of them it is saying now.
@@ -64,6 +65,15 @@ final class CitizenRemarks
 
 	/** Only meaningful while {@link #current} is non-null. */
 	private int expiresAtTick;
+
+	/** How long the current line was given, in game ticks. */
+	private int dwellTicks;
+
+	/** Whether the current line came from a script rather than from {@link #remarks}. */
+	private boolean scripted;
+
+	/** The game cycle the current line was first drawn on, or -1 before that. */
+	private int firstDrawnCycle = -1;
 
 	private CitizenRemarks(EntityDefinition definition, String[] remarks)
 	{
@@ -178,8 +188,7 @@ final class CitizenRemarks
 	 */
 	void say(int tick, int dwellTicks)
 	{
-		current = remarks[random.nextInt(remarks.length)];
-		expiresAtTick = tick + dwellTicks;
+		start(remarks[random.nextInt(remarks.length)], tick, dwellTicks, false);
 	}
 
 	/**
@@ -191,8 +200,42 @@ final class CitizenRemarks
 	 */
 	void sayLine(String line, int tick, int dwellTicks)
 	{
+		start(line, tick, dwellTicks, true);
+	}
+
+	private void start(String line, int tick, int dwell, boolean fromScript)
+	{
 		current = line;
-		expiresAtTick = tick + dwellTicks;
+		expiresAtTick = tick + dwell;
+		dwellTicks = dwell;
+		scripted = fromScript;
+		firstDrawnCycle = -1;
+	}
+
+	/** @return whether the line on screen is a conversation's rather than one of its own */
+	boolean isScripted()
+	{
+		return scripted;
+	}
+
+	/** @return how long the line on screen was given, in the client's 20ms game cycles */
+	int dwellCycles()
+	{
+		return dwellTicks * Constants.GAME_TICK_LENGTH / Constants.CLIENT_TICK_LENGTH;
+	}
+
+	/**
+	 * How long the line on screen has been drawn, in game cycles, counted from the first
+	 * frame that asked. The chatter clock is far too coarse to animate text with, and
+	 * this class is client-free, so the overlay brings the time with it.
+	 */
+	int cyclesShown(int gameCycle)
+	{
+		if (firstDrawnCycle < 0)
+		{
+			firstDrawnCycle = gameCycle;
+		}
+		return Math.max(0, gameCycle - firstDrawnCycle);
 	}
 
 	/**

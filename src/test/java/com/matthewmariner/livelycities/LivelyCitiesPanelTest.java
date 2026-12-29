@@ -605,6 +605,32 @@ public class LivelyCitiesPanelTest
 		}
 	}
 
+	/**
+	 * The market line is on the two cards that have a market, and a press on it changes that
+	 * setting and not the city under it.
+	 */
+	@Test
+	public void theMarketLineTogglesTheMarketsAndNotTheCity()
+	{
+		FakeConfig config = new FakeConfig();
+		LivelyCitiesPanel panel = new LivelyCitiesPanel(plugin(config));
+		panel.accept(loggedOut(config));
+		drain();
+
+		List<JLabel> lines = new ArrayList<>();
+		for (JLabel line : actionsLabelled(panel, "Nostalgia markets: off"))
+		{
+			if (line.isVisible())
+			{
+				lines.add(line);
+			}
+		}
+		assertEquals("Falador and Varrock", 2, lines.size());
+		click(lines.get(0));
+		assertEquals(Collections.singletonList(LivelyCitiesConfig.KEY_NOSTALGIA_MARKETS + "=true"),
+			config.writes());
+	}
+
 	// --- opening and closing --------------------------------------------------
 
 	/**

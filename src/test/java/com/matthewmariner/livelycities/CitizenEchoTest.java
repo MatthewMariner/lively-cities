@@ -261,13 +261,16 @@ public class CitizenEchoTest
 		// other water queues (2026-10-15) added 24 more; 344 until Ardougne's market square
 		// (issue #8, 2026-12-05) added 20 more.
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals("the citizen roster", 414, citizens);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("the citizen roster", 503, citizens);
 		// 48 until Draynor's set pieces (same day): "Ralf" whittles stakes with the
 		// Fletching apprentice's knife in his hand. He carries "noEcho" too, so this costs
 		// the crowd nothing; it is the rule recognising a body at work. 49 until the town
 		// strays (NOTICE item 20) added twenty animals drawn at a scale of their own: the
 		// eighteen cats, the lizard and the hen. All carry "noEcho" as well.
-		assertEquals("citizens whose body is doing something", 69, refusedCount);
+		// 69 until the nostalgia markets (NOTICE item 21): seven stand with a staff or rod and four
+		// // wear a merged hat or mask.
+		assertEquals("citizens whose body is doing something", 80, refusedCount);
 	}
 
 	// --- The flesh rule -------------------------------------------------------
@@ -637,7 +640,9 @@ public class CitizenEchoTest
 		// lost some, none of them a complexion on the trousers. 459 until Ardougne's market
 		// square (issue #8, 2026-12-05): its palettes' surviving deals add 34, again all
 		// asked and none painted a complexion.
-		assertEquals("legs slots across every surviving deal", 493, legsSlotsChecked);
+		// 493 until the nostalgia markets (NOTICE item 21). Their palettes are asked here though none
+		// // of them seeds an echo.
+		assertEquals("legs slots across every surviving deal", 501, legsSlotsChecked);
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
 		// Sefton's had one, so he asks for and gets a second echo. The re-bases of
@@ -1448,7 +1453,8 @@ public class CitizenEchoTest
 		// added 24 more, the same again; 344 until Ardougne's market square (issue #8,
 		// 2026-12-05) added 20, every one "noEcho" or a stroller, the same once more.
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals("the authored citizen roster", 414, citizens);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("the authored citizen roster", 503, citizens);
 		assertEquals("citizens that seeded at least one echo", 28, seeds.size());
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
@@ -1654,8 +1660,9 @@ public class CitizenEchoTest
 		// re-staging (2026-10-15) put six of its own townsfolk on two loops of its own; 18
 		// until Ardougne's market square (issue #8, 2026-12-05) put a couple on one loop and
 		// two walkers on another.
+		// 22 until the nostalgia markets (NOTICE item 21) and its four buyers.
 		assertEquals("strollers, refused by type before anything else is asked",
-			22, strollers);
+			26, strollers);
 		assertEquals("cameos, refused before anything else is asked", 6, cameos);
 		assertEquals("dressed from a composition, so there is no palette to re-deal",
 			1, dressedFromAnNpc);
@@ -1670,10 +1677,11 @@ public class CitizenEchoTest
 		// Ardougne's market square (issue #8, 2026-12-05): sixteen more standing figures,
 		// every one "noEcho"; its four strollers are refused by type. 200 until the town
 		// strays (NOTICE item 20, 2026-12-06): fifty animals, every one "noEcho".
+		// 250 until the nostalgia markets (NOTICE item 21): 85 standing sellers.
 		assertEquals("records that refuse the derivation outright, which is the 127 "
 				+ "liveried townsfolk of 2026-09-01, the set pieces' standing figures "
-				+ "less the six of those who now walk, and the town strays, and nothing "
-				+ "else — see EntityRecord.noEcho", 250, refusedByTheirOwnRecord);
+				+ "less the six of those who now walk, the town strays and the markets' sellers, and nothing "
+				+ "else — see EntityRecord.noEcho", 335, refusedByTheirOwnRecord);
 		assertEquals("sitting on something, miming a tool, welded to a bench, scaled or "
 				+ "nudged — a body an anonymous passer-by cannot have", 48, bodyIsDoingSomething);
 		assertEquals("citizens that get as far as the palette check", 87, reachThePaletteCheck);
@@ -1689,13 +1697,15 @@ public class CitizenEchoTest
 		assertEquals("the palette check sees everything the three gates above it let through",
 			reachThePaletteCheck,
 			tooFewPairs + everyRedealIsTheSame + everyRedealCrossesTheSkin + seeds);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
 		assertEquals("and the gates between them account for every citizen in the dataset "
 				+ "exactly once — a set of counts that does not add up is the drift this "
 				+ "test exists to catch",
-			414, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
+			503, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
 				+ reachThePaletteCheck);
 		// 364 and 200 until the town strays (NOTICE item 20) added 50 "noEcho" animals.
-		assertEquals("citizens that seed nothing", 22 + 22 + 1 + 36 + 48 + 6 + 1 + 250, 414 - seeds);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("citizens that seed nothing", 22 + 26 + 1 + 36 + 48 + 6 + 1 + 335, 503 - seeds);
 	}
 
 	/**
@@ -1737,9 +1747,10 @@ public class CitizenEchoTest
 		// Ardougne's market square (issue #8, 2026-12-05) added 20, none with a box (282 to 302).
 		// 364 until the town strays (NOTICE item 20) added 50 citizens, 40 with a box and 10
 		// without (302 to 312).
-		assertEquals("the authored citizen roster", 414, citizens);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("the authored citizen roster", 503, citizens);
 		assertEquals("citizens with no authored box, for whom the ring is the only source "
-				+ "of candidate ground", 312, withNoBox);
+				+ "of candidate ground", 401, withNoBox);
 		// 62 until the town strays (NOTICE item 20) added 40 wanderers.
 		assertEquals("the rest carry one", 102, citizens - withNoBox);
 
@@ -1857,7 +1868,7 @@ public class CitizenEchoTest
 		// until Ardougne's market square (issue #8) added 20 more, all "noEcho" too.
 		// 459 until the town strays (NOTICE item 20) added 50 citizens, all noEcho, so
 		// the echoes stay 51.
-		assertEquals("458 authored entities plus 51 echoes", 509, seen.size());
+		assertEquals("547 authored entities plus 51 echoes", 598, seen.size());
 	}
 
 	/**
@@ -1949,7 +1960,8 @@ public class CitizenEchoTest
 		// until the four other water queues added 24 more; 388 until Ardougne's market
 		// square added 20 more (issue #8).
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("the fixture has to be the whole authored roster", 458, authoredCount);
+		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("the fixture has to be the whole authored roster", 547, authoredCount);
 		assertTrue("separation violation(s) involving a derived citizen: " + violations,
 			violations.isEmpty());
 		// 42 until the Falador set pieces (NOTICE item 14): a queue and a protest are people
@@ -1983,8 +1995,9 @@ public class CitizenEchoTest
 		// silk stall stand in a row (two pairs), the gem stall's two side by side, the
 		// three gossips in a triangle (two diagonal pairs), the baker's customer one
 		// diagonal from the silver stall's, and the ring couple's two anchors side by side.
+		// The markets (NOTICE item 21) added one: a buyer's route starts next to Reynold.
 		assertEquals("hand-placed entities closer than the minimum to each other, which is "
-				+ "authored content and none of this feature's business", 137, authoredPairs);
+				+ "authored content and none of this feature's business", 138, authoredPairs);
 		assertEquals("of which this many share a tile exactly", 8, authoredCollisions);
 	}
 
@@ -2300,7 +2313,8 @@ public class CitizenEchoTest
 		// until the four other water queues added 24 more; 388 until Ardougne's market
 		// square added 20 more (issue #8).
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("the whole shipped roster", 458, out.size());
+		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("the whole shipped roster", 547, out.size());
 		return out;
 	}
 

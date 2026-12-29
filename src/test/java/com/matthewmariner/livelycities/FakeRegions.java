@@ -174,6 +174,27 @@ final class FakeRegions extends RegionDataLoader
 		return definition;
 	}
 
+	/** A record for one market seller, for a test to change before {@link #market} reads it. */
+	EntityRecord marketRecord(int x, int y, String density, String... remarks)
+	{
+		EntityRecord record = new EntityRecord();
+		record.entityType = "StationaryCitizen";
+		record.name = "Seller " + (++uuids);
+		record.uuid = String.format("00000000-0000-4000-8000-%012d", uuids);
+		record.remarks = remarks;
+		record.worldLocation = point(x, y, 0);
+		record.modelIds = new int[]{100};
+		record.marketDensity = density;
+		return record;
+	}
+
+	EntityDefinition market(int fileRegionId, EntityRecord record)
+	{
+		EntityDefinition definition = EntityDefinition.fromRecord(record, fileRegionId);
+		assertNotNull("the fake built an unusable seller", definition);
+		return definition;
+	}
+
 	/**
 	 * A cameo dressed the old way — raw {@code modelIds} plus a three-pair recolour
 	 * palette — which is to say a cameo that would seed two {@link CitizenEcho} echoes

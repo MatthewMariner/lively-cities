@@ -1,5 +1,7 @@
 package com.matthewmariner.livelycities;
 
+import javax.annotation.Nullable;
+
 /**
  * How much of the roster to show.
  *
@@ -29,7 +31,8 @@ package com.matthewmariner.livelycities;
  * The one exception is a citizen with a line in a scripted conversation, which is
  * thinned by its conversation's key instead ({@link LivelyEntity#thinningHash()}), so
  * that a queue, a protest or a couple is kept or dropped whole rather than left
- * answering questions nobody asked.
+ * answering questions nobody asked. The other is a nostalgia-market figure, which names
+ * the lowest level it appears at and is asked {@link #reaches} instead.
  *
  * <p>The levels nest: everything {@link #SPARSE} keeps, {@link #NORMAL} keeps
  * too. That falls out of comparing one bucket against a rising threshold rather
@@ -126,6 +129,31 @@ public enum CrowdDensity
 		}
 
 		return Math.floorMod(stableHash, (long) BUCKETS) < keepPercent;
+	}
+
+	/**
+	 * Whether this level is at least as crowded as {@code minimum}, which is how a
+	 * nostalgia-market figure is thinned (see {@code EntityRecord.marketDensity}). The
+	 * constants are declared densest first, so "at least as crowded" is "not declared
+	 * later"; the levels nest here exactly as {@link #keeps} makes them nest elsewhere.
+	 */
+	boolean reaches(CrowdDensity minimum)
+	{
+		return ordinal() <= minimum.ordinal();
+	}
+
+	/** @return the level a dataset names, ignoring case, or {@code null} for no such level */
+	@Nullable
+	static CrowdDensity fromName(String name)
+	{
+		for (CrowdDensity density : values())
+		{
+			if (density.name().equalsIgnoreCase(name.trim()))
+			{
+				return density;
+			}
+		}
+		return null;
 	}
 
 	@Override

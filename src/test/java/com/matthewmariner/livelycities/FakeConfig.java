@@ -54,6 +54,10 @@ final class FakeConfig implements LivelyCitiesConfig
 	 */
 	private boolean cameos = LivelyCitiesConfig.super.cameos();
 
+	/** The real defaults, both off, for the reason {@link #cameos} is. */
+	private boolean nostalgiaMarkets = LivelyCitiesConfig.super.nostalgiaMarkets();
+	private boolean marketColours = LivelyCitiesConfig.super.marketColours();
+
 	/** The real default, which is on. */
 	private boolean showSidebarButton = LivelyCitiesConfig.super.showSidebarButton();
 
@@ -107,6 +111,18 @@ final class FakeConfig implements LivelyCitiesConfig
 	FakeConfig setCameos(boolean cameos)
 	{
 		this.cameos = cameos;
+		return this;
+	}
+
+	FakeConfig setNostalgiaMarkets(boolean nostalgiaMarkets)
+	{
+		this.nostalgiaMarkets = nostalgiaMarkets;
+		return this;
+	}
+
+	FakeConfig setMarketColours(boolean marketColours)
+	{
+		this.marketColours = marketColours;
 		return this;
 	}
 
@@ -242,6 +258,18 @@ final class FakeConfig implements LivelyCitiesConfig
 	public boolean cameos()
 	{
 		return cameos;
+	}
+
+	@Override
+	public boolean nostalgiaMarkets()
+	{
+		return nostalgiaMarkets;
+	}
+
+	@Override
+	public boolean marketColours()
+	{
+		return marketColours;
 	}
 
 	@Override

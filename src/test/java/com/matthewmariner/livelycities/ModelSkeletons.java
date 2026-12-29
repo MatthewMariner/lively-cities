@@ -129,7 +129,7 @@ final class ModelSkeletons
 
 	static
 	{
-		// framemap 0 (human) — 256 model ids
+		// framemap 0 (human) — 267 model ids; the last row is the nostalgia markets' (NOTICE item 21)
 		rig(0,
 			150, 159, 164, 169, 176, 177, 179, 180, 182, 183, 184, 185, 194, 196, 201, 202, 206, 207,
 			208, 211, 214, 217, 219, 220, 223, 228, 229, 230, 231, 235, 236, 238, 241, 246, 247, 248,
@@ -147,7 +147,8 @@ final class ModelSkeletons
 			19950, 21812, 21886, 23178, 23179, 23957, 25643, 25650, 25651, 25652, 25668, 25669, 25671,
 			25675, 25676, 25684, 25685, 26114, 26119, 26120, 26125, 26130, 26619, 26630, 26632, 26634,
 			27139, 27154, 27619, 27628, 27632, 27639, 27650, 28285, 28346, 28512, 28515, 31783, 31794,
-			31797, 31805, 31889, 31911, 34283, 35119, 37996, 41801, 41802, 46747, 47706, 54165, 54275);
+			31797, 31805, 31889, 31911, 34283, 35119, 37996, 41801, 41802, 46747, 47706, 54165, 54275,
+			156, 218, 239, 486, 565, 3330, 3379, 3820, 4954, 5024, 5409);
 
 		// framemap 121 — 1 model id
 		rig(121,
@@ -287,8 +288,8 @@ final class ModelSkeletons
 		// --- npcAppearanceId bodies ------------------------------------------
 		//
 		// A record carrying npcAppearanceId wears that NPC's whole composition, so its
-		// rig is simply that NPC's own. All 16 in the dataset are framemap 0: the seven
-		// below, and the nine bodies the Falador protest wears after them.
+		// rig is simply that NPC's own. All 49 in the dataset are framemap 0: the seven
+		// below, the nine bodies the Falador protest wears after them, and the market's.
 		// NpcID 512 — "Dark wizard", stand 808 / walk 819
 		body(512, 0);
 		// NpcID 526 — "Rogue", stand 808 / walk 819
@@ -329,6 +330,76 @@ final class ModelSkeletons
 		// NpcID 2987 — "Gravingas", the Port Phasmatys ghost protester, stand 1421 /
 		// walk 1422 (human_bannerready / human_bannerwalk_f), both framemap 0
 		body(2987, 0);
+
+		// The nostalgia markets (NOTICE item 21, 2026-12-28), stand and walk read off the
+		// December 2026 cache. The six stands that are not 808 (813, 1365, 2065, 2561, 7053
+		// and the walk 1146) are all framemap 0 as well.
+		// NpcID 500 — "Olivia", stand 808 / walk 819
+		body(500, 0);
+		// NpcID 1157 — "Archer", stand 808 / walk 819
+		body(1157, 0);
+		// NpcID 1575 — "Apprentice", stand 813 / walk 1205
+		body(1575, 0);
+		// NpcID 1576 — "Ranger", stand 808 / walk 819
+		body(1576, 0);
+		// NpcID 1577 — "Adventurer", stand 2561 / walk 2562
+		body(1577, 0);
+		// NpcID 1578 — "Mage", stand 813 / walk 1205
+		body(1578, 0);
+		// NpcID 1790 — "Gerrant", stand 813 / walk 1205
+		body(1790, 0);
+		// NpcID 2643 — "R4ng3rNo0b889", stand 808 / walk 819
+		body(2643, 0);
+		// NpcID 2659 — "Purepker895", stand 808 / walk 819
+		body(2659, 0);
+		// NpcID 2660 — "Qutiedoll", stand 808 / walk 819
+		body(2660, 0);
+		// NpcID 2661 — "1337sp34kr", stand 808 / walk 1146
+		body(2661, 0);
+		// NpcID 2662 — "Elfinlocks", stand 808 / walk 819
+		body(2662, 0);
+		// NpcID 2690 — "Cool Mom227", stand 808 / walk 819
+		body(2690, 0);
+		// NpcID 2813 — "Shop keeper", stand 808 / walk 819
+		body(2813, 0);
+		// NpcID 2873 — "Silk trader", stand 808 / walk 819
+		body(2873, 0);
+		// NpcID 2876 — "Louie Legs", stand 808 / walk 819
+		body(2876, 0);
+		// NpcID 2882 — "Horvik", stand 808 / walk 819
+		body(2882, 0);
+		// NpcID 3208 — "Baker", stand 808 / walk 819
+		body(3208, 0);
+		// NpcID 3246 — "Wizard Frumscone", stand 808 / walk 819
+		body(3246, 0);
+		// NpcID 3249 — "Wizard Sinina", stand 808 / walk 819
+		body(3249, 0);
+		// NpcID 3470 — "Cyrisus", stand 808 / walk 819
+		body(3470, 0);
+		// NpcID 3653 — "Lumberjack Leif", stand 1365 / walk 819
+		body(3653, 0);
+		// NpcID 3688 — "Fishmonger", stand 808 / walk 819
+		body(3688, 0);
+		// NpcID 4420 — "Cow31337Killer", stand 2065 / walk 2064
+		body(4420, 0);
+		// NpcID 5832 — "Martin the Master Gardener", stand 808 / walk 819
+		body(5832, 0);
+		// NpcID 6019 — "Torrcs", stand 808 / walk 819
+		body(6019, 0);
+		// NpcID 8213 — "Mercenary", stand 7053 / walk 7052
+		body(8213, 0);
+		// NpcID 8532 — "Jatix", stand 808 / walk 819
+		body(8532, 0);
+		// NpcID 15605 — "Lara", stand 808 / walk 819
+		body(15605, 0);
+		// NpcID 15693 — "Weasel", stand 808 / walk 819
+		body(15693, 0);
+		// NpcID 16353 — "Gary Gilbert", stand 808 / walk 819
+		body(16353, 0);
+		// NpcID 16606 — "IM 1 HP GL", stand 2065 / walk 2064
+		body(16606, 0);
+		// NpcID 16618 — "Kevin", stand 808 / walk 819
+		body(16618, 0);
 	}
 
 	private ModelSkeletons()

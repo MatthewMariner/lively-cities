@@ -14,7 +14,7 @@ The files under src/main/resources/RegionData/ are derived from that project's
 region data (format version 0.8). Redistribution of those files retains the
 copyright notice above as the BSD 2-Clause License requires.
 
-They are no longer byte-identical to upstream, in twenty ways.
+They are no longer byte-identical to upstream, in twenty-one ways.
 
   1. Only a subset ships. This plugin carried 45 of their region files; as of
      2026-08-24 it carries 27, covering nine places. The other eighteen files —
@@ -1289,7 +1289,42 @@ They are no longer byte-identical to upstream, in twenty ways.
      there. docs/STRAY-CHECK.md says how, and is the list of what still has to be
      walked in game. None of them has been.
 
-BSD-2 permits all twenty modifications, the subsetting at item 1 included — this
+ 21. Eighty-nine citizen records were added on 2026-12-28 for the nostalgia markets:
+     the street markets that stood in Falador and by Varrock's west bank in 2007.
+     They are ours, not theirs. Every uuid begins with "add5", so
+
+       grep -l '"add5' src/main/resources/RegionData/*.json
+
+     names the files, and one of the four is new (12084.json, which Falador claims).
+     85 are sellers who stand still and 4 are buyers who walk four new routes
+     (fal-market-park and fal-market-bank in 11828.json, var-market-west and
+     var-market-east in 12597.json). They are, by region file:
+
+       11828   34   Falador, north side       Dharok seller, Green hide seller, Nature rune seller, Whip seller, Rune armour seller, Odd armour seller, Third age seller, Bandos seller, Enchanted robe seller, Dark bow seller, Blessed hide seller, Dragon full helm seller, Dragonfire shield seller, Vestment seller, Black mask seller, Dragon axe seller, Berserker ring seller, Gnome scarf seller, Beret seller, Obsidian seller, Fury seller, Infinity seller, Verac buyer, Cannonball seller, Law rune seller, Whip buyer, Godsword buyer, Elegant clothes swapper, Dark bow buyer, Ahrim seller, Black hide seller, Essence buyer, Bulk buyer, Window shopper
+       11829   3   Falador, north gate        Dragon chain seller, Blue party hat seller, Red party hat buyer
+       12084   23   Falador, park side        Shark seller, Ranarr seed seller, Mystic seller, Dragon legs seller, Dragon bones seller, Jewellery seller, Glory seller, Santa hat seller, Dragon scimitar seller, Key half seller, Rock-shell seller, Robin hood hat seller, Saradomin armour seller, Rune boots seller, Cavalier seller, Gilded armour seller, God page buyer, Price checker, Lobster seller, Ranarr seller, Mystic buyer, Dragon boots seller, Halloween mask seller
+       12597   29   Varrock, west bank        Death rune seller, Rune platebody seller, Lobby seller, Hide body seller, Trimmed rune seller, Clean herb seller, Coal seller, Yew log seller, Big bones seller, Two-handed sword buyer, Chaos rune seller, Rune scimitar seller, Swordfish seller, Mithril arrow seller, Gold-trimmed rune seller, Vial buyer, Iron ore buyer, Yew log buyer, Big bones buyer, Odds and ends swapper, Rune essence buyer, Plateskirt seller, Lobby buyer, Feather seller, Dragon med helm seller, Newt seller, Runite ore seller, Bargain hunter, Browser
+
+     None of them is shown unless the player turns on "Nostalgia markets", which is off
+     by default. Each names the lowest crowd density it appears at ("marketDensity"), and
+     some name how their text moves ("chatEffect") and its colour ("chatColour"): three
+     fields of ours that their format does not have. A "mergedObjects" entry may now also
+     carry "recolorFind" and "recolorReplace", which paint that part alone.
+
+     78 wear the composition of one of the game's own NPCs through "npcAppearanceId", four
+     of those with a hat or a mask merged on (models 187, 189, 3188 and 15935). The other eleven
+     are dressed from model ids in dragon and in trimmed rune, and bring eleven ids new to
+     the dataset (156, 218, 239, 486, 565, 3330, 3379, 3820, 4954, 5024 and 5409), which
+     makes 353 distinct model ids. All 89 carry "noEcho": true.
+
+     Six conversations, three in each market, are haggles between two of them. The names,
+     lines and examine text are ours. No name is a player's: each is the figure's trade. The
+     prices are the ones published in archived October and November 2007 price guides, and an
+     item with no price found says "offer". The tiles were checked offline against the
+     collision map used for items 14 and 20; none has been walked in game.
+     docs/MARKET-CHECK.md is the list for doing that.
+
+BSD-2 permits all twenty-one modifications, the subsetting at item 1 included — this
 note exists so nobody assumes the vendored data still matches the source it came
 from, or that what ships here is all of what they published.
 

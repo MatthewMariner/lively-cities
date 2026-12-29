@@ -131,6 +131,8 @@ final class PanelModel
 		List<CityRow> cities = new ArrayList<>(City.values().length);
 		for (City city : City.values())
 		{
+			int market = directory.marketCount(city);
+			boolean marketOn = config.nostalgiaMarkets();
 			cities.add(new CityRow(
 				city,
 				// The city's own getter, not City.isEnabled(regionId, config). The two
@@ -139,9 +141,11 @@ final class PanelModel
 				// that lands before its checkbox — and a card asking about its own
 				// checkbox has no such question to ask. enabledIn is the checkbox.
 				city.enabledIn(config),
-				directory.citizenCount(city),
+				directory.citizenCount(city) + (marketOn ? market : 0),
 				census.activeIn(city),
-				city == here));
+				city == here,
+				market > 0,
+				marketOn));
 		}
 
 		return new PanelModel(playerLocation != null, regionId, here, census, density,
@@ -246,14 +250,19 @@ final class PanelModel
 		private final int citizens;
 		private final int active;
 		private final boolean here;
+		private final boolean hasMarket;
+		private final boolean marketEnabled;
 
-		CityRow(City city, boolean enabled, int citizens, int active, boolean here)
+		CityRow(City city, boolean enabled, int citizens, int active, boolean here,
+			boolean hasMarket, boolean marketEnabled)
 		{
 			this.city = city;
 			this.enabled = enabled;
 			this.citizens = citizens;
 			this.active = active;
 			this.here = here;
+			this.hasMarket = hasMarket;
+			this.marketEnabled = marketEnabled;
 		}
 
 		City getCity()
@@ -266,7 +275,22 @@ final class PanelModel
 			return enabled;
 		}
 
-		/** @return how many citizens the dataset places here, whatever is on screen */
+		/** @return whether this city has a nostalgia market to switch on */
+		boolean hasMarket()
+		{
+			return hasMarket;
+		}
+
+		/** @return the one {@code nostalgiaMarkets} setting, the same on every row */
+		boolean isMarketEnabled()
+		{
+			return marketEnabled;
+		}
+
+		/**
+		 * @return how many citizens the dataset places here, whatever is on screen — its
+		 * market among them only while the markets are on
+		 */
 		int getCitizens()
 		{
 			return citizens;

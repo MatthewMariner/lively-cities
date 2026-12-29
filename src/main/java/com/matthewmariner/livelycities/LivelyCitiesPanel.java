@@ -736,7 +736,10 @@ class LivelyCitiesPanel extends PluginPanel
 		private final JLabel state = new JLabel();
 		private final JLabel counts = new JLabel();
 
+		private final JLabel market = new JLabel();
+
 		private boolean enabled = true;
+		private boolean marketEnabled;
 
 		private CityCard(City city)
 		{
@@ -757,7 +760,31 @@ class LivelyCitiesPanel extends PluginPanel
 
 			counts.setFont(FontManager.getRunescapeSmallFont());
 			counts.setForeground(HELPER);
-			add(counts, BorderLayout.SOUTH);
+
+			// The nostalgia market's own switch, on the cards that have one. It takes its
+			// own press, so clicking it does not also toggle the city underneath.
+			market.setFont(FontManager.getRunescapeSmallFont());
+			market.setBorder(new EmptyBorder(3, 0, 0, 0));
+			market.setVisible(false);
+			market.setToolTipText("One setting for both markets");
+			market.addMouseListener(new MouseAdapter()
+			{
+				@Override
+				public void mousePressed(MouseEvent event)
+				{
+					plugin.setNostalgiaMarkets(!marketEnabled);
+				}
+			});
+
+			final JPanel lines = new JPanel(new BorderLayout());
+			lines.setBackground(CARD);
+			lines.add(counts, BorderLayout.NORTH);
+			// Held to its own width, so the space beside it still belongs to the card.
+			final JPanel marketRow = new JPanel(new BorderLayout());
+			marketRow.setBackground(CARD);
+			marketRow.add(market, BorderLayout.WEST);
+			lines.add(marketRow, BorderLayout.SOUTH);
+			add(lines, BorderLayout.SOUTH);
 
 			addMouseListener(new MouseAdapter()
 			{
@@ -808,6 +835,11 @@ class LivelyCitiesPanel extends PluginPanel
 			}
 			counts.setText(text.toString());
 			counts.setForeground(row.isHere() || row.getActive() > 0 ? BODY : HELPER);
+
+			marketEnabled = row.isMarketEnabled();
+			market.setVisible(row.hasMarket());
+			market.setText("Nostalgia markets: " + (marketEnabled ? "on" : "off"));
+			market.setForeground(marketEnabled && enabled ? ACCENT : HELPER);
 
 			setMaximumSize(new Dimension(Integer.MAX_VALUE, getPreferredSize().height));
 		}

@@ -237,6 +237,687 @@
                 5673
             ],
             "idleAnimation": "CatSleep"
+        },
+        {
+            "name": "Death rune seller",
+            "examineText": "Selling death runes. About 265 each in October 2007. Not a real player.",
+            "remarks": [
+                "Selling deaths 265 ea",
+                "Deaths 265 ea, bulk ok"
+            ],
+            "uuid": "add50059-6d53-4d5a-84c5-080d7b77cece",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Sparse",
+            "chatEffect": "wave",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3196,
+                "y": 3442,
+                "plane": 0
+            },
+            "baseOrientation": 1280,
+            "npcAppearanceId": 3246,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Rune platebody seller",
+            "examineText": "Selling a rune platebody. About 52k in October 2007. Not a real player.",
+            "remarks": [
+                "Selling rune plate 52k",
+                "Rune plate 52k, legs 50k"
+            ],
+            "uuid": "add50060-4a49-4409-8746-67544ca55415",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3179,
+                "y": 3422,
+                "plane": 0
+            },
+            "baseOrientation": 1792,
+            "npcAppearanceId": 1577,
+            "idleAnimation": "TwoHandedReady"
+        },
+        {
+            "name": "Lobby seller",
+            "examineText": "Selling lobsters. About 230 each in October 2007. Not a real player.",
+            "remarks": [
+                "Selling lobbies 230 ea",
+                "Lobbies 230 ea, 1k noted"
+            ],
+            "uuid": "add50061-54cd-45dd-85c3-e8af328d07ed",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Sparse",
+            "chatEffect": "shake",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3176,
+                "y": 3430,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 1790,
+            "idleAnimation": "HumanWithStickIdle"
+        },
+        {
+            "name": "Hide body seller",
+            "examineText": "Selling green dragonhide bodies. About 4.5k each in October 2007. Not a real player.",
+            "remarks": [
+                "Green hide bodies 4.5k",
+                "Selling hide bodies 4.5k"
+            ],
+            "uuid": "add50062-945b-4638-8271-9ea12921aece",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Sparse",
+            "chatColour": "green",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3198,
+                "y": 3422,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 1576,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Trimmed rune seller",
+            "examineText": "Selling a trimmed rune set. About 825k in October 2007. Not a real player.",
+            "remarks": [
+                "Selling full rune (t) 825k",
+                "Rune (t) set 825k"
+            ],
+            "uuid": "add50063-469c-469f-8dbb-dc1c2c4d36c1",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Sparse",
+            "chatEffect": "wave",
+            "chatColour": "cyan",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3179,
+                "y": 3411,
+                "plane": 0
+            },
+            "baseOrientation": 1280,
+            "modelIds": [
+                218,
+                3379,
+                164,
+                176,
+                268,
+                4954,
+                486
+            ],
+            "modelRecolorFind": [
+                61,
+                41,
+                24,
+                57,
+                926,
+                7054,
+                11187
+            ],
+            "modelRecolorReplace": [
+                36133,
+                37270,
+                38226,
+                38226,
+                38226,
+                38226,
+                38226
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Clean herb seller",
+            "examineText": "Selling clean herbs. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling clean herbs",
+                "Clean herbs, pm offer"
+            ],
+            "uuid": "add50064-4564-40c1-8595-c3a266c62261",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3176,
+                "y": 3442,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 8532,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Coal seller",
+            "examineText": "Selling coal. About 190 each in October 2007. Not a real player.",
+            "remarks": [
+                "Selling coal 190 ea noted",
+                "Coal 190 ea, 5k noted"
+            ],
+            "uuid": "add50065-44ea-43bb-8d7b-dcd5f324c937",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Normal",
+            "chatColour": "red",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3189,
+                "y": 3422,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2882,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Yew log seller",
+            "examineText": "Selling yew logs. About 355 each in October 2007. Not a real player.",
+            "remarks": [
+                "Selling yews 355 ea",
+                "Yews 355 ea, 2k noted"
+            ],
+            "uuid": "add50066-dc21-41aa-8bca-3c96e44c370c",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Normal",
+            "chatEffect": "slide",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3183,
+                "y": 3441,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 3653,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Big bones seller",
+            "examineText": "Selling big bones. About 350 each in November 2007. Not a real player.",
+            "remarks": [
+                "Selling big bones 350 ea",
+                "Big bones 350 ea"
+            ],
+            "uuid": "add50067-defd-488b-85c1-a42aee236495",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3177,
+                "y": 3435,
+                "plane": 0
+            },
+            "baseOrientation": 768,
+            "npcAppearanceId": 2661,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Two-handed sword buyer",
+            "examineText": "Looking for a rune two-handed sword. About 50k in October 2007. Not a real player.",
+            "remarks": [
+                "Any1 selling rune 2h?",
+                "Buying rune 2h 48k"
+            ],
+            "uuid": "add50068-a9fb-4e56-8bb8-26a45089f0e6",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3181,
+                "y": 3431,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 2660,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Chaos rune seller",
+            "examineText": "Selling chaos runes. About 130 each in October 2007. Not a real player.",
+            "remarks": [
+                "Selling chaos 130 ea",
+                "Chaos runes 130 ea"
+            ],
+            "uuid": "add50069-5b0c-4db7-8bc1-ef761fcd9b23",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3195,
+                "y": 3436,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 3249,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Rune scimitar seller",
+            "examineText": "Selling a rune scimitar. About 24k in October 2007. Not a real player.",
+            "remarks": [
+                "Selling r scim 24k",
+                "R scim 24k"
+            ],
+            "uuid": "add50070-0dc1-4b7c-8bf4-baa93b4604c7",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "chatColour": "flash2",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3178,
+                "y": 3427,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 6019,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Swordfish seller",
+            "examineText": "Selling swordfish. About 270 each in October 2007. Not a real player.",
+            "remarks": [
+                "Selling swordies 270 ea",
+                "Swordies 270 ea"
+            ],
+            "uuid": "add50071-064e-4687-8486-cf7e0618e544",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3171,
+                "y": 3427,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 3688,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Mithril arrow seller",
+            "examineText": "Selling mithril arrows. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling mithril arrows",
+                "Mith arrows, bulk ok"
+            ],
+            "uuid": "add50072-08aa-4c3a-8eef-ff44a2743f17",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3197,
+                "y": 3427,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 16618,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Gold-trimmed rune seller",
+            "examineText": "Selling a gold-trimmed rune set. About 1m in October 2007. Not a real player.",
+            "remarks": [
+                "Selling full rune (g) 1m",
+                "Rune (g) set 1m"
+            ],
+            "uuid": "add50073-5996-4195-8fec-e2dcd35ec3bc",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "chatEffect": "scroll",
+            "chatColour": "glow1",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3183,
+                "y": 3417,
+                "plane": 0
+            },
+            "baseOrientation": 256,
+            "npcAppearanceId": 16353,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Vial buyer",
+            "examineText": "Buying vials of water. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Buying vials of water",
+                "Buying vials, any amount"
+            ],
+            "uuid": "add50074-3ada-4bb7-8758-f20d2db7910a",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3178,
+                "y": 3446,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 500,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Iron ore buyer",
+            "examineText": "Buying iron ore. About 100 each in November 2007. Not a real player.",
+            "remarks": [
+                "Buying iron ore 100 ea",
+                "Buying iron ore 100 ea noted"
+            ],
+            "uuid": "add50075-2a1b-4c56-82df-3e78b2daa3b7",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3184,
+                "y": 3422,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2873,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Yew log buyer",
+            "examineText": "Buying yew logs. About 355 each in October 2007. Not a real player.",
+            "remarks": [
+                "Buying yew logs 350 ea",
+                "Buying yews 350 ea!!"
+            ],
+            "uuid": "add50076-8368-4fde-87ed-2c5c65c7b317",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3183,
+                "y": 3436,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 1157,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Big bones buyer",
+            "examineText": "Buying big bones. About 350 each in November 2007. Not a real player.",
+            "remarks": [
+                "Buying big bones 330 ea",
+                "Buying big bones, any amount"
+            ],
+            "uuid": "add50077-ac7e-4ed7-85c6-86418b52595c",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3175,
+                "y": 3436,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 2813,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Odds and ends swapper",
+            "examineText": "Swapping odds and ends. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Swapping stuff, look",
+                "Swapping, make an offer"
+            ],
+            "uuid": "add50078-ee0e-4674-83d3-2ac25a34634c",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3189,
+                "y": 3428,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 2690,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Rune essence buyer",
+            "examineText": "Buying rune essence. About 33 each in October 2007. Not a real player.",
+            "remarks": [
+                "Buying ess 33 ea",
+                "Buying rune ess 33 ea"
+            ],
+            "uuid": "add50079-8ba0-43a8-8560-53579b014ca4",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3195,
+                "y": 3448,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 1578,
+            "idleAnimation": "HumanWithStickIdle"
+        },
+        {
+            "name": "Plateskirt seller",
+            "examineText": "Selling rune legwear. A plateskirt went for about 40k in October 2007. Not a real player.",
+            "remarks": [
+                "Rune legs 50k, skirt 40k",
+                "Selling rune skirt 40k"
+            ],
+            "uuid": "add50080-b713-4c50-85bb-b8eb35d0137f",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3179,
+                "y": 3418,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 15605,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Lobby buyer",
+            "examineText": "Buying lobsters. About 230 each in October 2007. Not a real player.",
+            "remarks": [
+                "Buying lobs 220 ea",
+                "Buying lobbies 220 ea"
+            ],
+            "uuid": "add50081-9eb7-4c65-8667-8b359e0c2c2d",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3173,
+                "y": 3431,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 3208,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Feather seller",
+            "examineText": "Selling feathers. About 8 each in October 2007. Not a real player.",
+            "remarks": [
+                "Selling feathers 8 ea",
+                "Feathers 8 ea, 10k"
+            ],
+            "uuid": "add50082-2663-44e9-85b4-9137a92fc667",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3198,
+                "y": 3424,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 2643,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Dragon med helm seller",
+            "examineText": "Selling a dragon medium helm. About 240k in October 2007. Not a real player.",
+            "remarks": [
+                "D med 240k",
+                "Selling d med 240k"
+            ],
+            "uuid": "add50083-18b5-401a-8730-104ed0a06c34",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3178,
+                "y": 3406,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "modelIds": [
+                218,
+                3379,
+                164,
+                3330,
+                176,
+                268,
+                4954,
+                486
+            ],
+            "modelRecolorFind": [
+                61,
+                41,
+                24,
+                57,
+                926,
+                7054,
+                11187
+            ],
+            "modelRecolorReplace": [
+                36133,
+                37270,
+                22416,
+                22416,
+                22416,
+                22416,
+                22416
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Newt seller",
+            "examineText": "Selling eyes of newt. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling eyes of newt",
+                "Eyes of newt, bulk ok"
+            ],
+            "uuid": "add50084-63b2-4eee-85cb-608768ea9879",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3174,
+                "y": 3442,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 5832,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Runite ore seller",
+            "examineText": "Selling runite ore. About 12k each in October 2007. Not a real player.",
+            "remarks": [
+                "Rune ore 12k ea",
+                "Selling rune ore 12k ea"
+            ],
+            "uuid": "add50085-d57a-4258-8b8e-a51c0df3f519",
+            "regionId": 12597,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Crowded",
+            "chatEffect": "wave",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3184,
+                "y": 3427,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2876,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Bargain hunter",
+            "examineText": "Hunting for a bargain. Not a real player.",
+            "remarks": [
+                "Any bargains?",
+                "Buying cheap rune"
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add50088-d105-4bc0-8cbf-56978a7654c5",
+            "regionId": 12597,
+            "entityType": "StrollingCitizen",
+            "marketDensity": "Normal",
+            "route": "var-market-west",
+            "routePhaseTicks": 0,
+            "routeLane": 0,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3180,
+                "y": 3429,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2876,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Browser",
+            "examineText": "Browsing the stalls. Not a real player.",
+            "remarks": [
+                "Just looking ty",
+                "How much?"
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add50089-4aee-4f91-8a92-4b30b51b0e34",
+            "regionId": 12597,
+            "entityType": "StrollingCitizen",
+            "marketDensity": "Full",
+            "route": "var-market-east",
+            "routePhaseTicks": 0,
+            "routeLane": 0,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3178,
+                "y": 3430,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2873,
+            "idleAnimation": "HumanIdle"
         }
     ],
     "sceneryRoster": [
@@ -278,6 +959,240 @@
             "modelRecolorFind": [],
             "modelRecolorReplace": [],
             "idleAnimation": "PigeonIdle"
+        }
+    ],
+    "routes": [
+        {
+            "id": "var-market-west",
+            "waypoints": [
+                {
+                    "x": 3180,
+                    "y": 3429,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3179,
+                    "y": 3433,
+                    "plane": 0
+                },
+                {
+                    "x": 3179,
+                    "y": 3438,
+                    "plane": 0
+                },
+                {
+                    "x": 3176,
+                    "y": 3441,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3179,
+                    "y": 3438,
+                    "plane": 0
+                },
+                {
+                    "x": 3179,
+                    "y": 3432,
+                    "plane": 0
+                },
+                {
+                    "x": 3181,
+                    "y": 3425,
+                    "plane": 0
+                },
+                {
+                    "x": 3180,
+                    "y": 3416,
+                    "plane": 0
+                },
+                {
+                    "x": 3181,
+                    "y": 3410,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3182,
+                    "y": 3418,
+                    "plane": 0
+                },
+                {
+                    "x": 3182,
+                    "y": 3427,
+                    "plane": 0
+                }
+            ]
+        },
+        {
+            "id": "var-market-east",
+            "waypoints": [
+                {
+                    "x": 3178,
+                    "y": 3430,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3186,
+                    "y": 3430,
+                    "plane": 0
+                },
+                {
+                    "x": 3193,
+                    "y": 3432,
+                    "plane": 0
+                },
+                {
+                    "x": 3193,
+                    "y": 3447,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3192,
+                    "y": 3432,
+                    "plane": 0
+                },
+                {
+                    "x": 3201,
+                    "y": 3429,
+                    "plane": 0
+                },
+                {
+                    "x": 3197,
+                    "y": 3426,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3195,
+                    "y": 3429,
+                    "plane": 0
+                },
+                {
+                    "x": 3182,
+                    "y": 3429,
+                    "plane": 0
+                }
+            ]
+        }
+    ],
+    "conversations": [
+        {
+            "id": "var-haggle-2h",
+            "everyTicks": 13,
+            "lines": [
+                {
+                    "speaker": "add50068-a9fb-4e56-8bb8-26a45089f0e6",
+                    "text": "Any1 got a rune 2h?"
+                },
+                {
+                    "speaker": "add50067-defd-488b-85c1-a42aee236495",
+                    "text": "Yeah, 50k."
+                },
+                {
+                    "speaker": "add50068-a9fb-4e56-8bb8-26a45089f0e6",
+                    "text": "45k?"
+                },
+                {
+                    "speaker": "add50067-defd-488b-85c1-a42aee236495",
+                    "text": "50k."
+                },
+                {
+                    "speaker": "add50068-a9fb-4e56-8bb8-26a45089f0e6",
+                    "text": "47k + big bones?"
+                },
+                {
+                    "speaker": "add50067-defd-488b-85c1-a42aee236495",
+                    "text": "I sell big bones."
+                },
+                {
+                    "speaker": "add50068-a9fb-4e56-8bb8-26a45089f0e6",
+                    "text": "48k then."
+                },
+                {
+                    "speaker": "add50067-defd-488b-85c1-a42aee236495",
+                    "text": "ok ty"
+                }
+            ]
+        },
+        {
+            "id": "var-haggle-bones",
+            "everyTicks": 15,
+            "lines": [
+                {
+                    "speaker": "add50077-ac7e-4ed7-85c6-86418b52595c",
+                    "text": "Got any big bones?"
+                },
+                {
+                    "speaker": "add50076-8368-4fde-87ed-2c5c65c7b317",
+                    "text": "500, 350 ea."
+                },
+                {
+                    "speaker": "add50077-ac7e-4ed7-85c6-86418b52595c",
+                    "text": "330 ea?"
+                },
+                {
+                    "speaker": "add50076-8368-4fde-87ed-2c5c65c7b317",
+                    "text": "340."
+                },
+                {
+                    "speaker": "add50077-ac7e-4ed7-85c6-86418b52595c",
+                    "text": "335."
+                },
+                {
+                    "speaker": "add50076-8368-4fde-87ed-2c5c65c7b317",
+                    "text": "Fine, trade me."
+                },
+                {
+                    "speaker": "add50077-ac7e-4ed7-85c6-86418b52595c",
+                    "text": "Are these noted?"
+                },
+                {
+                    "speaker": "add50076-8368-4fde-87ed-2c5c65c7b317",
+                    "text": "Yes. ty"
+                }
+            ]
+        },
+        {
+            "id": "var-haggle-gold",
+            "everyTicks": 17,
+            "lines": [
+                {
+                    "speaker": "add50075-2a1b-4c56-82df-3e78b2daa3b7",
+                    "text": "Full rune (g) 950k?"
+                },
+                {
+                    "speaker": "add50073-5996-4195-8fec-e2dcd35ec3bc",
+                    "text": "1m."
+                },
+                {
+                    "speaker": "add50075-2a1b-4c56-82df-3e78b2daa3b7",
+                    "text": "950k + iron ore?"
+                },
+                {
+                    "speaker": "add50073-5996-4195-8fec-e2dcd35ec3bc",
+                    "text": "lol no."
+                },
+                {
+                    "speaker": "add50075-2a1b-4c56-82df-3e78b2daa3b7",
+                    "text": "975k?"
+                },
+                {
+                    "speaker": "add50073-5996-4195-8fec-e2dcd35ec3bc",
+                    "text": "1m, last price."
+                },
+                {
+                    "speaker": "add50075-2a1b-4c56-82df-3e78b2daa3b7",
+                    "text": "Plain rune is 150k..."
+                },
+                {
+                    "speaker": "add50073-5996-4195-8fec-e2dcd35ec3bc",
+                    "text": "Then buy plain rune."
+                }
+            ]
         }
     ]
 }

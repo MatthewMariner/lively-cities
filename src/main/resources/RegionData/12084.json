@@ -1,0 +1,685 @@
+{
+    "version": 0.8,
+    "regionId": 12084,
+    "citizenRoster": [
+        {
+            "name": "Shark seller",
+            "examineText": "Selling sharks. About 950 each in October 2007. Not a real player.",
+            "remarks": [
+                "Selling sharks 950 ea",
+                "Sharks 950 ea, 1k noted"
+            ],
+            "uuid": "add50004-5fd1-4d69-896c-f179f0712e2b",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Sparse",
+            "chatEffect": "shake",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3016,
+                "y": 3363,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 1790,
+            "idleAnimation": "HumanWithStickIdle"
+        },
+        {
+            "name": "Ranarr seed seller",
+            "examineText": "Selling ranarr seeds. About 30k each in October 2007. Not a real player.",
+            "remarks": [
+                "Selling ranarr seeds 30k",
+                "Ranarr seeds, 30k ea"
+            ],
+            "uuid": "add50005-743a-4c00-8dca-c520f3a9d02a",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3023,
+                "y": 3359,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 500,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Mystic seller",
+            "examineText": "Selling mystic robes. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling full mystic, offer",
+                "Mystic sets, pm offer"
+            ],
+            "uuid": "add50008-5de2-416e-8365-2df7eb02b4e7",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Sparse",
+            "chatColour": "cyan",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3015,
+                "y": 3372,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 3249,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Dragon legs seller",
+            "examineText": "Selling dragon platelegs. About 1.5m in October 2007. Not a real player.",
+            "remarks": [
+                "Selling d legs 1.5m",
+                "D legs 1.5m, d skirt 325k"
+            ],
+            "uuid": "add50009-001e-44f5-888b-58bc4da3132a",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Sparse",
+            "chatEffect": "slide",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3012,
+                "y": 3383,
+                "plane": 0
+            },
+            "baseOrientation": 1280,
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                5024,
+                185
+            ],
+            "modelRecolorFind": [
+                61,
+                4626,
+                8741,
+                6798
+            ],
+            "modelRecolorReplace": [
+                926,
+                4,
+                5010,
+                6
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Dragon bones seller",
+            "examineText": "Selling dragon bones. About 1.65k each in November 2007. Not a real player.",
+            "remarks": [
+                "Selling d bones 1.65k ea",
+                "D bones 1.65k, 500 noted"
+            ],
+            "uuid": "add50011-b8e2-495e-8433-2d892a37336f",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3009,
+                "y": 3360,
+                "plane": 0
+            },
+            "baseOrientation": 768,
+            "npcAppearanceId": 3653,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Jewellery seller",
+            "examineText": "Selling jewellery. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling jewellery, bulk ok",
+                "Rings and ammys, pm offer"
+            ],
+            "uuid": "add50012-cb5d-4468-8de0-1f86f383338f",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Sparse",
+            "chatEffect": "scroll",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3010,
+                "y": 3357,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2873,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Glory seller",
+            "examineText": "Selling a trimmed amulet of glory. About 400k in November 2007. Not a real player.",
+            "remarks": [
+                "Selling glory (t) 400k",
+                "Glory (t) 400k"
+            ],
+            "uuid": "add50014-5c80-4de3-8f7b-b283b1fe1e49",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Normal",
+            "chatEffect": "wave",
+            "chatColour": "glow3",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3009,
+                "y": 3365,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 1157,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Santa hat seller",
+            "examineText": "Selling a santa hat. About 23m in October 2007. Not a real player.",
+            "remarks": [
+                "Selling santa 23m",
+                "RARES! Santa hat 23m"
+            ],
+            "uuid": "add50015-d76a-40ce-8249-cc8f30cc8a9a",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Normal",
+            "chatColour": "flash1",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3013,
+                "y": 3389,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2873,
+            "idleAnimation": "HumanIdle",
+            "mergedObjects": [
+                {
+                    "objectID": 189
+                }
+            ]
+        },
+        {
+            "name": "Dragon scimitar seller",
+            "examineText": "Selling a dragon scimitar. About 100k in October 2007. Not a real player.",
+            "remarks": [
+                "Selling d scim 100k",
+                "D scim 100k ea, have 3"
+            ],
+            "uuid": "add50016-f62b-401f-8448-8ba6ec47510d",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Normal",
+            "chatColour": "red",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3012,
+                "y": 3365,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                219,
+                239,
+                246,
+                3820,
+                156,
+                176,
+                28285,
+                185
+            ],
+            "modelRecolorFind": [
+                61,
+                4626,
+                25238
+            ],
+            "modelRecolorReplace": [
+                926,
+                4,
+                8
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Key half seller",
+            "examineText": "Selling halves of a crystal key. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling key halves",
+                "Tooth n loop halves, offer"
+            ],
+            "uuid": "add50021-8340-4c43-88d7-b1912ddb2090",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3016,
+                "y": 3357,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2813,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Rock-shell seller",
+            "examineText": "Selling rock-shell armour. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling full rock shell",
+                "Granite n rock shell, offer"
+            ],
+            "uuid": "add50034-ad05-4dfc-8cc1-cca1d8c6b0cc",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3008,
+                "y": 3374,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 2661,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Robin hood hat seller",
+            "examineText": "Selling a robin hood hat. About 4m in October 2007. Not a real player.",
+            "remarks": [
+                "Robin hat 4m, ranger boots 2.9m",
+                "Selling robin hood hat 4m"
+            ],
+            "uuid": "add50036-665d-443c-8083-7077d4669250",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "chatColour": "glow2",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3008,
+                "y": 3384,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2643,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Saradomin armour seller",
+            "examineText": "Selling Saradomin rune armour. A full helm went for about 325k in October 2007. Not a real player.",
+            "remarks": [
+                "Selling sara full helm 325k",
+                "Sara rune, helm 325k"
+            ],
+            "uuid": "add50037-8893-41e8-816e-adf9634534bf",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3019,
+                "y": 3386,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "modelIds": [
+                218,
+                3379,
+                164,
+                3330,
+                176,
+                268,
+                4954,
+                486
+            ],
+            "modelRecolorFind": [
+                61,
+                41,
+                24,
+                57,
+                926,
+                7054,
+                11187
+            ],
+            "modelRecolorReplace": [
+                36133,
+                37270,
+                10467,
+                10467,
+                10467,
+                10467,
+                10467
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Rune boots seller",
+            "examineText": "Selling rune boots. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling rune boots",
+                "Rune boots, pm offer"
+            ],
+            "uuid": "add50038-e02e-42b1-8796-f5c690f5f223",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3012,
+                "y": 3378,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 1577,
+            "idleAnimation": "TwoHandedReady"
+        },
+        {
+            "name": "Cavalier seller",
+            "examineText": "Selling cavalier hats. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling cavaliers, all colours",
+                "Cavaliers, pm offer"
+            ],
+            "uuid": "add50039-77e1-4f74-8140-14fdcbb4ece4",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3014,
+                "y": 3377,
+                "plane": 0
+            },
+            "baseOrientation": 256,
+            "npcAppearanceId": 15605,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Gilded armour seller",
+            "examineText": "Selling gilded armour. A set went for about 5.5m in October 2007. Not a real player.",
+            "remarks": [
+                "Selling gilded set 5.5m",
+                "Gilded plate 3m"
+            ],
+            "uuid": "add50040-04e1-4e58-8d02-f1fd00dbc23e",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "chatEffect": "wave2",
+            "chatColour": "glow3",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3023,
+                "y": 3381,
+                "plane": 0
+            },
+            "baseOrientation": 1280,
+            "npcAppearanceId": 15693,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "God page buyer",
+            "examineText": "Buying torn god pages. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Buying god pages, any",
+                "Buying pages 1 to 4, any god"
+            ],
+            "uuid": "add50041-bc88-4393-8477-e8f4e7be76b9",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3023,
+                "y": 3366,
+                "plane": 0
+            },
+            "baseOrientation": 768,
+            "npcAppearanceId": 8532,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Price checker",
+            "examineText": "Asking what things are worth. A red party hat went for about 275m in November 2007. Not a real player.",
+            "remarks": [
+                "Price check on red phat plz",
+                "pc on whip?"
+            ],
+            "uuid": "add50042-d789-4534-8e9a-8bea3ce188b9",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3014,
+                "y": 3357,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 3208,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Lobster seller",
+            "examineText": "Selling lobsters. About 240 each in October 2007. Not a real player.",
+            "remarks": [
+                "Selling lobs 240 ea",
+                "Lobs 240 ea, 2k noted"
+            ],
+            "uuid": "add50046-0c69-4c7f-8618-49867b4b303b",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3020,
+                "y": 3363,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 3688,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Ranarr seller",
+            "examineText": "Selling clean ranarr. About 8k each in October 2007. Not a real player.",
+            "remarks": [
+                "Clean ranarr 8k ea",
+                "Selling ranarrs 8k ea"
+            ],
+            "uuid": "add50047-b864-4830-8c57-104c0beafb27",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Crowded",
+            "chatColour": "green",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3024,
+                "y": 3353,
+                "plane": 0
+            },
+            "baseOrientation": 1280,
+            "npcAppearanceId": 5832,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Mystic buyer",
+            "examineText": "Buying mystic robes. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Buying mystic top",
+                "Buying mystic, any colour"
+            ],
+            "uuid": "add50049-096f-4f05-8516-9ab3a7e7e628",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3010,
+                "y": 3370,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 1575,
+            "idleAnimation": "HumanWithStickIdle"
+        },
+        {
+            "name": "Dragon boots seller",
+            "examineText": "Selling dragon boots. About 490k in October 2007. Not a real player.",
+            "remarks": [
+                "D boots 490k ea",
+                "Selling d boots 490k"
+            ],
+            "uuid": "add50050-eba3-400e-800d-dcdac94395fe",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3015,
+                "y": 3383,
+                "plane": 0
+            },
+            "baseOrientation": 768,
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                5024,
+                185,
+                5409
+            ],
+            "modelRecolorFind": [
+                61,
+                4626,
+                8741,
+                6798
+            ],
+            "modelRecolorReplace": [
+                926,
+                4,
+                10391,
+                10
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Halloween mask seller",
+            "examineText": "Selling halloween masks. A red one went for about 39.5m in October 2007. Not a real player.",
+            "remarks": [
+                "Red hween 39.5m, green 19m",
+                "Selling hween masks"
+            ],
+            "uuid": "add50051-6d28-4da1-88ac-667d57abcffe",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "marketDensity": "Crowded",
+            "chatEffect": "wave",
+            "chatColour": "flash3",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3009,
+                "y": 3388,
+                "plane": 0
+            },
+            "baseOrientation": 256,
+            "npcAppearanceId": 2813,
+            "idleAnimation": "HumanIdle",
+            "mergedObjects": [
+                {
+                    "objectID": 3188,
+                    "recolorFind": [
+                        926
+                    ],
+                    "recolorReplace": [
+                        22420
+                    ]
+                }
+            ]
+        }
+    ],
+    "sceneryRoster": [],
+    "conversations": [
+        {
+            "id": "fal-haggle-sharks",
+            "everyTicks": 15,
+            "lines": [
+                {
+                    "speaker": "add50005-743a-4c00-8dca-c520f3a9d02a",
+                    "text": "500 sharks, 930 ea?"
+                },
+                {
+                    "speaker": "add50004-5fd1-4d69-896c-f179f0712e2b",
+                    "text": "950 ea."
+                },
+                {
+                    "speaker": "add50005-743a-4c00-8dca-c520f3a9d02a",
+                    "text": "940 and I take them all."
+                },
+                {
+                    "speaker": "add50004-5fd1-4d69-896c-f179f0712e2b",
+                    "text": "Deal, trade me."
+                },
+                {
+                    "speaker": "add50005-743a-4c00-8dca-c520f3a9d02a",
+                    "text": "Any lobs?"
+                },
+                {
+                    "speaker": "add50004-5fd1-4d69-896c-f179f0712e2b",
+                    "text": "Sharks only."
+                },
+                {
+                    "speaker": "add50005-743a-4c00-8dca-c520f3a9d02a",
+                    "text": "Fair enough. ty"
+                },
+                {
+                    "speaker": "add50004-5fd1-4d69-896c-f179f0712e2b",
+                    "text": "np"
+                }
+            ]
+        },
+        {
+            "id": "fal-haggle-glory",
+            "everyTicks": 17,
+            "lines": [
+                {
+                    "speaker": "add50016-f62b-401f-8448-8ba6ec47510d",
+                    "text": "Glory (t) 370k?"
+                },
+                {
+                    "speaker": "add50014-5c80-4de3-8f7b-b283b1fe1e49",
+                    "text": "400k."
+                },
+                {
+                    "speaker": "add50016-f62b-401f-8448-8ba6ec47510d",
+                    "text": "300k + d scim?"
+                },
+                {
+                    "speaker": "add50014-5c80-4de3-8f7b-b283b1fe1e49",
+                    "text": "D scim is 100k."
+                },
+                {
+                    "speaker": "add50016-f62b-401f-8448-8ba6ec47510d",
+                    "text": "So that is 400k."
+                },
+                {
+                    "speaker": "add50014-5c80-4de3-8f7b-b283b1fe1e49",
+                    "text": "...ok fair."
+                },
+                {
+                    "speaker": "add50016-f62b-401f-8448-8ba6ec47510d",
+                    "text": "I only have 290k."
+                },
+                {
+                    "speaker": "add50014-5c80-4de3-8f7b-b283b1fe1e49",
+                    "text": "nty."
+                }
+            ]
+        }
+    ]
+}

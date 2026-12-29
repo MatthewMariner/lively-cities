@@ -280,7 +280,8 @@ public class CitizenRemarksTest
 
 		// 54 until the town strays (NOTICE item 20) added 39 animals with a remark of
 		// their own.
-		assertEquals("citizens carrying at least one remark", 93, carryRemarks);
+		// 93 until the nostalgia markets (NOTICE item 21), whose 89 figures all have lines.
+		assertEquals("citizens carrying at least one remark", 182, carryRemarks);
 		// 183 and 42 until the Falador set pieces (NOTICE item 14): their 25 citizens
 		// carry "remarks": [] and speak only in their conversations, and their two props
 		// carry no field. 208 until Varrock's (same day): its 14 citizens do the same. 222
@@ -297,7 +298,8 @@ public class CitizenRemarksTest
 				+ "more — a split that does not add up is the failure this test exists for",
 			citizens, carryRemarks + carryAnEmptyArray + carryNoField);
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals("and the roster is the shipped one", 414, citizens);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("and the roster is the shipped one", 503, citizens);
 
 		assertEquals("every spelling of silence ends up as one empty array, which is what "
 				+ "EntityDefinition.NO_REMARKS is shared across",
@@ -307,8 +309,9 @@ public class CitizenRemarksTest
 		assertEquals("and that shared array covers this many of the shipped entities — the "
 				+ "figure EntityDefinition.NO_REMARKS and LivelyEntity.remarks both quote",
 			365, silent);
-		assertEquals("458 shipped entities, and the ones with nothing to say",
-			458, silent + carryRemarks);
+		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("547 shipped entities, and the ones with nothing to say",
+			547, silent + carryRemarks);
 	}
 
 	/**

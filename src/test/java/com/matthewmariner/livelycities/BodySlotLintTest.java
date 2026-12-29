@@ -122,7 +122,8 @@ public class BodySlotLintTest
 		// copies of shipped kits each; their four children are on the small-humanoid rig.
 		// 301 since Ardougne's market square (issue #8, 2026-12-05) added twenty more, all
 		// adults on whole copies of shipped kits.
-		assertEquals("kit-built human citizens the rule was asked about", 301, checked);
+		// 301 until the nostalgia markets (NOTICE item 21): seven kits in dragon, four in trimmed rune.
+		assertEquals("kit-built human citizens the rule was asked about", 312, checked);
 	}
 
 	/**
@@ -223,7 +224,8 @@ public class BodySlotLintTest
 		// (NOTICE item 20, 2026-12-06): "Squeak", Ardougne's rat, wears model 9610, whose
 		// fur is authored in the colour 8741, the same number as the kit torso base, so his
 		// one coat slot is asked about too. He paints it 6312, not the skin base.
-		assertEquals("kit-base recolour slots the rule was asked about", 744, slotsAsked);
+		// 744 until the nostalgia markets (NOTICE item 21): their eleven kits aim 17 more.
+		assertEquals("kit-base recolour slots the rule was asked about", 761, slotsAsked);
 	}
 
 	/**
@@ -350,7 +352,8 @@ public class BodySlotLintTest
 		// twelve (same day), which do the same. 232 until the four other water queues
 		// (2026-10-15): their twenty kit-built adults aim one apiece too. 252 until
 		// Ardougne's market square (issue #8, 2026-12-05): its twenty aim one apiece too.
-		assertEquals("legs-base recolour slots the rule was asked about", 272, slotsAsked);
+		// 272 until the nostalgia markets (NOTICE item 21): three of their kits wear plain trousers.
+		assertEquals("legs-base recolour slots the rule was asked about", 275, slotsAsked);
 	}
 
 	/**
@@ -527,19 +530,21 @@ public class BodySlotLintTest
 		expected.put("Catherby", 8);
 		expected.put("Draynor", 6);
 		expected.put("Edgeville", 4);
-		expected.put("Falador", 7);
+		expected.put("Falador", 13);
 		expected.put("Grand Exchange", 5);
 		expected.put("Lumbridge", 13);
 		// 25 until Varrock's set pieces (same day) added "Tamsin", a whole copy of the same
 		// child kit as "Emmot" and "Liam".
-		expected.put("Varrock", 30);
+		expected.put("Varrock", 32);
 
 		// 52 until the Falador set pieces (NOTICE item 14) added "Emmot", decoded above;
 		// 53 until Varrock's added "Tamsin", who wears the same kit; 54 until the four other
 		// water queues added "Samir" and "Perkin" on it too; 56 until the town strays
-		// (NOTICE item 20) added the 35 animals decoded in the javadoc's last section.
+		// (NOTICE item 20) added the 35 animals decoded in the javadoc's last section; 91
+		// until the markets (NOTICE item 21) added eight in dragon or rune platelegs, which
+		// are coloured on the armour's own bases.
 		assertEquals("citizens carrying a leg model that no recolour pair aims at, so "
-			+ "neither rule above has an opinion about their colour", 91, blind);
+			+ "neither rule above has an opinion about their colour", 99, blind);
 		assertEquals("and the city they are in, because Lumbridge's eight are the ones "
 			+ "the 2026-08-31 report was about", expected, byCity);
 		// The eight, and since the town strays (2026-12-06) Lumbridge's five strays too.
@@ -558,6 +563,7 @@ public class BodySlotLintTest
 				&& !entity.getUuid().toString().startsWith("add2")
 				&& !entity.getUuid().toString().startsWith("add3")
 				&& !entity.getUuid().toString().startsWith("add4")
+				&& !entity.isMarket()
 				&& paints(entity, BodySlots.LEGS_BASE))
 			{
 				withALegsSlot.add(entity.getName());
@@ -716,7 +722,7 @@ public class BodySlotLintTest
 				// could not be acted on. See AuthoredRecordsTest for what each prefix means.
 				String uuid = entity.getUuid().toString();
 				if (uuid.startsWith("add1") || uuid.startsWith("add2") || uuid.startsWith("add3")
-					|| uuid.startsWith("add4"))
+					|| uuid.startsWith("add4") || uuid.startsWith("add5"))
 				{
 					ours.add(entity.label() + " slot " + i + " find=" + (find[i] & 0xFFFF));
 				}
@@ -893,8 +899,10 @@ public class BodySlotLintTest
 		// 42, 7, 32 and 225 of 311 until the Falador set pieces (NOTICE item 14): two
 		// props, eleven protesters in a Protester's (or the ghost's) composition, two
 		// children on the small-humanoid rig and twelve kit-built humans.
+		// 18 and 301 until the nostalgia markets (NOTICE item 21): 78 figures in an NPC's composition
+		// and eleven kits.
 		assertEquals("scenery", 44, scenery);
-		assertEquals("citizens dressed from an NPC composition", 18, dressedFromAnNpc);
+		assertEquals("citizens dressed from an NPC composition", 96, dressedFromAnNpc);
 		// ... and then Varrock's (same day): the queue's two children are two more on the
 		// small-humanoid rig (36), and its twelve adults and strollers are twelve more
 		// kit-built humans the rule is asked about (249 of the 352). Draynor's (same day)
@@ -906,10 +914,11 @@ public class BodySlotLintTest
 		// human skeleton (90), and no kit-built human (still 301, now of the 458).
 		assertEquals("citizens that are not on the human skeleton", 90, notOnTheHumanRig);
 		assertEquals("citizens that are one whole-body mesh rather than a kit", 5, wholeFigure);
-		assertEquals("leaving the citizens the rule is asked about", 301, checked);
+		assertEquals("leaving the citizens the rule is asked about", 312, checked);
 		// 408 until the town strays (NOTICE item 20) added 50 animals.
+		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
 		assertEquals("and the five have to be the whole shipped dataset",
-			458, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
+			547, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
 	}
 
 	/**
@@ -982,8 +991,9 @@ public class BodySlotLintTest
 		// 329 since the women's chin 437 (GitHub issue #9), which is body geometry; 342
 		// since the town strays (NOTICE item 20) brought thirteen animal bodies, each with a
 		// measured row in BodySlots (seven LEGS and FEET, six FEET only).
+		// 342 until the markets (NOTICE item 21) brought eleven armour and weapon models.
 		assertEquals("the distinct-model-id figure this table is written against",
-			342, shippedIds.size());
+			353, shippedIds.size());
 		assertEquals("every shipped model id has a row and the table has no row for "
 				+ "anything else", shippedIds, BodySlots.classified());
 
@@ -995,12 +1005,15 @@ public class BodySlotLintTest
 
 		// 143 until the town strays' thirteen animal bodies (NOTICE item 20), every one of
 		// which reaches the ground.
-		assertEquals("model ids that fill at least one slot", 156, fillsASlot.size());
-		assertEquals("body geometry that fills none of the three", 144, BodySlots.NO_SLOT.size());
-		assertEquals("held props", 29, BodySlots.HELD_PROP.size());
+		// 156, 144 and 29 until the nostalgia markets (NOTICE item 21): legs and boots; six pieces of
+		// armour and headgear; a whip and two shields.
+		assertEquals("model ids that fill at least one slot", 158, fillsASlot.size());
+		assertEquals("body geometry that fills none of the three", 150, BodySlots.NO_SLOT.size());
+		assertEquals("held props", 32, BodySlots.HELD_PROP.size());
 		assertEquals("whole-body meshes", 13, BodySlots.WHOLE_FIGURE.size());
-		assertEquals("and the four kinds have to be the 342",
-			342, fillsASlot.size() + BodySlots.NO_SLOT.size()
+		// 342 until the markets (NOTICE item 21) brought eleven armour and weapon models.
+		assertEquals("and the four kinds have to be the 353",
+			353, fillsASlot.size() + BodySlots.NO_SLOT.size()
 				+ BodySlots.HELD_PROP.size() + BodySlots.WHOLE_FIGURE.size());
 
 		assertTrue("a model cannot both fill a slot and fill none",
@@ -1113,7 +1126,7 @@ public class BodySlotLintTest
 
 			checked++;
 			List<Integer> heads = headsOf(entity);
-			boolean helm = contains(entity.getModelIds(), BodySlots.FULL_HELM);
+			boolean helm = BodySlots.FULL_HELMS.stream().anyMatch(id -> contains(entity.getModelIds(), id));
 			if (helm)
 			{
 				helmed.add(entity.getName());
@@ -1146,14 +1159,18 @@ public class BodySlotLintTest
 			+ "can only be removed from that list", KNOWN_MULTI_HEADED, multiHeaded);
 		assertEquals("citizens in a full helm, which has no face", new TreeSet<>(Arrays.asList(
 			"Aymer", "Demon Butler", "Gaultier", "Gorm", "Rowe", "Sergeant Damien", "Symon",
-			"Thackeray")), helmed);
+			"Thackeray",
+			// The markets' trimmed rune (NOTICE item 21), in model 218 rather than 229.
+			"Dragon med helm seller", "Godsword buyer", "Saradomin armour seller",
+			"Trimmed rune seller")), helmed);
 
 		// The sample guard: the rule is inside a loop, so a predicate that stopped matching
 		// would pass this having asked nothing. 225 until the Falador set pieces (NOTICE
 		// item 14) added twelve kit-built humans, each with one head; 237 until Varrock's
 		// twelve (same day), each with one head too; 249 until Draynor's twelve (same day),
 		// the same; 301 since Ardougne's market square's twenty (issue #8), the same.
-		assertEquals("kit-built human citizens the rule was asked about", 301, checked);
+		// 301 until the nostalgia markets (NOTICE item 21): seven kits in dragon, four in trimmed rune.
+		assertEquals("kit-built human citizens the rule was asked about", 312, checked);
 	}
 
 	/**
@@ -1237,7 +1254,8 @@ public class BodySlotLintTest
 
 		assertEquals("men under the female head kit, which can only be removed from this "
 			+ "list", KNOWN_MEN_UNDER_THE_FEMALE_HEAD, found);
-		assertEquals("kit-built human citizens the rule was asked about", 301, checked);
+		// 301 until the nostalgia markets (NOTICE item 21): seven kits in dragon, four in trimmed rune.
+		assertEquals("kit-built human citizens the rule was asked about", 312, checked);
 	}
 
 	/**
@@ -1729,7 +1747,7 @@ public class BodySlotLintTest
 		assertEquals("every other head's is",
 			BodySlots.SKIN_BASE, BodySlots.faceColourOf(391));
 		assertFalse("a helm is not a head: it has no face to find",
-			BodySlots.HEAD.contains(BodySlots.FULL_HELM));
+			BodySlots.FULL_HELMS.stream().anyMatch(BodySlots.HEAD::contains));
 		assertTrue("the hood carries a face, so it counts as a head beside another",
 			BodySlots.HEAD.contains(BodySlots.ELDER_CHAOS_HOOD));
 	}
@@ -1951,7 +1969,8 @@ public class BodySlotLintTest
 		// 364 until the four other water queues added 24 more; 388 until Ardougne's
 		// market square added 20 more (issue #8).
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("the whole shipped roster", 458, out.size());
+		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("the whole shipped roster", 547, out.size());
 		return out;
 	}
 }

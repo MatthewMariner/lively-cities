@@ -9,6 +9,12 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
+import java.util.Set;
+import java.util.Map;
+import java.util.HashSet;
+import java.util.EnumMap;
+import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -302,13 +308,58 @@ public class RenderPolicyTest
 	public void capLeavesRoomForTheBusiestPlaceInTheDataset()
 	{
 		int radius = RenderPolicy.MAX_CULL_RADIUS;
-		Neighbourhood densest = densestNeighbourhood(radius);
+		Neighbourhood densest = densestNeighbourhood(radius, WITHOUT_MARKETS);
 
 		assertTrue("the dataset has to be loaded for this to mean anything", densest.count > 0);
 		assertTrue("cap " + RenderPolicy.MAX_ACTIVE_OBJECTS + " is below the busiest neighbourhood ("
 				+ densest.count + " entities within " + radius + " tiles of "
 				+ densest.x + "," + densest.y + " on plane " + densest.plane + ")",
 			RenderPolicy.MAX_ACTIVE_OBJECTS >= densest.count);
+	}
+
+	/** What a player has with "Nostalgia markets" off, which is how the plugin ships. */
+	private static final Predicate<EntityDefinition> WITHOUT_MARKETS = entity -> !entity.isMarket();
+
+	/**
+	 * With the markets on, every density still fits under the cap, so the cap never drops
+	 * a figure somebody placed. Each level is measured with everything the visibility pass
+	 * keeps at it, by {@link EntityScene#keptByDensity} itself, at the widest render
+	 * distance. Crowded's derived extras are not counted: the pass sorts them last, so they
+	 * are what the cap sheds.
+	 */
+	@Test
+	public void withTheMarketsOnEveryDensityStillFitsUnderTheCap()
+	{
+		Map<CrowdDensity, Integer> worst = new EnumMap<>(CrowdDensity.class);
+		RegionDataLoader loader = new RegionDataLoader(TestGson.injected());
+		FakeClient client = new FakeClient();
+		for (CrowdDensity density : CrowdDensity.values())
+		{
+			Set<UUID> kept = new HashSet<>();
+			for (int regionId : ShippedRegions.ids())
+			{
+				RegionDefinition region = loader.loadRegion(regionId);
+				List<LivelyEntity> entities = new ArrayList<>();
+				for (EntityDefinition definition : region.getEntities())
+				{
+					entities.add(new LivelyEntity(client, definition));
+				}
+				Conversation.wire(regionId, region.getConversations(), entities);
+				for (LivelyEntity entity : entities)
+				{
+					if (EntityScene.keptByDensity(entity, density))
+					{
+						kept.add(entity.getDefinition().getUuid());
+					}
+				}
+			}
+			int count = densestNeighbourhood(RenderPolicy.MAX_CULL_RADIUS,
+				entity -> kept.contains(entity.getUuid())).count;
+			assertTrue(density + " holds " + count + ", over the cap of "
+				+ RenderPolicy.MAX_ACTIVE_OBJECTS, count <= RenderPolicy.MAX_ACTIVE_OBJECTS);
+			worst.put(density, count);
+		}
+		assertEquals("the worst window at each density", "{Crowded=98, Full=94, Normal=66, Sparse=38}", worst.toString());
 	}
 
 	/**
@@ -341,7 +392,7 @@ public class RenderPolicyTest
 	public void everyDensityFigureInTheSourceIsTheOneItsSentenceNames() throws IOException
 	{
 		int wide = RenderPolicy.MAX_CULL_RADIUS;
-		int fromAnyTile = densestNeighbourhood(wide).count;
+		int fromAnyTile = densestNeighbourhood(wide, WITHOUT_MARKETS).count;
 		int centredOnAnEntity = densestEntityCentredNeighbourhood(wide);
 
 		assertTrue("the dataset has to be loaded for any of this to mean anything",
@@ -380,7 +431,7 @@ public class RenderPolicyTest
 			assertEquals("'" + atRadius.group() + "' has to be the density measured from an "
 					+ "arbitrary tile at radius " + radius + ", not the one centred on an entity "
 					+ "(" + densestEntityCentredNeighbourhood(radius) + ")",
-				densestNeighbourhood(radius).count, Integer.parseInt(atRadius.group(1)));
+				densestNeighbourhood(radius, WITHOUT_MARKETS).count, Integer.parseInt(atRadius.group(1)));
 		}
 		assertEquals("the sentence naming a plain tile radius has to still be there", 1, squares);
 		claims += squares;
@@ -798,7 +849,7 @@ public class RenderPolicyTest
 	 * each lap tile as a citizen (606 in one window) and went red in both tests that
 	 * use this.
 	 */
-	private static Neighbourhood densestNeighbourhood(int radius)
+	private static Neighbourhood densestNeighbourhood(int radius, Predicate<EntityDefinition> shown)
 	{
 		List<List<WorldPoint>> entities = new ArrayList<>();
 		int minX = Integer.MAX_VALUE;
@@ -807,6 +858,10 @@ public class RenderPolicyTest
 		int maxY = Integer.MIN_VALUE;
 		for (EntityDefinition entity : shippedEntities())
 		{
+			if (!shown.test(entity))
+			{
+				continue;
+			}
 			List<WorldPoint> tiles = cullTiles(entity);
 			entities.add(tiles);
 			for (WorldPoint tile : tiles)
@@ -895,6 +950,10 @@ public class RenderPolicyTest
 		List<WorldPoint> points = new ArrayList<>();
 		for (EntityDefinition entity : shippedEntities())
 		{
+			if (!WITHOUT_MARKETS.test(entity))
+			{
+				continue;
+			}
 			points.add(entity.getWorldLocation());
 		}
 

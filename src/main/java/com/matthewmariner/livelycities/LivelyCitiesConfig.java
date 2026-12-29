@@ -236,6 +236,33 @@ public interface LivelyCitiesConfig extends Config
 		return false;
 	}
 
+	/** The nostalgia markets' key, named for the panel, which writes it too. Permanent. */
+	String KEY_NOSTALGIA_MARKETS = "nostalgiaMarkets";
+
+	String NOSTALGIA_MARKETS_NAME = "Nostalgia markets (off by default)";
+
+	String NOSTALGIA_MARKETS_DESCRIPTION =
+		"Brings back the street markets from before the Grand Exchange: sellers calling out late-2007 "
+			+ "prices in Falador park and around Varrock's west bank. They are cosmetic and local, and "
+			+ "nobody can trade with them. This is off by default because sellers in rune armour and "
+			+ "party hats look like real players; Examine says outright that each one is not. Crowd "
+			+ "density decides how many turn up, from the famous goods only at Sparse to every stall "
+			+ "at Crowded. They obey the Falador and Varrock checkboxes as well as this one, and you "
+			+ "can hide or mute any of them.";
+
+	@ConfigItem(
+		keyName = KEY_NOSTALGIA_MARKETS,
+		name = NOSTALGIA_MARKETS_NAME,
+		description = NOSTALGIA_MARKETS_DESCRIPTION,
+		position = 4
+	)
+	default boolean nostalgiaMarkets()
+	{
+		// False for the reason cameos() is: player-shaped figures are asked for, never
+		// found by accident.
+		return false;
+	}
+
 	/**
 	 * The sidebar button's own key, named once for the plugin's
 	 * {@code onConfigChanged} to match on. Permanent, like every other {@code keyName}.
@@ -248,7 +275,7 @@ public interface LivelyCitiesConfig extends Config
 		description = "Shows the Lively Cities button in RuneLite's sidebar. Turn it off if you do not "
 			+ "want it there; everything else keeps working, and Unhide all / Unmute all are in "
 			+ "this settings screen.",
-		position = 4
+		position = 5
 	)
 	default boolean showSidebarButton()
 	{
@@ -353,7 +380,8 @@ public interface LivelyCitiesConfig extends Config
 			+ "the tightest cadence the dials above allow, about nine of them would be talking "
 			+ "at any moment without a cap. Scripted conversations (a queue's banter, a "
 			+ "protest's chant) always say their lines and count towards it, so passing "
-			+ "remarks wait their turn.",
+			+ "remarks wait their turn. Nostalgia market sellers have up to five lines of their own "
+			+ "on top of this.",
 		position = 5,
 		section = chatterSection
 	)
@@ -361,6 +389,21 @@ public interface LivelyCitiesConfig extends Config
 	default int maxConcurrentRemarks()
 	{
 		return CitizenChatter.DEFAULT_MAX_CONCURRENT;
+	}
+
+	@ConfigItem(
+		keyName = "marketColours",
+		name = "Flashing market colours",
+		description = "Lets nostalgia market sellers use the old red, cyan, flashing and glowing "
+			+ "overhead text, whichever chatter colour you picked. Some of it flashes. A small magenta "
+			+ "marker stays in front of every line so sellers can still be told apart from real "
+			+ "players. Does nothing unless \"Nostalgia markets\" is on.",
+		position = 6,
+		section = chatterSection
+	)
+	default boolean marketColours()
+	{
+		return false;
 	}
 
 	// --- Individual citizens -------------------------------------------------
