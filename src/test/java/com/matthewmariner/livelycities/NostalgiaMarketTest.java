@@ -385,9 +385,32 @@ public class NostalgiaMarketTest
 		assertFalse(remarks.isTalking());
 		assertFalse("ended this tick", remarks.hasPaused(19));
 		assertTrue(remarks.hasPaused(20));
+		remarks.await();
 		remarks.clear();
+		assertFalse("a seller that left the screen is not still queueing", remarks.isWaiting());
 		assertTrue("the clock may have gone back to 0", remarks.hasPaused(1));
 		assertEquals(0, remarks.calledAt());
+	}
+
+	/** The same through the chatter pass, for a seller that always wants the next slot. */
+	@Test
+	public void anEagerSellerStillLeavesAGap()
+	{
+		EntityDefinition seller = seller(3221, 3421, "Sparse", "Selling lobs");
+		config.setNostalgiaMarkets(true).setRemarkDwellTicks(CitizenChatter.MAX_DWELL_TICKS);
+		spawn(seller);
+		CitizenRemarks remarks = scene.wrapperFor(seller).getRemarks();
+		int up = 0;
+		int calls = 0;
+		for (int tick = 0; tick < 500; tick++)
+		{
+			remarks.await();
+			scene.onGameTick(PLAYER, view);
+			calls += remarks.isTalking() && up == 0 ? 1 : 0;
+			up = remarks.isTalking() ? up + 1 : 0;
+			assertTrue("silent for a tick between lines", up < CitizenChatter.MARKET_INTERVAL_TICKS);
+		}
+		assertTrue("it called again and again: " + calls, calls > 10);
 	}
 
 	/** The market's haggles leave the street its budget. */
@@ -528,6 +551,8 @@ public class NostalgiaMarketTest
 			overlay.frame(cycle);
 			int last = overlay.drawnAt.size() - 1;
 			assertEquals("a letter at a time, then the marker", "Selling lobs".length(), last);
+			assertEquals("each letter in its place", 100 + overlay.graphics.getFontMetrics()
+				.stringWidth("Selling lob"), overlay.drawnAt.get(last - 1).getX(), 1);
 			letterHeights.add(overlay.drawnAt.get(0).getY());
 			markerHeights.add(overlay.drawnAt.get(last).getY());
 		}

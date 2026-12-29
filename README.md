@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.13.9-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-794-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-795-brightgreen)](#development)
 
 </div>
 
@@ -161,8 +161,8 @@ next frame, with no restart. The right-click menu stays magenta in both.
 **Flashing market colours** — off by default. Lets some market sellers call out in the old red,
 green, cyan, flashing and glowing text. The magenta `*` stays in front of every coloured line.
 The old wave, shake, scroll and slide are there with this off or on. The market has its own
-limit of five random calls at once, apart from **At most on screen** (the haggles are on top of both), and **Chance every** slows it down
-with everybody else.
+limit of five random calls at once, apart from **At most on screen** (the haggles are on top of both), and **Chance every**
+slows its sellers too, though a full market keeps all five going until well past the default.
 
 **The water queues notice queue-jumpers.** Six towns have a queue at their water: Falador's
 pump, the south-west piece of Varrock square's fountain, Lumbridge's south fountain, and the
@@ -265,7 +265,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **794 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **795 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -465,7 +465,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 794 tests
+./gradlew build            # compile and run the 795 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)

@@ -10,9 +10,12 @@ Set up: **Nostalgia markets** on, **Crowd density** `Crowded`, **Render distance
 3. **Density.** Step `Sparse` to `Crowded`; each step only adds. The tier column says who.
 4. **Bodies.** No missing legs or heads, no second head under a helm, hats sit on heads.
 5. **Weapons and staffs** are in the hand and not in the floor.
-6. **Lines** can be read, move as listed and are never all one seller's.
+6. **Lines** can be read, move as listed and are never all one seller's. A full market keeps
+   five calls up, plus haggles: is that too loud?
 7. **Colours.** Tick **Flashing market colours**: the magenta `*` stays beside every coloured line.
-8. **Haggles.** Both halves are there at every density and answer each other.
+8. **Haggles.** Both halves are there together and answer each other, in plain text. With
+   **Stay for** at 30 or **Chance every** at 30 or less they only haggle, so check the hagglers'
+   own effects at the defaults.
 9. **Examine** gives the goods, the price and "Not a real player."
 10. **Frame rate** in Varrock at `Crowded`: `./run-windows.sh --timings`.
 
