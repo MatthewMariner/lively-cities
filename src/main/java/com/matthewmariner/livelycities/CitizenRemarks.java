@@ -63,7 +63,7 @@ final class CitizenRemarks
 	@Nullable
 	private String current;
 
-	/** Only meaningful while {@link #current} is non-null. */
+	/** When the line on screen ends, or the last one ended; 0 before any. */
 	private int expiresAtTick;
 
 	/** How long the current line was given, in game ticks. */
@@ -74,6 +74,12 @@ final class CitizenRemarks
 
 	/** The game cycle the current line was first drawn on, or -1 before that. */
 	private int firstDrawnCycle = -1;
+
+	/** Whether this market figure wants to call out and has not had a free slot yet. */
+	private boolean waiting;
+
+	/** The tick of its last remark of its own, or 0 before the first. */
+	private int calledAtTick;
 
 	private CitizenRemarks(EntityDefinition definition, String[] remarks)
 	{
@@ -122,11 +128,15 @@ final class CitizenRemarks
 
 	/**
 	 * Stops talking now. Called by {@link LivelyEntity#despawn()} and by the hard
-	 * off switch, and safe to call when there is nothing to stop.
+	 * off switch, and safe to call when there is nothing to stop. The ticks go too: the
+	 * chatter clock may start again from 0 before this citizen is next on screen.
 	 */
 	void clear()
 	{
 		current = null;
+		expiresAtTick = 0;
+		calledAtTick = 0;
+		waiting = false;
 	}
 
 	/**
@@ -188,6 +198,8 @@ final class CitizenRemarks
 	 */
 	void say(int tick, int dwellTicks)
 	{
+		waiting = false;
+		calledAtTick = tick;
 		start(remarks[random.nextInt(remarks.length)], tick, dwellTicks, false);
 	}
 
@@ -210,6 +222,29 @@ final class CitizenRemarks
 		dwellTicks = dwell;
 		scripted = fromScript;
 		firstDrawnCycle = -1;
+	}
+
+	/** Asks for the next free slot, and keeps asking until {@link #say} or {@link #clear}. */
+	void await()
+	{
+		waiting = true;
+	}
+
+	boolean isWaiting()
+	{
+		return waiting;
+	}
+
+	/** @return the tick of its last remark of its own, or 0 if it has made none */
+	int calledAt()
+	{
+		return calledAtTick;
+	}
+
+	/** @return whether it has been silent for at least a tick since its last line ended */
+	boolean hasPaused(int tick)
+	{
+		return tick > expiresAtTick;
 	}
 
 	/** @return whether the line on screen is a conversation's rather than one of its own */

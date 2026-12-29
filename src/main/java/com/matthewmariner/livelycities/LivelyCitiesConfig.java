@@ -380,8 +380,8 @@ public interface LivelyCitiesConfig extends Config
 			+ "the tightest cadence the dials above allow, about nine of them would be talking "
 			+ "at any moment without a cap. Scripted conversations (a queue's banter, a "
 			+ "protest's chant) always say their lines and count towards it, so passing "
-			+ "remarks wait their turn. Nostalgia market sellers have up to five lines of their own "
-			+ "on top of this.",
+			+ "remarks wait their turn. Nostalgia market sellers have up to five calls of their own "
+			+ "on top of this, and their haggles on top of those.",
 		position = 5,
 		section = chatterSection
 	)

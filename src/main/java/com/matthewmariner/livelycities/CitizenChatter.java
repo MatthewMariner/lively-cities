@@ -5,7 +5,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-import javax.annotation.Nullable;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Constants;
 import net.runelite.api.coords.WorldPoint;
@@ -214,24 +213,27 @@ final class CitizenChatter
 
 	/**
 	 * Game ticks between a <b>nostalgia-market</b> figure's chances to call out, at the
-	 * default cadence: 20, i.e. 12 seconds. With {@link #MARKET_CHANCE_PERCENT} that is a
-	 * call about every 15 seconds each. A street market was loud, and at the ordinary
-	 * cadence a seller would speak once in four minutes. Scaled by the same dial as
-	 * everything else, see {@link #marketIntervalTicks}.
+	 * default cadence: 20, i.e. 12 seconds. A street market was loud, and at the ordinary
+	 * cadence a seller would speak once in four minutes. In a small group that is a call
+	 * about every 15 seconds each; in a full market more of them want to call than
+	 * {@link #MARKET_MAX_CONCURRENT} allows, and they take turns. Scaled by the same dial
+	 * as everything else, see {@link #marketIntervalTicks}.
 	 */
 	static final int MARKET_INTERVAL_TICKS = 20;
 
 	/**
-	 * The chance a market figure calls out on its due tick. Under 100 on purpose: the
-	 * slots below are short of the crowd, and with a fixed turn the same few sellers
-	 * would win them on every lap and the rest would never be heard.
+	 * The chance a market figure wants to call out on its due tick. Under 100 so that a
+	 * small market does not repeat itself on a fixed beat.
 	 */
 	static final int MARKET_CHANCE_PERCENT = 80;
 
 	/**
-	 * Market lines on screen at once: 5, counted apart from
+	 * Market calls on screen at once: 5, counted apart from
 	 * {@code maxConcurrentRemarks}. Apart, because sharing one budget would let a loud
-	 * market silence the townsfolk around it for good.
+	 * market silence the townsfolk around it for good. A haggle's lines are not counted
+	 * against it, unlike a street conversation's against the street's: three haggles can
+	 * keep six lines up at the chatty end of the dials, and counting them left the
+	 * sellers no calls of their own.
 	 */
 	static final int MARKET_MAX_CONCURRENT = 5;
 
@@ -299,15 +301,12 @@ final class CitizenChatter
 		int marketInterval = marketIntervalTicks(config.remarkIntervalTicks());
 		int marketDwell = Math.min(dwell, marketInterval - 1);
 
-		int talking = 0;
-		int marketTalking = 0;
 		candidates.clear();
 		marketCandidates.clear();
 		scheduled.clear();
 
-		// Expire and count everybody first. A remark ending this tick must not hold a
-		// slot against a line or a remark starting this tick, and the conversation
-		// pass below needs the true count before it places anything.
+		// Expire everybody first. A remark ending this tick must not hold a slot
+		// against a line or a remark starting this tick.
 		for (int i = 0; i < entities.size(); i++)
 		{
 			LivelyEntity entity = entities.get(i);
@@ -327,18 +326,6 @@ final class CitizenChatter
 
 			remarks.expire(tick);
 
-			if (remarks.isTalking())
-			{
-				if (entity.getDefinition().isMarket())
-				{
-					marketTalking++;
-				}
-				else
-				{
-					talking++;
-				}
-			}
-
 			// Each conversation once, however many of its speakers are in scope.
 			List<Conversation> parts = entity.getConversations();
 			for (int c = 0; c < parts.size(); c++)
@@ -357,21 +344,16 @@ final class CitizenChatter
 		int lines = 0;
 		for (int i = 0; i < scheduled.size(); i++)
 		{
-			LivelyEntity started = placeLine(scheduled.get(i), playerLocation, muted, radius, dwell);
-			if (started != null)
+			if (placeLine(scheduled.get(i), playerLocation, muted, radius, dwell))
 			{
-				if (started.getDefinition().isMarket())
-				{
-					marketTalking++;
-				}
-				else
-				{
-					talking++;
-				}
 				lines++;
 			}
 		}
 		scheduled.clear();
+
+		int talking = 0;
+		int marketTalking = 0;
+		int haggling = 0;
 
 		for (int i = 0; i < entities.size(); i++)
 		{
@@ -382,8 +364,21 @@ final class CitizenChatter
 				continue;
 			}
 
+			boolean market = entity.getDefinition().isMarket();
 			if (remarks.isTalking())
 			{
+				if (!market)
+				{
+					talking++;
+				}
+				else if (remarks.isScripted())
+				{
+					haggling++;
+				}
+				else
+				{
+					marketTalking++;
+				}
 				continue;
 			}
 
@@ -398,8 +393,8 @@ final class CitizenChatter
 				continue;
 			}
 
-			boolean market = entity.getDefinition().isMarket();
-			if (!remarks.dueAt(tick, market ? marketInterval : interval))
+			boolean due = remarks.dueAt(tick, market ? marketInterval : interval);
+			if (!due && !remarks.isWaiting())
 			{
 				continue;
 			}
@@ -411,9 +406,25 @@ final class CitizenChatter
 
 			// Rolled for every eligible citizen, before the cap — see
 			// CitizenRemarks.rolls.
-			if (remarks.rolls(market ? MARKET_CHANCE_PERCENT : REMARK_CHANCE_PERCENT))
+			boolean wants = due && remarks.rolls(market ? MARKET_CHANCE_PERCENT : REMARK_CHANCE_PERCENT);
+			if (!market)
 			{
-				(market ? marketCandidates : candidates).add(entity);
+				if (wants)
+				{
+					candidates.add(entity);
+				}
+				continue;
+			}
+
+			// A seller with no free slot waits for one instead of losing its turn, or the
+			// ones whose turn falls while the slots are full would never be heard.
+			if (wants)
+			{
+				remarks.await();
+			}
+			if (remarks.isWaiting() && remarks.hasPaused(tick))
+			{
+				marketCandidates.add(entity);
 			}
 		}
 
@@ -423,14 +434,22 @@ final class CitizenChatter
 				lines, talking, cap);
 		}
 
-		return fill(candidates, talking, cap, dwell, playerLocation)
-			+ fill(marketCandidates, marketTalking, MARKET_MAX_CONCURRENT, marketDwell, playerLocation);
+		// Nearest first, so the cap sheds the far edge of the crowd. A market goes by who has
+		// waited longest since its last call, and by distance only between equals.
+		Comparator<LivelyEntity> nearest =
+			Comparator.comparingInt(e -> distanceFromPlayer(playerLocation, e));
+		Comparator<LivelyEntity> longestQuiet = Comparator.comparingInt(e -> e.getRemarks().calledAt());
+		return haggling
+			+ fill(candidates, talking, cap, dwell, nearest)
+			+ fill(marketCandidates, marketTalking, MARKET_MAX_CONCURRENT, marketDwell,
+				longestQuiet.thenComparing(nearest));
 	}
 
 	/**
 	 * Starts remarks until a budget is full.
 	 *
 	 * @param talking how many of this kind are already up
+	 * @param order   who goes first
 	 * @return how many are up when this returns
 	 */
 	private int fill(
@@ -438,15 +457,14 @@ final class CitizenChatter
 		int talking,
 		int cap,
 		int dwell,
-		WorldPoint playerLocation)
+		Comparator<LivelyEntity> order)
 	{
 		if (candidates.isEmpty() || talking >= cap)
 		{
 			return talking;
 		}
 
-		// Nearest first, so the cap sheds the far edge of the crowd.
-		candidates.sort(Comparator.comparingInt(e -> distanceFromPlayer(playerLocation, e)));
+		candidates.sort(order);
 
 		int started = 0;
 		for (int i = 0; i < candidates.size() && talking < cap; i++)
@@ -479,11 +497,10 @@ final class CitizenChatter
 	 * to the next line. The script keeps time whoever is listening. A full cap is not
 	 * a reason to skip one: see the class javadoc.
 	 *
-	 * @return the speaker, if this put a new bubble on screen, or {@code null}; a speaker
-	 * already talking has its bubble replaced, which adds none
+	 * @return true if this put a new bubble on screen; a speaker already talking has its
+	 * bubble replaced, which adds none
 	 */
-	@Nullable
-	private LivelyEntity placeLine(
+	private boolean placeLine(
 		Conversation conversation,
 		WorldPoint playerLocation,
 		Set<UUID> muted,
@@ -494,25 +511,25 @@ final class CitizenChatter
 			conversation.getDefinition().getEveryTicks(), config.remarkIntervalTicks());
 		if (Math.floorMod(tick, step) != 0)
 		{
-			return null;
+			return false;
 		}
 
 		int line = lineIndexAt(tick, step, conversation.size());
 		LivelyEntity speaker = conversation.speakerOf(line);
 		if (speaker == null)
 		{
-			return null;
+			return false;
 		}
 
 		if (!eligible(speaker, playerLocation, muted, radius))
 		{
-			return null;
+			return false;
 		}
 
 		CitizenRemarks remarks = speaker.getRemarks();
 		boolean already = remarks.isTalking();
 		remarks.sayLine(conversation.textOf(line), tick, conversationDwellTicks(dwell, step));
-		return already ? null : speaker;
+		return !already;
 	}
 
 	/**

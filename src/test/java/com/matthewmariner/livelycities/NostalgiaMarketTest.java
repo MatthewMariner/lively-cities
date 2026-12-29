@@ -15,6 +15,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
 import java.util.regex.Pattern;
@@ -42,6 +43,14 @@ import static org.junit.Assert.assertTrue;
  * drawn without the setting, a coloured line with no marker, the clip not restored, an effect
  * on a haggle, a still wave, and "Not a real player." cut from one seller. The ground check
  * had no test until that run came back green.
+ *
+ * <p>Run on 2026-12-29 after a review found eleven that stayed green, each red here since: the
+ * marker drawn only beside a seller's own colour, the market timed without the dial or given
+ * the street's dwell, a wide clip, the first drawn cycle kept from the last line, a flash every
+ * cycle, a frozen glow, the recolour length guard removed, an unknown effect read as a wave, a
+ * shake that never dies, a slide that never leaves, progress ignoring the dwell, a haggle
+ * counted against either budget, a buyer held to the ground check, a seller that does not wait
+ * for a slot, waits nearest first, does not pause, or never uses up its turn.
  */
 public class NostalgiaMarketTest
 {
@@ -222,7 +231,107 @@ public class NostalgiaMarketTest
 		assertEquals("and every seller gets a turn", 20, heard.size());
 	}
 
-	/** "Chance every" quiets a market with everything else, and a line always leaves a gap. */
+	/**
+	 * The shipped markets, haggles and all, at both ends of the chatter dials: every seller in
+	 * earshot is heard, those outside a haggle get about the same number of calls, and turning
+	 * the chatter up never makes them quieter. A review simulation found the first version failing this: the
+	 * haggles held the market's own slots, and nearest-first starved whoever stood further off.
+	 */
+	@Test
+	public void everyShippedSellerIsHeardWhateverTheDialsSay()
+	{
+		int[][] dials = {{100, 8}, {100, 30}, {30, 8}, {10, 8}, {10, 30}, {600, 8}};
+		for (int regionId : new int[]{12597, 11828})
+		{
+			RegionDefinition region = shipped(regionId);
+			WorldPoint player = null;
+			Set<UUID> hagglers = new HashSet<>();
+			for (ConversationDefinition haggle : region.getConversations())
+			{
+				haggle.getLines().forEach(line -> hagglers.add(line.getSpeaker()));
+				for (EntityDefinition figure : region.getEntities())
+				{
+					if (figure.isMarket() && figure.getUuid().equals(haggle.getLines().get(0).getSpeaker()))
+					{
+						player = figure.getWorldLocation();
+					}
+				}
+			}
+			assertNotNull("no haggle to stand by", player);
+
+			for (int[] dial : dials)
+			{
+				FakeClient shippedClient = new FakeClient().withShippedNpcAppearances();
+				FakeRegions files = new FakeRegions();
+				files.file(regionId, region.getEntities(), region.getConversations());
+				FakeConfig settings = new FakeConfig();
+				settings.setNostalgiaMarkets(true).setCrowdDensity(CrowdDensity.CROWDED);
+				settings.setRemarkIntervalTicks(dial[0]);
+				settings.setRemarkDwellTicks(dial[1]);
+				EntityScene shippedScene = new EntityScene(shippedClient, files, settings, settings.overrides());
+				FakeWorldView shippedView = FakeWorldView.around(player, regionId);
+				shippedScene.syncRegions(shippedView);
+				VisibilityPasses.settle(shippedScene, player, shippedView);
+
+				Map<String, Integer> calls = new TreeMap<>();
+				List<EntityDefinition> near = new ArrayList<>();
+				for (EntityDefinition figure : region.getEntities())
+				{
+					if (figure.isMarket() && figure.getRoute() == null && RenderPolicy.tileDistance(
+						player, figure.getWorldLocation()) <= CitizenChatter.DEFAULT_RADIUS_TILES)
+					{
+						near.add(figure);
+						if (!hagglers.contains(figure.getUuid()))
+						{
+							calls.put(figure.getName(), 0);
+						}
+					}
+				}
+				Set<UUID> up = new HashSet<>();
+				Set<UUID> heard = new HashSet<>();
+				long shown = 0;
+				int most = 0;
+				int ticks = 3000;
+				for (int tick = 0; tick < ticks; tick++)
+				{
+					shippedScene.onGameTick(player, shippedView);
+					int now = 0;
+					for (EntityDefinition figure : near)
+					{
+						CitizenRemarks remarks = shippedScene.wrapperFor(figure).getRemarks();
+						boolean calling = remarks.isTalking() && !remarks.isScripted();
+						now += calling ? 1 : 0;
+						if (remarks.isTalking())
+						{
+							heard.add(figure.getUuid());
+						}
+						if (!calling)
+						{
+							up.remove(figure.getUuid());
+						}
+						else if (up.add(figure.getUuid()) && !hagglers.contains(figure.getUuid()))
+						{
+							calls.merge(figure.getName(), 1, Integer::sum);
+						}
+					}
+					shown += now;
+					most = Math.max(most, now);
+				}
+				String at = regionId + " at " + Arrays.toString(dial) + ": " + calls;
+				double average = shown / (double) ticks;
+				assertTrue("a crowd to ask about, " + at, calls.size() >= 8);
+				assertEquals("everybody is heard, " + at, near.size(), heard.size());
+				assertTrue("the calls keep to their own limit, " + at + most,
+					most <= CitizenChatter.MARKET_MAX_CONCURRENT);
+				assertTrue("nobody hogs it, " + at,
+					Collections.max(calls.values()) <= 2 * Collections.min(calls.values()));
+				assertTrue("and the market is as loud as it was asked to be, " + average + " in " + at,
+					dial[0] > CitizenChatter.DEFAULT_ROLL_INTERVAL_TICKS ? average < 2 : average > 4);
+			}
+		}
+	}
+
+	/** "Chance every" quiets a market with everything else. */
 	@Test
 	public void theMarketsCadenceFollowsTheDial()
 	{
@@ -230,6 +339,164 @@ public class NostalgiaMarketTest
 		assertEquals(20, CitizenChatter.marketIntervalTicks(normal));
 		assertEquals(40, CitizenChatter.marketIntervalTicks(2 * normal));
 		assertEquals(CitizenChatter.MIN_ROLL_INTERVAL_TICKS, CitizenChatter.marketIntervalTicks(1));
+	}
+
+	/** Alone in the street a seller has every slot to itself, so the dial is all that paces it. */
+	@Test
+	public void aSellerSlowsDownWithTheDialAndPausesBetweenCalls()
+	{
+		int quick = callsOfALoneSeller(CitizenChatter.DEFAULT_ROLL_INTERVAL_TICKS);
+		int slow = callsOfALoneSeller(4 * CitizenChatter.DEFAULT_ROLL_INTERVAL_TICKS);
+		assertTrue("four times slower is about a quarter of the calls: " + quick + " then " + slow,
+			slow > 0 && slow * 3 < quick);
+	}
+
+	private int callsOfALoneSeller(int interval)
+	{
+		EntityDefinition seller = seller(3221, 3421, "Sparse", "Selling lobs");
+		scene = new EntityScene(client, regions, config, config.overrides());
+		config.setNostalgiaMarkets(true).setRemarkIntervalTicks(interval);
+		config.setRemarkDwellTicks(CitizenChatter.MAX_DWELL_TICKS);
+		spawn(seller);
+		CitizenRemarks remarks = scene.wrapperFor(seller).getRemarks();
+		int calls = 0;
+		int up = 0;
+		for (int tick = 0; tick < 2000; tick++)
+		{
+			scene.onGameTick(PLAYER, view);
+			boolean talking = remarks.isTalking();
+			calls += talking && up == 0 ? 1 : 0;
+			up = talking ? up + 1 : 0;
+			assertTrue("a line has to end before the next", up < CitizenChatter.marketIntervalTicks(interval));
+		}
+		return calls;
+	}
+
+	/** A seller that had to wait for a slot does not start again on the tick its line ends. */
+	@Test
+	public void aWaitingSellerStillPauses()
+	{
+		CitizenRemarks remarks = CitizenRemarks.forDefinition(seller(3221, 3421, "Sparse", "Selling lobs"));
+		remarks.await();
+		assertTrue("nothing said yet", remarks.hasPaused(1));
+		remarks.say(10, 9);
+		assertFalse("its turn is used", remarks.isWaiting());
+		remarks.expire(19);
+		assertFalse(remarks.isTalking());
+		assertFalse("ended this tick", remarks.hasPaused(19));
+		assertTrue(remarks.hasPaused(20));
+		remarks.clear();
+		assertTrue("the clock may have gone back to 0", remarks.hasPaused(1));
+		assertEquals(0, remarks.calledAt());
+	}
+
+	/** The market's haggles leave the street its budget. */
+	@Test
+	public void aHaggleDoesNotUseTheStreetsBudget()
+	{
+		EntityDefinition first = seller(3221, 3421, "Sparse", "Selling lobs");
+		EntityDefinition second = seller(3223, 3421, "Sparse", "Buying lobs");
+		EntityDefinition citizen = regions.talker(VARROCK, 3224, 3423, "Busy today.");
+		regions.file(VARROCK, Arrays.asList(first, second, citizen), Collections.singletonList(
+			FakeRegions.conversation("haggle", 3, new ConversationDefinition.Line(first.getUuid(), "200 ea."),
+				new ConversationDefinition.Line(second.getUuid(), "nty."))));
+		config.setNostalgiaMarkets(true).setMaxConcurrentRemarks(1);
+		scene.syncRegions(view);
+		VisibilityPasses.settle(scene, PLAYER, view);
+		boolean spoke = false;
+		boolean haggled = false;
+		for (int tick = 0; tick < 2000; tick++)
+		{
+			scene.onGameTick(PLAYER, view);
+			spoke |= scene.wrapperFor(citizen).getRemarks().isTalking();
+			haggled |= scene.wrapperFor(second).getRemarks().isScripted();
+		}
+		assertTrue("the haggle ran", haggled);
+		assertTrue("and the citizen got a word in", spoke);
+	}
+
+	/** The street still goes nearest first: only the market takes turns. */
+	@Test
+	public void theStreetsBudgetGoesToTheNearestCitizen()
+	{
+		// Twelve whose turn falls on the same tick, one tile further off each time, so every
+		// round is a contest for the one slot.
+		List<EntityDefinition> crowd = new ArrayList<>();
+		while (crowd.size() < 12)
+		{
+			EntityDefinition citizen = regions.talker(VARROCK, 3221 + crowd.size(), 3421, "Busy today.");
+			if (CitizenRemarks.forDefinition(citizen).dueAt(0, CitizenChatter.MIN_ROLL_INTERVAL_TICKS))
+			{
+				crowd.add(citizen);
+			}
+		}
+		config.setMaxConcurrentRemarks(1).setRemarkIntervalTicks(CitizenChatter.MIN_ROLL_INTERVAL_TICKS);
+		spawn(crowd.toArray(new EntityDefinition[0]));
+		int near = 0;
+		int far = 0;
+		for (int tick = 0; tick < 5000; tick++)
+		{
+			scene.onGameTick(PLAYER, view);
+			for (int i = 0; i < crowd.size(); i++)
+			{
+				if (scene.wrapperFor(crowd.get(i)).getRemarks().isTalking())
+				{
+					near += i < 4 ? 1 : 0;
+					far += i < 4 ? 0 : 1;
+				}
+			}
+		}
+		// The nearest four take about 70% nearest first, and would take a third by lot.
+		assertTrue(near + " near, " + far + " far", near > far);
+	}
+
+	// --- bad and missing values ---------------------------------------------------------
+
+	@Test
+	public void aBadEffectColourOrRecolourCostsOnlyItself()
+	{
+		EntityRecord record = regions.marketRecord(3221, 3421, "Sparse", "Selling lobs");
+		record.chatEffect = "wobble";
+		record.chatColour = "mauve";
+		MergedObjectRecord hat = new MergedObjectRecord();
+		hat.objectId = 187;
+		hat.recolorFind = new int[]{926, 927};
+		hat.recolorReplace = new int[]{43968};
+		record.mergedObjects = Collections.singletonList(hat);
+		EntityDefinition seller = regions.market(VARROCK, record);
+		assertEquals("an unknown effect stands still", ChatterEffect.NONE, seller.getChatEffect());
+		assertNull("an unknown colour is no colour", seller.getMarketColour());
+
+		config.setNostalgiaMarkets(true);
+		spawn(seller);
+		assertTrue("the seller still stands there", active(seller));
+		assertTrue("in an unpainted hat", client.lastLoaded(187).calls().isEmpty());
+	}
+
+	/** A buyer walks, so its authored tile is not where it stands and is not asked about. */
+	@Test
+	public void aBuyersOwnTileIsNotHeldToTheGroundCheck()
+	{
+		int buyers = 0;
+		for (EntityDefinition figure : shipped(12597).getEntities())
+		{
+			if (!figure.isMarket() || figure.getRoute() == null)
+			{
+				continue;
+			}
+			buyers++;
+			FakeClient shippedClient = new FakeClient().withShippedNpcAppearances();
+			FakeRegions files = new FakeRegions();
+			files.file(12597, figure);
+			config.setNostalgiaMarkets(true).setCrowdDensity(CrowdDensity.CROWDED);
+			EntityScene street = new EntityScene(shippedClient, files, config, config.overrides());
+			FakeWorldView ground = FakeWorldView.around(figure.getWorldLocation(), 12597);
+			ground.block(figure.getWorldLocation());
+			street.syncRegions(ground);
+			VisibilityPasses.settle(street, figure.getWorldLocation(), ground);
+			assertTrue(figure.label(), street.wrapperFor(figure).isActive());
+		}
+		assertEquals(2, buyers);
 	}
 
 	// --- how a line is drawn -----------------------------------------------------------
@@ -286,6 +553,92 @@ public class NostalgiaMarketTest
 				: overlay.drawnAt.get(0).getY();
 			assertTrue(effect + " moves: " + first + " then " + then, first != then);
 		}
+	}
+
+	/** Yellow is not the plugin's magenta either, so every kind of market line keeps the marker. */
+	@Test
+	public void aYellowLineHasTheMarkerWhateverItsEffect()
+	{
+		config.setChatterColour(ChatterColour.YELLOW);
+		for (String effect : new String[]{"", "wave", "wave2", "shake", "scroll", "slide"})
+		{
+			RecordingOverlay overlay = overlay(effect, null);
+			overlay.frame(0);
+			assertEquals("'" + effect + "'", ChatterOverlay.MARKER + " " + CitizenLabel.FAKE_COLOUR,
+				overlay.drawn.get(overlay.drawn.size() - 1));
+		}
+	}
+
+	@Test
+	public void theClipIsTheTextsOwnWindow()
+	{
+		int text = overlay("slide", null).graphics.getFontMetrics().stringWidth("Selling lobs");
+		RecordingOverlay slide = overlay("slide", null);
+		slide.frame(0);
+		assertEquals(text + 1, slide.clips.get(0).getBounds().width);
+		RecordingOverlay scroll = overlay("scroll", null);
+		scroll.frame(0);
+		assertEquals(2 * ChatterEffect.SCROLL_HALF_WIDTH + 1, scroll.clips.get(0).getBounds().width);
+	}
+
+	/** Text arrives and leaves within the line's own time, and does it again for the next line. */
+	@Test
+	public void movingTextIsTimedByItsOwnLine()
+	{
+		RecordingOverlay overlay = overlay("scroll", null);
+		int dwell = overlay.remarks.dwellCycles();
+		assertEquals("9 ticks of 30 cycles", 270, dwell);
+		overlay.frame(1000);
+		int start = overlay.drawnAt.get(0).getX();
+		overlay.frame(1000 + dwell / 2);
+		int middle = overlay.drawnAt.get(0).getX();
+		overlay.frame(1000 + dwell);
+		int end = overlay.drawnAt.get(0).getX();
+		assertTrue(start + " " + middle + " " + end, start > middle && middle > end);
+
+		overlay.remarks.say(20, 9);
+		overlay.frame(5000);
+		assertEquals("the next line starts from the edge again", start, overlay.drawnAt.get(0).getX());
+
+		assertEquals(0, ChatterEffect.progress(0, dwell));
+		assertEquals(ChatterEffect.SPAN / 2, ChatterEffect.progress(dwell / 2, dwell));
+		assertEquals(ChatterEffect.SPAN, ChatterEffect.progress(10 * dwell, dwell));
+		assertEquals("a slide comes in from above", -25, ChatterEffect.slideY(0));
+		assertEquals("rests", 0, ChatterEffect.slideY(ChatterEffect.SPAN / 2));
+		assertEquals("and leaves below", 25, ChatterEffect.slideY(ChatterEffect.SPAN));
+	}
+
+	@Test
+	public void aShakeDiesAway()
+	{
+		int early = 0;
+		int late = 0;
+		for (int cycle = 0; cycle < 50; cycle++)
+		{
+			early = Math.max(early, Math.abs(ChatterEffect.SHAKE.characterY(3, cycle, 0)));
+			late = Math.max(late, Math.abs(ChatterEffect.SHAKE.characterY(3, cycle, 56)));
+		}
+		assertTrue("it shakes: " + early, early >= 5);
+		assertEquals("and has stopped in about a second", 0, late);
+	}
+
+	/** No colour flashes three times a second or more, and a glow ends on its last colour. */
+	@Test
+	public void coloursFlashSlowlyAndGlowsRunTheirCourse()
+	{
+		for (MarketColour colour : new MarketColour[]{MarketColour.FLASH1, MarketColour.FLASH2, MarketColour.FLASH3})
+		{
+			int changes = 0;
+			for (int cycle = 1; cycle <= 500; cycle++)
+			{
+				changes += colour.at(cycle, 0).equals(colour.at(cycle - 1, 0)) ? 0 : 1;
+			}
+			assertTrue(colour + " changes " + changes + " times in ten seconds",
+				changes > 0 && changes < 2 * 3 * 10);
+		}
+		assertEquals(Color.RED, MarketColour.GLOW1.at(0, 0));
+		assertEquals(Color.YELLOW, MarketColour.GLOW1.at(0, ChatterEffect.SPAN / 3));
+		assertEquals(Color.CYAN, MarketColour.GLOW1.at(0, ChatterEffect.SPAN));
 	}
 
 	/** A haggle is a scripted line: it stands still in the ordinary colour so it can be read. */

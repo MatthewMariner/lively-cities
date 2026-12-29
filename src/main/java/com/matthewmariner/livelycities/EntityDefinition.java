@@ -1047,6 +1047,7 @@ public final class EntityDefinition
 
 		return new float[]{raw[0], raw[1], raw[2]};
 	}
+
 	private static short[] narrowed(@Nullable int[] values)
 	{
 		short[] out = new short[values == null ? 0 : values.length];
@@ -1056,7 +1057,6 @@ public final class EntityDefinition
 		}
 		return out;
 	}
-
 
 	private static List<MergedObject> mergedObjects(@Nullable List<MergedObjectRecord> raw, String label)
 	{

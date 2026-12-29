@@ -206,14 +206,13 @@ class ChatterOverlay extends Overlay
 
 		if (effect.isPerCharacter())
 		{
+			int x = left;
 			for (int i = 0; i < text.length(); i++)
 			{
-				// Measured from the start of the line rather than added up character by
-				// character, so the letters stand where the whole string would put them.
-				int x = left + metrics.stringWidth(text.substring(0, i));
 				drawText(graphics,
 					new Point(x + effect.characterX(i, cycle), at.getY() + effect.characterY(i, cycle, shown)),
 					String.valueOf(text.charAt(i)), colour);
+				x += metrics.charWidth(text.charAt(i));
 			}
 		}
 		else if (effect == ChatterEffect.SCROLL || effect == ChatterEffect.SLIDE)

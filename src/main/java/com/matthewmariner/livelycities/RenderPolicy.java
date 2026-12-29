@@ -18,8 +18,10 @@ public final class RenderPolicy
 	 * <p>The densest neighbourhood in the shipped dataset is in Varrock (regions
 	 * 12852/12853, which hold 96 of the 547 entities between them): 74 entities
 	 * inside a 25-tile square, 91 inside a {@link #MAX_CULL_RADIUS}-tile one. So
-	 * this is headroom rather than a routine constraint — it exists so a future
-	 * region file cannot make the client build hundreds of models in one tick.
+	 * this is headroom rather than a routine constraint while the nostalgia markets
+	 * are off. With them on at {@code Crowded} the same window holds exactly this many,
+	 * and there is no room for another figure. The cap exists so a future region file
+	 * cannot make the client build hundreds of models in one tick.
 	 * {@code RenderPolicyTest} recomputes that density from the shipped files
 	 * rather than trusting the numbers in this sentence, and counts a stroller on
 	 * every tile of its lap, because the cull judges a stroller where its route has
@@ -38,7 +40,7 @@ public final class RenderPolicy
 	 * client to build hundreds of models in one tick, which is a guard rather than
 	 * a preference. Do not mistake it for slack — the densest neighbourhood in the
 	 * shipped data holds 91 entities at {@link #MAX_CULL_RADIUS}, seven short of
-	 * this. An earlier version of this comment justified the constant by claiming
+	 * this, and all 98 with the markets on. An earlier version of this comment justified the constant by claiming
 	 * field runs "peaked at 16 active"; that figure was never recorded and is not
 	 * evidence of anything.
 	 */

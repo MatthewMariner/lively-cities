@@ -10,7 +10,7 @@ RuneScape — client-side, purely visual, and gone the moment you switch it off.
 [![RuneLite](https://img.shields.io/badge/RuneLite-1.13.9-blue)](https://runelite.net)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://runelite.net)
 [![License](https://img.shields.io/badge/license-BSD--2--Clause-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-782-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-794-brightgreen)](#development)
 
 </div>
 
@@ -45,7 +45,7 @@ load, and **nothing another player can see**.
 |---|---|
 | **547 entities** | 414 citizens + 89 market traders + 44 pieces of scenery |
 | **102 wander**, 26 stroll, 375 stand still | the twenty-six walk twelve fixed loops, two through Falador, two through Varrock, two round the Grand Exchange, two round Ardougne's market square and four through the markets, most of them in couples; 5 of the 375 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
-| **9 places** | Varrock (152), Lumbridge (47), Falador (119), Al Kharid (35), Ardougne (56), Catherby (30), Draynor (43), the Grand Exchange (30), Edgeville (35) |
+| **9 places** | Varrock (152), Lumbridge (47), Falador (119), Al Kharid (35), Ardougne (56), Catherby (30), Draynor (43), the Grand Exchange (30), Edgeville (35). Falador and Varrock include 60 and 29 market traders, who are off by default |
 | **A colour per city** | Varrock's gold, Falador's white, Lumbridge's blue, Ardougne's red — measured off the game's own banners and armour. The other four liveried cities have no heraldry of their own, so their colours are named choices instead, and Edgeville has no livery at all |
 | **465 at Crowded** | the 414 citizens at an optional density that adds 51 derived extras on top |
 
@@ -161,7 +161,7 @@ next frame, with no restart. The right-click menu stays magenta in both.
 **Flashing market colours** — off by default. Lets some market sellers call out in the old red,
 green, cyan, flashing and glowing text. The magenta `*` stays in front of every coloured line.
 The old wave, shake, scroll and slide are there with this off or on. The market has its own
-limit of five random calls at once, apart from **At most on screen** (a haggle can add a line), and **Chance every** slows it down
+limit of five random calls at once, apart from **At most on screen** (the haggles are on top of both), and **Chance every** slows it down
 with everybody else.
 
 **The water queues notice queue-jumpers.** Six towns have a queue at their water: Falador's
@@ -265,7 +265,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **782 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **794 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ---
@@ -465,7 +465,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](docs/MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 782 tests
+./gradlew build            # compile and run the 794 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)
