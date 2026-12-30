@@ -123,7 +123,8 @@ public class PanelModelTest
 		assertFalse(row(model, City.GRAND_EXCHANGE).isHere());
 
 		assertEquals("a city with nothing up says so", 0, row(model, City.CATHERBY).getActive());
-		assertEquals("but still knows its roster", 30, row(model, City.CATHERBY).getCitizens());
+		// 30 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("but still knows its roster", 51, row(model, City.CATHERBY).getCitizens());
 	}
 
 	/**

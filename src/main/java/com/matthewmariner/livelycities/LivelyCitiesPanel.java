@@ -68,7 +68,7 @@ import net.runelite.client.ui.components.IconTextField;
  * <p>A model arrives once a game tick while the panel is open. Rebuilding every
  * component each time — which is what a search-results panel should do — would rebuild
  * the row under the cursor 100 times a minute, losing its hover state and, on the tick
- * between the press and the release, the click itself. So the nine city cards are built
+ * between the press and the release, the click itself. So the ten city cards are built
  * once and repainted from the model, and the override rows are rebuilt only when the
  * set of rows actually changes. {@link #signature} is what decides that.
  */
@@ -739,7 +739,7 @@ class LivelyCitiesPanel extends PluginPanel
 		private final JLabel market = new JLabel();
 
 		private boolean enabled = true;
-		private boolean marketEnabled;
+		private boolean nostalgiaEnabled;
 
 		private CityCard(City city)
 		{
@@ -761,18 +761,18 @@ class LivelyCitiesPanel extends PluginPanel
 			counts.setFont(FontManager.getRunescapeSmallFont());
 			counts.setForeground(HELPER);
 
-			// The nostalgia market's own switch, on the cards that have one. It takes its
+			// The nostalgia scenes' own switch, on the cards that have one. It takes its
 			// own press, so clicking it does not also toggle the city underneath.
 			market.setFont(FontManager.getRunescapeSmallFont());
 			market.setBorder(new EmptyBorder(3, 0, 0, 0));
 			market.setVisible(false);
-			market.setToolTipText("One setting for both markets");
+			market.setToolTipText("One setting for every city");
 			market.addMouseListener(new MouseAdapter()
 			{
 				@Override
 				public void mousePressed(MouseEvent event)
 				{
-					plugin.setNostalgiaMarkets(!marketEnabled);
+					plugin.setNostalgiaScenes(!nostalgiaEnabled);
 				}
 			});
 
@@ -836,10 +836,10 @@ class LivelyCitiesPanel extends PluginPanel
 			counts.setText(text.toString());
 			counts.setForeground(row.isHere() || row.getActive() > 0 ? BODY : HELPER);
 
-			marketEnabled = row.isMarketEnabled();
-			market.setVisible(row.hasMarket());
-			market.setText("Nostalgia markets: " + (marketEnabled ? "on" : "off"));
-			market.setForeground(marketEnabled && enabled ? ACCENT : HELPER);
+			nostalgiaEnabled = row.isNostalgiaEnabled();
+			market.setVisible(row.hasNostalgia());
+			market.setText("Nostalgia scenes: " + (nostalgiaEnabled ? "on" : "off"));
+			market.setForeground(nostalgiaEnabled && enabled ? ACCENT : HELPER);
 
 			setMaximumSize(new Dimension(Integer.MAX_VALUE, getPreferredSize().height));
 		}

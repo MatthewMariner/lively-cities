@@ -189,7 +189,7 @@
             "uuid": "add50007-1f5d-44b4-8c32-1adb31da5a9d",
             "regionId": 11829,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Sparse",
+            "nostalgiaDensity": "Sparse",
             "chatColour": "glow1",
             "noEcho": true,
             "worldLocation": {
@@ -230,7 +230,7 @@
             "uuid": "add50022-f22e-4cc2-8a69-3c72f1525758",
             "regionId": 11829,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Normal",
+            "nostalgiaDensity": "Normal",
             "chatEffect": "wave",
             "chatColour": "flash2",
             "noEcho": true,
@@ -264,7 +264,7 @@
             "uuid": "add50055-eba2-4e89-8061-acd4528666c4",
             "regionId": 11829,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Crowded",
+            "nostalgiaDensity": "Crowded",
             "noEcho": true,
             "worldLocation": {
                 "x": 2987,

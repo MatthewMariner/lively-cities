@@ -12,7 +12,7 @@
             "uuid": "add50004-5fd1-4d69-896c-f179f0712e2b",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Sparse",
+            "nostalgiaDensity": "Sparse",
             "chatEffect": "shake",
             "noEcho": true,
             "worldLocation": {
@@ -34,7 +34,7 @@
             "uuid": "add50005-743a-4c00-8dca-c520f3a9d02a",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Sparse",
+            "nostalgiaDensity": "Sparse",
             "noEcho": true,
             "worldLocation": {
                 "x": 3023,
@@ -55,7 +55,7 @@
             "uuid": "add50008-5de2-416e-8365-2df7eb02b4e7",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Sparse",
+            "nostalgiaDensity": "Sparse",
             "chatColour": "cyan",
             "noEcho": true,
             "worldLocation": {
@@ -77,7 +77,7 @@
             "uuid": "add50009-001e-44f5-888b-58bc4da3132a",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Sparse",
+            "nostalgiaDensity": "Sparse",
             "chatEffect": "slide",
             "noEcho": true,
             "worldLocation": {
@@ -119,7 +119,7 @@
             "uuid": "add50011-b8e2-495e-8433-2d892a37336f",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Sparse",
+            "nostalgiaDensity": "Sparse",
             "noEcho": true,
             "worldLocation": {
                 "x": 3009,
@@ -140,7 +140,7 @@
             "uuid": "add50012-cb5d-4468-8de0-1f86f383338f",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Sparse",
+            "nostalgiaDensity": "Sparse",
             "chatEffect": "scroll",
             "noEcho": true,
             "worldLocation": {
@@ -162,7 +162,7 @@
             "uuid": "add50014-5c80-4de3-8f7b-b283b1fe1e49",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Normal",
+            "nostalgiaDensity": "Normal",
             "chatEffect": "wave",
             "chatColour": "glow3",
             "noEcho": true,
@@ -185,7 +185,7 @@
             "uuid": "add50015-d76a-40ce-8249-cc8f30cc8a9a",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Normal",
+            "nostalgiaDensity": "Normal",
             "chatColour": "flash1",
             "noEcho": true,
             "worldLocation": {
@@ -212,7 +212,7 @@
             "uuid": "add50016-f62b-401f-8448-8ba6ec47510d",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Normal",
+            "nostalgiaDensity": "Normal",
             "chatColour": "red",
             "noEcho": true,
             "worldLocation": {
@@ -253,7 +253,7 @@
             "uuid": "add50021-8340-4c43-88d7-b1912ddb2090",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Normal",
+            "nostalgiaDensity": "Normal",
             "noEcho": true,
             "worldLocation": {
                 "x": 3016,
@@ -274,7 +274,7 @@
             "uuid": "add50034-ad05-4dfc-8cc1-cca1d8c6b0cc",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3008,
@@ -295,7 +295,7 @@
             "uuid": "add50036-665d-443c-8083-7077d4669250",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "chatColour": "glow2",
             "noEcho": true,
             "worldLocation": {
@@ -317,7 +317,7 @@
             "uuid": "add50037-8893-41e8-816e-adf9634534bf",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3019,
@@ -365,7 +365,7 @@
             "uuid": "add50038-e02e-42b1-8796-f5c690f5f223",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3012,
@@ -386,7 +386,7 @@
             "uuid": "add50039-77e1-4f74-8140-14fdcbb4ece4",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3014,
@@ -407,7 +407,7 @@
             "uuid": "add50040-04e1-4e58-8d02-f1fd00dbc23e",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "chatEffect": "wave2",
             "chatColour": "glow3",
             "noEcho": true,
@@ -430,7 +430,7 @@
             "uuid": "add50041-bc88-4393-8477-e8f4e7be76b9",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3023,
@@ -451,7 +451,7 @@
             "uuid": "add50042-d789-4534-8e9a-8bea3ce188b9",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3014,
@@ -472,7 +472,7 @@
             "uuid": "add50046-0c69-4c7f-8618-49867b4b303b",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Crowded",
+            "nostalgiaDensity": "Crowded",
             "noEcho": true,
             "worldLocation": {
                 "x": 3020,
@@ -493,7 +493,7 @@
             "uuid": "add50047-b864-4830-8c57-104c0beafb27",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Crowded",
+            "nostalgiaDensity": "Crowded",
             "chatColour": "green",
             "noEcho": true,
             "worldLocation": {
@@ -515,7 +515,7 @@
             "uuid": "add50049-096f-4f05-8516-9ab3a7e7e628",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Crowded",
+            "nostalgiaDensity": "Crowded",
             "noEcho": true,
             "worldLocation": {
                 "x": 3010,
@@ -536,7 +536,7 @@
             "uuid": "add50050-eba3-400e-800d-dcdac94395fe",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Crowded",
+            "nostalgiaDensity": "Crowded",
             "noEcho": true,
             "worldLocation": {
                 "x": 3015,
@@ -578,7 +578,7 @@
             "uuid": "add50051-6d28-4da1-88ac-667d57abcffe",
             "regionId": 12084,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Crowded",
+            "nostalgiaDensity": "Crowded",
             "chatEffect": "wave",
             "chatColour": "flash3",
             "noEcho": true,
@@ -601,6 +601,321 @@
                     ]
                 }
             ]
+        },
+        {
+            "name": "Party host",
+            "examineText": "Says there will be a drop, and soon. Not a real player.",
+            "remarks": [
+                "drop party w2!",
+                "drop in 5 mins"
+            ],
+            "uuid": "add50104-8a87-41ac-8682-5a5abc84a29c",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "chatEffect": "wave",
+            "chatColour": "flash1",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3040,
+                "y": 3382,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 6019,
+            "mergedObjects": [
+                {
+                    "objectID": 187,
+                    "recolorFind": [
+                        926
+                    ],
+                    "recolorReplace": [
+                        43968
+                    ]
+                }
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Santa hat wearer",
+            "examineText": "Dressed for it. Not a real player.",
+            "remarks": [],
+            "uuid": "add50105-5fcc-4143-89c2-de70d425dca3",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3046,
+                "y": 3381,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2873,
+            "mergedObjects": [
+                {
+                    "objectID": 189
+                }
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Guest in robes",
+            "examineText": "Has asked when the drop is. Not a real player.",
+            "remarks": [
+                "when is drop??",
+                "how long?"
+            ],
+            "uuid": "add50106-cac8-456f-80da-e170d13c094d",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3051,
+                "y": 3379,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 3470,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Guest in a mask",
+            "examineText": "Pleased to be here. Not a real player.",
+            "remarks": [
+                "gz",
+                "yay"
+            ],
+            "uuid": "add50107-2963-48a5-81f2-6d044ddd6700",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "chatColour": "glow2",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3043,
+                "y": 3373,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 2813,
+            "mergedObjects": [
+                {
+                    "objectID": 3188,
+                    "recolorFind": [
+                        926
+                    ],
+                    "recolorReplace": [
+                        22420
+                    ]
+                }
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Whip wearer",
+            "examineText": "Standing where the last good one landed. Not a real player.",
+            "remarks": [],
+            "uuid": "add50108-99a2-4293-8fd2-3a69a14fa006",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3043,
+                "y": 3379,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                5024,
+                185
+            ],
+            "modelRecolorFind": [
+                61,
+                4626,
+                8741,
+                6798
+            ],
+            "modelRecolorReplace": [
+                926,
+                4,
+                5010,
+                6
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Dancer",
+            "examineText": "Has been dancing since the doors opened. Not a real player.",
+            "remarks": [],
+            "uuid": "add50109-a377-4439-869d-132dbca08195",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3041,
+                "y": 3376,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 15605,
+            "idleAnimation": "CheerLoop"
+        },
+        {
+            "name": "Red hat hopeful",
+            "examineText": "Hoping for a party hat. Not a real player.",
+            "remarks": [
+                "hope its a phat"
+            ],
+            "uuid": "add50110-a6b7-4ae4-88f3-9a2da4ffa0e8",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3044,
+                "y": 3375,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 2662,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Early guest",
+            "examineText": "Came an hour early for a good place. Not a real player.",
+            "remarks": [],
+            "uuid": "add50111-606d-438e-8733-8aa41463a118",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3046,
+                "y": 3376,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 500,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Gilded guest",
+            "examineText": "Did not need to come and came anyway. Not a real player.",
+            "remarks": [],
+            "uuid": "add50112-a42c-4748-8f5d-e6e52e2e8692",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3048,
+                "y": 3375,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 16353,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Guest with a full bag",
+            "examineText": "Forgot to leave space for the loot. Not a real player.",
+            "remarks": [
+                "no room lol"
+            ],
+            "uuid": "add50113-096e-4dd1-89af-f31f0d322845",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3051,
+                "y": 3376,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 2873,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Late guest",
+            "examineText": "Thought it was tomorrow. Not a real player.",
+            "remarks": [],
+            "uuid": "add50114-bb51-4c93-8588-6386f238cb05",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3049,
+                "y": 3382,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2813,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Robed guest",
+            "examineText": "Would be happy with a rune bar. Not a real player.",
+            "remarks": [],
+            "uuid": "add50115-0851-423f-8c6f-175a267feca2",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3046,
+                "y": 3373,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 8532,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Second dancer",
+            "examineText": "Dancing with nobody in particular. Not a real player.",
+            "remarks": [],
+            "uuid": "add50116-0be3-40af-8f67-55ef7c593512",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3049,
+                "y": 3373,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 2660,
+            "idleAnimation": "CheerLoop"
+        },
+        {
+            "name": "Guest by the door",
+            "examineText": "Only looked in to see what the noise was. Not a real player.",
+            "remarks": [],
+            "uuid": "add50117-c787-4880-8b76-14d7f5cd0848",
+            "regionId": 12084,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3045,
+                "y": 3370,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 1790,
+            "idleAnimation": "HumanWithStickIdle"
         }
     ],
     "sceneryRoster": [],

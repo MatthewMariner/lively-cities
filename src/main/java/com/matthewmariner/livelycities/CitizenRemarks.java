@@ -75,7 +75,7 @@ final class CitizenRemarks
 	/** The game cycle the current line was first drawn on, or -1 before that. */
 	private int firstDrawnCycle = -1;
 
-	/** Whether this market figure wants to call out and has not had a free slot yet. */
+	/** Whether this nostalgia figure wants to call out and has not had a free slot yet. */
 	private boolean waiting;
 
 	/** The tick of its last remark of its own, or 0 before the first. */

@@ -117,8 +117,10 @@ public class ModelIdAuditTest
 		// ids.
 		// 440 and 18 until the nostalgia markets (NOTICE item 21): eleven sellers in dragon
 		// and trimmed rune from model ids, 78 figures from a composition.
-		assertEquals("entities dressed from raw model ids", 451, fromModelIds);
-		assertEquals("entities dressed from an NPC appearance", 96, fromNpcAppearance);
+		// 451 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("entities dressed from raw model ids", 584, fromModelIds);
+		// 96 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("entities dressed from an NPC appearance", 160, fromNpcAppearance);
 	}
 
 	/**
@@ -248,8 +250,9 @@ public class ModelIdAuditTest
 		assertEquals("and it is him", "Rufus", dressedFromAnNpc.get(0).name);
 		assertEquals("the Falador protest's eleven, authored that way, and nobody else",
 			11, setPiecesInAComposition);
+		// 78 until the townsfolk and nostalgia scenes of 2026-12-30.
 		assertEquals("and the markets', all but the eleven in dragon and trimmed rune",
-			78, marketInAComposition);
+			142, marketInAComposition);
 	}
 
 	/**

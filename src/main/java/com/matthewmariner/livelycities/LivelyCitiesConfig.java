@@ -50,7 +50,7 @@ import net.runelite.client.config.Units;
  * from the jar — so there is nothing for the old value to mean, and the honest
  * outcome is the inert key.
  *
- * <p><b>Why 9 hand-written city checkboxes.</b> {@code @ConfigItem} is an
+ * <p><b>Why 10 hand-written city checkboxes.</b> {@code @ConfigItem} is an
  * annotation on an interface method: the set of items is fixed at compile time
  * and cannot be generated from {@link City#values()}. What can be avoided is
  * writing the region ids twice — those live only in {@link City}, and each
@@ -103,7 +103,7 @@ public interface LivelyCitiesConfig extends Config
 	 * annotation and the writer makes the two <i>the same string</i> rather than two
 	 * strings a test has to keep in step.
 	 *
-	 * <p>The nine city keys are reached through {@link City#getConfigKey()}, so the
+	 * <p>The ten city keys are reached through {@link City#getConfigKey()}, so the
 	 * region ids and the checkbox key for a place both live on its {@link City}
 	 * constant and neither is written out twice.
 	 *
@@ -123,6 +123,8 @@ public interface LivelyCitiesConfig extends Config
 	String KEY_FALADOR = "cityFalador";
 	String KEY_GRAND_EXCHANGE = "cityGrandExchange";
 	String KEY_LUMBRIDGE = "cityLumbridge";
+	/** Not {@code citySeersVillage}: that key is retired, see the top of this file. */
+	String KEY_SEERS_VILLAGE = "citySeers";
 	String KEY_VARROCK = "cityVarrock";
 
 	@ConfigSection(
@@ -236,27 +238,27 @@ public interface LivelyCitiesConfig extends Config
 		return false;
 	}
 
-	/** The nostalgia markets' key, named for the panel, which writes it too. Permanent. */
-	String KEY_NOSTALGIA_MARKETS = "nostalgiaMarkets";
+	/** The nostalgia scenes' key, named for the panel, which writes it too. Permanent. */
+	String KEY_NOSTALGIA_SCENES = "nostalgiaScenes";
 
-	String NOSTALGIA_MARKETS_NAME = "Nostalgia markets (off by default)";
+	String NOSTALGIA_SCENES_NAME = "Nostalgia scenes (off by default)";
 
-	String NOSTALGIA_MARKETS_DESCRIPTION =
-		"Brings back the street markets from before the Grand Exchange: sellers calling out late-2007 "
-			+ "prices in Falador park and around Varrock's west bank. They are cosmetic and local, and "
-			+ "nobody can trade with them. This is off by default because sellers in rune armour and "
-			+ "party hats look like real players; Examine says outright that each one is not. Crowd "
-			+ "density decides how many turn up, from the famous goods only at Sparse to every stall "
-			+ "at Crowded. They obey the Falador and Varrock checkboxes as well as this one, and you "
-			+ "can hide or mute any of them.";
+	String NOSTALGIA_SCENES_DESCRIPTION =
+		"Brings back 2007: the street markets of Falador and Varrock from before the Grand Exchange, "
+			+ "and a crowd each at Edgeville's Wilderness edge, Falador's Party Room, Draynor's willows, "
+			+ "Lumbridge's cow field, Al Kharid's bank, Catherby's beach and Seers' Village. They are "
+			+ "cosmetic and local, and nobody can trade with them or join them. This is off by default "
+			+ "because figures in rune armour and party hats look like real players; Examine says outright "
+			+ "that each one is not. Crowd density decides how many turn up. They obey the city checkboxes "
+			+ "as well as this one, and you can hide or mute any of them.";
 
 	@ConfigItem(
-		keyName = KEY_NOSTALGIA_MARKETS,
-		name = NOSTALGIA_MARKETS_NAME,
-		description = NOSTALGIA_MARKETS_DESCRIPTION,
+		keyName = KEY_NOSTALGIA_SCENES,
+		name = NOSTALGIA_SCENES_NAME,
+		description = NOSTALGIA_SCENES_DESCRIPTION,
 		position = 4
 	)
-	default boolean nostalgiaMarkets()
+	default boolean nostalgiaScenes()
 	{
 		// False for the reason cameos() is: player-shaped figures are asked for, never
 		// found by accident.
@@ -380,7 +382,7 @@ public interface LivelyCitiesConfig extends Config
 			+ "the tightest cadence the dials above allow, about nine of them would be talking "
 			+ "at any moment without a cap. Scripted conversations (a queue's banter, a "
 			+ "protest's chant) always say their lines and count towards it, so passing "
-			+ "remarks wait their turn. Nostalgia market sellers have up to five calls of their own "
+			+ "remarks wait their turn. Nostalgia figures have up to five calls of their own "
 			+ "on top of this, and their haggles on top of those.",
 		position = 5,
 		section = chatterSection
@@ -394,10 +396,10 @@ public interface LivelyCitiesConfig extends Config
 	@ConfigItem(
 		keyName = "marketColours",
 		name = "Flashing market colours",
-		description = "Lets nostalgia market sellers use the old red, cyan, flashing and glowing "
+		description = "Lets nostalgia figures use the old red, cyan, flashing and glowing "
 			+ "overhead text, whichever chatter colour you picked. Some of it flashes. A small magenta "
-			+ "marker stays in front of every line so sellers can still be told apart from real "
-			+ "players. Does nothing unless \"Nostalgia markets\" is on.",
+			+ "marker stays in front of every line so they can still be told apart from real "
+			+ "players. Does nothing unless \"Nostalgia scenes\" is on.",
 		position = 6,
 		section = chatterSection
 	)
@@ -476,7 +478,7 @@ public interface LivelyCitiesConfig extends Config
 
 	// --- One checkbox per city. Order matches City's declaration order. -------
 	// position starts at 100 so a later non-city item can be slotted in above
-	// without renumbering 9 annotations.
+	// without renumbering 10 annotations.
 
 	@ConfigItem(keyName = KEY_AL_KHARID, name = "Al Kharid", description = "Populate Al Kharid",
 		position = 100, section = citiesSection)
@@ -534,9 +536,16 @@ public interface LivelyCitiesConfig extends Config
 		return true;
 	}
 
+	@ConfigItem(keyName = KEY_SEERS_VILLAGE, name = "Seers' Village", description = "Populate Seers' Village",
+		position = 108, section = citiesSection)
+	default boolean citySeers()
+	{
+		return true;
+	}
+
 	@ConfigItem(keyName = KEY_VARROCK, name = "Varrock",
 		description = "Populate Varrock, including the road outside the east gate",
-		position = 108, section = citiesSection)
+		position = 109, section = citiesSection)
 	default boolean cityVarrock()
 	{
 		return true;

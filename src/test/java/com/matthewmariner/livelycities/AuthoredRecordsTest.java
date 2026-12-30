@@ -171,14 +171,28 @@ public class AuthoredRecordsTest
 	private static final int STRAYS = 50;
 
 	/**
-	 * The uuid prefix every <b>nostalgia-market</b> figure carries ({@code NOTICE} item 21,
-	 * 2026-12-28): the sellers and buyers behind the "Nostalgia markets" checkbox, 60 in
-	 * Falador and 29 in Varrock. {@link NostalgiaMarketTest} holds them to their own rules.
+	 * The uuid prefix every <b>nostalgia</b> figure carries ({@code NOTICE} item 21,
+	 * 2026-12-28 and 2026-12-30): everybody behind the "Nostalgia scenes" checkbox.
+	 * {@link NostalgiaMarketTest} holds them to their own rules.
 	 */
 	private static final String MARKET_MARKER = "add5";
 
-	/** 85 sellers who stand and 4 buyers who stroll, all in {@code citizenRoster}. */
-	private static final int MARKET = 89;
+	/**
+	 * 178 who stand and 7 who stroll, all in {@code citizenRoster}. 89 until 2026-12-30,
+	 * when the two markets were joined by seven more scenes and 96 more figures.
+	 */
+	private static final int MARKET = 185;
+
+	/**
+	 * The uuid prefix the <b>everyday townsfolk of 2026-12-30</b> carry ({@code NOTICE} item
+	 * 22): Ardougne's castle, church and banks, more people for Al Kharid and Catherby, and
+	 * Seers' Village. A marker of their own because they are neither opt-in like "add5" nor
+	 * a kit copied whole from a donor like "add1" and "add2".
+	 */
+	private static final String TOWNSFOLK_MARKER = "add6";
+
+	/** 42 in Ardougne, 24 in Al Kharid, 21 in Catherby and 14 in Seers' Village. */
+	private static final int TOWNSFOLK = 101;
 
 	/**
 	 * The interactive characters of Draynor's quests, by name, with every NPC id the
@@ -260,6 +274,7 @@ public class AuthoredRecordsTest
 		int setPieces = 0;
 		int strays = 0;
 		int market = 0;
+		int townsfolk = 0;
 		for (ShippedCitizens.Entry citizen : ShippedCitizens.all())
 		{
 			if (citizen.uuid.startsWith(MARKER))
@@ -282,6 +297,10 @@ public class AuthoredRecordsTest
 			{
 				market++;
 			}
+			else if (citizen.uuid.startsWith(TOWNSFOLK_MARKER))
+			{
+				townsfolk++;
+			}
 			else
 			{
 				upstream++;
@@ -302,10 +321,12 @@ public class AuthoredRecordsTest
 			SET_PIECE_CITIZENS, setPieces);
 		assertEquals("citizens carrying the '" + STRAY_MARKER + "' marker", STRAYS, strays);
 		assertEquals("citizens carrying the '" + MARKET_MARKER + "' marker", MARKET, market);
-		assertEquals("and the six parts are the whole roster: 269 before the set pieces, "
-				+ "plus the set pieces' citizens, plus the strays, plus the markets",
-			269 + SET_PIECE_CITIZENS + STRAYS + MARKET,
-			authored + liveried + setPieces + strays + market + upstream);
+		assertEquals("citizens carrying the '" + TOWNSFOLK_MARKER + "' marker", TOWNSFOLK, townsfolk);
+		assertEquals("and the seven parts are the whole roster: 269 before the set pieces, "
+				+ "plus the set pieces' citizens, plus the strays, plus the nostalgia figures, "
+				+ "plus the everyday townsfolk",
+			269 + SET_PIECE_CITIZENS + STRAYS + MARKET + TOWNSFOLK,
+			authored + liveried + setPieces + strays + market + townsfolk + upstream);
 	}
 
 	/**
@@ -625,7 +646,10 @@ public class AuthoredRecordsTest
 
 			for (Record donor : all)
 			{
-				if (donor.isOurs()
+				// Nor is a figure of 2026-12-30 a donor: those wear these same kits, and one of
+				// them landing on a rotation is a coincidence that came four months later.
+				if (donor.isOurs() || donor.uuid.startsWith(MARKET_MARKER)
+					|| donor.uuid.startsWith(TOWNSFOLK_MARKER)
 					|| !Arrays.equals(donor.modelIds, ours.modelIds)
 					|| !Arrays.equals(donor.recolorFind, ours.recolorFind))
 				{
@@ -1325,6 +1349,7 @@ public class AuthoredRecordsTest
 		TreeSet<String> setPieces = new TreeSet<>();
 		TreeSet<String> strays = new TreeSet<>();
 		TreeSet<String> market = new TreeSet<>();
+		TreeSet<String> townsfolk = new TreeSet<>();
 
 		RegionDataLoader loader = new RegionDataLoader(TestGson.injected());
 		List<EntityDefinition> entities = new ArrayList<>();
@@ -1338,7 +1363,8 @@ public class AuthoredRecordsTest
 		// market square added 20 more (issue #8); 408 until the town strays (NOTICE
 		// item 20) added 50 more.
 		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
-		assertEquals("the whole shipped roster", 547, entities.size());
+		// 547 until 2026-12-30 added 96 nostalgia figures and 101 townsfolk (items 21 and 22).
+		assertEquals("the whole shipped roster", 744, entities.size());
 
 		for (EntityDefinition entity : entities)
 		{
@@ -1363,6 +1389,10 @@ public class AuthoredRecordsTest
 			{
 				market.add(label);
 			}
+			if (entity.getUuid().toString().startsWith(TOWNSFOLK_MARKER))
+			{
+				townsfolk.add(label);
+			}
 		}
 
 		// The set pieces carry the flag too (NOTICE item 14), so "exactly the liveried
@@ -1379,9 +1409,14 @@ public class AuthoredRecordsTest
 		// And the markets (NOTICE item 21, 2026-12-28), which are opt-in like the cameos.
 		assertEquals("market records", MARKET, market.size());
 		expected.addAll(market);
-		assertEquals("records carrying \"noEcho\": true", LIVERIED + SET_PIECES + STRAYS + MARKET,
-			refuse.size());
-		assertEquals("and they are exactly the liveried ones, the set pieces, the strays and the markets",
+		// And the everyday townsfolk (NOTICE item 22, 2026-12-30), whose streets were filled
+		// by hand to the object cap's margin.
+		assertEquals("townsfolk records", TOWNSFOLK, townsfolk.size());
+		expected.addAll(townsfolk);
+		assertEquals("records carrying \"noEcho\": true",
+			LIVERIED + SET_PIECES + STRAYS + MARKET + TOWNSFOLK, refuse.size());
+		assertEquals("and they are exactly the liveried ones, the set pieces, the strays, the "
+				+ "nostalgia figures and the townsfolk",
 			expected, refuse);
 	}
 
@@ -1764,25 +1799,43 @@ public class AuthoredRecordsTest
 		}
 	}
 
-	/** {@code NOTICE} item 21's table against the market records, and the shape of their uuids. */
+	/** {@code NOTICE} item 21's table against the nostalgia records, and the shape of their uuids. */
 	@Test
 	public void theMarketNoticeTableMatchesWhatWasActuallyAdded() throws IOException
+	{
+		assertNoticeItemListsItsRecords("21", "\n 21. ", "\n 22. ", MARKET_MARKER, MARKET);
+	}
+
+	/**
+	 * {@code NOTICE} item 22's table against the townsfolk of 2026-12-30, the same way.
+	 *
+	 * <p>Mutations (2026-12-30), each red here: "Aldith" cut from the table, and
+	 * {@code "noEcho"} turned off on one figure in {@code 10291.json}.
+	 */
+	@Test
+	public void theTownsfolkNoticeTableMatchesWhatWasActuallyAdded() throws IOException
+	{
+		assertNoticeItemListsItsRecords("22", "\n 22. ", "\nBSD-2 permits", TOWNSFOLK_MARKER, TOWNSFOLK);
+	}
+
+	private static void assertNoticeItemListsItsRecords(String item, String from, String to,
+		String marker, int count) throws IOException
 	{
 		String notice = new String(
 			Files.readAllBytes(new File("NOTICE").toPath()), StandardCharsets.UTF_8);
 		TreeMap<Integer, List<String>> declared =
-			noticeTable(noticeItem(notice, "\n 21. ", "\nBSD-2 permits"), "21", MARKET);
+			noticeTable(noticeItem(notice, from, to), item, count);
 
 		TreeMap<Integer, List<String>> actual = new TreeMap<>();
 		TreeSet<String> counters = new TreeSet<>();
 		for (Record record : shippedRecords())
 		{
-			if (!record.uuid.startsWith(MARKET_MARKER))
+			if (!record.uuid.startsWith(marker))
 			{
 				continue;
 			}
 			assertTrue(record.describe() + " has a malformed uuid", record.uuid.matches(
-				"add5\\d{4}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}"));
+				marker + "\\d{4}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}"));
 			assertTrue(record.describe() + " reuses a counter", counters.add(record.uuid.substring(0, 8)));
 			assertEquals(record.describe(), new ArrayList<>(),
 				setPieceOffences(Arrays.asList(record)));

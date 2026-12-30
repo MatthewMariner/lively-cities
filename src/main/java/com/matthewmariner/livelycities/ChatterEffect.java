@@ -3,7 +3,7 @@ package com.matthewmariner.livelycities;
 import javax.annotation.Nullable;
 
 /**
- * The moving overhead text of the old game, for nostalgia-market figures.
+ * The moving overhead text of the old game, for nostalgia figures.
  *
  * <p>The offsets are the 2004-era client's, taken from a public recreation of it, and
  * {@link ChatterOverlay} is what draws with them. Two clocks go in. {@code cycle} is the

@@ -317,8 +317,8 @@ public class RenderPolicyTest
 			RenderPolicy.MAX_ACTIVE_OBJECTS >= densest.count);
 	}
 
-	/** What a player has with "Nostalgia markets" off, which is how the plugin ships. */
-	private static final Predicate<EntityDefinition> WITHOUT_MARKETS = entity -> !entity.isMarket();
+	/** What a player has with "Nostalgia scenes" off, which is how the plugin ships. */
+	private static final Predicate<EntityDefinition> WITHOUT_MARKETS = entity -> !entity.isNostalgia();
 
 	/**
 	 * With the markets on, every density still fits under the cap, so the cap never drops
@@ -778,7 +778,8 @@ public class RenderPolicyTest
 		// 63 until the Grand Exchange's re-staging (2026-10-15) turned Deverell from a
 		// wanderer into a walker on the ring round its arches.
 		// 62 until the town strays (NOTICE item 20) added 40 wanderers.
-		assertEquals("the shipped dataset has 102 wandering citizens", 102, boxes.size());
+		// 102 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("the shipped dataset has 111 wandering citizens", 111, boxes.size());
 
 		assertTrue("worst misfiling " + worstMisfiling + " (" + misfiledWhere
 				+ ") exceeds the " + allowance + "-tile overhang allowance",

@@ -212,7 +212,7 @@ final class CitizenChatter
 	static final int REMARK_CHANCE_PERCENT = 25;
 
 	/**
-	 * Game ticks between a <b>nostalgia-market</b> figure's chances to call out, at the
+	 * Game ticks between a <b>nostalgia</b> figure's chances to call out, at the
 	 * default cadence: 20, i.e. 12 seconds. A street market was loud, and at the ordinary
 	 * cadence a seller would speak once in four minutes. In a small group that is a call
 	 * about every 15 seconds each; in a full market more of them want to call than
@@ -222,7 +222,7 @@ final class CitizenChatter
 	static final int MARKET_INTERVAL_TICKS = 20;
 
 	/**
-	 * The chance a market figure wants to call out on its due tick. Under 100 so that a
+	 * The chance a nostalgia figure wants to call out on its due tick. Under 100 so that a
 	 * small market does not repeat itself on a fixed beat.
 	 */
 	static final int MARKET_CHANCE_PERCENT = 80;
@@ -364,7 +364,7 @@ final class CitizenChatter
 				continue;
 			}
 
-			boolean market = entity.getDefinition().isMarket();
+			boolean market = entity.getDefinition().isNostalgia();
 			if (remarks.isTalking())
 			{
 				if (!market)

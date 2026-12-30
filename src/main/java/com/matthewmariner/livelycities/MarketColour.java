@@ -4,7 +4,7 @@ import java.awt.Color;
 import javax.annotation.Nullable;
 
 /**
- * The old game's coloured overhead text, for nostalgia-market figures whose player has
+ * The old game's coloured overhead text, for nostalgia figures whose player has
  * turned on {@link LivelyCitiesConfig#marketColours()}.
  *
  * <p>The values are the 2004-era client's. The flashes change over every 10 game cycles,

@@ -88,7 +88,8 @@ public class ShippedConversationLintTest
 
 		assertTrue(conversations + " shipped conversation(s) checked; broken: " + violations,
 			violations.isEmpty());
-		assertEquals("shipped conversations checked", 31, conversations);
+		// 31 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("shipped conversations checked", 39, conversations);
 	}
 
 	/**
@@ -143,8 +144,9 @@ public class ShippedConversationLintTest
 			couples += coupleCadenceClashes(root, regionId + ".json", violations);
 		}
 		assertTrue("couples sharing a cadence: " + violations, violations.isEmpty());
+		// 9 until the townsfolk and nostalgia scenes of 2026-12-30.
 		assertEquals("couple conversations checked: Falador's three, Varrock's three, the "
-			+ "Grand Exchange's two and Ardougne's market's one", 9, couples);
+			+ "Grand Exchange's two and Ardougne's market's one", 10, couples);
 
 		// The rule fires, and only on couples.
 		List<String> fixture = new ArrayList<>();

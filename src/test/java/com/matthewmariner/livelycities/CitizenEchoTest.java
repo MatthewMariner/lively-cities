@@ -262,7 +262,8 @@ public class CitizenEchoTest
 		// (issue #8, 2026-12-05) added 20 more.
 		// 364 until the town strays (NOTICE item 20) added 50 more.
 		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
-		assertEquals("the citizen roster", 503, citizens);
+		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("the citizen roster", 700, citizens);
 		// 48 until Draynor's set pieces (same day): "Ralf" whittles stakes with the
 		// Fletching apprentice's knife in his hand. He carries "noEcho" too, so this costs
 		// the crowd nothing; it is the rule recognising a body at work. 49 until the town
@@ -270,7 +271,8 @@ public class CitizenEchoTest
 		// eighteen cats, the lizard and the hen. All carry "noEcho" as well.
 		// 69 until the nostalgia markets (NOTICE item 21): seven stand with a staff or rod and four
 		// // wear a merged hat or mask.
-		assertEquals("citizens whose body is doing something", 80, refusedCount);
+		// 80 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("citizens whose body is doing something", 106, refusedCount);
 	}
 
 	// --- The flesh rule -------------------------------------------------------
@@ -510,11 +512,13 @@ public class CitizenEchoTest
 		// to 607: the fifty animal coats admit 74 rotations and the rule refuses 25 of them.
 		// Every stray carries "noEcho", so none of it is a cost. Eleven strays have every
 		// rotation refused, which is the 132 to 143.
+		// 607 until the townsfolk and nostalgia scenes of 2026-12-30.
 		assertEquals("distinct re-deals the palette rule refuses across the dataset — "
 				+ "607 of the 1219 the shipped citizen palettes admit",
-			607, refused);
+			883, refused);
+		// 143 until the townsfolk and nostalgia scenes of 2026-12-30.
 		assertEquals("citizens whose whole wardrobe is refused by it",
-			143, citizensLeftWithNothing);
+			196, citizensLeftWithNothing);
 
 		assertNotNull("the worked example has to still be in the dataset", mary);
 		assertArray("Mary's authored find slots",
@@ -642,7 +646,8 @@ public class CitizenEchoTest
 		// asked and none painted a complexion.
 		// 493 until the nostalgia markets (NOTICE item 21). Their palettes are asked here though none
 		// // of them seeds an echo.
-		assertEquals("legs slots across every surviving deal", 501, legsSlotsChecked);
+		// 501 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("legs slots across every surviving deal", 701, legsSlotsChecked);
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
 		// Sefton's had one, so he asks for and gets a second echo. The re-bases of
@@ -1454,7 +1459,8 @@ public class CitizenEchoTest
 		// 2026-12-05) added 20, every one "noEcho" or a stroller, the same once more.
 		// 364 until the town strays (NOTICE item 20) added 50 more.
 		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
-		assertEquals("the authored citizen roster", 503, citizens);
+		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("the authored citizen roster", 700, citizens);
 		assertEquals("citizens that seeded at least one echo", 28, seeds.size());
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
@@ -1538,7 +1544,8 @@ public class CitizenEchoTest
 		// authored figures and "Corliss"'s new palette gave him a second echo: 10 against 36.
 		// It read 0.2174 until the town strays (NOTICE item 20) added six more authored
 		// figures there and none derived: 10 against 42.
-		assertEquals("the worst city's derived share", 0.1923, worstShare, 0.0001);
+		// 0.1923 until 2026-12-30 gave the village twelve willow cutters: 10 against 54.
+		assertEquals("the worst city's derived share", 0.15625, worstShare, 0.0001);
 
 		// There used to be a `total/authored` assertion here pinning the ratio to four
 		// decimal places. It could not fail: `citizens` and `echoes` are both pinned
@@ -1661,8 +1668,9 @@ public class CitizenEchoTest
 		// until Ardougne's market square (issue #8, 2026-12-05) put a couple on one loop and
 		// two walkers on another.
 		// 22 until the nostalgia markets (NOTICE item 21) and its four buyers.
+		// 26 until the townsfolk and nostalgia scenes of 2026-12-30.
 		assertEquals("strollers, refused by type before anything else is asked",
-			26, strollers);
+			31, strollers);
 		assertEquals("cameos, refused before anything else is asked", 6, cameos);
 		assertEquals("dressed from a composition, so there is no palette to re-deal",
 			1, dressedFromAnNpc);
@@ -1678,10 +1686,11 @@ public class CitizenEchoTest
 		// every one "noEcho"; its four strollers are refused by type. 200 until the town
 		// strays (NOTICE item 20, 2026-12-06): fifty animals, every one "noEcho".
 		// 250 until the nostalgia markets (NOTICE item 21): 85 standing sellers.
+		// 335 until the townsfolk and nostalgia scenes of 2026-12-30.
 		assertEquals("records that refuse the derivation outright, which is the 127 "
 				+ "liveried townsfolk of 2026-09-01, the set pieces' standing figures "
 				+ "less the six of those who now walk, the town strays and the markets' sellers, and nothing "
-				+ "else — see EntityRecord.noEcho", 335, refusedByTheirOwnRecord);
+				+ "else — see EntityRecord.noEcho", 527, refusedByTheirOwnRecord);
 		assertEquals("sitting on something, miming a tool, welded to a bench, scaled or "
 				+ "nudged — a body an anonymous passer-by cannot have", 48, bodyIsDoingSomething);
 		assertEquals("citizens that get as far as the palette check", 87, reachThePaletteCheck);
@@ -1698,10 +1707,11 @@ public class CitizenEchoTest
 			reachThePaletteCheck,
 			tooFewPairs + everyRedealIsTheSame + everyRedealCrossesTheSkin + seeds);
 		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
 		assertEquals("and the gates between them account for every citizen in the dataset "
 				+ "exactly once — a set of counts that does not add up is the drift this "
 				+ "test exists to catch",
-			503, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
+			700, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
 				+ reachThePaletteCheck);
 		// 364 and 200 until the town strays (NOTICE item 20) added 50 "noEcho" animals.
 		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
@@ -1748,11 +1758,14 @@ public class CitizenEchoTest
 		// 364 until the town strays (NOTICE item 20) added 50 citizens, 40 with a box and 10
 		// without (302 to 312).
 		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
-		assertEquals("the authored citizen roster", 503, citizens);
+		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("the authored citizen roster", 700, citizens);
+		// 401 until the townsfolk and nostalgia scenes of 2026-12-30.
 		assertEquals("citizens with no authored box, for whom the ring is the only source "
-				+ "of candidate ground", 401, withNoBox);
+				+ "of candidate ground", 589, withNoBox);
 		// 62 until the town strays (NOTICE item 20) added 40 wanderers.
-		assertEquals("the rest carry one", 102, citizens - withNoBox);
+		// 102 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("the rest carry one", 111, citizens - withNoBox);
 
 		int toppedUpFromTheRing = 0;
 		int echoesPushedOffABox = 0;
@@ -1868,7 +1881,8 @@ public class CitizenEchoTest
 		// until Ardougne's market square (issue #8) added 20 more, all "noEcho" too.
 		// 459 until the town strays (NOTICE item 20) added 50 citizens, all noEcho, so
 		// the echoes stay 51.
-		assertEquals("547 authored entities plus 51 echoes", 598, seen.size());
+		// 598 until the townsfolk and nostalgia scenes of 2026-12-30, all noEcho.
+		assertEquals("744 authored entities plus 51 echoes", 795, seen.size());
 	}
 
 	/**
@@ -1961,7 +1975,8 @@ public class CitizenEchoTest
 		// square added 20 more (issue #8).
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
 		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
-		assertEquals("the fixture has to be the whole authored roster", 547, authoredCount);
+		// 547 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("the fixture has to be the whole authored roster", 744, authoredCount);
 		assertTrue("separation violation(s) involving a derived citizen: " + violations,
 			violations.isEmpty());
 		// 42 until the Falador set pieces (NOTICE item 14): a queue and a protest are people
@@ -1996,9 +2011,12 @@ public class CitizenEchoTest
 		// three gossips in a triangle (two diagonal pairs), the baker's customer one
 		// diagonal from the silver stall's, and the ring couple's two anchors side by side.
 		// The markets (NOTICE item 21) added one: a buyer's route starts next to Reynold.
+		// 138 until the townsfolk and nostalgia scenes of 2026-12-30.
 		assertEquals("hand-placed entities closer than the minimum to each other, which is "
-				+ "authored content and none of this feature's business", 138, authoredPairs);
-		assertEquals("of which this many share a tile exactly", 8, authoredCollisions);
+				+ "authored content and none of this feature's business", 174, authoredPairs);
+		// 8 until then too: a couple in Ardougne and two runners in Al Kharid start a route from
+		// one tile, a lane or half a lap apart.
+		assertEquals("of which this many share a tile exactly", 10, authoredCollisions);
 	}
 
 	/**
@@ -2314,7 +2332,7 @@ public class CitizenEchoTest
 		// square added 20 more (issue #8).
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
 		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
-		assertEquals("the whole shipped roster", 547, out.size());
+		assertEquals("the whole shipped roster", 744, out.size());
 		return out;
 	}
 

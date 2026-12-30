@@ -902,6 +902,1353 @@
                 4407
             ],
             "idleAnimation": "LizardIdle"
+        },
+        {
+            "name": "Faisal",
+            "examineText": "He counts his coins twice, once for him and once for the toll.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60041-92fb-4185-8fe0-89afda732865",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3269,
+                "y": 3166,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                5215,
+                5221,
+                26619,
+                176,
+                5217,
+                26630,
+                241,
+                5233,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                7281,
+                4550,
+                6798,
+                25238
+            ],
+            "modelRecolorReplace": [
+                55085,
+                5565,
+                3507,
+                65313,
+                55072
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Zahra",
+            "examineText": "She banks before noon, while the stone is still cool.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60042-81d9-4e35-8c6b-33b4b3711c79",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3269,
+                "y": 3168,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                55072,
+                1955,
+                6817,
+                10308,
+                10279,
+                61
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Mansur",
+            "examineText": "A carpet merchant with nothing under his arm for once.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60043-7a46-4625-8c3e-6d9ed66ed0a8",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3269,
+                "y": 3169,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                55062,
+                10046,
+                8481,
+                8472,
+                35908,
+                11146
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Amira",
+            "examineText": "She is waiting for the short queue, which is this one.",
+            "remarks": [
+                "Is this the queue?"
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60044-ce3b-4cea-8cd4-16bb7c8419d2",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3271,
+                "y": 3167,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                55084,
+                8472,
+                55097,
+                2524,
+                22
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Idrees",
+            "examineText": "He was told the bank had shade. The bank has shade.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60045-b77a-4990-8ae7-acf77b41a1e8",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3271,
+                "y": 3169,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                5215,
+                5221,
+                26619,
+                176,
+                5217,
+                26630,
+                241,
+                5233,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                7281,
+                4550,
+                6798,
+                25238
+            ],
+            "modelRecolorReplace": [
+                55085,
+                5565,
+                5555,
+                65313,
+                55072
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Safiya",
+            "examineText": "She keeps to the wall, where the shadow is.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60046-819b-427f-871b-fc1dcab7c325",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3274,
+                "y": 3165,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                55097,
+                55084,
+                1556,
+                8472
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Hamza",
+            "examineText": "He is minding a stall that has not arrived yet.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60047-8cd2-4eb5-81aa-53fb6b681f32",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3273,
+                "y": 3166,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                40474,
+                55085,
+                40485,
+                39
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Nadia",
+            "examineText": "Up from the south wall for a change of dust.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60048-8c19-426f-85c3-f0c181fa52cd",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3279,
+                "y": 3167,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                40496,
+                8472,
+                55097,
+                2524,
+                7613
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Bashir",
+            "examineText": "He tells everyone the scorpions are worse this year.",
+            "remarks": [
+                "Mind the scorpions."
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60049-304f-4837-828d-8ae1855893ce",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3278,
+                "y": 3168,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                5215,
+                5221,
+                26619,
+                176,
+                5217,
+                26630,
+                241,
+                5233,
+                185
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                8741,
+                7281,
+                4550,
+                6798,
+                25238
+            ],
+            "modelRecolorReplace": [
+                55085,
+                5565,
+                6705,
+                65313,
+                8472
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Leila",
+            "examineText": "She walks between the bank and the furnace and calls it a trade.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60050-dc82-45bf-8b51-ffec4c03bca2",
+            "regionId": 13105,
+            "entityType": "WanderingCitizen",
+            "wanderBoxBL": {
+                "x": 3277,
+                "y": 3172,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3278,
+                "y": 3176,
+                "plane": 0
+            },
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3278,
+                "y": 3174,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                437
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                80,
+                55085,
+                6817,
+                10308,
+                10279,
+                61
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Kareema",
+            "examineText": "She sells water, when there is water.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60051-ed07-4d4b-8aa2-3dbd51f4fd21",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3280,
+                "y": 3171,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                34213,
+                4645,
+                55085,
+                1940,
+                4558,
+                13859
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Yusuf",
+            "examineText": "He says the furnace is cooler than the street.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60052-77bf-4af6-890d-754fd72de4e3",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3274,
+                "y": 3186,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                99,
+                55085,
+                8481,
+                11146,
+                8481,
+                11146
+            ],
+            "idleAnimation": "FurnaceSmelt"
+        },
+        {
+            "name": "Tariq",
+            "examineText": "He is next at the furnace and has been for an hour.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60053-88ea-47f1-849b-6003416fd902",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3276,
+                "y": 3186,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                4123,
+                11115,
+                34283,
+                11732,
+                5218
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                8078,
+                21776,
+                25238,
+                5231,
+                6798
+            ],
+            "modelRecolorReplace": [
+                47415,
+                127,
+                1451,
+                55062,
+                10378,
+                18
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Mariam",
+            "examineText": "She has come to collect a gold ring that is still a gold bar.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60054-99c3-447e-8259-9fec8f77e4a3",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3278,
+                "y": 3186,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                55097,
+                55084,
+                322,
+                8596
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Rafiq",
+            "examineText": "He brought the ore. He is not bringing any more ore.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60055-4428-4746-8bdc-35f457a80e68",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3276,
+                "y": 3189,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                24,
+                10024,
+                40485,
+                39
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Dalila",
+            "examineText": "The door of the smithy is the warmest place in town, she says.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60056-c9c6-4975-812a-ff978bbfe9e6",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3280,
+                "y": 3185,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                34213,
+                4645,
+                107,
+                55072,
+                4558,
+                13859
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Sayid",
+            "examineText": "A tanner on his break. You can tell.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60057-88e7-4080-8dee-942a62234886",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3280,
+                "y": 3183,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                55062,
+                55075,
+                8481,
+                8472,
+                35908,
+                39592
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Hanan",
+            "examineText": "She can smell the kebabs from here and is being strong about it.",
+            "remarks": [
+                "I can smell kebab."
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60058-943d-4d27-87cf-cbca80959619",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3277,
+                "y": 3180,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                55097,
+                34472,
+                322,
+                8472
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Omar",
+            "examineText": "He eats one kebab a day and is on his second.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60059-4fea-4731-861b-4e204b0571eb",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3281,
+                "y": 3179,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                4123,
+                11115,
+                34283,
+                11732,
+                5218
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                8078,
+                21776,
+                25238,
+                5231,
+                6798
+            ],
+            "modelRecolorReplace": [
+                7232,
+                127,
+                1451,
+                55062,
+                10378,
+                18
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Rashida",
+            "examineText": "She has a cousin in the palace and mentions it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60060-f015-4ce3-800d-8962bc437041",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3286,
+                "y": 3181,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                437
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                55072,
+                10046,
+                6817,
+                10308,
+                10279,
+                61
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Jamal",
+            "examineText": "He carried a chair to the palace and carried it back again.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60061-a7d7-405f-89c2-d0107066811b",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3288,
+                "y": 3181,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                99,
+                55085,
+                35908,
+                11146,
+                35908,
+                8472
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Zaynab",
+            "examineText": "She is looking for a cat. The cat is not looking for her.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60062-5144-45b4-8ea5-8f327d24edc5",
+            "regionId": 13105,
+            "entityType": "WanderingCitizen",
+            "wanderBoxBL": {
+                "x": 3289,
+                "y": 3179,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3293,
+                "y": 3182,
+                "plane": 0
+            },
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3290,
+                "y": 3180,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                803,
+                55084,
+                322,
+                8472
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Khalid",
+            "examineText": "He has found the one palm that gives any shade.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60063-a925-40a9-83d1-f30e234d3298",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3280,
+                "y": 3161,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                55072,
+                11,
+                40485,
+                39
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Munir",
+            "examineText": "Off the road from the mine, and in no hurry to go back.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60064-f9f9-4935-8668-9702431071bf",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3278,
+                "y": 3159,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                5215,
+                5221,
+                26619,
+                176,
+                5217,
+                26630,
+                241,
+                5233,
+                185
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                7281,
+                4550,
+                6798,
+                25238
+            ],
+            "modelRecolorReplace": [
+                40512,
+                5565,
+                6705,
+                65313,
+                55072
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Leather seller",
+            "examineText": "Fresh from the tanner. Not a real player.",
+            "remarks": [
+                "Selling leather",
+                "Selling hard leather"
+            ],
+            "uuid": "add50142-d276-4904-86f5-aeacc92a00e9",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3275,
+                "y": 3166,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 3653,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Hide runner",
+            "examineText": "Bank, tanner, bank, tanner. Not a real player.",
+            "remarks": [
+                "running hides"
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add50143-de24-4244-82ce-9a0f0e9c08e9",
+            "regionId": 13105,
+            "entityType": "StrollingCitizen",
+            "nostalgiaDensity": "Sparse",
+            "route": "alk-hide-run",
+            "routePhaseTicks": 0,
+            "routeLane": 0,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3276,
+                "y": 3176,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 1157,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Bar buyer",
+            "examineText": "Buying bars before they reach the bank. Not a real player.",
+            "remarks": [
+                "Buying iron bars",
+                "Buying steel bars"
+            ],
+            "uuid": "add50144-2018-4274-85f6-b1d5fde08cc9",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3276,
+                "y": 3165,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 2882,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Smelter",
+            "examineText": "Smelting one bar at a time. Not a real player.",
+            "remarks": [
+                "smithing lvls?"
+            ],
+            "uuid": "add50145-7018-46e0-81ba-689fc08b8132",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3276,
+                "y": 3184,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "modelIds": [
+                214,
+                247,
+                302,
+                27139,
+                179,
+                28285,
+                185
+            ],
+            "modelRecolorFind": [
+                25238,
+                6798,
+                8741
+            ],
+            "modelRecolorReplace": [
+                20,
+                18,
+                23363
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Scimitar buyer",
+            "examineText": "Came for a scimitar and stayed for the bank. Not a real player.",
+            "remarks": [
+                "Buying rune scim"
+            ],
+            "uuid": "add50146-2810-4f97-8a7c-6081e5b0f497",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3277,
+                "y": 3169,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 6019,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Second hide runner",
+            "examineText": "Always half a trip behind the first one. Not a real player.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add50147-4015-4e49-8f3b-206d1f0583dc",
+            "regionId": 13105,
+            "entityType": "StrollingCitizen",
+            "nostalgiaDensity": "Normal",
+            "route": "alk-hide-run",
+            "routePhaseTicks": 14,
+            "routeLane": 0,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3276,
+                "y": 3176,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2660,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Jewellery maker",
+            "examineText": "Makes amulets and sells them by the bank. Not a real player.",
+            "remarks": [
+                "Selling gold ammys"
+            ],
+            "uuid": "add50148-74ee-4049-8f43-22bc3523dada",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3270,
+                "y": 3163,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 2873,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Ore carrier",
+            "examineText": "Walked from the mine and looks it. Not a real player.",
+            "remarks": [],
+            "uuid": "add50149-802d-43d7-8e31-24a287f68c95",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3274,
+                "y": 3177,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2659,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Toll complainer",
+            "examineText": "Paid the toll and has not got over it. Not a real player.",
+            "remarks": [
+                "10gp for a gate??"
+            ],
+            "uuid": "add50150-51d1-473a-8e30-c532ab6a036d",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3277,
+                "y": 3178,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                20,
+                9542,
+                9542,
+                39
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Hide counter",
+            "examineText": "Twenty-seven hides, and a coin for each. Not a real player.",
+            "remarks": [],
+            "uuid": "add50151-9263-47bf-82a7-947dc5b228c3",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3271,
+                "y": 3164,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 5832,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Desert tourist",
+            "examineText": "Did not bring water. Not a real player.",
+            "remarks": [],
+            "uuid": "add50152-0a3f-432a-822f-9acae88d5692",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3268,
+                "y": 3176,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 500,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Rune trader",
+            "examineText": "Swapping runes for bars. Not a real player.",
+            "remarks": [],
+            "uuid": "add50153-1b50-449a-8dab-c2fcb9fc5fe4",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3276,
+                "y": 3162,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 3246,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Smith in training",
+            "examineText": "Has made forty daggers and wants none of them. Not a real player.",
+            "remarks": [],
+            "uuid": "add50154-754b-47e7-8fbd-88f42f69c932",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3270,
+                "y": 3176,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 8532,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Bank stander",
+            "examineText": "Standing at a bank. It is a living. Not a real player.",
+            "remarks": [],
+            "uuid": "add50155-3524-46a1-8cdf-1ba6f52fe5ac",
+            "regionId": 13105,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3274,
+                "y": 3162,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 2661,
+            "idleAnimation": "HumanIdle"
         }
     ],
     "sceneryRoster": [],
@@ -969,6 +2316,96 @@
                     "Twice! I hope the sand gets in your boots."
                 ]
             }
+        },
+        {
+            "id": "alk-furnace-queue",
+            "everyTicks": 14,
+            "lines": [
+                {
+                    "speaker": "add60053-88ea-47f1-849b-6003416fd902",
+                    "text": "Are you nearly done?"
+                },
+                {
+                    "speaker": "add60052-77bf-4af6-890d-754fd72de4e3",
+                    "text": "One more bar."
+                },
+                {
+                    "speaker": "add60053-88ea-47f1-849b-6003416fd902",
+                    "text": "You said that an hour ago."
+                },
+                {
+                    "speaker": "add60054-99c3-447e-8259-9fec8f77e4a3",
+                    "text": "He said it to me yesterday."
+                },
+                {
+                    "speaker": "add60052-77bf-4af6-890d-754fd72de4e3",
+                    "text": "It is a different bar."
+                },
+                {
+                    "speaker": "add60053-88ea-47f1-849b-6003416fd902",
+                    "text": "It is a different day."
+                }
+            ]
+        }
+    ],
+    "routes": [
+        {
+            "id": "alk-hide-run",
+            "waypoints": [
+                {
+                    "x": 3276,
+                    "y": 3176,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3281,
+                    "y": 3181,
+                    "plane": 0
+                },
+                {
+                    "x": 3281,
+                    "y": 3191,
+                    "plane": 0,
+                    "pauseTicks": 5
+                },
+                {
+                    "x": 3282,
+                    "y": 3190,
+                    "plane": 0
+                },
+                {
+                    "x": 3282,
+                    "y": 3181,
+                    "plane": 0
+                },
+                {
+                    "x": 3279,
+                    "y": 3178,
+                    "plane": 0
+                },
+                {
+                    "x": 3279,
+                    "y": 3168,
+                    "plane": 0
+                },
+                {
+                    "x": 3277,
+                    "y": 3167,
+                    "plane": 0
+                },
+                {
+                    "x": 3274,
+                    "y": 3167,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3275,
+                    "y": 3168,
+                    "plane": 0
+                }
+            ]
         }
     ]
 }

@@ -184,7 +184,7 @@ final class FakeRegions extends RegionDataLoader
 		record.remarks = remarks;
 		record.worldLocation = point(x, y, 0);
 		record.modelIds = new int[]{100};
-		record.marketDensity = density;
+		record.nostalgiaDensity = density;
 		return record;
 	}
 

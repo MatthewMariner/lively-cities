@@ -25,7 +25,7 @@ import static org.junit.Assert.assertTrue;
  * The consistency guard on the city mapping.
  *
  * <p>Two tables have to line up and neither one can be derived from the other:
- * the region ids live in {@link City}, the 9 checkboxes live in
+ * the region ids live in {@link City}, the 10 checkboxes live in
  * {@link LivelyCitiesConfig}, and RuneLite's config annotations make generating
  * one from the other impossible. So this file's whole job is to make a mismatch a
  * red build rather than a checkbox that quietly does nothing, or does someone
@@ -182,7 +182,8 @@ public class CityTest
 			assertTrue(city + " claims no regions", city.getRegionIds().length > 0);
 		}
 
-		assertEquals("9 checkboxes, one per city", 9, City.values().length);
+		// Nine until Seers' Village on 2026-12-30.
+		assertEquals("10 checkboxes, one per city", 10, City.values().length);
 	}
 
 	/**
@@ -353,7 +354,7 @@ public class CityTest
 			}
 		}
 
-		assertEquals("nine distinct keys", City.values().length, keys.size());
+		assertEquals("ten distinct keys", City.values().length, keys.size());
 	}
 
 	/**
@@ -495,6 +496,12 @@ public class CityTest
 		public boolean cityLumbridge()
 		{
 			return is("cityLumbridge");
+		}
+
+		@Override
+		public boolean citySeers()
+		{
+			return is("citySeers");
 		}
 
 		@Override

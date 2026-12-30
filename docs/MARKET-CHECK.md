@@ -1,16 +1,17 @@
-# Nostalgia markets: the in-game check
+# Nostalgia scenes: the in-game check
 
-89 figures, NOTICE item 21, added 2026-12-28. The tiles, facings and outfits below come from
+185 figures, NOTICE item 21: the two markets of 2026-12-28 and the seven other scenes of
+2026-12-30, which start at [Edgeville](#edgeville-the-wilderness-edge-12342json). The tiles, facings and outfits below come from
 the region files. Nothing here has been seen in a live client yet.
 
-Set up: **Nostalgia markets** on, **Crowd density** `Crowded`, **Render distance** 30.
+Set up: **Nostalgia scenes** on, **Crowd density** `Crowded`, **Render distance** 30.
 
-1. **Off by default.** On a fresh profile neither market is there.
+1. **Off by default.** On a fresh profile no scene is there.
 2. **The switch.** Tick it in Falador: sellers appear within a few seconds. Untick: gone at once.
 3. **Density.** Step `Sparse` to `Crowded`; each step only adds. The tier column says who.
 4. **Bodies.** No missing legs or heads, no second head under a helm, hats sit on heads.
 5. **Weapons and staffs** are in the hand and not in the floor.
-6. **Lines** can be read, move as listed and are never all one seller's. A full market keeps
+6. **Lines** can be read, move as listed and are never all one seller's. A full scene keeps
    five calls up, plus haggles: is that too loud?
 7. **Colours.** Tick **Flashing market colours**: the magenta `*` stays beside every coloured line.
 8. **Haggles.** Both halves are there together and answer each other, in plain text. With
@@ -127,3 +128,155 @@ Set up: **Nostalgia markets** on, **Crowd density** `Crowded`, **Render distance
 | [ ] | Runite ore seller | 3184, 3427 | Crowded | NPC 2876 | wave |
 | [ ] | Bargain hunter | 3180, 3429, walks `var-market-west` | Normal | NPC 2876 | plain |
 | [ ] | Browser | 3178, 3430, walks `var-market-east` | Full | NPC 2873 | plain |
+
+## Edgeville, the Wilderness edge (12342.json)
+
+A team getting ready at the ditch. `edge-team-talk` runs from `Sparse`. Nobody here is an indicator of anything: they never react to players.
+
+| | Who | Tile | From | Wears | Text |
+|---|---|---|---|---|---|
+| [ ] | Pker in dharok | 3086, 3519 | Sparse | NPC 16606 | wave red |
+| [ ] | Whip pker | 3088, 3519 | Sparse | dragon or trimmed rune kit | silent |
+| [ ] | Team captain | 3093, 3519 | Sparse | dragon or trimmed rune kit | plain |
+| [ ] | Hybrid pker | 3099, 3519 | Sparse | NPC 3249 | cyan |
+| [ ] | Archer pker | 3089, 3517 | Normal | NPC 2643 | silent |
+| [ ] | Food buyer | 3087, 3505 | Normal | NPC 16618 | plain |
+| [ ] | Axe pker | 3095, 3519 | Normal | NPC 4420 | silent |
+| [ ] | Pker with a dark bow | 3101, 3518 | Full | NPC 1576 | silent |
+| [ ] | Rune pker | 3096, 3517 | Full | NPC 6019 | plain |
+| [ ] | Loot carrier | 3095, 3505 | Full | NPC 2659 | plain |
+| [ ] | Mage pker | 3092, 3507 | Full | NPC 1578 | silent |
+| [ ] | Pure | 3085, 3516 | Crowded | NPC 1157 | silent |
+| [ ] | Trimmed pker | 3097, 3506 | Crowded | dragon or trimmed rune kit | silent |
+| [ ] | Watcher | 3099, 3505 | Crowded | NPC 2661 | silent |
+
+## Falador, the Party Room (12084.json)
+
+Guests waiting for balloons round the room. Dancers dance and cheer on the spot.
+
+| | Who | Tile | From | Wears | Text |
+|---|---|---|---|---|---|
+| [ ] | Party host | 3040, 3382 | Sparse | NPC 6019 + model 187 | wave flash1 |
+| [ ] | Santa hat wearer | 3046, 3381 | Sparse | NPC 2873 + model 189 | silent |
+| [ ] | Guest in robes | 3051, 3379 | Sparse | NPC 3470 | plain |
+| [ ] | Guest in a mask | 3043, 3373 | Sparse | NPC 2813 + model 3188 | glow2 |
+| [ ] | Whip wearer | 3043, 3379 | Normal | townsfolk kit | silent |
+| [ ] | Dancer | 3041, 3376 | Normal | NPC 15605 | silent |
+| [ ] | Red hat hopeful | 3044, 3375 | Normal | NPC 2662 | plain |
+| [ ] | Early guest | 3046, 3376 | Full | NPC 500 | silent |
+| [ ] | Gilded guest | 3048, 3375 | Full | NPC 16353 | silent |
+| [ ] | Guest with a full bag | 3051, 3376 | Full | NPC 2873 | plain |
+| [ ] | Late guest | 3049, 3382 | Full | NPC 2813 | silent |
+| [ ] | Robed guest | 3046, 3373 | Crowded | NPC 8532 | silent |
+| [ ] | Second dancer | 3049, 3373 | Crowded | NPC 2660 | silent |
+| [ ] | Guest by the door | 3045, 3370 | Crowded | NPC 1790 | silent |
+
+## Draynor, the willows (12338.json)
+
+Each cutter faces a willow and swings at it. Check that the axe meets the tree.
+
+| | Who | Tile | From | Wears | Text |
+|---|---|---|---|---|---|
+| [ ] | Willow cutter | 3082, 3237 | Sparse | townsfolk kit | plain |
+| [ ] | Axe collector | 3090, 3235 | Sparse | townsfolk kit | silent |
+| [ ] | Fire lighter | 3095, 3229 | Sparse | townsfolk kit | plain |
+| [ ] | Woodcutter | 3089, 3231 | Sparse | townsfolk kit | plain |
+| [ ] | Bank runner | 3092, 3238 | Normal | NPC 2659 | silent |
+| [ ] | Log buyer | 3091, 3233 | Normal | NPC 5832 | plain |
+| [ ] | Patient cutter | 3087, 3227 | Normal | townsfolk kit | silent |
+| [ ] | Second fire lighter | 3096, 3230 | Full | townsfolk kit | silent |
+| [ ] | Beginner with an axe | 3087, 3228 | Full | townsfolk kit | plain |
+| [ ] | Idle cutter | 3093, 3230 | Full | NPC 2813 | silent |
+| [ ] | Night cutter | 3086, 3232 | Crowded | townsfolk kit | silent |
+| [ ] | Axe admirer | 3097, 3227 | Crowded | NPC 3653 | silent |
+
+## Lumbridge, the cow field, south (12850.json)
+
+`cow-field-beggar` runs from `Sparse`.
+
+| | Who | Tile | From | Wears | Text |
+|---|---|---|---|---|---|
+| [ ] | Hide buyer | 3251, 3262 | Sparse | NPC 5832 | plain |
+| [ ] | Beggar | 3249, 3261 | Sparse | townsfolk kit | plain |
+| [ ] | First day fighter | 3257, 3260 | Normal | townsfolk kit | silent |
+| [ ] | Bone burier | 3260, 3263 | Normal | townsfolk kit | silent |
+| [ ] | Generous stranger | 3251, 3261 | Normal | dragon or trimmed rune kit | silent |
+| [ ] | Beef collector | 3249, 3258 | Full | NPC 3208 | silent |
+| [ ] | Learning mage | 3259, 3258 | Full | NPC 1575 | silent |
+| [ ] | Field regular | 3256, 3257 | Crowded | NPC 2813 | plain |
+
+## Lumbridge, the cow field, north (12851.json)
+
+The same crowd, in the next region file.
+
+| | Who | Tile | From | Wears | Text |
+|---|---|---|---|---|---|
+| [ ] | Hide collector | 3255, 3266 | Sparse | townsfolk kit | plain |
+| [ ] | Cow fighter | 3258, 3269 | Sparse | NPC 6019 | silent |
+| [ ] | Beginner archer | 3253, 3269 | Full | NPC 2643 | plain |
+| [ ] | Tan runner | 3261, 3268 | Crowded | NPC 15605 | silent |
+
+## Al Kharid, the bank and the tanner (13105.json)
+
+Two runners loop `alk-hide-run` between the bank and the tanner, half a lap apart.
+
+| | Who | Tile | From | Wears | Text |
+|---|---|---|---|---|---|
+| [ ] | Leather seller | 3275, 3166 | Sparse | NPC 3653 | plain |
+| [ ] | Hide runner | 3276, 3176, walks `alk-hide-run` | Sparse | NPC 1157 | plain |
+| [ ] | Bar buyer | 3276, 3165 | Sparse | NPC 2882 | plain |
+| [ ] | Smelter | 3276, 3184 | Sparse | townsfolk kit | plain |
+| [ ] | Scimitar buyer | 3277, 3169 | Normal | NPC 6019 | plain |
+| [ ] | Second hide runner | 3276, 3176, walks `alk-hide-run` | Normal | NPC 2660 | silent |
+| [ ] | Jewellery maker | 3270, 3163 | Normal | NPC 2873 | plain |
+| [ ] | Ore carrier | 3274, 3177 | Full | NPC 2659 | silent |
+| [ ] | Toll complainer | 3277, 3178 | Full | townsfolk kit | plain |
+| [ ] | Hide counter | 3271, 3164 | Full | NPC 5832 | silent |
+| [ ] | Desert tourist | 3268, 3176 | Full | NPC 500 | silent |
+| [ ] | Rune trader | 3276, 3162 | Crowded | NPC 3246 | silent |
+| [ ] | Smith in training | 3270, 3176 | Crowded | NPC 8532 | silent |
+| [ ] | Bank stander | 3274, 3162 | Crowded | NPC 2661 | silent |
+
+## Catherby, the beach (11317.json)
+
+Fishers face the water. One runner loops `cath-fish-run` to the bank.
+
+| | Who | Tile | From | Wears | Text |
+|---|---|---|---|---|---|
+| [ ] | Lobster fisher | 2835, 3432 | Sparse | townsfolk kit | plain |
+| [ ] | Shark fisher | 2844, 3432 | Sparse | townsfolk kit | plain |
+| [ ] | Raw fish seller | 2835, 3436 | Sparse | NPC 1790 | plain |
+| [ ] | Swordfish fisher | 2850, 3432 | Sparse | townsfolk kit | silent |
+| [ ] | Shore fisher | 2839, 3433 | Normal | townsfolk kit | silent |
+| [ ] | Fish runner | 2839, 3432, walks `cath-fish-run` | Normal | NPC 16618 | silent |
+| [ ] | Range hopeful | 2820, 3440 | Normal | NPC 2690 | plain |
+| [ ] | Net caster | 2847, 3432 | Full | townsfolk kit | silent |
+| [ ] | Certificate hunter | 2838, 3435 | Full | NPC 3688 | plain |
+| [ ] | Harpoon carrier | 2853, 3432 | Full | NPC 4420 | silent |
+| [ ] | Beach idler | 2848, 3433 | Full | NPC 2813 | silent |
+| [ ] | Quiet fisher | 2840, 3432 | Crowded | townsfolk kit | silent |
+| [ ] | Bait collector | 2842, 3436 | Crowded | NPC 3208 | silent |
+| [ ] | Beginner fisher | 2855, 3432 | Crowded | townsfolk kit | plain |
+
+## Seers' Village, bank and maples (10806.json)
+
+`seers-flax-haggle` runs from `Sparse`.
+
+| | Who | Tile | From | Wears | Text |
+|---|---|---|---|---|---|
+| [ ] | Flax seller | 2723, 3486 | Sparse | NPC 1578 | plain |
+| [ ] | Bowstring buyer | 2722, 3486 | Sparse | NPC 2643 | plain |
+| [ ] | Maple cutter | 2721, 3500 | Sparse | townsfolk kit | plain |
+| [ ] | Bow seller | 2727, 3486 | Sparse | NPC 3653 | plain |
+| [ ] | Flax picker | 2719, 3486 | Normal | townsfolk kit | silent |
+| [ ] | Second cutter | 2727, 3500 | Normal | townsfolk kit | silent |
+| [ ] | Spinner | 2730, 3486 | Normal | NPC 3249 | plain |
+| [ ] | Dragon trader | 2728, 3484 | Normal | dragon or trimmed rune kit | silent |
+| [ ] | Santa hat trader | 2725, 3484 | Full | NPC 2873 + model 189 | wave |
+| [ ] | Yew seeker | 2733, 3488 | Full | NPC 16618 | silent |
+| [ ] | Third cutter | 2731, 3500 | Full | townsfolk kit | silent |
+| [ ] | Courthouse visitor | 2733, 3494 | Full | NPC 500 | silent |
+| [ ] | Camelot tourist | 2719, 3489 | Crowded | dragon or trimmed rune kit | silent |
+| [ ] | Rune carrier | 2731, 3489 | Crowded | NPC 3246 | silent |
+| [ ] | Bow stringer | 2721, 3484 | Crowded | NPC 2873 | silent |
+| [ ] | Log carrier | 2724, 3499 | Crowded | NPC 2659 | silent |

@@ -40,7 +40,7 @@ final class PanelModel
 	/**
 	 * What the panel shows before the first game tick.
 	 *
-	 * <p>Not "no cities": the nine cards are a fact about the plugin rather than about
+	 * <p>Not "no cities": the ten cards are a fact about the plugin rather than about
 	 * the session, and a panel that emptied itself at the login screen would look
 	 * broken at the exact moment somebody opens it to find out what the plugin does.
 	 * The live numbers are the part that goes to zero.
@@ -131,8 +131,8 @@ final class PanelModel
 		List<CityRow> cities = new ArrayList<>(City.values().length);
 		for (City city : City.values())
 		{
-			int market = directory.marketCount(city);
-			boolean marketOn = config.nostalgiaMarkets();
+			int market = directory.nostalgiaCount(city);
+			boolean marketOn = config.nostalgiaScenes();
 			cities.add(new CityRow(
 				city,
 				// The city's own getter, not City.isEnabled(regionId, config). The two
@@ -250,19 +250,19 @@ final class PanelModel
 		private final int citizens;
 		private final int active;
 		private final boolean here;
-		private final boolean hasMarket;
-		private final boolean marketEnabled;
+		private final boolean hasNostalgia;
+		private final boolean nostalgiaEnabled;
 
 		CityRow(City city, boolean enabled, int citizens, int active, boolean here,
-			boolean hasMarket, boolean marketEnabled)
+			boolean hasNostalgia, boolean nostalgiaEnabled)
 		{
 			this.city = city;
 			this.enabled = enabled;
 			this.citizens = citizens;
 			this.active = active;
 			this.here = here;
-			this.hasMarket = hasMarket;
-			this.marketEnabled = marketEnabled;
+			this.hasNostalgia = hasNostalgia;
+			this.nostalgiaEnabled = nostalgiaEnabled;
 		}
 
 		City getCity()
@@ -275,21 +275,21 @@ final class PanelModel
 			return enabled;
 		}
 
-		/** @return whether this city has a nostalgia market to switch on */
-		boolean hasMarket()
+		/** @return whether this city has a nostalgia scene to switch on */
+		boolean hasNostalgia()
 		{
-			return hasMarket;
+			return hasNostalgia;
 		}
 
-		/** @return the one {@code nostalgiaMarkets} setting, the same on every row */
-		boolean isMarketEnabled()
+		/** @return the one {@code nostalgiaScenes} setting, the same on every row */
+		boolean isNostalgiaEnabled()
 		{
-			return marketEnabled;
+			return nostalgiaEnabled;
 		}
 
 		/**
 		 * @return how many citizens the dataset places here, whatever is on screen — its
-		 * market among them only while the markets are on
+		 * nostalgia figures among them only while the scenes are on
 		 */
 		int getCitizens()
 		{

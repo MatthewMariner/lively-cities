@@ -126,7 +126,7 @@ public class ConversationThinningTest
 			for (LivelyEntity entity : region.entities)
 			{
 				EntityDefinition definition = entity.getDefinition();
-				if (definition.isMarket())
+				if (definition.isNostalgia())
 				{
 					// Named a density by hand and never hashed: NostalgiaMarketTest.
 					continue;
@@ -235,7 +235,7 @@ public class ConversationThinningTest
 		{
 			for (LivelyEntity entity : region.entities)
 			{
-				if (entity.getDefinition().isMarket())
+				if (entity.getDefinition().isNostalgia())
 				{
 					// The markets' share is authored, tier by tier, and not the dial's draw.
 					continue;

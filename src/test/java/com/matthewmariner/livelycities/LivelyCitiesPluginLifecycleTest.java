@@ -414,7 +414,7 @@ public class LivelyCitiesPluginLifecycleTest
 		String[] keys = {
 			"cullRadius", "crowdDensity",
 			"cityAlKharid", "cityArdougne", "cityCatherby", "cityDraynor", "cityEdgeville",
-			"cityFalador", "cityGrandExchange", "cityLumbridge", "cityVarrock",
+			"cityFalador", "cityGrandExchange", "cityLumbridge", "citySeers", "cityVarrock",
 		};
 		assertEquals("one key per city plus the two dials", City.values().length + 2, keys.length);
 

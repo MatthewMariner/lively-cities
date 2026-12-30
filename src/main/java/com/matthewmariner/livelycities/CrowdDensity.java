@@ -31,7 +31,7 @@ import javax.annotation.Nullable;
  * The one exception is a citizen with a line in a scripted conversation, which is
  * thinned by its conversation's key instead ({@link LivelyEntity#thinningHash()}), so
  * that a queue, a protest or a couple is kept or dropped whole rather than left
- * answering questions nobody asked. The other is a nostalgia-market figure, which names
+ * answering questions nobody asked. The other is a nostalgia figure, which names
  * the lowest level it appears at and is asked {@link #reaches} instead.
  *
  * <p>The levels nest: everything {@link #SPARSE} keeps, {@link #NORMAL} keeps
@@ -133,7 +133,7 @@ public enum CrowdDensity
 
 	/**
 	 * Whether this level is at least as crowded as {@code minimum}, which is how a
-	 * nostalgia-market figure is thinned (see {@code EntityRecord.marketDensity}). The
+	 * nostalgia figure is thinned (see {@code EntityRecord.nostalgiaDensity}). The
 	 * constants are declared densest first, so "at least as crowded" is "not declared
 	 * later"; the levels nest here exactly as {@link #keeps} makes them nest elsewhere.
 	 */

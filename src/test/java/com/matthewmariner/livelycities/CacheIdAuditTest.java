@@ -48,7 +48,8 @@ public class CacheIdAuditTest
 
 		// 27 until Ardougne claimed its market square, 10547 (issue #8).
 		// 28 until Falador claimed 12084 for its market (NOTICE item 21).
-		assertEquals("every City-claimed region has to load", 29, dataset.regionsLoaded);
+		// 29 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("every City-claimed region has to load", 33, dataset.regionsLoaded);
 		assertEquals("collect() must see exactly the raw dataset's distinct model ids",
 			ShippedModelIds.distinct(), dataset.modelIds);
 		// 324 until the Falador set pieces (NOTICE item 14) brought two buckets, a
@@ -135,7 +136,8 @@ public class CacheIdAuditTest
 		// until the Falador protest's cannon (same day) turned through the eight
 		// McannonTurn names in its animationCycle.
 		// 88 until the town strays (NOTICE item 20) brought 13 new animation names.
-		assertEquals(101, dataset.animationIdsByName.size());
+		// 101 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals(102, dataset.animationIdsByName.size());
 		assertTrue("BeeIdle is used by the dataset and must be one of the collected names",
 			dataset.animationIdsByName.containsKey("BeeIdle"));
 		assertEquals(0, (int) dataset.animationIdsByName.get("BeeIdle"));

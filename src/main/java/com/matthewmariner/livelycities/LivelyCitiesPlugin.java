@@ -705,7 +705,7 @@ public class LivelyCitiesPlugin extends Plugin
 	 * thing that ever hands a model over, and it is driven by {@link GameTick} — which the
 	 * client does not post while there is no world. So enabling the plugin at the login
 	 * screen, or opening the panel there, left it with the null model it was constructed
-	 * with until the player logged in: nine bordered cards with no name, no on/off and no
+	 * with until the player logged in: a bordered card per city with no name, no on/off and no
 	 * counts, no density selected, and an overrides section with nothing in it at all.
 	 *
 	 * <p><b>Client-free, and that is what makes it callable from Swing.</b> The dials, the
@@ -770,15 +770,15 @@ public class LivelyCitiesPlugin extends Plugin
 		configWriter.write(LivelyCitiesConfig.KEY_CROWD_DENSITY, density.name());
 	}
 
-	/** Turns the nostalgia markets on or off, from the panel. Same rules as {@link #setCityEnabled}. */
-	void setNostalgiaMarkets(boolean enabled)
+	/** Turns the nostalgia scenes on or off, from the panel. Same rules as {@link #setCityEnabled}. */
+	void setNostalgiaScenes(boolean enabled)
 	{
-		if (config.nostalgiaMarkets() == enabled)
+		if (config.nostalgiaScenes() == enabled)
 		{
 			return;
 		}
 
-		configWriter.write(LivelyCitiesConfig.KEY_NOSTALGIA_MARKETS, Boolean.toString(enabled));
+		configWriter.write(LivelyCitiesConfig.KEY_NOSTALGIA_SCENES, Boolean.toString(enabled));
 	}
 
 	/**

@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
  * interface of {@code default} methods, so the defaults come for free and only
  * the parts a test cares about have to be written.
  *
- * <p><b>All 9 city getters are overridden individually, on purpose.</b> The
+ * <p><b>All 10 city getters are overridden individually, on purpose.</b> The
  * cheap version of this class would return one field from all of them — and it
  * would then be a fixture too uniform to distinguish outcomes: every city would
  * answer the same, so {@code City.VARROCK.enabledIn(..)} calling
@@ -55,7 +55,7 @@ final class FakeConfig implements LivelyCitiesConfig
 	private boolean cameos = LivelyCitiesConfig.super.cameos();
 
 	/** The real defaults, both off, for the reason {@link #cameos} is. */
-	private boolean nostalgiaMarkets = LivelyCitiesConfig.super.nostalgiaMarkets();
+	private boolean nostalgiaScenes = LivelyCitiesConfig.super.nostalgiaScenes();
 	private boolean marketColours = LivelyCitiesConfig.super.marketColours();
 
 	/** The real default, which is on. */
@@ -114,9 +114,9 @@ final class FakeConfig implements LivelyCitiesConfig
 		return this;
 	}
 
-	FakeConfig setNostalgiaMarkets(boolean nostalgiaMarkets)
+	FakeConfig setNostalgiaScenes(boolean nostalgiaScenes)
 	{
-		this.nostalgiaMarkets = nostalgiaMarkets;
+		this.nostalgiaScenes = nostalgiaScenes;
 		return this;
 	}
 
@@ -261,9 +261,9 @@ final class FakeConfig implements LivelyCitiesConfig
 	}
 
 	@Override
-	public boolean nostalgiaMarkets()
+	public boolean nostalgiaScenes()
 	{
-		return nostalgiaMarkets;
+		return nostalgiaScenes;
 	}
 
 	@Override
@@ -382,6 +382,12 @@ final class FakeConfig implements LivelyCitiesConfig
 	public boolean cityLumbridge()
 	{
 		return on(City.LUMBRIDGE);
+	}
+
+	@Override
+	public boolean citySeers()
+	{
+		return on(City.SEERS_VILLAGE);
 	}
 
 	@Override

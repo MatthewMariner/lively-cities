@@ -1,0 +1,1141 @@
+{
+    "version": 0.8,
+    "regionId": 10291,
+    "citizenRoster": [
+        {
+            "name": "Aldith",
+            "examineText": "She has come to see the king and will settle for the gate.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60001-9722-4225-8229-e3d16095322a",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2582,
+                "y": 3296,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                1962,
+                1977,
+                6817,
+                8360,
+                10279,
+                61
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Baldwin",
+            "examineText": "He sweeps the courtyard whenever anybody important looks out.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60002-1885-4990-8b4f-4f6171eaa027",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2582,
+                "y": 3299,
+                "plane": 0
+            },
+            "modelIds": [
+                230,
+                246,
+                28515,
+                26619,
+                176,
+                256
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1940,
+                1965,
+                127
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Marjory",
+            "examineText": "Selling nothing today. She only came for the view of the moat.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60003-1b36-40ec-82de-d6ebe29b5354",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2591,
+                "y": 3298,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                34213,
+                4558,
+                23351,
+                99,
+                4558,
+                13859
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Sander",
+            "examineText": "He knows a man who knows the king.",
+            "remarks": [
+                "Fine day at the castle."
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60004-8212-42be-8101-7835a086622c",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2588,
+                "y": 3298,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1962,
+                1955,
+                8472,
+                8481
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Hob the cooper",
+            "examineText": "Two barrels for the castle kitchen, and nobody to sign for them.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60005-e321-4fa5-8f30-5b1f9edcec89",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2585,
+                "y": 3296,
+                "plane": 0
+            },
+            "modelIds": [
+                6848,
+                9620,
+                12752,
+                10301,
+                12138,
+                26630,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                4626,
+                6798,
+                10330
+            ],
+            "modelRecolorReplace": [
+                23363,
+                40484,
+                33030,
+                8070,
+                94
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Lucia",
+            "examineText": "Waiting for a brother who works in the kitchens.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60006-8812-4a2e-8a45-db82a4ab4705",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2584,
+                "y": 3297,
+                "plane": 0
+            },
+            "modelIds": [
+                3848,
+                353,
+                14395,
+                14421,
+                18554,
+                5434,
+                398,
+                5433,
+                317,
+                185,
+                437
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                7952,
+                4550
+            ],
+            "modelRecolorReplace": [
+                61325,
+                43420,
+                61347,
+                4564
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Ferris",
+            "examineText": "He carries messages, mostly to the wrong door.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60007-eaa8-4bdc-84af-d7891bf0ba3d",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2578,
+                "y": 3296,
+                "plane": 0
+            },
+            "modelIds": [
+                230,
+                246,
+                28515,
+                26619,
+                176,
+                256
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798
+            ],
+            "modelRecolorReplace": [
+                29,
+                97,
+                8736
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Tilda",
+            "examineText": "She takes the long way round so as not to meet the guards.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60008-dff4-48ec-8668-177b9b70913c",
+            "regionId": 10291,
+            "entityType": "WanderingCitizen",
+            "wanderBoxBL": {
+                "x": 2578,
+                "y": 3287,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2579,
+                "y": 3289,
+                "plane": 0
+            },
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2579,
+                "y": 3289,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366,
+                437
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                34213,
+                4562,
+                1965,
+                1962,
+                4558,
+                13859
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Oswald",
+            "examineText": "He has been told the stables are the other way.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60009-8c8e-4501-8741-c05cd067232a",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2581,
+                "y": 3288,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                34472,
+                14008,
+                8472,
+                8481
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Gerda",
+            "examineText": "She stops on the bridge every day and every day looks at the water.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60010-6951-4735-8c6e-f837dac2c727",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2595,
+                "y": 3298,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                99,
+                10046,
+                6817,
+                10308,
+                10279,
+                61
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Rollo",
+            "examineText": "He dropped a coin in the moat in the spring and has not let it go.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60011-c6f5-43b4-8166-a099c45e4223",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2596,
+                "y": 3295,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                247,
+                302,
+                27139,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                6798,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1940,
+                7236,
+                1965
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Winifred",
+            "examineText": "Up from the market with a full basket and sore feet.",
+            "remarks": [
+                "Off to see the zoo."
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60012-7173-4960-8218-1397f84171a9",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2601,
+                "y": 3298,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                34213,
+                4562,
+                1955,
+                43294,
+                4558,
+                13859
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Piet",
+            "examineText": "He says the monkeys at the zoo know him by name.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60013-8739-4764-850d-d3648fcdcbbd",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2603,
+                "y": 3295,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                34472,
+                1965,
+                8472,
+                8481
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Klara",
+            "examineText": "She walks this road twice a day and has opinions about it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60014-5862-4572-8405-d94ebf75ef83",
+            "regionId": 10291,
+            "entityType": "WanderingCitizen",
+            "wanderBoxBL": {
+                "x": 2606,
+                "y": 3299,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2609,
+                "y": 3302,
+                "plane": 0
+            },
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2607,
+                "y": 3302,
+                "plane": 0
+            },
+            "modelIds": [
+                405,
+                15939,
+                3848,
+                353,
+                14421,
+                14395,
+                377,
+                185
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                38814,
+                27548,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1950,
+                23351,
+                43420,
+                4558,
+                1965
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Dirk",
+            "examineText": "He is counting carts. This is his third day of it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60015-7cb3-4645-8b7c-549b2a5cb8de",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2606,
+                "y": 3296,
+                "plane": 0
+            },
+            "modelIds": [
+                223,
+                26630,
+                246,
+                299,
+                26619,
+                176,
+                260,
+                185
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741
+            ],
+            "modelRecolorReplace": [
+                90,
+                1965
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Elsbeth",
+            "examineText": "Her children are at the zoo. She is enjoying the quiet.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60016-0c53-4cc0-89b1-02f8d703a7b5",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2608,
+                "y": 3298,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                23324,
+                8472,
+                1965,
+                2524,
+                22
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Father Aubrey",
+            "examineText": "He came for the quiet and brought most of it with him.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60017-0d84-4b42-824c-faf72884af32",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2611,
+                "y": 3305,
+                "plane": 0
+            },
+            "modelIds": [
+                230,
+                246,
+                28515,
+                26619,
+                176,
+                256
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1950,
+                97,
+                127
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Rikard",
+            "examineText": "He has been thinking about the same thing since the bell.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60018-cd27-4b32-8aba-174b5b103a85",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2613,
+                "y": 3308,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                1962,
+                1965,
+                35908,
+                11146,
+                8481,
+                8472
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Agatha",
+            "examineText": "She has a favourite bench and somebody is usually on it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60019-c6f8-4741-8008-4805729a71dc",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2613,
+                "y": 3306,
+                "plane": 0
+            },
+            "modelIds": [
+                3848,
+                353,
+                14395,
+                14421,
+                18554,
+                5434,
+                398,
+                5433,
+                317,
+                185,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                7952,
+                4550
+            ],
+            "modelRecolorReplace": [
+                61325,
+                34484,
+                61347,
+                4564
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Mildred",
+            "examineText": "She lights a candle for a sailor who is late.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60020-368a-4fdc-8100-6140a380a705",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2618,
+                "y": 3307,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1950,
+                9439,
+                1965,
+                4558,
+                7613
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Tobiah",
+            "examineText": "He sings in the choir, and is asked not to.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60021-e001-45af-80a6-b7580e0cf5e8",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2619,
+                "y": 3308,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1950,
+                1965,
+                40485,
+                8481
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Cornelia",
+            "examineText": "Waiting for a wedding that is not until tomorrow.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60022-cc90-4c53-8def-708a58c1349c",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2607,
+                "y": 3307,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                43359,
+                4645,
+                1977,
+                99,
+                4558,
+                13859
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Lubbert",
+            "examineText": "He holds the door for people and expects them to notice.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60023-4dbd-472e-87f4-a38e6eb0f8d6",
+            "regionId": 10291,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2607,
+                "y": 3305,
+                "plane": 0
+            },
+            "modelIds": [
+                6848,
+                9620,
+                12752,
+                10301,
+                12138,
+                26630,
+                185
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                4626,
+                6798,
+                10330
+            ],
+            "modelRecolorReplace": [
+                119,
+                23346,
+                33030,
+                8070,
+                94
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Ambrose",
+            "examineText": "He proposed on this bridge and is reminded of it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60100-2dd7-490d-8371-3d061f7db272",
+            "regionId": 10291,
+            "entityType": "StrollingCitizen",
+            "route": "ard-castle-road",
+            "routePhaseTicks": 0,
+            "routeLane": -1,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2585,
+                "y": 3297,
+                "plane": 0
+            },
+            "modelIds": [
+                230,
+                246,
+                28515,
+                26619,
+                176,
+                256
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1940,
+                1965,
+                8736
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Leonora",
+            "examineText": "She walks the castle road every evening, for the ducks.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60101-caca-432f-889d-8fa6938bdca0",
+            "regionId": 10291,
+            "entityType": "StrollingCitizen",
+            "route": "ard-castle-road",
+            "routePhaseTicks": 0,
+            "routeLane": 0,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2585,
+                "y": 3297,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                40512,
+                1940,
+                322,
+                8472
+            ],
+            "idleAnimation": "HumanIdle"
+        }
+    ],
+    "sceneryRoster": [],
+    "routes": [
+        {
+            "id": "ard-castle-road",
+            "waypoints": [
+                {
+                    "x": 2585,
+                    "y": 3297,
+                    "plane": 0,
+                    "pauseTicks": 3
+                },
+                {
+                    "x": 2592,
+                    "y": 3296,
+                    "plane": 0
+                },
+                {
+                    "x": 2604,
+                    "y": 3296,
+                    "plane": 0
+                },
+                {
+                    "x": 2609,
+                    "y": 3297,
+                    "plane": 0,
+                    "pauseTicks": 3
+                },
+                {
+                    "x": 2604,
+                    "y": 3297,
+                    "plane": 0
+                },
+                {
+                    "x": 2592,
+                    "y": 3297,
+                    "plane": 0
+                }
+            ]
+        }
+    ],
+    "conversations": [
+        {
+            "id": "ard-castle-couple",
+            "everyTicks": 15,
+            "lines": [
+                {
+                    "speaker": "add60101-caca-432f-889d-8fa6938bdca0",
+                    "text": "Look, the ducks are back."
+                },
+                {
+                    "speaker": "add60100-2dd7-490d-8371-3d061f7db272",
+                    "text": "They never left."
+                },
+                {
+                    "speaker": "add60101-caca-432f-889d-8fa6938bdca0",
+                    "text": "You proposed just here."
+                },
+                {
+                    "speaker": "add60100-2dd7-490d-8371-3d061f7db272",
+                    "text": "A little further along."
+                },
+                {
+                    "speaker": "add60101-caca-432f-889d-8fa6938bdca0",
+                    "text": "It was here, Ambrose."
+                },
+                {
+                    "speaker": "add60100-2dd7-490d-8371-3d061f7db272",
+                    "text": "It was here."
+                }
+            ]
+        },
+        {
+            "id": "ard-gate-gossip",
+            "everyTicks": 14,
+            "lines": [
+                {
+                    "speaker": "add60004-8212-42be-8101-7835a086622c",
+                    "text": "They say the king is in."
+                },
+                {
+                    "speaker": "add60005-e321-4fa5-8f30-5b1f9edcec89",
+                    "text": "They always say the king is in."
+                },
+                {
+                    "speaker": "add60004-8212-42be-8101-7835a086622c",
+                    "text": "There is a flag up."
+                },
+                {
+                    "speaker": "add60005-e321-4fa5-8f30-5b1f9edcec89",
+                    "text": "There is always a flag up."
+                },
+                {
+                    "speaker": "add60004-8212-42be-8101-7835a086622c",
+                    "text": "Then he is always in."
+                },
+                {
+                    "speaker": "add60005-e321-4fa5-8f30-5b1f9edcec89",
+                    "text": "Will he sign for two barrels?"
+                }
+            ]
+        }
+    ]
+}

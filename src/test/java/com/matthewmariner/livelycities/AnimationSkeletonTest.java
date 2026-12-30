@@ -102,8 +102,10 @@ public class AnimationSkeletonTest
 	 * <p>320 of 364 until the town strays (NOTICE item 20, 2026-12-06) added 50 more,
 	 * every one of them an animal carrying a stand and a walk (the sleeping cats walk
 	 * on {@code KittenWalk} when anything asks them to move).
+	 *
+	 * <p>374 until the townsfolk and nostalgia scenes of 2026-12-30.
 	 */
-	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 374;
+	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 478;
 
 	/**
 	 * The one that would have caught all thirteen.
@@ -192,8 +194,9 @@ public class AnimationSkeletonTest
 	 *
 	 * <p>368 until the town strays (NOTICE item 20, 2026-12-06) added 50, all on animal
 	 * bodies an NPC in the cache is built from, so all 50 landed here too.
+	 * 507 until the townsfolk and nostalgia scenes of 2026-12-30.
 	 */
-	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 507;
+	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 704;
 
 	/**
 	 * The other side of that split, pinned so it cannot quietly grow.

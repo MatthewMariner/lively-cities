@@ -452,6 +452,430 @@
                 10274
             ],
             "idleAnimation": "SeagullIdle"
+        },
+        {
+            "name": "Eleanor",
+            "examineText": "She is putting away the week and taking out the weekend.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60065-b96b-4421-8d9b-03557a0cb545",
+            "regionId": 11061,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2808,
+                "y": 3441,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                34462,
+                8472,
+                23341,
+                2524,
+                7613
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Rodric",
+            "examineText": "Everything he owns smells of lobster, his coins included.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60066-7961-408a-8e0c-3acabec5048c",
+            "regionId": 11061,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2810,
+                "y": 3441,
+                "plane": 0
+            },
+            "modelIds": [
+                12137,
+                246,
+                28515,
+                10723,
+                10980,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                8741,
+                8860,
+                10004,
+                25238,
+                6798,
+                933
+            ],
+            "modelRecolorReplace": [
+                23341,
+                8468,
+                5904,
+                23324,
+                8757,
+                5532
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Avelina",
+            "examineText": "She keeps her seeds in the bank and her rake at home.",
+            "remarks": [
+                "Any seed for sale?"
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60067-c9b9-4c78-86f9-c2938dd5c134",
+            "regionId": 11061,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2809,
+                "y": 3439,
+                "plane": 0
+            },
+            "modelIds": [
+                405,
+                15939,
+                3848,
+                353,
+                14421,
+                14395,
+                377,
+                185
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                38814,
+                27548,
+                8741
+            ],
+            "modelRecolorReplace": [
+                54049,
+                43398,
+                43420,
+                5572,
+                1965
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Garret",
+            "examineText": "He has a boat to catch, if it ever comes in.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60068-57f6-4f35-82ac-ae3adba2b445",
+            "regionId": 11061,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2811,
+                "y": 3440,
+                "plane": 0
+            },
+            "modelIds": [
+                9452,
+                9619,
+                246,
+                9622,
+                27154,
+                176,
+                4226,
+                4218
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                6798,
+                43072,
+                8741,
+                25238,
+                6587,
+                7281
+            ],
+            "modelRecolorReplace": [
+                8481,
+                5400,
+                1955,
+                91,
+                7187,
+                10349
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Tessa",
+            "examineText": "She is waiting for a brother who fishes slowly.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60069-aa3b-47aa-8b90-52e15dc0f343",
+            "regionId": 11061,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2804,
+                "y": 3441,
+                "plane": 0
+            },
+            "modelIds": [
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                5532,
+                4550,
+                8741
+            ],
+            "modelRecolorReplace": [
+                34472,
+                10508,
+                4562,
+                34490
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Lowell",
+            "examineText": "He keeps bees up the hill and a jar in every pocket.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60070-cba6-49f9-8dc1-f086ac7357ef",
+            "regionId": 11061,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2803,
+                "y": 3439,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                34462,
+                34502,
+                35908,
+                8472,
+                8481,
+                8472
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Marian",
+            "examineText": "Down from the farm with nothing left to sell.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60071-8aea-48d4-89fb-db9d930b0706",
+            "regionId": 11061,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2809,
+                "y": 3435,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                437
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                12845,
+                34490,
+                6817,
+                10308,
+                10308,
+                61
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Hartley",
+            "examineText": "He argues that a swordfish is not really a fish.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60072-84c5-403f-8460-de716b6f00ce",
+            "regionId": 11061,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2811,
+                "y": 3435,
+                "plane": 0
+            },
+            "modelIds": [
+                230,
+                246,
+                28515,
+                26619,
+                176,
+                256
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798
+            ],
+            "modelRecolorReplace": [
+                29,
+                1955,
+                127
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Juliana",
+            "examineText": "She is going to the candle shop by way of everywhere else.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60073-0865-49fc-8434-33e1c5a9663f",
+            "regionId": 11061,
+            "entityType": "WanderingCitizen",
+            "wanderBoxBL": {
+                "x": 2802,
+                "y": 3446,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2806,
+                "y": 3448,
+                "plane": 0
+            },
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2806,
+                "y": 3447,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                34462,
+                8472,
+                34480,
+                4558,
+                7613
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Corwen",
+            "examineText": "He has the flu, or a hangover. It is the hangover.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60074-c5cc-470c-8356-982a2a6b4776",
+            "regionId": 11061,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2812,
+                "y": 3447,
+                "plane": 0
+            },
+            "modelIds": [
+                12137,
+                246,
+                28515,
+                10723,
+                10980,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                8860,
+                10004,
+                25238,
+                6798,
+                933
+            ],
+            "modelRecolorReplace": [
+                8604,
+                14226,
+                8468,
+                10644,
+                8757,
+                5532
+            ],
+            "idleAnimation": "HumanSmugIdle"
         }
     ],
     "sceneryRoster": []

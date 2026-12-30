@@ -16,9 +16,9 @@ public final class RenderPolicy
 	 * Hard ceiling on simultaneously active {@code RuneLiteObject}s.
 	 *
 	 * <p>The densest neighbourhood in the shipped dataset is in Varrock (regions
-	 * 12852/12853, which hold 96 of the 547 entities between them): 74 entities
+	 * 12852/12853, which hold 96 of the 744 entities between them): 74 entities
 	 * inside a 25-tile square, 91 inside a {@link #MAX_CULL_RADIUS}-tile one. So
-	 * this is headroom rather than a routine constraint while the nostalgia markets
+	 * this is headroom rather than a routine constraint while the nostalgia scenes
 	 * are off. With them on at {@code Crowded} the same window holds exactly this many,
 	 * and there is no room for another figure. The cap exists so a future region file
 	 * cannot make the client build hundreds of models in one tick.
@@ -40,7 +40,7 @@ public final class RenderPolicy
 	 * client to build hundreds of models in one tick, which is a guard rather than
 	 * a preference. Do not mistake it for slack — the densest neighbourhood in the
 	 * shipped data holds 91 entities at {@link #MAX_CULL_RADIUS}, seven short of
-	 * this, and all 98 with the markets on. An earlier version of this comment justified the constant by claiming
+	 * this, and all 98 with the nostalgia scenes on. An earlier version of this comment justified the constant by claiming
 	 * field runs "peaked at 16 active"; that figure was never recorded and is not
 	 * evidence of anything.
 	 */

@@ -837,7 +837,1004 @@
                 7372
             ],
             "idleAnimation": "RaccoonIdle"
+        },
+        {
+            "name": "Philomena",
+            "examineText": "She cooks for the whole row, and burns for none of it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60075-3845-48d6-88e2-55ca9e76a1fe",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2817,
+                "y": 3443,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                34490,
+                40496,
+                322,
+                8472
+            ],
+            "idleAnimation": "RangeCook"
+        },
+        {
+            "name": "Barnaby",
+            "examineText": "He brought the fish. That was his part of the bargain.",
+            "remarks": [
+                "Is it done yet?"
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60076-52e7-4168-8bd7-ac95d5dde1f3",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2818,
+                "y": 3441,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                34472,
+                34502,
+                40485,
+                39
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Rosalie",
+            "examineText": "She has been to the fishing shop and has come away with a hat.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60077-6d53-4e48-84b4-68174066a2e6",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2820,
+                "y": 3437,
+                "plane": 0
+            },
+            "modelIds": [
+                3848,
+                353,
+                14395,
+                14421,
+                18554,
+                5434,
+                398,
+                5433,
+                317,
+                185,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                7952,
+                4550
+            ],
+            "modelRecolorReplace": [
+                47415,
+                34484,
+                61347,
+                4564
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Ellery",
+            "examineText": "He mends nets. There is always a net.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60078-fb2a-4480-8f60-6b9e792eb3d2",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2826,
+                "y": 3440,
+                "plane": 0
+            },
+            "modelIds": [
+                223,
+                26630,
+                246,
+                299,
+                26619,
+                176,
+                260,
+                185
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1962,
+                1955
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Annabel",
+            "examineText": "She likes the shop for the fish in the glass.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60079-68ca-4e75-818f-659526cd3b00",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2831,
+                "y": 3438,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366,
+                437
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                34213,
+                2524,
+                34490,
+                1962,
+                4558,
+                13859
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Dunmore",
+            "examineText": "He sold his rod and has been sorry since.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60080-a115-4534-8fd7-80bd29ccba51",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2833,
+                "y": 3437,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                55072,
+                34502,
+                40485,
+                39
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Verity",
+            "examineText": "She walks the shore before the boats and after them.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60081-b09b-4403-8b56-7f9801700722",
+            "regionId": 11317,
+            "entityType": "WanderingCitizen",
+            "wanderBoxBL": {
+                "x": 2844,
+                "y": 3433,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2847,
+                "y": 3435,
+                "plane": 0
+            },
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2847,
+                "y": 3434,
+                "plane": 0
+            },
+            "modelIds": [
+                405,
+                15939,
+                3848,
+                353,
+                14421,
+                14395,
+                377,
+                185
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                38814,
+                27548,
+                8741
+            ],
+            "modelRecolorReplace": [
+                54049,
+                23351,
+                8613,
+                4558,
+                10502
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Eamon",
+            "examineText": "He says the sharks were bigger when he was young.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60082-106f-45d9-81e1-b734566f6c72",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2847,
+                "y": 3436,
+                "plane": 0
+            },
+            "modelIds": [
+                12137,
+                246,
+                28515,
+                10723,
+                10980,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                8741,
+                8860,
+                10004,
+                25238,
+                6798,
+                933
+            ],
+            "modelRecolorReplace": [
+                13958,
+                14226,
+                5904,
+                23324,
+                8757,
+                10644
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Lorna",
+            "examineText": "She has heard about the sharks before.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60083-a455-4d86-87af-2d14070e8726",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2848,
+                "y": 3436,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                34462,
+                8472,
+                34480,
+                2524,
+                1822
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Fergus",
+            "examineText": "He watches the water so that somebody has.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60084-fc65-4ff8-87da-2b9121751636",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2855,
+                "y": 3434,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                247,
+                302,
+                27139,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                6798,
+                8741
+            ],
+            "modelRecolorReplace": [
+                40484,
+                7236,
+                1977
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Isolda",
+            "examineText": "Waiting for the tide, and not particular which one.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60085-cacb-4edf-8f3b-07df296a12a7",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2832,
+                "y": 3435,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                8070,
+                34472,
+                322,
+                8472
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Lobster fisher",
+            "examineText": "Fishing for lobsters and conversation. Not a real player.",
+            "remarks": [
+                "lobs lvl?",
+                "fishing lvls?"
+            ],
+            "uuid": "add50156-6082-4a0f-817f-ed1e40cd1d6e",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2835,
+                "y": 3432,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                230,
+                299,
+                26632,
+                179,
+                27639,
+                185,
+                194,
+                251,
+                562,
+                236,
+                26630
+            ],
+            "modelRecolorFind": [
+                8741,
+                25238,
+                43569,
+                6798,
+                4550,
+                54397
+            ],
+            "modelRecolorReplace": [
+                10508,
+                8472,
+                4626,
+                103,
+                6709,
+                33694
+            ],
+            "idleAnimation": "Fishing"
+        },
+        {
+            "name": "Shark fisher",
+            "examineText": "Waited a long time for the first shark. Not a real player.",
+            "remarks": [
+                "76 fishing :D",
+                "76 at last"
+            ],
+            "uuid": "add50157-4261-429c-8033-ffb2e64c211b",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2844,
+                "y": 3432,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                230,
+                299,
+                26632,
+                179,
+                27639,
+                185,
+                194,
+                251,
+                562,
+                236,
+                26630
+            ],
+            "modelRecolorFind": [
+                8741,
+                25238,
+                43569,
+                6798,
+                4550,
+                54397
+            ],
+            "modelRecolorReplace": [
+                8472,
+                43968,
+                7566,
+                103,
+                6709,
+                33694
+            ],
+            "idleAnimation": "Fishing"
+        },
+        {
+            "name": "Raw fish seller",
+            "examineText": "Selling the catch before it is cooked. Not a real player.",
+            "remarks": [
+                "Selling raw sharks",
+                "Raw lobs, bulk ok"
+            ],
+            "uuid": "add50158-806d-46b9-8d00-4e5713d1943f",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2835,
+                "y": 3436,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 1790,
+            "idleAnimation": "HumanWithStickIdle"
+        },
+        {
+            "name": "Swordfish fisher",
+            "examineText": "One more load and then the bank. Not a real player.",
+            "remarks": [],
+            "uuid": "add50159-2f22-4fa6-8c21-509a274b6ac0",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2850,
+                "y": 3432,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                230,
+                299,
+                26632,
+                179,
+                27639,
+                185,
+                194,
+                251,
+                562,
+                236,
+                26630
+            ],
+            "modelRecolorFind": [
+                8741,
+                25238,
+                43569,
+                6798,
+                4550,
+                54397
+            ],
+            "modelRecolorReplace": [
+                10378,
+                926,
+                5921,
+                103,
+                6709,
+                33694
+            ],
+            "idleAnimation": "Fishing"
+        },
+        {
+            "name": "Shore fisher",
+            "examineText": "Has the spot next to the good spot. Not a real player.",
+            "remarks": [],
+            "uuid": "add50160-7169-4cb8-8963-baae22a75c9c",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2839,
+                "y": 3433,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                12137,
+                246,
+                28515,
+                10723,
+                10980,
+                179,
+                28285,
+                185
+            ],
+            "modelRecolorFind": [
+                8741,
+                8860,
+                10004,
+                25238,
+                6798,
+                933
+            ],
+            "modelRecolorReplace": [
+                23341,
+                14226,
+                5904,
+                23324,
+                74,
+                5532
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Fish runner",
+            "examineText": "Beach, bank, beach. Not a real player.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add50161-7a6f-4a4f-8d64-71279ede45fc",
+            "regionId": 11317,
+            "entityType": "StrollingCitizen",
+            "nostalgiaDensity": "Normal",
+            "route": "cath-fish-run",
+            "routePhaseTicks": 0,
+            "routeLane": 0,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2839,
+                "y": 3432,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 16618,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Range hopeful",
+            "examineText": "Burns about half. Not a real player.",
+            "remarks": [
+                "burnt again..."
+            ],
+            "uuid": "add50162-e12a-40e1-8f72-4d9fbefaa5de",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2820,
+                "y": 3440,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 2690,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Net caster",
+            "examineText": "Says the spot moved, and it had. Not a real player.",
+            "remarks": [],
+            "uuid": "add50163-5d48-430e-846b-071a3baecdb3",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2847,
+                "y": 3432,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                230,
+                299,
+                26632,
+                179,
+                27639,
+                185,
+                194,
+                251,
+                562,
+                236,
+                26630
+            ],
+            "modelRecolorFind": [
+                8741,
+                25238,
+                43569,
+                6798,
+                4550,
+                54397
+            ],
+            "modelRecolorReplace": [
+                11148,
+                22420,
+                4626,
+                103,
+                6709,
+                33694
+            ],
+            "idleAnimation": "Fishing"
+        },
+        {
+            "name": "Certificate hunter",
+            "examineText": "Wants the fish without the fishing. Not a real player.",
+            "remarks": [
+                "Buying lobs, noted"
+            ],
+            "uuid": "add50164-9e2a-4fd0-8b02-726673bc54bf",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2838,
+                "y": 3435,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 3688,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Harpoon carrier",
+            "examineText": "Carries the harpoon like a sword. Not a real player.",
+            "remarks": [],
+            "uuid": "add50165-eb15-4483-88d6-15d8bf18fed2",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2853,
+                "y": 3432,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 4420,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Beach idler",
+            "examineText": "Has the level and not the patience. Not a real player.",
+            "remarks": [],
+            "uuid": "add50166-0735-4857-8375-7f32fba53864",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2848,
+                "y": 3433,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 2813,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Quiet fisher",
+            "examineText": "Has not said a word in an hour. Not a real player.",
+            "remarks": [],
+            "uuid": "add50167-ea6b-418c-814c-78090aedd442",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2840,
+                "y": 3432,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                230,
+                299,
+                26632,
+                179,
+                27639,
+                185,
+                194,
+                251,
+                562,
+                236,
+                26630
+            ],
+            "modelRecolorFind": [
+                8741,
+                25238,
+                43569,
+                6798,
+                4550,
+                54397
+            ],
+            "modelRecolorReplace": [
+                12700,
+                6032,
+                7566,
+                103,
+                6709,
+                33694
+            ],
+            "idleAnimation": "Fishing"
+        },
+        {
+            "name": "Bait collector",
+            "examineText": "Sells feathers to people who need bait. Not a real player.",
+            "remarks": [],
+            "uuid": "add50168-db11-4469-8014-66532a425cb7",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2842,
+                "y": 3436,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 3208,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Beginner fisher",
+            "examineText": "Is on the wrong beach for shrimps. Not a real player.",
+            "remarks": [
+                "is this shrimp?"
+            ],
+            "uuid": "add50169-de62-4996-8336-f05c90ebae68",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2855,
+                "y": 3432,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                8410,
+                44692,
+                35908,
+                44692,
+                44692,
+                11048
+            ],
+            "idleAnimation": "HumanIdle"
         }
     ],
-    "sceneryRoster": []
+    "sceneryRoster": [],
+    "routes": [
+        {
+            "id": "cath-fish-run",
+            "waypoints": [
+                {
+                    "x": 2839,
+                    "y": 3432,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 2836,
+                    "y": 3432,
+                    "plane": 0
+                },
+                {
+                    "x": 2836,
+                    "y": 3435,
+                    "plane": 0
+                },
+                {
+                    "x": 2834,
+                    "y": 3435,
+                    "plane": 0
+                },
+                {
+                    "x": 2833,
+                    "y": 3436,
+                    "plane": 0
+                },
+                {
+                    "x": 2818,
+                    "y": 3436,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 2833,
+                    "y": 3436,
+                    "plane": 0
+                },
+                {
+                    "x": 2835,
+                    "y": 3434,
+                    "plane": 0
+                },
+                {
+                    "x": 2835,
+                    "y": 3433,
+                    "plane": 0
+                }
+            ]
+        }
+    ],
+    "conversations": [
+        {
+            "id": "cath-shark-talk",
+            "everyTicks": 15,
+            "lines": [
+                {
+                    "speaker": "add60082-106f-45d9-81e1-b734566f6c72",
+                    "text": "I had one this long, once."
+                },
+                {
+                    "speaker": "add60083-a455-4d86-87af-2d14070e8726",
+                    "text": "It was a sardine."
+                },
+                {
+                    "speaker": "add60082-106f-45d9-81e1-b734566f6c72",
+                    "text": "It was a long sardine."
+                },
+                {
+                    "speaker": "add60083-a455-4d86-87af-2d14070e8726",
+                    "text": "You threw it back."
+                },
+                {
+                    "speaker": "add60082-106f-45d9-81e1-b734566f6c72",
+                    "text": "It asked nicely."
+                }
+            ]
+        }
+    ]
 }

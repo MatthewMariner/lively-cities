@@ -42,9 +42,10 @@ and `RegionDataLoaderTest` already assert, over the shipped JSON alone:
   wore 33 more) — if either test
   fails after you *intentionally* changed the dataset, update the pinned
   number in `ModelIdAuditTest`; if you did not touch the dataset, something
-  else changed it. (The crowd at `Crowded` is 465 — 414 authored citizens
-  plus 51 derived ones. The nostalgia markets' 89 come on top while they are switched
-  on, and seed nothing. It read 415 until the town strays added 50 citizens that
+  else changed it. (The crowd at `Crowded` is 566 — 515 authored citizens
+  plus 51 derived ones. The nostalgia scenes' 185 come on top while they are switched
+  on, and seed nothing. It read 465 until 2026-12-30 added 101 townsfolk that seed
+  nothing, 415 until the town strays added 50 citizens that
   seed nothing, 395 until Ardougne's market square added 20 citizens
   that seed nothing, 371 until the four other water queues added 24 citizens
   that seed nothing, 358 until the Draynor set pieces added 12 citizens

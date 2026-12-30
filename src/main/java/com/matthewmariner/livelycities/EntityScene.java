@@ -596,7 +596,7 @@ class EntityScene
 
 		// Read once per pass like the other dials. Default false — see the config item.
 		boolean cameosAllowed = config.cameos();
-		boolean marketsAllowed = config.nostalgiaMarkets();
+		boolean nostalgiaAllowed = config.nostalgiaScenes();
 
 		List<LivelyEntity> candidates = new ArrayList<>();
 		int offByConfig = 0;
@@ -615,7 +615,7 @@ class EntityScene
 			{
 				continue;
 			}
-			if (!allowedByConfig(entity, density, hiddenUuids, cameosAllowed, marketsAllowed))
+			if (!allowedByConfig(entity, density, hiddenUuids, cameosAllowed, nostalgiaAllowed))
 			{
 				// Not a candidate, so the deactivate pass below despawns it. That
 				// is the whole mechanism behind "unticking a city takes effect
@@ -1254,7 +1254,7 @@ class EntityScene
 		CrowdDensity density,
 		Set<UUID> hiddenUuids,
 		boolean cameosAllowed,
-		boolean marketsAllowed)
+		boolean nostalgiaAllowed)
 	{
 		EntityDefinition definition = entity.getDefinition();
 
@@ -1292,7 +1292,7 @@ class EntityScene
 
 		// The third opt-in, gated apart from the city for the same reason: a market
 		// figure is player-shaped too.
-		if (definition.isMarket() && !marketsAllowed)
+		if (definition.isNostalgia() && !nostalgiaAllowed)
 		{
 			return false;
 		}
@@ -1312,7 +1312,7 @@ class EntityScene
 	}
 
 	/**
-	 * Whether the crowd-density dial keeps this wrapper: a nostalgia-market figure by the
+	 * Whether the crowd-density dial keeps this wrapper: a nostalgia figure by the
 	 * level it names, and that wins over any conversation it is in; anything else by its
 	 * conversation's key if it has a line in one, by its own uuid otherwise. Static and package-visible so
 	 * {@code ConversationThinningTest} can put every shipped record through the same
@@ -1320,7 +1320,7 @@ class EntityScene
 	 */
 	static boolean keptByDensity(LivelyEntity entity, CrowdDensity density)
 	{
-		CrowdDensity from = entity.getDefinition().getMarketDensity();
+		CrowdDensity from = entity.getDefinition().getNostalgiaDensity();
 		return from != null ? density.reaches(from) : density.keeps(entity.thinningHash());
 	}
 
@@ -1342,8 +1342,8 @@ class EntityScene
 	 *       before. In practice that is the tick the scene finishes building, because
 	 *       an entity outside the loaded scene has already failed
 	 *       {@code LocalPoint.fromWorld} in {@code LivelyEntity.spawn}.</li>
-	 *   <li><b>A market seller</b>, whose tile was read off a drawn map of the 2007
-	 *       market, on the cameo's terms. A buyer is not asked: it walks a route, and
+	 *   <li><b>A nostalgia figure that stands still</b>, whose tile was read off a map,
+	 *       on the cameo's terms. One that strolls is not asked: it walks a route, and
 	 *       the tile here would be its anchor rather than where it is.</li>
 	 * </ul>
 	 *
@@ -1357,7 +1357,7 @@ class EntityScene
 	 */
 	private static boolean groundIsUsable(WorldView worldView, EntityDefinition definition)
 	{
-		if (definition.isCameo() || (definition.isMarket() && definition.getRoute() == null))
+		if (definition.isCameo() || (definition.isNostalgia() && definition.getRoute() == null))
 		{
 			return StandableGround.verdict(worldView, definition.getWorldLocation())
 				== StandableGround.Verdict.STANDABLE;

@@ -38,7 +38,7 @@ public final class EntityDefinition
 	private static final int JAU_FULL_ROTATION = 2048;
 	private static final int MAX_PLANE = 3;
 
-	/** Shared, so 365 of the 458 entities do not each allocate an empty array. */
+	/** Shared, so 511 of the 744 entities do not each allocate an empty array. */
 	private static final String[] NO_REMARKS = new String[0];
 
 	private final UUID uuid;
@@ -69,9 +69,9 @@ public final class EntityDefinition
 	/** See {@link #isNoEcho()}. */
 	private final boolean noEcho;
 
-	/** See {@link #getMarketDensity()}; {@code null} for everything but a market figure. */
+	/** See {@link #getNostalgiaDensity()}; {@code null} for everything but a nostalgia figure. */
 	@Nullable
-	private final CrowdDensity marketDensity;
+	private final CrowdDensity nostalgiaDensity;
 
 	/** See {@link #getChatEffect()}. Never null. */
 	private final ChatterEffect chatEffect;
@@ -143,7 +143,7 @@ public final class EntityDefinition
 		int npcAppearanceId,
 		boolean cameo,
 		boolean noEcho,
-		@Nullable CrowdDensity marketDensity,
+		@Nullable CrowdDensity nostalgiaDensity,
 		ChatterEffect chatEffect,
 		@Nullable MarketColour marketColour,
 		short[] recolorFind,
@@ -178,7 +178,7 @@ public final class EntityDefinition
 		this.npcAppearanceId = npcAppearanceId;
 		this.cameo = cameo;
 		this.noEcho = noEcho;
-		this.marketDensity = marketDensity;
+		this.nostalgiaDensity = nostalgiaDensity;
 		this.chatEffect = chatEffect;
 		this.marketColour = marketColour;
 		this.recolorFind = recolorFind;
@@ -338,7 +338,7 @@ public final class EntityDefinition
 			npcAppearanceId,
 			cameo(record, type, label),
 			record.noEcho != null && record.noEcho,
-			marketDensity(record.marketDensity, label),
+			nostalgiaDensity(record.nostalgiaDensity, label),
 			chatEffect(record.chatEffect, label),
 			marketColour(record.chatColour, label),
 			find,
@@ -434,7 +434,7 @@ public final class EntityDefinition
 			// an echo on its first line, and a flag that said "derive from me" while
 			// nothing can would be a second, disagreeing statement of the same fact.
 			true,
-			// Nor a market figure: CitizenEcho refuses to derive anything from one.
+			// Nor a nostalgia figure: CitizenEcho refuses to derive anything from one.
 			null,
 			ChatterEffect.NONE,
 			null,
@@ -737,13 +737,13 @@ public final class EntityDefinition
 	}
 
 	/**
-	 * The level a market figure appears at, or {@code null} for a record that is not one.
+	 * The level a nostalgia figure appears at, or {@code null} for a record that is not one.
 	 *
-	 * <p>A name that is no level is still a market figure, at {@link CrowdDensity#CROWDED}:
+	 * <p>A name that is no level is still a nostalgia figure, at {@link CrowdDensity#CROWDED}:
 	 * the field is also the opt-in, and a typo must not carry a seller past the checkbox.
 	 */
 	@Nullable
-	private static CrowdDensity marketDensity(@Nullable String raw, String label)
+	private static CrowdDensity nostalgiaDensity(@Nullable String raw, String label)
 	{
 		if (raw == null)
 		{
@@ -752,7 +752,7 @@ public final class EntityDefinition
 		CrowdDensity density = CrowdDensity.fromName(raw);
 		if (density == null)
 		{
-			log.warn("{}: unknown marketDensity '{}' — showing it at Crowded only", label, raw);
+			log.warn("{}: unknown nostalgiaDensity '{}' — showing it at Crowded only", label, raw);
 			return CrowdDensity.CROWDED;
 		}
 		return density;
@@ -1268,20 +1268,20 @@ public final class EntityDefinition
 		return noEcho;
 	}
 
-	/** @return whether this is a nostalgia-market figure, shown only by {@code nostalgiaMarkets} */
-	public boolean isMarket()
+	/** @return whether this is a nostalgia figure, shown only by {@code nostalgiaScenes} */
+	public boolean isNostalgia()
 	{
-		return marketDensity != null;
+		return nostalgiaDensity != null;
 	}
 
 	/**
-	 * @return the lowest {@link CrowdDensity} this market figure appears at, or
-	 * {@code null} for a record that is not one — see {@link EntityRecord#marketDensity}
+	 * @return the lowest {@link CrowdDensity} this nostalgia figure appears at, or
+	 * {@code null} for a record that is not one — see {@link EntityRecord#nostalgiaDensity}
 	 */
 	@Nullable
-	public CrowdDensity getMarketDensity()
+	public CrowdDensity getNostalgiaDensity()
 	{
-		return marketDensity;
+		return nostalgiaDensity;
 	}
 
 	/** @return how this figure's own lines move; {@link ChatterEffect#NONE} for nearly all */

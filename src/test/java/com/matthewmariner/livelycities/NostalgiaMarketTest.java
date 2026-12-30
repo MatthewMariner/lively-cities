@@ -35,7 +35,7 @@ import static org.junit.Assert.assertTrue;
  * The nostalgia markets (NOTICE item 21): the switch, the tiers, the calling and the
  * shipped records.
  *
- * <p>Mutations run on 2026-12-28, each red here: the {@code marketsAllowed} gate removed or
+ * <p>Mutations run on 2026-12-28, each red here: the {@code nostalgiaAllowed} gate removed or
  * the setting defaulting to on, {@code CrowdDensity.reaches} flipped or skipped, an unknown
  * density read as Sparse, a market source allowed to seed echoes, the seller's ground check
  * removed, {@code cloneColors} or the recolour dropped from a merged part, the market filling
@@ -82,11 +82,11 @@ public class NostalgiaMarketTest
 		assertFalse("off unless the player ticks it", active(seller));
 		assertTrue("and the townsfolk are not part of it", active(citizen));
 
-		config.setNostalgiaMarkets(true);
+		config.setNostalgiaScenes(true);
 		scene.onSettingsChanged(PLAYER, view);
 		assertTrue("on the click", active(seller));
 
-		config.setNostalgiaMarkets(false);
+		config.setNostalgiaScenes(false);
 		scene.onSettingsChanged(PLAYER, view);
 		assertFalse("and off on the click", active(seller));
 	}
@@ -95,7 +95,7 @@ public class NostalgiaMarketTest
 	public void theMarketNeedsItsCityToo()
 	{
 		EntityDefinition seller = seller(3221, 3421, "Sparse");
-		config.setNostalgiaMarkets(true).disableOnly(City.VARROCK);
+		config.setNostalgiaScenes(true).disableOnly(City.VARROCK);
 		spawn(seller);
 		assertFalse(active(seller));
 	}
@@ -107,7 +107,7 @@ public class NostalgiaMarketTest
 		EntityDefinition blocked = seller(3221, 3421, "Sparse");
 		EntityDefinition clear = seller(3223, 3421, "Sparse");
 		view.block(blocked.getWorldLocation());
-		config.setNostalgiaMarkets(true);
+		config.setNostalgiaScenes(true);
 		spawn(blocked, clear);
 		assertFalse(active(blocked));
 		assertTrue(active(clear));
@@ -120,7 +120,7 @@ public class NostalgiaMarketTest
 	{
 		EntityDefinition[] sellers = {seller(3221, 3421, "Sparse"), seller(3223, 3421, "Normal"),
 			seller(3225, 3421, "Full"), seller(3227, 3421, "Crowded")};
-		config.setNostalgiaMarkets(true);
+		config.setNostalgiaScenes(true);
 		spawn(sellers);
 
 		CrowdDensity[] levels = {CrowdDensity.SPARSE, CrowdDensity.NORMAL, CrowdDensity.FULL,
@@ -142,10 +142,10 @@ public class NostalgiaMarketTest
 	public void anUnknownDensityIsStillAMarketFigureAndTheRarestKind()
 	{
 		EntityDefinition seller = seller(3221, 3421, "Plenty");
-		assertTrue(seller.isMarket());
-		assertEquals(CrowdDensity.CROWDED, seller.getMarketDensity());
+		assertTrue(seller.isNostalgia());
+		assertEquals(CrowdDensity.CROWDED, seller.getNostalgiaDensity());
 		assertFalse("and a record without the field is not one",
-			regions.citizen(VARROCK, 3223, 3421, 0).isMarket());
+			regions.citizen(VARROCK, 3223, 3421, 0).isNostalgia());
 	}
 
 	@Test
@@ -155,7 +155,7 @@ public class NostalgiaMarketTest
 		record.modelRecolorFind = new int[]{8741, 25238, 4626};
 		record.modelRecolorReplace = new int[]{100, 200, 300};
 		EntityDefinition seller = regions.market(VARROCK, record);
-		record.marketDensity = null;
+		record.nostalgiaDensity = null;
 		record.uuid = UUID.randomUUID().toString();
 		EntityDefinition citizen = regions.market(VARROCK, record);
 
@@ -175,7 +175,7 @@ public class NostalgiaMarketTest
 		hat.recolorFind = new int[]{926};
 		hat.recolorReplace = new int[]{43968};
 		record.mergedObjects = Collections.singletonList(hat);
-		config.setNostalgiaMarkets(true);
+		config.setNostalgiaScenes(true);
 		spawn(regions.market(VARROCK, record));
 
 		assertEquals("its own copy of the colours first: the loaded ones are shared",
@@ -198,7 +198,7 @@ public class NostalgiaMarketTest
 		}
 		EntityDefinition citizen = regions.talker(VARROCK, 3224, 3421, "Busy today.");
 		all.add(citizen);
-		config.setNostalgiaMarkets(true).setMaxConcurrentRemarks(1);
+		config.setNostalgiaScenes(true).setMaxConcurrentRemarks(1);
 		spawn(all.toArray(new EntityDefinition[0]));
 
 		int most = 0;
@@ -251,7 +251,7 @@ public class NostalgiaMarketTest
 				haggle.getLines().forEach(line -> hagglers.add(line.getSpeaker()));
 				for (EntityDefinition figure : region.getEntities())
 				{
-					if (figure.isMarket() && figure.getUuid().equals(haggle.getLines().get(0).getSpeaker()))
+					if (figure.isNostalgia() && figure.getUuid().equals(haggle.getLines().get(0).getSpeaker()))
 					{
 						player = figure.getWorldLocation();
 					}
@@ -265,7 +265,7 @@ public class NostalgiaMarketTest
 				FakeRegions files = new FakeRegions();
 				files.file(regionId, region.getEntities(), region.getConversations());
 				FakeConfig settings = new FakeConfig();
-				settings.setNostalgiaMarkets(true).setCrowdDensity(CrowdDensity.CROWDED);
+				settings.setNostalgiaScenes(true).setCrowdDensity(CrowdDensity.CROWDED);
 				settings.setRemarkIntervalTicks(dial[0]);
 				settings.setRemarkDwellTicks(dial[1]);
 				EntityScene shippedScene = new EntityScene(shippedClient, files, settings, settings.overrides());
@@ -277,7 +277,7 @@ public class NostalgiaMarketTest
 				List<EntityDefinition> near = new ArrayList<>();
 				for (EntityDefinition figure : region.getEntities())
 				{
-					if (figure.isMarket() && figure.getRoute() == null && RenderPolicy.tileDistance(
+					if (figure.isNostalgia() && figure.getRoute() == null && RenderPolicy.tileDistance(
 						player, figure.getWorldLocation()) <= CitizenChatter.DEFAULT_RADIUS_TILES)
 					{
 						near.add(figure);
@@ -355,7 +355,7 @@ public class NostalgiaMarketTest
 	{
 		EntityDefinition seller = seller(3221, 3421, "Sparse", "Selling lobs");
 		scene = new EntityScene(client, regions, config, config.overrides());
-		config.setNostalgiaMarkets(true).setRemarkIntervalTicks(interval);
+		config.setNostalgiaScenes(true).setRemarkIntervalTicks(interval);
 		config.setRemarkDwellTicks(CitizenChatter.MAX_DWELL_TICKS);
 		spawn(seller);
 		CitizenRemarks remarks = scene.wrapperFor(seller).getRemarks();
@@ -397,7 +397,7 @@ public class NostalgiaMarketTest
 	public void anEagerSellerStillLeavesAGap()
 	{
 		EntityDefinition seller = seller(3221, 3421, "Sparse", "Selling lobs");
-		config.setNostalgiaMarkets(true).setRemarkDwellTicks(CitizenChatter.MAX_DWELL_TICKS);
+		config.setNostalgiaScenes(true).setRemarkDwellTicks(CitizenChatter.MAX_DWELL_TICKS);
 		spawn(seller);
 		CitizenRemarks remarks = scene.wrapperFor(seller).getRemarks();
 		int up = 0;
@@ -423,7 +423,7 @@ public class NostalgiaMarketTest
 		regions.file(VARROCK, Arrays.asList(first, second, citizen), Collections.singletonList(
 			FakeRegions.conversation("haggle", 3, new ConversationDefinition.Line(first.getUuid(), "200 ea."),
 				new ConversationDefinition.Line(second.getUuid(), "nty."))));
-		config.setNostalgiaMarkets(true).setMaxConcurrentRemarks(1);
+		config.setNostalgiaScenes(true).setMaxConcurrentRemarks(1);
 		scene.syncRegions(view);
 		VisibilityPasses.settle(scene, PLAYER, view);
 		boolean spoke = false;
@@ -490,7 +490,7 @@ public class NostalgiaMarketTest
 		assertEquals("an unknown effect stands still", ChatterEffect.NONE, seller.getChatEffect());
 		assertNull("an unknown colour is no colour", seller.getMarketColour());
 
-		config.setNostalgiaMarkets(true);
+		config.setNostalgiaScenes(true);
 		spawn(seller);
 		assertTrue("the seller still stands there", active(seller));
 		assertTrue("in an unpainted hat", client.lastLoaded(187).calls().isEmpty());
@@ -503,7 +503,7 @@ public class NostalgiaMarketTest
 		int buyers = 0;
 		for (EntityDefinition figure : shipped(12597).getEntities())
 		{
-			if (!figure.isMarket() || figure.getRoute() == null)
+			if (!figure.isNostalgia() || figure.getRoute() == null)
 			{
 				continue;
 			}
@@ -511,7 +511,7 @@ public class NostalgiaMarketTest
 			FakeClient shippedClient = new FakeClient().withShippedNpcAppearances();
 			FakeRegions files = new FakeRegions();
 			files.file(12597, figure);
-			config.setNostalgiaMarkets(true).setCrowdDensity(CrowdDensity.CROWDED);
+			config.setNostalgiaScenes(true).setCrowdDensity(CrowdDensity.CROWDED);
 			EntityScene street = new EntityScene(shippedClient, files, config, config.overrides());
 			FakeWorldView ground = FakeWorldView.around(figure.getWorldLocation(), 12597);
 			ground.block(figure.getWorldLocation());
@@ -685,14 +685,14 @@ public class NostalgiaMarketTest
 		CitizenDirectory directory = new CitizenDirectory(new RegionDataLoader(TestGson.injected()));
 		for (boolean on : new boolean[]{false, true})
 		{
-			config.setNostalgiaMarkets(on);
+			config.setNostalgiaScenes(on);
 			for (PanelModel.CityRow row : PanelModel.loggedOut(config, Collections.emptySet(),
 				Collections.emptySet(), directory).getCities())
 			{
-				int market = directory.marketCount(row.getCity());
-				assertEquals(row.getCity() == City.FALADOR || row.getCity() == City.VARROCK,
-					row.hasMarket());
-				assertEquals(on, row.isMarketEnabled());
+				int market = directory.nostalgiaCount(row.getCity());
+				assertEquals(row.getCity() != City.ARDOUGNE && row.getCity() != City.GRAND_EXCHANGE,
+					row.hasNostalgia());
+				assertEquals(on, row.isNostalgiaEnabled());
 				assertEquals(row.getCity().getLabel(),
 					directory.citizenCount(row.getCity()) + (on ? market : 0), row.getCitizens());
 			}
@@ -712,6 +712,7 @@ public class NostalgiaMarketTest
 		List<String> problems = new ArrayList<>();
 		int moving = 0;
 		int coloured = 0;
+		int silent = 0;
 
 		for (int regionId : ShippedRegions.ids())
 		{
@@ -719,11 +720,11 @@ public class NostalgiaMarketTest
 			for (EntityDefinition figure : shipped(regionId).getEntities())
 			{
 				String label = figure.label() + " in " + regionId + ".json";
-				if (figure.getUuid().toString().startsWith("add5") != figure.isMarket())
+				if (figure.getUuid().toString().startsWith("add5") != figure.isNostalgia())
 				{
-					problems.add(label + ": the add5 marker and marketDensity go together");
+					problems.add(label + ": the add5 marker and nostalgiaDensity go together");
 				}
-				if (!figure.isMarket())
+				if (!figure.isNostalgia())
 				{
 					continue;
 				}
@@ -737,7 +738,7 @@ public class NostalgiaMarketTest
 				else
 				{
 					sellers.computeIfAbsent(city, c -> new EnumMap<>(CrowdDensity.class))
-						.merge(figure.getMarketDensity(), 1, Integer::sum);
+						.merge(figure.getNostalgiaDensity(), 1, Integer::sum);
 				}
 
 				if (!names.add(figure.getName()))
@@ -758,7 +759,11 @@ public class NostalgiaMarketTest
 				}
 				if (figure.getRemarks().length < 1)
 				{
-					problems.add(label + ": a seller has something to say");
+					silent++;
+					if (figure.getName().matches(".*(seller|buyer|swapper)"))
+					{
+						problems.add(label + ": a seller has something to say");
+					}
 				}
 				boolean priced = false;
 				for (String line : figure.getRemarks())
@@ -783,13 +788,23 @@ public class NostalgiaMarketTest
 		}
 
 		assertEquals(Collections.emptyList(), problems);
-		assertEquals("Falador's sellers by tier, densest first", "{Crowded=16, Full=18, Normal=12, Sparse=12}",
-			String.valueOf(sellers.get(City.FALADOR)));
-		assertEquals("Varrock's", "{Crowded=7, Full=10, Normal=4, Sparse=6}",
-			String.valueOf(sellers.get(City.VARROCK)));
-		assertEquals("two buyers walk each", "{Falador=2, Varrock=2}", buyers.toString());
-		assertTrue("some lines move and most do not: " + moving, moving >= 20 && moving <= 35);
-		assertTrue("some have a colour: " + coloured, coloured >= 20 && coloured <= 40);
+		// Standing figures by the lowest density that shows them. Falador was 16, 18, 12 and 12
+		// until the Party Room; the six cities after Varrock had none until 2026-12-30.
+		Map<City, String> tiers = new EnumMap<>(City.class);
+		tiers.put(City.FALADOR, "{Crowded=19, Full=22, Normal=15, Sparse=16}");
+		tiers.put(City.VARROCK, "{Crowded=7, Full=10, Normal=4, Sparse=6}");
+		tiers.put(City.AL_KHARID, "{Crowded=3, Full=4, Normal=2, Sparse=3}");
+		tiers.put(City.CATHERBY, "{Crowded=3, Full=4, Normal=2, Sparse=4}");
+		tiers.put(City.DRAYNOR, "{Crowded=2, Full=3, Normal=3, Sparse=4}");
+		tiers.put(City.EDGEVILLE, "{Crowded=3, Full=4, Normal=3, Sparse=4}");
+		tiers.put(City.LUMBRIDGE, "{Crowded=2, Full=3, Normal=3, Sparse=4}");
+		tiers.put(City.SEERS_VILLAGE, "{Crowded=4, Full=4, Normal=4, Sparse=4}");
+		assertEquals(tiers.toString(), sellers.toString());
+		assertEquals("who walks where", "{Al Kharid=2, Catherby=1, Falador=2, Varrock=2}",
+			buyers.toString());
+		assertEquals("figures who stand in a scene and say nothing", 56, silent);
+		assertTrue("some lines move and most do not: " + moving, moving >= 20 && moving <= 38);
+		assertTrue("some have a colour: " + coloured, coloured >= 20 && coloured <= 44);
 	}
 
 	/**
@@ -811,14 +826,14 @@ public class NostalgiaMarketTest
 			for (ConversationDefinition haggle : region.getConversations())
 			{
 				EntityDefinition first = byUuid.get(haggle.getLines().get(0).getSpeaker());
-				boolean market = first.isMarket();
+				boolean market = first.isNostalgia();
 				haggles += market ? 1 : 0;
 				for (ConversationDefinition.Line line : haggle.getLines())
 				{
 					EntityDefinition speaker = byUuid.get(line.getSpeaker());
 					assertEquals(haggle.getId() + " mixes the market with the street", market,
-						speaker.isMarket());
-					assertEquals(haggle.getId(), first.getMarketDensity(), speaker.getMarketDensity());
+						speaker.isNostalgia());
+					assertEquals(haggle.getId(), first.getNostalgiaDensity(), speaker.getNostalgiaDensity());
 					if (market)
 					{
 						assertTrue(haggle.getId() + " is shouted across the market",
@@ -827,7 +842,7 @@ public class NostalgiaMarketTest
 				}
 			}
 		}
-		assertEquals("three in each market", 6, haggles);
+		assertEquals("three in each market, then Edgeville, the cow field and Seers' Village", 9, haggles);
 	}
 
 	/** Nobody shares a tile with anybody, or stands where a buyer or a couple walks. */
@@ -848,7 +863,7 @@ public class NostalgiaMarketTest
 						walked.add(figure.getRoute().tileAt(tick));
 					}
 				}
-				else if (figure.isMarket())
+				else if (figure.isNostalgia())
 				{
 					sellers.add(figure);
 				}
@@ -858,7 +873,8 @@ public class NostalgiaMarketTest
 				}
 			}
 		}
-		assertEquals(85, sellers.size());
+		// 85 sellers until the seven other scenes of 2026-12-30.
+		assertEquals(178, sellers.size());
 		assertTrue("the routes were walked", walked.size() > 300);
 		for (EntityDefinition seller : sellers)
 		{
@@ -901,7 +917,7 @@ public class NostalgiaMarketTest
 		record.chatColour = colour;
 		EntityDefinition seller = regions.market(VARROCK, record);
 		scene = new EntityScene(client, regions, config, config.overrides());
-		config.setNostalgiaMarkets(true);
+		config.setNostalgiaScenes(true);
 		spawn(seller);
 		CitizenRemarks remarks = scene.wrapperFor(seller).getRemarks();
 		remarks.say(0, 9);

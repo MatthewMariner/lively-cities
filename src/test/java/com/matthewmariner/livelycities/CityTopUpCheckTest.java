@@ -457,7 +457,8 @@ public class CityTopUpCheckTest
 				String uuid = entity.getUuid().toString();
 				if (entity.getName() != null && !uuid.startsWith("add1")
 					&& !uuid.startsWith("add2") && !uuid.startsWith("add3")
-					&& !uuid.startsWith("add4") && !entity.isMarket())
+					&& !uuid.startsWith("add4") && !uuid.startsWith("add6")
+					&& !entity.isNostalgia())
 				{
 					donors.put(entity.getName() + "@" + entity.getRegionId(), entity);
 				}

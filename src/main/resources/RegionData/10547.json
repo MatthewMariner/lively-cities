@@ -871,6 +871,395 @@
                 61
             ],
             "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Marieke",
+            "examineText": "Buying a cake, if the bank will let her have the money.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60032-228c-41e6-8113-8703a1cc5770",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2655,
+                "y": 3284,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                55097,
+                1940,
+                322,
+                8472
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Joost",
+            "examineText": "He checks his purse, then the thief behind him, then his purse.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60033-a260-4452-8773-318771335206",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2655,
+                "y": 3282,
+                "plane": 0
+            },
+            "modelIds": [
+                12137,
+                246,
+                28515,
+                10723,
+                10980,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                8860,
+                10004,
+                25238,
+                6798,
+                933
+            ],
+            "modelRecolorReplace": [
+                8604,
+                14226,
+                5904,
+                10644,
+                74,
+                10644
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Annis",
+            "examineText": "She heard the market has silk and came prepared.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60034-aa32-4715-8a01-5127285081de",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2654,
+                "y": 3285,
+                "plane": 0
+            },
+            "modelIds": [
+                3848,
+                353,
+                14395,
+                14421,
+                18554,
+                5434,
+                398,
+                5433,
+                317,
+                185,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                7952,
+                4550
+            ],
+            "modelRecolorReplace": [
+                34502,
+                43420,
+                61347,
+                4564
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Hendrik",
+            "examineText": "He would like to know who that was in the black mask.",
+            "remarks": [
+                "Mind your pockets."
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60035-3515-451b-8f6b-2b68702c3757",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2653,
+                "y": 3283,
+                "plane": 0
+            },
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                80,
+                1955,
+                35908,
+                11146,
+                10,
+                8472
+            ],
+            "idleAnimation": "NervousIdle"
+        },
+        {
+            "name": "Philippa",
+            "examineText": "Waiting for a friend who said she would only be a minute.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60036-b539-4f96-8621-ea0ac6228300",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2646,
+                "y": 3284,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                34213,
+                4558,
+                1955,
+                43818,
+                4558,
+                13859
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Lambrecht",
+            "examineText": "He has walked all the way from Yanille to complain.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60037-f9dd-413e-8d12-83b67ad2cece",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2648,
+                "y": 3283,
+                "plane": 0
+            },
+            "modelIds": [
+                9452,
+                9619,
+                246,
+                9622,
+                27154,
+                176,
+                4226,
+                4218
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                6798,
+                43072,
+                8741,
+                25238,
+                6587,
+                7281
+            ],
+            "modelRecolorReplace": [
+                8481,
+                5400,
+                1955,
+                3980,
+                7187,
+                10349
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Beatrice",
+            "examineText": "She is up and down this street all day.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60038-b067-46d7-8df0-5f5300e73eec",
+            "regionId": 10547,
+            "entityType": "WanderingCitizen",
+            "wanderBoxBL": {
+                "x": 2645,
+                "y": 3280,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2647,
+                "y": 3283,
+                "plane": 0
+            },
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2645,
+                "y": 3282,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1950,
+                9439,
+                1977,
+                4558,
+                22
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Emeric",
+            "examineText": "He sells advice. It has been a slow morning.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60039-0e1c-435d-83f1-0cd5eb673e76",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2650,
+                "y": 3289,
+                "plane": 0
+            },
+            "modelIds": [
+                6848,
+                9620,
+                12752,
+                10301,
+                12138,
+                26630,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                4626,
+                6798,
+                10330
+            ],
+            "modelRecolorReplace": [
+                40500,
+                33030,
+                99,
+                8070,
+                94
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Sibyl",
+            "examineText": "She knows every baker in the market and owes two of them.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60040-603e-499a-8cba-43cbed8da822",
+            "regionId": 10547,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2653,
+                "y": 3289,
+                "plane": 0
+            },
+            "modelIds": [
+                405,
+                15939,
+                3848,
+                353,
+                14421,
+                14395,
+                377,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                38814,
+                27548,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1950,
+                1965,
+                99,
+                4645,
+                1965
+            ],
+            "idleAnimation": "HumanIdle"
         }
     ],
     "sceneryRoster": [],

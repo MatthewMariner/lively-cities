@@ -147,28 +147,28 @@ public class EntityRecord
 	public Boolean noEcho;
 
 	/**
-	 * The lowest crowd density this <b>nostalgia-market</b> figure appears at:
+	 * The lowest crowd density this <b>nostalgia</b> figure appears at:
 	 * {@code "Sparse"}, {@code "Normal"}, {@code "Full"} or {@code "Crowded"}.
 	 *
-	 * <p><b>Its presence is what makes a record a market figure</b>, one field rather
-	 * than a flag and a level that could disagree. A market figure is shown only while
-	 * {@code nostalgiaMarkets} is on, which it is not by default, and is thinned by this
+	 * <p><b>Its presence is what makes a record a nostalgia figure</b>, one field rather
+	 * than a flag and a level that could disagree. A nostalgia figure is shown only while
+	 * {@code nostalgiaScenes} is on, which it is not by default, and is thinned by this
 	 * level instead of by its hash: a market has to keep its famous goods when it
 	 * shrinks, and a hash would keep whichever sellers it happened to land on. An
-	 * unknown name is read as {@code "Crowded"}, the rarest, and never as "not a market
+	 * unknown name is read as {@code "Crowded"}, the rarest, and never as "not a nostalgia
 	 * figure", which would put the record on screen for people who never asked for it.
 	 */
-	public String marketDensity;
+	public String nostalgiaDensity;
 
 	/**
-	 * How a market figure's own lines move, by {@code ChatterEffect} name
+	 * How a nostalgia figure's own lines move, by {@code ChatterEffect} name
 	 * ({@code "wave"}, {@code "scroll"} ...). Absent means they stand still. Lines
 	 * spoken in a scripted conversation never move.
 	 */
 	public String chatEffect;
 
 	/**
-	 * The colour of a market figure's own lines, by {@code MarketColour} name
+	 * The colour of a nostalgia figure's own lines, by {@code MarketColour} name
 	 * ({@code "cyan"}, {@code "flash1"} ...), honoured only while the player has
 	 * {@code marketColours} on.
 	 */

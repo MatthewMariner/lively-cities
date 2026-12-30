@@ -1326,6 +1326,436 @@
             "modelRecolorFind": [],
             "modelRecolorReplace": [],
             "idleAnimation": "SeagullIdle"
+        },
+        {
+            "name": "Willow cutter",
+            "examineText": "Cutting willows by the bank. Not a real player.",
+            "remarks": [
+                "willows lvl?",
+                "wc lvls?"
+            ],
+            "uuid": "add50118-1a5a-45fc-8dc3-461fa8ae8675",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3082,
+                "y": 3237,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                7566,
+                13200,
+                10378,
+                6032
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Axe collector",
+            "examineText": "On the third tree this minute. Not a real player.",
+            "remarks": [],
+            "uuid": "add50119-bdc4-4a97-8004-91e1723a3241",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3090,
+                "y": 3235,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                6032,
+                11148,
+                10508,
+                10378
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Fire lighter",
+            "examineText": "Burns every log and banks none of them. Not a real player.",
+            "remarks": [
+                "burning logs",
+                "fm lvl 45 :)"
+            ],
+            "uuid": "add50120-6079-4132-8c29-fc962cc13adc",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3095,
+                "y": 3229,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "modelIds": [
+                12137,
+                246,
+                28515,
+                10723,
+                10980,
+                179,
+                28285,
+                185
+            ],
+            "modelRecolorFind": [
+                8741,
+                8860,
+                10004,
+                25238,
+                6798,
+                933
+            ],
+            "modelRecolorReplace": [
+                13958,
+                14226,
+                5904,
+                23324,
+                8757,
+                5532
+            ],
+            "idleAnimation": "FireCook"
+        },
+        {
+            "name": "Woodcutter",
+            "examineText": "Counting down to the next level. Not a real player.",
+            "remarks": [
+                "60 wc :)",
+                "61 soon"
+            ],
+            "uuid": "add50121-02e1-4721-89b7-1017c940620d",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3089,
+                "y": 3231,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                6032,
+                10508,
+                5921,
+                10378
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Bank runner",
+            "examineText": "Cuts a load, banks it, and does it again. Not a real player.",
+            "remarks": [],
+            "uuid": "add50122-90a6-4c01-8991-665653b74105",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3092,
+                "y": 3238,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 2659,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Log buyer",
+            "examineText": "Buying logs from whoever is tired of carrying them. Not a real player.",
+            "remarks": [
+                "Buying willow logs",
+                "Buying willows, any amount"
+            ],
+            "uuid": "add50123-27cd-4c79-8020-50380ac63d0d",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3091,
+                "y": 3233,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 5832,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Patient cutter",
+            "examineText": "Has all night and one tree. Not a real player.",
+            "remarks": [],
+            "uuid": "add50124-3650-4020-8e5b-cee0c3b3609b",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3087,
+                "y": 3227,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                8472,
+                10378,
+                13200,
+                5921
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Second fire lighter",
+            "examineText": "Starts where the last fire went out. Not a real player.",
+            "remarks": [],
+            "uuid": "add50125-50a8-4b91-86e9-21c12a78de03",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3096,
+                "y": 3230,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                1940,
+                25128,
+                8744,
+                11146,
+                10,
+                11048
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Beginner with an axe",
+            "examineText": "New axe, same old tree. Not a real player.",
+            "remarks": [
+                "what lvl for yews?"
+            ],
+            "uuid": "add50126-e1d5-4544-897e-fbc84e823363",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3087,
+                "y": 3228,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                7566,
+                10508,
+                6032,
+                5921
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Idle cutter",
+            "examineText": "Taking a break from standing still. Not a real player.",
+            "remarks": [],
+            "uuid": "add50127-a4ae-4433-8efe-a4e43794335a",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3093,
+                "y": 3230,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 2813,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Night cutter",
+            "examineText": "Has been here since before the last update. Not a real player.",
+            "remarks": [],
+            "uuid": "add50128-8728-4b39-8fcd-cb722da008f3",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3086,
+                "y": 3232,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                12700,
+                11148,
+                5921,
+                10508
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Axe admirer",
+            "examineText": "Has a better axe at the bank and says so. Not a real player.",
+            "remarks": [],
+            "uuid": "add50129-d5ff-4935-8cbc-a6a9f9846759",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3097,
+                "y": 3227,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 3653,
+            "idleAnimation": "HumanIdle"
         }
     ],
     "sceneryRoster": [

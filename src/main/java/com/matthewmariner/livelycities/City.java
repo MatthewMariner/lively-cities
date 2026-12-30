@@ -13,21 +13,22 @@ import lombok.extern.slf4j.Slf4j;
  * <p><b>Why an enum and not a table in the config interface.</b> RuneLite config
  * items are static declarations: {@code @ConfigItem} annotates a method on an
  * interface, so there is no way to generate one checkbox per city at runtime.
- * That forces 9 hand-written methods on {@link LivelyCitiesConfig} — but it does
+ * That forces 10 hand-written methods on {@link LivelyCitiesConfig} — but it does
  * not force the region lists to be written twice. They live here, once; each
- * constant knows which of those 9 methods is its own, through
+ * constant knows which of those 10 methods is its own, through
  * {@link #enabledIn(LivelyCitiesConfig)}. So adding a region to a city is a
  * one-line change in one file, and {@code CityTest} fails if the two halves ever
  * stop lining up.
  *
- * <p><b>Why nine places and not twenty-four.</b> An earlier revision shipped 24,
+ * <p><b>Why ten places and not twenty-four.</b> An earlier revision shipped 24,
  * and thirteen of them held one or two figures each — ten held exactly one, and
  * Varrock alone held 97 of the 181 entities. A city with one citizen is not
  * ambient life: it is a checkbox, a region file, a set of cache ids that break on
  * a game update, and a user who ticks "Canifis", sees one person, and concludes
  * the plugin is broken. The rule applied on 2026-08-24 was <b>a real city with at
  * least three figures</b>; fifteen places failed it and were removed outright,
- * dataset and all. Varrock is deliberately the dense flagship. Bringing the
+ * dataset and all. Seers' Village joined on 2026-12-30 with a bank, a street and an inn
+ * full of people, which makes ten. Varrock is deliberately the dense flagship. Bringing the
  * thinner survivors up is content work, not a reason to keep shipping the thin
  * ones meanwhile.
  *
@@ -74,7 +75,8 @@ public enum City
 				return config.cityAlKharid();
 			}
 		},
-	ARDOUGNE("Ardougne", LivelyCitiesConfig.KEY_ARDOUGNE, 10290, 10547, 10548, 10804)
+	// 10291 is the castle, the zoo road and the church; 10292 is the north bank.
+	ARDOUGNE("Ardougne", LivelyCitiesConfig.KEY_ARDOUGNE, 10290, 10291, 10292, 10547, 10548, 10804)
 		{
 			@Override
 			boolean enabledIn(LivelyCitiesConfig config)
@@ -109,8 +111,8 @@ public enum City
 				return config.cityEdgeville();
 			}
 		},
-	// 12084 is the east bank's side of the city and holds nothing but the nostalgia
-	// market's eastern stalls.
+	// 12084 is the east bank's side of the city and holds nothing but nostalgia figures:
+	// the market's eastern stalls and the Party Room.
 	FALADOR("Falador", LivelyCitiesConfig.KEY_FALADOR, 11828, 11829, 12083, 11571, 12084)
 		{
 			@Override
@@ -127,12 +129,23 @@ public enum City
 				return config.cityGrandExchange();
 			}
 		},
-	LUMBRIDGE("Lumbridge", LivelyCitiesConfig.KEY_LUMBRIDGE, 12850, 12594, 12595, 12849)
+	// 12851 is the north half of the cow field.
+	LUMBRIDGE("Lumbridge", LivelyCitiesConfig.KEY_LUMBRIDGE, 12850, 12851, 12594, 12595, 12849)
 		{
 			@Override
 			boolean enabledIn(LivelyCitiesConfig config)
 			{
 				return config.cityLumbridge();
+			}
+		},
+	// The village itself, bank and inn included. 11062 next door is Camelot, which an earlier
+	// revision shipped under a "Seers' Village" checkbox; that key is retired and this one is new.
+	SEERS_VILLAGE("Seers' Village", LivelyCitiesConfig.KEY_SEERS_VILLAGE, 10806)
+		{
+			@Override
+			boolean enabledIn(LivelyCitiesConfig config)
+			{
+				return config.citySeers();
 			}
 		},
 	/**
@@ -169,7 +182,7 @@ public enum City
 	 *
 	 * <p>Abstract rather than a lambda field or a name-based lookup: the compiler
 	 * then guarantees every constant answers, and {@code CityTest} composes this
-	 * with a config whose 9 getters are individually distinguishable, so a
+	 * with a config whose 10 getters are individually distinguishable, so a
 	 * copy-paste that points two cities at the same checkbox is a red test rather
 	 * than a checkbox that quietly does someone else's job.
 	 */

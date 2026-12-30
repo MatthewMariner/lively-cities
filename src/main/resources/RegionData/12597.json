@@ -248,7 +248,7 @@
             "uuid": "add50059-6d53-4d5a-84c5-080d7b77cece",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Sparse",
+            "nostalgiaDensity": "Sparse",
             "chatEffect": "wave",
             "noEcho": true,
             "worldLocation": {
@@ -270,7 +270,7 @@
             "uuid": "add50060-4a49-4409-8746-67544ca55415",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Sparse",
+            "nostalgiaDensity": "Sparse",
             "noEcho": true,
             "worldLocation": {
                 "x": 3179,
@@ -291,7 +291,7 @@
             "uuid": "add50061-54cd-45dd-85c3-e8af328d07ed",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Sparse",
+            "nostalgiaDensity": "Sparse",
             "chatEffect": "shake",
             "noEcho": true,
             "worldLocation": {
@@ -313,7 +313,7 @@
             "uuid": "add50062-945b-4638-8271-9ea12921aece",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Sparse",
+            "nostalgiaDensity": "Sparse",
             "chatColour": "green",
             "noEcho": true,
             "worldLocation": {
@@ -335,7 +335,7 @@
             "uuid": "add50063-469c-469f-8dbb-dc1c2c4d36c1",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Sparse",
+            "nostalgiaDensity": "Sparse",
             "chatEffect": "wave",
             "chatColour": "cyan",
             "noEcho": true,
@@ -384,7 +384,7 @@
             "uuid": "add50064-4564-40c1-8595-c3a266c62261",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Sparse",
+            "nostalgiaDensity": "Sparse",
             "noEcho": true,
             "worldLocation": {
                 "x": 3176,
@@ -405,7 +405,7 @@
             "uuid": "add50065-44ea-43bb-8d7b-dcd5f324c937",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Normal",
+            "nostalgiaDensity": "Normal",
             "chatColour": "red",
             "noEcho": true,
             "worldLocation": {
@@ -427,7 +427,7 @@
             "uuid": "add50066-dc21-41aa-8bca-3c96e44c370c",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Normal",
+            "nostalgiaDensity": "Normal",
             "chatEffect": "slide",
             "noEcho": true,
             "worldLocation": {
@@ -449,7 +449,7 @@
             "uuid": "add50067-defd-488b-85c1-a42aee236495",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Normal",
+            "nostalgiaDensity": "Normal",
             "noEcho": true,
             "worldLocation": {
                 "x": 3177,
@@ -470,7 +470,7 @@
             "uuid": "add50068-a9fb-4e56-8bb8-26a45089f0e6",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Normal",
+            "nostalgiaDensity": "Normal",
             "noEcho": true,
             "worldLocation": {
                 "x": 3181,
@@ -491,7 +491,7 @@
             "uuid": "add50069-5b0c-4db7-8bc1-ef761fcd9b23",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3195,
@@ -512,7 +512,7 @@
             "uuid": "add50070-0dc1-4b7c-8bf4-baa93b4604c7",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "chatColour": "flash2",
             "noEcho": true,
             "worldLocation": {
@@ -534,7 +534,7 @@
             "uuid": "add50071-064e-4687-8486-cf7e0618e544",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3171,
@@ -555,7 +555,7 @@
             "uuid": "add50072-08aa-4c3a-8eef-ff44a2743f17",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3197,
@@ -576,7 +576,7 @@
             "uuid": "add50073-5996-4195-8fec-e2dcd35ec3bc",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "chatEffect": "scroll",
             "chatColour": "glow1",
             "noEcho": true,
@@ -599,7 +599,7 @@
             "uuid": "add50074-3ada-4bb7-8758-f20d2db7910a",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3178,
@@ -620,7 +620,7 @@
             "uuid": "add50075-2a1b-4c56-82df-3e78b2daa3b7",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3184,
@@ -641,7 +641,7 @@
             "uuid": "add50076-8368-4fde-87ed-2c5c65c7b317",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3183,
@@ -662,7 +662,7 @@
             "uuid": "add50077-ac7e-4ed7-85c6-86418b52595c",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3175,
@@ -683,7 +683,7 @@
             "uuid": "add50078-ee0e-4674-83d3-2ac25a34634c",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
                 "x": 3189,
@@ -704,7 +704,7 @@
             "uuid": "add50079-8ba0-43a8-8560-53579b014ca4",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Crowded",
+            "nostalgiaDensity": "Crowded",
             "noEcho": true,
             "worldLocation": {
                 "x": 3195,
@@ -725,7 +725,7 @@
             "uuid": "add50080-b713-4c50-85bb-b8eb35d0137f",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Crowded",
+            "nostalgiaDensity": "Crowded",
             "noEcho": true,
             "worldLocation": {
                 "x": 3179,
@@ -746,7 +746,7 @@
             "uuid": "add50081-9eb7-4c65-8667-8b359e0c2c2d",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Crowded",
+            "nostalgiaDensity": "Crowded",
             "noEcho": true,
             "worldLocation": {
                 "x": 3173,
@@ -767,7 +767,7 @@
             "uuid": "add50082-2663-44e9-85b4-9137a92fc667",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Crowded",
+            "nostalgiaDensity": "Crowded",
             "noEcho": true,
             "worldLocation": {
                 "x": 3198,
@@ -788,7 +788,7 @@
             "uuid": "add50083-18b5-401a-8730-104ed0a06c34",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Crowded",
+            "nostalgiaDensity": "Crowded",
             "noEcho": true,
             "worldLocation": {
                 "x": 3178,
@@ -836,7 +836,7 @@
             "uuid": "add50084-63b2-4eee-85cb-608768ea9879",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Crowded",
+            "nostalgiaDensity": "Crowded",
             "noEcho": true,
             "worldLocation": {
                 "x": 3174,
@@ -857,7 +857,7 @@
             "uuid": "add50085-d57a-4258-8b8e-a51c0df3f519",
             "regionId": 12597,
             "entityType": "StationaryCitizen",
-            "marketDensity": "Crowded",
+            "nostalgiaDensity": "Crowded",
             "chatEffect": "wave",
             "noEcho": true,
             "worldLocation": {
@@ -880,7 +880,7 @@
             "uuid": "add50088-d105-4bc0-8cbf-56978a7654c5",
             "regionId": 12597,
             "entityType": "StrollingCitizen",
-            "marketDensity": "Normal",
+            "nostalgiaDensity": "Normal",
             "route": "var-market-west",
             "routePhaseTicks": 0,
             "routeLane": 0,
@@ -905,7 +905,7 @@
             "uuid": "add50089-4aee-4f91-8a92-4b30b51b0e34",
             "regionId": 12597,
             "entityType": "StrollingCitizen",
-            "marketDensity": "Full",
+            "nostalgiaDensity": "Full",
             "route": "var-market-east",
             "routePhaseTicks": 0,
             "routeLane": 0,

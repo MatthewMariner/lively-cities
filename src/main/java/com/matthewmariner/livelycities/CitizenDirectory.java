@@ -71,8 +71,8 @@ class CitizenDirectory
 	@Nullable
 	private Map<City, Integer> counts;
 
-	/** Market figures per city, likewise, and in no other count. */
-	private final Map<City, Integer> marketCounts = new EnumMap<>(City.class);
+	/** Nostalgia figures per city, likewise, and in no other count. */
+	private final Map<City, Integer> nostalgiaCounts = new EnumMap<>(City.class);
 
 	/**
 	 * Echo uuids, built only when {@link #authored} cannot place one — see the class
@@ -90,8 +90,8 @@ class CitizenDirectory
 
 	/**
 	 * @return how many citizens the shipped dataset places in this city — scenery
-	 * excluded, echoes excluded, and nostalgia-market figures counted apart in
-	 * {@link #marketCount}, because most players never see them. The number on a city card.
+	 * excluded, echoes excluded, and nostalgia figures counted apart in
+	 * {@link #nostalgiaCount}, because most players never see them. The number on a city card.
 	 */
 	int citizenCount(City city)
 	{
@@ -99,11 +99,11 @@ class CitizenDirectory
 		return n == null ? 0 : n;
 	}
 
-	/** @return how many nostalgia-market figures it places in this city; 0 for most */
-	int marketCount(City city)
+	/** @return how many nostalgia figures it places in this city; 0 for most */
+	int nostalgiaCount(City city)
 	{
 		buildAuthored();
-		return marketCounts.getOrDefault(city, 0);
+		return nostalgiaCounts.getOrDefault(city, 0);
 	}
 
 	/**
@@ -186,9 +186,9 @@ class CitizenDirectory
 						continue;
 					}
 
-					if (definition.isMarket())
+					if (definition.isNostalgia())
 					{
-						marketCounts.merge(city, 1, Integer::sum);
+						nostalgiaCounts.merge(city, 1, Integer::sum);
 					}
 					else
 					{

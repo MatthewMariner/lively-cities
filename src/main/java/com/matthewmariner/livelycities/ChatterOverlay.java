@@ -156,9 +156,9 @@ class ChatterOverlay extends Overlay
 				on = new Point(on.getX(), on.getY() - OverheadPrayerOverlay.TEXT_LIFT);
 			}
 
-			// A market figure's own lines move and may be coloured. A haggle is a scripted
+			// A nostalgia figure's own lines move and may be coloured. A haggle is a scripted
 			// line and is drawn like anybody else's, so an answer can be read.
-			if (entity.getDefinition().isMarket() && !remarks.isScripted())
+			if (entity.getDefinition().isNostalgia() && !remarks.isScripted())
 			{
 				int cycle = client.getGameCycle();
 				drawMarketRemark(graphics, on, text, entity.getDefinition(), cycle,

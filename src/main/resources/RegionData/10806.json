@@ -1,0 +1,1092 @@
+{
+    "version": 0.8,
+    "regionId": 10806,
+    "citizenRoster": [
+        {
+            "name": "Prudie",
+            "examineText": "She visits the bank for the company.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60086-f4a6-4126-82a3-3bc173f11836",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2722,
+                "y": 3493,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366,
+                437
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                34213,
+                2524,
+                34490,
+                51614,
+                4558,
+                13859
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Alberic",
+            "examineText": "He says he foresaw the queue and came anyway.",
+            "remarks": [
+                "I knew you would say that."
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60087-7bce-4a5c-856a-80a3208dfbdb",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2724,
+                "y": 3493,
+                "plane": 0
+            },
+            "modelIds": [
+                223,
+                26630,
+                246,
+                299,
+                26619,
+                176,
+                260,
+                185
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741
+            ],
+            "modelRecolorReplace": [
+                39324,
+                1977
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Seraphina",
+            "examineText": "She spun all night and has the bowstrings to prove it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60088-b2b3-4223-8c0d-4739779446f6",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2728,
+                "y": 3493,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                34462,
+                9439,
+                34480,
+                2524,
+                7613
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Linus",
+            "examineText": "He is third in a queue of two.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60089-69b7-4ef5-80a6-b7925b9e995f",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2726,
+                "y": 3491,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                4123,
+                11115,
+                34283,
+                11732,
+                5218
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                8741,
+                8078,
+                21776,
+                25238,
+                5231,
+                6798
+            ],
+            "modelRecolorReplace": [
+                47415,
+                127,
+                1451,
+                34484,
+                10378,
+                18
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Hester",
+            "examineText": "Her cart of flax is late, and so is her brother.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60090-c7fb-4320-8ec9-71f07253d3b6",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2716,
+                "y": 3485,
+                "plane": 0
+            },
+            "modelIds": [
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                5532,
+                4550,
+                8741
+            ],
+            "modelRecolorReplace": [
+                34472,
+                10508,
+                4645,
+                10458
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Gawen",
+            "examineText": "He is on his way to Camelot and has been since breakfast.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60091-8471-4086-8d12-6c077caf2a10",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2718,
+                "y": 3484,
+                "plane": 0
+            },
+            "modelIds": [
+                6848,
+                9620,
+                12752,
+                10301,
+                12138,
+                26630,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                4626,
+                6798,
+                10330
+            ],
+            "modelRecolorReplace": [
+                34490,
+                12845,
+                43818,
+                8070,
+                94
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Odelia",
+            "examineText": "She sees no future in standing still.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60092-7c3e-43e8-80a3-97e76df5aaee",
+            "regionId": 10806,
+            "entityType": "WanderingCitizen",
+            "wanderBoxBL": {
+                "x": 2703,
+                "y": 3480,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2707,
+                "y": 3484,
+                "plane": 0
+            },
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2707,
+                "y": 3484,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                6798,
+                43072
+            ],
+            "modelRecolorReplace": [
+                34490,
+                8594,
+                322,
+                8472
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Tristram",
+            "examineText": "He was nearly a knight. He tells it better than that.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60093-8964-48b5-852a-319ebd73ac03",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2710,
+                "y": 3485,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                4123,
+                11115,
+                34283,
+                11732,
+                5218
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                8741,
+                8078,
+                21776,
+                25238,
+                5231,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1965,
+                127,
+                1451,
+                34484,
+                10378,
+                18
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Muriel",
+            "examineText": "She is taking eggs to somebody who did not ask for any.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60094-774c-4135-8625-820375563dbd",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2733,
+                "y": 3484,
+                "plane": 0
+            },
+            "modelIds": [
+                405,
+                15939,
+                3848,
+                353,
+                14421,
+                14395,
+                377,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                38814,
+                27548,
+                8741
+            ],
+            "modelRecolorReplace": [
+                54049,
+                23351,
+                8613,
+                5572,
+                1965
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Osgood",
+            "examineText": "He has beehives past the houses and a swollen ear.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60095-e126-4d7a-812e-87fa25bf49f2",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2735,
+                "y": 3487,
+                "plane": 0
+            },
+            "modelIds": [
+                6848,
+                9620,
+                12752,
+                10301,
+                12138,
+                26630,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741,
+                25238,
+                4626,
+                6798,
+                10330
+            ],
+            "modelRecolorReplace": [
+                34490,
+                12845,
+                33030,
+                8070,
+                94
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Brunhild",
+            "examineText": "She knows the maples by name. She made up the names.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60096-5b66-4436-8f92-801aeb040512",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2700,
+                "y": 3485,
+                "plane": 0
+            },
+            "modelIds": [
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                5532,
+                4550,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1962,
+                10508,
+                4645,
+                34490
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Percival",
+            "examineText": "He came in for one drink and that was the plan.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60097-1857-494d-89c1-7664c1892769",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2693,
+                "y": 3493,
+                "plane": 0
+            },
+            "modelIds": [
+                230,
+                246,
+                28515,
+                26619,
+                176,
+                256
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1940,
+                1955,
+                127
+            ],
+            "idleAnimation": "Think"
+        },
+        {
+            "name": "Edwina",
+            "examineText": "She is winning an argument that ended some time ago.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60098-1e80-4439-8015-c62a4c82f3ee",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2696,
+                "y": 3493,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                45476,
+                97,
+                6817,
+                10308,
+                10279,
+                61
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Humphrey",
+            "examineText": "He can see the future, and it is another one of these.",
+            "remarks": [
+                "Same again!"
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60099-7196-4f11-86bb-c37891f7fb40",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2697,
+                "y": 3491,
+                "plane": 0
+            },
+            "modelIds": [
+                9452,
+                9619,
+                246,
+                9622,
+                27154,
+                176,
+                4226,
+                4218
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                6798,
+                43072,
+                8741,
+                25238,
+                6587,
+                7281
+            ],
+            "modelRecolorReplace": [
+                8481,
+                5400,
+                47425,
+                91,
+                7187,
+                10349
+            ],
+            "idleAnimation": "DrunkPlayerReady"
+        },
+        {
+            "name": "Flax seller",
+            "examineText": "Picked it all by hand. Not a real player.",
+            "remarks": [
+                "Selling flax",
+                "Selling flax, bulk ok"
+            ],
+            "uuid": "add50170-7e77-4b21-8f14-7ccdd346cd37",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2723,
+                "y": 3486,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 1578,
+            "idleAnimation": "HumanWithStickIdle"
+        },
+        {
+            "name": "Bowstring buyer",
+            "examineText": "Has the bows and not the strings. Not a real player.",
+            "remarks": [
+                "Buying bowstrings",
+                "Buying strings, any amount"
+            ],
+            "uuid": "add50171-4e65-492e-8d30-457d0882b775",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2722,
+                "y": 3486,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 2643,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Maple cutter",
+            "examineText": "Cutting the maples behind the bank. Not a real player.",
+            "remarks": [
+                "maples?",
+                "75 wc :)"
+            ],
+            "uuid": "add50172-24a2-442c-8b4c-147f7f83cc1c",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2721,
+                "y": 3500,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                13200,
+                11148,
+                8472,
+                7566
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Bow seller",
+            "examineText": "Strings bows by the bank. Not a real player.",
+            "remarks": [
+                "Selling maple longs"
+            ],
+            "uuid": "add50173-6ac9-41a0-83b2-455792e65ab2",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2727,
+                "y": 3486,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 3653,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Flax picker",
+            "examineText": "Walked up from the flax field with a full bag. Not a real player.",
+            "remarks": [],
+            "uuid": "add50174-d610-4f44-8352-58dc736d3277",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2719,
+                "y": 3486,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "modelIds": [
+                214,
+                247,
+                302,
+                27139,
+                179,
+                28285,
+                185
+            ],
+            "modelRecolorFind": [
+                25238,
+                6798,
+                8741
+            ],
+            "modelRecolorReplace": [
+                20,
+                120,
+                1965
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Second cutter",
+            "examineText": "Shares a tree and not a word. Not a real player.",
+            "remarks": [],
+            "uuid": "add50175-f4b0-4bb4-8640-c40b731a6792",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2727,
+                "y": 3500,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                7566,
+                11148,
+                12700,
+                8472
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Spinner",
+            "examineText": "Spins flax for the experience. Not a real player.",
+            "remarks": [
+                "crafting lvl?"
+            ],
+            "uuid": "add50176-f63e-4237-89c1-e69c330698a8",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2730,
+                "y": 3486,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 3249,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Dragon trader",
+            "examineText": "Still trades here out of habit. Not a real player.",
+            "remarks": [],
+            "uuid": "add50177-96e3-42ab-8d72-663f47fbcdc5",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2728,
+                "y": 3484,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "modelIds": [
+                219,
+                239,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                185,
+                565
+            ],
+            "modelRecolorFind": [
+                61,
+                4626,
+                8741,
+                25238
+            ],
+            "modelRecolorReplace": [
+                926,
+                4,
+                43,
+                20
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Santa hat trader",
+            "examineText": "Would swap the hat for a better hat. Not a real player.",
+            "remarks": [
+                "Swapping hats, look"
+            ],
+            "uuid": "add50178-ce7e-41be-8a55-71be7572afc2",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "chatEffect": "wave",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2725,
+                "y": 3484,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 2873,
+            "mergedObjects": [
+                {
+                    "objectID": 189
+                }
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Yew seeker",
+            "examineText": "Looking for the yews by the church. Not a real player.",
+            "remarks": [],
+            "uuid": "add50179-a9d7-4145-8bc8-16ebf13bde40",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2733,
+                "y": 3488,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 16618,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Third cutter",
+            "examineText": "Cuts, drops, cuts, drops. Not a real player.",
+            "remarks": [],
+            "uuid": "add50180-7102-4068-8683-dc8e2a402645",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2731,
+                "y": 3500,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                6032,
+                12700,
+                8472,
+                10508
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Courthouse visitor",
+            "examineText": "Thought this was the bank. Not a real player.",
+            "remarks": [],
+            "uuid": "add50181-176e-4fdb-862c-5977d0a058a4",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2733,
+                "y": 3494,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 500,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Camelot tourist",
+            "examineText": "Finished the quest and told everybody. Not a real player.",
+            "remarks": [],
+            "uuid": "add50182-c1e6-4510-81ba-0f574e568212",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2719,
+                "y": 3489,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                219,
+                239,
+                246,
+                3820,
+                156,
+                176,
+                5024,
+                185,
+                5409,
+                565
+            ],
+            "modelRecolorFind": [
+                61,
+                4626
+            ],
+            "modelRecolorReplace": [
+                926,
+                4
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Rune carrier",
+            "examineText": "Has nature runes for the high alching. Not a real player.",
+            "remarks": [],
+            "uuid": "add50183-f50a-4b49-89f7-3047fa6a9c27",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2731,
+                "y": 3489,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 3246,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Bow stringer",
+            "examineText": "Ten a minute, if nobody talks. Not a real player.",
+            "remarks": [],
+            "uuid": "add50184-a6fa-42cf-8908-4471b449375a",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2721,
+                "y": 3484,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 2873,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Log carrier",
+            "examineText": "Buys logs from the cutters and forgets to pay. Not a real player.",
+            "remarks": [],
+            "uuid": "add50185-2e7a-458c-8ed1-3962734c723f",
+            "regionId": 10806,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2724,
+                "y": 3499,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2659,
+            "idleAnimation": "HumanIdle"
+        }
+    ],
+    "sceneryRoster": [],
+    "conversations": [
+        {
+            "id": "seers-flax-haggle",
+            "everyTicks": 14,
+            "lines": [
+                {
+                    "speaker": "add50171-4e65-492e-8d30-457d0882b775",
+                    "text": "string for flax?"
+                },
+                {
+                    "speaker": "add50170-7e77-4b21-8f14-7ccdd346cd37",
+                    "text": "just flax m8"
+                },
+                {
+                    "speaker": "add50171-4e65-492e-8d30-457d0882b775",
+                    "text": "the wheel is right there"
+                },
+                {
+                    "speaker": "add50170-7e77-4b21-8f14-7ccdd346cd37",
+                    "text": "so spin it"
+                },
+                {
+                    "speaker": "add50171-4e65-492e-8d30-457d0882b775",
+                    "text": "...how much flax u got"
+                },
+                {
+                    "speaker": "add50170-7e77-4b21-8f14-7ccdd346cd37",
+                    "text": "all of it"
+                },
+                {
+                    "speaker": "add50171-4e65-492e-8d30-457d0882b775",
+                    "text": "ok trade me"
+                }
+            ]
+        },
+        {
+            "id": "seers-inn-talk",
+            "everyTicks": 14,
+            "lines": [
+                {
+                    "speaker": "add60097-1857-494d-89c1-7664c1892769",
+                    "text": "I will have one, and then home."
+                },
+                {
+                    "speaker": "add60098-1e80-4439-8015-c62a4c82f3ee",
+                    "text": "You foresaw that this morning."
+                },
+                {
+                    "speaker": "add60099-7196-4f11-86bb-c37891f7fb40",
+                    "text": "I foresaw two."
+                },
+                {
+                    "speaker": "add60097-1857-494d-89c1-7664c1892769",
+                    "text": "Then who am I to argue?"
+                },
+                {
+                    "speaker": "add60098-1e80-4439-8015-c62a4c82f3ee",
+                    "text": "You argue with everyone."
+                },
+                {
+                    "speaker": "add60099-7196-4f11-86bb-c37891f7fb40",
+                    "text": "I foresaw that as well."
+                }
+            ]
+        }
+    ]
+}

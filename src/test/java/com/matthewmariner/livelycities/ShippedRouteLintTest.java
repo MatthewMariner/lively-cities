@@ -104,8 +104,10 @@ public class ShippedRouteLintTest
 
 		assertTrue(checked[0] + " shipped route(s) and " + checked[1] + " walker(s) checked; broken: "
 			+ violations, violations.isEmpty());
-		assertEquals("shipped routes checked", 12, checked[0]);
-		assertEquals("shipped walkers checked", 26, checked[1]);
+		// 12 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("shipped routes checked", 15, checked[0]);
+		// 26 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("shipped walkers checked", 31, checked[1]);
 	}
 
 	/**

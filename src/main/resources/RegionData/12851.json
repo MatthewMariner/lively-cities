@@ -1,0 +1,102 @@
+{
+    "version": 0.8,
+    "regionId": 12851,
+    "citizenRoster": [
+        {
+            "name": "Hide collector",
+            "examineText": "Picking up hides to sell in Al Kharid. Not a real player.",
+            "remarks": [
+                "hides plz",
+                "any hides?"
+            ],
+            "uuid": "add50130-bb55-4647-8c69-579c25b75687",
+            "regionId": 12851,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3255,
+                "y": 3266,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "modelIds": [
+                214,
+                247,
+                302,
+                27139,
+                179,
+                28285,
+                185
+            ],
+            "modelRecolorFind": [
+                25238,
+                6798,
+                8741
+            ],
+            "modelRecolorReplace": [
+                23346,
+                120,
+                23363
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Cow fighter",
+            "examineText": "Learning to fight on something that does not fight back. Not a real player.",
+            "remarks": [],
+            "uuid": "add50131-2710-42c9-8bec-7a0ee8171e0c",
+            "regionId": 12851,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3258,
+                "y": 3269,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 6019,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Beginner archer",
+            "examineText": "Practising on cows from across a fence. Not a real player.",
+            "remarks": [
+                "atk lvl?"
+            ],
+            "uuid": "add50137-8e97-4647-8a84-98e3af485981",
+            "regionId": 12851,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3253,
+                "y": 3269,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 2643,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Tan runner",
+            "examineText": "Knows the shortest way to the tanner. Not a real player.",
+            "remarks": [],
+            "uuid": "add50141-7d3f-47a5-8eda-f79748de446c",
+            "regionId": 12851,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3261,
+                "y": 3268,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 15605,
+            "idleAnimation": "HumanIdle"
+        }
+    ],
+    "sceneryRoster": []
+}

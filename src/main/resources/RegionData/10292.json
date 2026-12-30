@@ -1,0 +1,336 @@
+{
+    "version": 0.8,
+    "regionId": 10292,
+    "citizenRoster": [
+        {
+            "name": "Anneke",
+            "examineText": "She is waiting for a teller and has the right change ready.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60024-4adc-44c3-8ad0-5738da52b831",
+            "regionId": 10292,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2614,
+                "y": 3334,
+                "plane": 0
+            },
+            "modelIds": [
+                378,
+                18914,
+                479,
+                3848,
+                433,
+                11357,
+                19950,
+                437
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                8741,
+                6798,
+                6032,
+                5276,
+                5400
+            ],
+            "modelRecolorReplace": [
+                1962,
+                1977,
+                6817,
+                10308,
+                10279,
+                61
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Bastian",
+            "examineText": "He keeps one coin in the bank and visits it.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60025-d860-4a04-8c0f-1f3fb423a9c3",
+            "regionId": 10292,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2616,
+                "y": 3332,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                247,
+                302,
+                27139,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                6798,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1950,
+                7236,
+                1955
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Dorothea",
+            "examineText": "She has forgotten which bank she put it in.",
+            "remarks": [
+                "Was it the north bank?"
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60026-54aa-433d-8667-d7f5afb24739",
+            "regionId": 10292,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2618,
+                "y": 3332,
+                "plane": 0
+            },
+            "modelIds": [
+                390,
+                18914,
+                3848,
+                353,
+                14421,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                25238,
+                43072,
+                8741,
+                4550,
+                6798
+            ],
+            "modelRecolorReplace": [
+                1962,
+                9439,
+                1977,
+                2524,
+                22
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Godfried",
+            "examineText": "He was next, and then he let somebody through.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60027-7042-4c99-8e18-73c3eb2cb3b7",
+            "regionId": 10292,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2617,
+                "y": 3334,
+                "plane": 0
+            },
+            "modelIds": [
+                12137,
+                246,
+                28515,
+                10723,
+                10980,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                8741,
+                8860,
+                10004,
+                25238,
+                6798,
+                933
+            ],
+            "modelRecolorReplace": [
+                13958,
+                14226,
+                5904,
+                10644,
+                74,
+                5532
+            ],
+            "idleAnimation": "ArmsCrossedReady"
+        },
+        {
+            "name": "Rosina",
+            "examineText": "She comes here because the other bank has a longer walk.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60028-0c97-47c2-881d-fb793a5c30b3",
+            "regionId": 10292,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2610,
+                "y": 3336,
+                "plane": 0
+            },
+            "modelIds": [
+                11352,
+                391,
+                418,
+                23957,
+                10692,
+                356,
+                433,
+                7366,
+                437
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                6798,
+                4550,
+                8741,
+                25238,
+                908,
+                5652
+            ],
+            "modelRecolorReplace": [
+                34213,
+                4564,
+                1977,
+                1962,
+                4558,
+                23976
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Willem",
+            "examineText": "He has just been paid and is telling people.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60029-4a0b-477c-8707-d0a35b72dec2",
+            "regionId": 10292,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2612,
+                "y": 3337,
+                "plane": 0
+            },
+            "modelIds": [
+                214,
+                247,
+                302,
+                27139,
+                179,
+                28285,
+                185
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                6798,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1962,
+                7236,
+                1955
+            ],
+            "idleAnimation": "HumanSmugIdle"
+        },
+        {
+            "name": "Heloise",
+            "examineText": "She looks as though she has an errand. She has not.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60030-1122-4fb6-87c8-f4203892b1d1",
+            "regionId": 10292,
+            "entityType": "WanderingCitizen",
+            "wanderBoxBL": {
+                "x": 2615,
+                "y": 3337,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 2619,
+                "y": 3338,
+                "plane": 0
+            },
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2619,
+                "y": 3337,
+                "plane": 0
+            },
+            "modelIds": [
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185,
+                437
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                25238,
+                5532,
+                4550,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1962,
+                13894,
+                4565,
+                1977
+            ],
+            "idleAnimation": "SuzieIdle"
+        },
+        {
+            "name": "Casper",
+            "examineText": "He minds the corner. Nobody has asked him to.",
+            "remarks": [],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add60031-4742-4747-85c9-f6513e836ac3",
+            "regionId": 10292,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2607,
+                "y": 3331,
+                "plane": 0
+            },
+            "modelIds": [
+                223,
+                26630,
+                246,
+                299,
+                26619,
+                176,
+                260,
+                185
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                25238,
+                8741
+            ],
+            "modelRecolorReplace": [
+                1940,
+                1977
+            ],
+            "idleAnimation": "HumanIdle"
+        }
+    ],
+    "sceneryRoster": []
+}
