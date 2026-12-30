@@ -12,7 +12,7 @@ import net.runelite.api.NPCComposition;
  * <p><b>Why this is the better mechanism, and why it is not a retrofit.</b> A raw
  * model id is an unnamed number that a game update can renumber underneath the
  * dataset; that is exactly what killed the predecessor plugin (see
- * {@code README.md}). An NPC id is a generated constant in
+ * {@code docs/DETAILS.md}). An NPC id is a generated constant in
  * {@code net.runelite.api.gameval.NpcID}, reviewable by anyone with the jar, and
  * one indirection further from the geometry an artist reworks. So new authored
  * content prefers this, and the vendored entities keep their {@code modelIds}

@@ -370,7 +370,7 @@ appears verbatim in merged hub PRs — it answers the reviewer's actual question
 > this project's own "acceptable" line (2ms) and its "a problem" line (8ms). The first
 > measurement failed outright at ≥11ms p99 and a 53.73ms worst tick; splitting the meters
 > showed that spike was a region load being averaged in with ordinary ticks rather than the
-> model-building burst it was assumed to be. The README carries the full before-and-after.
+> model-building burst it was assumed to be. [DETAILS.md](DETAILS.md) carries the full before-and-after.
 
 **The frame-cost figures above are as submitted, and are now stale by entity count.**
 They were measured 2026-08-29 at 184 entities; the dataset has since grown to 311 after
@@ -398,7 +398,7 @@ your pushed HEAD and marks the plugin **outdated** the moment they diverge.
 
 ## Known at release, and deliberately shipped
 
-Neither blocks anything; both are disclosed in the README rather than hidden. They are the
+Neither blocks anything; both are disclosed in [DETAILS.md](DETAILS.md) rather than hidden. They are the
 first candidates for an update.
 
 - **A hundred and sixty placements have never been walked** — 33 from 2026-08-29 and 127 from 2026-09-01. `docs/CITY-TOP-UP-CHECK.md` is the

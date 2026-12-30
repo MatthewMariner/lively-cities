@@ -1,7 +1,7 @@
 # Runs what a contributor is asked to run before pushing, on a machine that has
 # never seen this repository before.
 #
-# Every test count this project quotes — the README badge, docs/SUBMISSION.md's
+# Every test count this project quotes — docs/DETAILS.md, docs/SUBMISSION.md's
 # checklist, and the guard in RegionDataLoaderTest that pins both against the
 # number of @Test methods — has until now rested on somebody's local run. So has
 # every claim the suite exists to defend. One clean-checkout build on push and on
@@ -50,6 +50,6 @@ jobs:
           java-version: '21'
           cache: gradle
 
-      # The same command the README's Development section tells a human to run.
+      # The same command docs/DETAILS.md's Development section tells a human to run.
       # Not `test`: `build` is what also compiles src/main the way the jar does.
       - run: ./gradlew build --no-daemon

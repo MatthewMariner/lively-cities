@@ -68,5 +68,5 @@ body:
     attributes:
       label: Before submitting
       options:
-        - label: I checked the [Known limitations](../../blob/main/README.md#known-limitations) section — some of this is documented behaviour
+        - label: I checked the [Known limitations](../../blob/main/docs/DETAILS.md#known-limitations) section — some of this is documented behaviour
           required: true

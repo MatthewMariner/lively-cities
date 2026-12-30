@@ -14,10 +14,10 @@ repositories {
 }
 
 // Pinned rather than 'latest.release' so a local build is reproducible and so the
-// version this project's docs quote (README, docs/SUBMISSION.md) is the version
+// version this project's docs quote (docs/DETAILS.md, docs/SUBMISSION.md) is the version
 // actually compiled and tested against, rather than whatever the hub happened to
 // resolve on the day somebody last ran a build. Bump deliberately after an OSRS
-// update, the same way the README's "After an OSRS update" runbook already asks:
+// update, the same way docs/DETAILS.md's "After an OSRS update" runbook already asks:
 // run ./gradlew test, then ./run-windows.sh --audit, then update the docs together
 // with this line. The Plugin Hub's own packager substitutes its own build.gradle
 // for `build=standard` submissions and always builds against its own resolved
@@ -68,6 +68,7 @@ tasks.named('test') {
 	//   docs/SET-PIECE-CHECK.md    SetPieceCheckTest, GrandExchangeStagingTest
 	//   docs/SEATING-CHECK.md      RegionDataLoaderTest
 	//   README.md                  RegionDataLoaderTest
+	//   docs/DETAILS.md            RegionDataLoaderTest
 	//   docs/SUBMISSION.md         RegionDataLoaderTest
 	//
 	// A test that reads a file the task does not declare is a test that does not
@@ -93,6 +94,9 @@ tasks.named('test') {
 		.withPathSensitivity(PathSensitivity.RELATIVE)
 	inputs.file(rootProject.file('README.md'))
 		.withPropertyName('readme')
+		.withPathSensitivity(PathSensitivity.RELATIVE)
+	inputs.file(rootProject.file('docs/DETAILS.md'))
+		.withPropertyName('details')
 		.withPathSensitivity(PathSensitivity.RELATIVE)
 	inputs.file(rootProject.file('docs/SUBMISSION.md'))
 		.withPropertyName('submission')

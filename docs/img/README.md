@@ -1,7 +1,8 @@
 # Screenshots
 
-The main README references five images that do not exist yet. Take them in-game and drop them
-here; the README has an HTML comment at each spot saying exactly what the shot should be.
+Images for the main README and [DETAILS.md](../DETAILS.md) that do not exist yet. Take them
+in-game and drop them here. The README has an HTML comment where `hero.png` and `panel.png` go;
+the others are for DETAILS.md.
 
 | File | Shot |
 |---|---|

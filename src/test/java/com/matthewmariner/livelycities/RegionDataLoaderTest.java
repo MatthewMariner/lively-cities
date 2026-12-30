@@ -346,13 +346,18 @@ public class RegionDataLoaderTest
 		assertEquals("the five flavours have to be the whole dataset", 744,
 			byType.values().stream().mapToInt(Integer::intValue).sum());
 		// 280 until the town strays (NOTICE item 20) added ten animals that stay put.
-		assertEquals("and the README's \"558 stand still\" is the two motionless flavours "
+		assertEquals("and the details page's \"558 stand still\" is the two motionless flavours "
 				+ "added together", 558,
 			byType.get(EntityType.StationaryCitizen) + byType.get(EntityType.ScriptedCitizen));
 	}
 
 	/**
-	 * <b>The test count the README and the submission checklist quote is the number of
+	 * <b>"The README" in this class means {@code docs/DETAILS.md} since 2026-12-30.</b> That
+	 * day the README became a short page for players and everything measured moved there
+	 * whole, so these tests followed the text. What the README itself still has to do is name
+	 * every city, which {@link #theReadmesPlaceTableIsTheDatasetItDescribes()} checks.
+	 *
+	 * <p><b>The test count the README and the submission checklist quote is the number of
 	 * tests there are.</b>
 	 *
 	 * <p>It sits here, in a class about the dataset, for one reason: the README is
@@ -395,17 +400,15 @@ public class RegionDataLoaderTest
 			}
 		}
 
-		String readme = new String(
-			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
+		String details = new String(
+			Files.readAllBytes(new File("docs/DETAILS.md").toPath()), StandardCharsets.UTF_8);
 		String submission = new String(
 			Files.readAllBytes(new File("docs/SUBMISSION.md").toPath()), StandardCharsets.UTF_8);
 
-		assertEquals("the README's badge", 1, count(readme,
-			"[![Tests](https://img.shields.io/badge/tests-" + tests + "-brightgreen)]"));
-		assertEquals("the README's \"every guard has been broken on purpose\" bullet",
-			1, count(readme, "- **" + tests + " tests**, and every guard"));
-		assertEquals("the README's build command comment",
-			1, count(readme, "# compile and run the " + tests + " tests"));
+		assertEquals("the details page's \"every guard has been broken on purpose\" bullet",
+			1, count(details, "- **" + tests + " tests**, and every guard"));
+		assertEquals("the details page's build command comment",
+			1, count(details, "# compile and run the " + tests + " tests"));
 		assertEquals("the submission checklist's Tests row",
 			1, count(submission, "| all green (" + tests + ") |"));
 	}
@@ -469,15 +472,15 @@ public class RegionDataLoaderTest
 		}
 
 		assertEquals("the settings this test knows about have to be the settings there are — "
-				+ "a new @ConfigItem belongs in the README first and in the map above second",
+				+ "a new @ConfigItem belongs in the details page first and in the map above second",
 			visibleConfigKeys(), documented.keySet());
 
-		String readme = new String(
-			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
+		String details = new String(
+			Files.readAllBytes(new File("docs/DETAILS.md").toPath()), StandardCharsets.UTF_8);
 		for (Map.Entry<String, String> entry : documented.entrySet())
 		{
-			assertEquals("the README's line about " + entry.getKey(),
-				1, count(readme, entry.getValue()));
+			assertEquals("the details page's line about " + entry.getKey(),
+				1, count(details, entry.getValue()));
 		}
 	}
 
@@ -626,11 +629,11 @@ public class RegionDataLoaderTest
 	@Test
 	public void theReadmesPlaceTableIsTheDatasetItDescribes() throws IOException
 	{
-		String readme = new String(
-			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
+		String details = new String(
+			Files.readAllBytes(new File("docs/DETAILS.md").toPath()), StandardCharsets.UTF_8);
 
-		Matcher row = Pattern.compile("\\| \\*\\*10 places\\*\\* \\| ([^|]+) \\|").matcher(readme);
-		assertTrue("the README has no ten-places row, and it is the headline table",
+		Matcher row = Pattern.compile("\\| \\*\\*10 places\\*\\* \\| ([^|]+) \\|").matcher(details);
+		assertTrue("the details page has no ten-places row, and it is the headline table",
 			row.find());
 
 		Map<String, Integer> declared = new TreeMap<>();
@@ -640,8 +643,16 @@ public class RegionDataLoaderTest
 			// "the Grand Exchange" in prose is "Grand Exchange" in City.getLabel(); the
 			// article is the README's grammar and not part of the name.
 			String label = place.group(1).trim().replaceFirst("^the ", "");
-			assertEquals("the README lists " + label + " twice", null,
+			assertEquals("the details page lists " + label + " twice", null,
 				declared.put(label, Integer.parseInt(place.group(2))));
+		}
+
+		String readme = new String(
+			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
+		for (City city : City.values())
+		{
+			assertEquals("rows for " + city.getLabel() + " in the README's own list of cities",
+				1, count(readme, "\n| **" + city.getLabel() + "** | "));
 		}
 
 		RegionDataLoader shipped = new RegionDataLoader(TestGson.injected());
@@ -658,9 +669,9 @@ public class RegionDataLoaderTest
 			total += entities;
 		}
 
-		assertEquals("the README has to name every city, or one could grow unnoticed",
+		assertEquals("the details page has to name every city, or one could grow unnoticed",
 			actual.keySet(), declared.keySet());
-		assertEquals("the README's per-city entity counts", actual, declared);
+		assertEquals("the details page's per-city entity counts", actual, declared);
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more;
 		// 364 until the four other water queues added 24 more; 388 until Ardougne's market
@@ -800,10 +811,10 @@ public class RegionDataLoaderTest
 			}
 		}
 
-		String readme = new String(
-			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
+		String details = new String(
+			Files.readAllBytes(new File("docs/DETAILS.md").toPath()), StandardCharsets.UTF_8);
 		assertEquals("the Known limitations aside about the five ScriptedCitizens", 1,
-			count(readme, "indistinguishable in behaviour from the " + stationary
+			count(details, "indistinguishable in behaviour from the " + stationary
 				+ " `StationaryCitizen`s"));
 	}
 
@@ -835,10 +846,10 @@ public class RegionDataLoaderTest
 		assertEquals("NOTICE's closing \"BSD-2 permits all N modifications\" sentence",
 			1, count(notice, "BSD-2 permits all " + word + " modifications"));
 
-		String readme = new String(
-			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
-		assertEquals("the README's own count, in its Credits section",
-			1, count(readme, word + " modifications we have made to their data"));
+		String details = new String(
+			Files.readAllBytes(new File("docs/DETAILS.md").toPath()), StandardCharsets.UTF_8);
+		assertEquals("the details page's own count, in its Credits section",
+			1, count(details, word + " modifications we have made to their data"));
 	}
 
 	/**
@@ -911,12 +922,12 @@ public class RegionDataLoaderTest
 		assertEquals("the seating walk's Ground Markers paragraph",
 			1, count(seatingCheck, total_word + " entries and not " + seated_word));
 
-		String readme = new String(
-			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
-		assertEquals("the README's own leaning-figure count in Known limitations",
-			1, count(readme, leaning_word + " more who *lean*"));
-		assertEquals("the README's own combined seating-walk total",
-			1, count(readme, total_word + " figures on"));
+		String details = new String(
+			Files.readAllBytes(new File("docs/DETAILS.md").toPath()), StandardCharsets.UTF_8);
+		assertEquals("the details page's own leaning-figure count in Known limitations",
+			1, count(details, leaning_word + " more who *lean*"));
+		assertEquals("the details page's own combined seating-walk total",
+			1, count(details, total_word + " figures on"));
 	}
 
 	private static final String[] ONES = {
