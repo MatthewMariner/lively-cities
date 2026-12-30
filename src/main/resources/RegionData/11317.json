@@ -44,7 +44,7 @@
             "examineText": "A cute dog.",
             "moveAnimation": "DogWalk",
             "wanderBoxBL": {
-                "x": 2826,
+                "x": 2827,
                 "y": 3441,
                 "plane": 0
             },
@@ -163,7 +163,7 @@
             "remarks": [],
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
-                "x": 2826,
+                "x": 2827,
                 "y": 3441,
                 "plane": 0
             },
@@ -220,7 +220,7 @@
                 "plane": 0
             },
             "wanderBoxTR": {
-                "x": 2853,
+                "x": 2852,
                 "y": 3437,
                 "plane": 0
             },
@@ -296,8 +296,8 @@
                 922
             ],
             "modelRecolorReplace": [
-                34484,
-                34502,
+                8472,
+                10543,
                 35908,
                 11146,
                 8481,
@@ -338,8 +338,8 @@
                 43072
             ],
             "modelRecolorReplace": [
-                34490,
-                34472,
+                14641,
+                24,
                 322,
                 8472
             ],
@@ -379,8 +379,8 @@
                 922
             ],
             "modelRecolorReplace": [
-                34462,
-                34480,
+                43420,
+                43313,
                 8481,
                 8472,
                 35908,
@@ -396,13 +396,13 @@
             ],
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
-                "x": 2821,
+                "x": 2822,
                 "y": 3437,
                 "plane": 0
             },
             "wanderBoxTR": {
                 "x": 2825,
-                "y": 3442,
+                "y": 3439,
                 "plane": 0
             },
             "uuid": "add20069-3536-4a4c-9e1c-a8db9a3d9d8a",
@@ -480,8 +480,8 @@
             "modelRecolorReplace": [
                 34213,
                 2524,
-                34490,
-                34472,
+                33,
+                8472,
                 4558,
                 13859
             ],
@@ -619,12 +619,12 @@
             ],
             "modelRecolorReplace": [
                 7187,
-                34472,
+                45,
                 7187,
                 7196,
                 7187,
                 37888,
-                34490,
+                8481,
                 5132,
                 5132,
                 5384,
@@ -706,8 +706,8 @@
                 10330
             ],
             "modelRecolorReplace": [
-                34490,
-                12845,
+                10405,
+                3980,
                 34472,
                 8070,
                 94
@@ -722,13 +722,13 @@
             ],
             "moveAnimation": "SmallDogWalk",
             "wanderBoxBL": {
-                "x": 2830,
+                "x": 2850,
                 "y": 3429,
                 "plane": 0
             },
             "wanderBoxTR": {
-                "x": 2833,
-                "y": 3432,
+                "x": 2852,
+                "y": 3431,
                 "plane": 0
             },
             "uuid": "add40040-42be-4f68-b127-5b6e8a73051d",
@@ -736,7 +736,7 @@
             "entityType": "WanderingCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2831,
+                "x": 2851,
                 "y": 3430,
                 "plane": 0
             },
@@ -871,8 +871,8 @@
                 43072
             ],
             "modelRecolorReplace": [
-                34490,
-                40496,
+                16540,
+                8472,
                 322,
                 8472
             ],
@@ -913,8 +913,8 @@
                 6798
             ],
             "modelRecolorReplace": [
-                34472,
-                34502,
+                3980,
+                12583,
                 40485,
                 39
             ],
@@ -1034,8 +1034,8 @@
             "modelRecolorReplace": [
                 34213,
                 2524,
-                34490,
-                1962,
+                43171,
+                45,
                 4558,
                 13859
             ],
@@ -1074,8 +1074,8 @@
                 6798
             ],
             "modelRecolorReplace": [
-                55072,
-                34502,
+                24,
+                9529,
                 40485,
                 39
             ],
@@ -1208,9 +1208,9 @@
                 6798
             ],
             "modelRecolorReplace": [
-                34462,
+                43420,
                 8472,
-                34480,
+                61,
                 2524,
                 1822
             ],

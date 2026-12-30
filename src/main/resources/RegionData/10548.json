@@ -115,11 +115,11 @@
                 8741
             ],
             "modelRecolorReplace": [
-                1950,
-                1965,
+                3980,
+                33,
                 99,
                 4558,
-                1965
+                33
             ],
             "idleAnimation": "HumanIdle"
         },

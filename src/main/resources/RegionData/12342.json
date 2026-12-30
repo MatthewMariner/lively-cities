@@ -669,7 +669,7 @@
                 "plane": 0
             },
             "wanderBoxTR": {
-                "x": 3107,
+                "x": 3104,
                 "y": 3503,
                 "plane": 0
             },
@@ -891,13 +891,13 @@
             "remarks": [],
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
-                "x": 3122,
-                "y": 3510,
+                "x": 3124,
+                "y": 3511,
                 "plane": 0
             },
             "wanderBoxTR": {
                 "x": 3127,
-                "y": 3514,
+                "y": 3513,
                 "plane": 0
             },
             "uuid": "add20017-6cee-4bd8-90a9-fcdb4266b585",

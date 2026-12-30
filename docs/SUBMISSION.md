@@ -32,7 +32,7 @@ against your pushed HEAD and shows the plugin as **outdated** the moment they di
 
 | Check | Command | Expected |
 |---|---|---|
-| Tests | `./gradlew clean test` | all green (806) |
+| Tests | `./gradlew clean test` | all green (807) |
 | Every new placement walked in game | `docs/CITY-TOP-UP-CHECK.md` · `docs/CITY-LIVERY-CHECK.md` · `docs/SET-PIECE-CHECK.md` · `docs/STRAY-CHECK.md` · `docs/MARKET-CHECK.md` · `docs/TOWNSFOLK-CHECK.md` · `docs/DRAYNOR-CHECK.md` | 49 + 133 markers imported, all 27 + 113 + 77 + 50 + 185 + 101 + 33 boxes ticked (the 77 set-piece tiles and routes and the 50 strays' tiles and wander boxes and the 185 nostalgia figures and the 101 townsfolk have been walked offline only) — **still outstanding** |
 | Offline dataset audit | *(part of the above)* | green |
 | No filesystem API in `src/main` | *(part of the above — `ShippedSourceTest`)* | green; see [below](#no-filesystem-writes-in-the-shipped-jar) |

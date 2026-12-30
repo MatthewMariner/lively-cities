@@ -140,12 +140,12 @@
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
                 "x": 3306,
-                "y": 3137,
+                "y": 3139,
                 "plane": 0
             },
             "wanderBoxTR": {
                 "x": 3311,
-                "y": 3142,
+                "y": 3141,
                 "plane": 0
             },
             "uuid": "add10002-1001-4b73-9e02-51ac8d3f6b24",

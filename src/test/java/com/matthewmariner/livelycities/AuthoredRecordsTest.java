@@ -1852,7 +1852,7 @@ public class AuthoredRecordsTest
 	@Test
 	public void theReworkNoticeTableMatchesWhatWasActuallyAdded() throws IOException
 	{
-		assertNoticeItemListsItsRecords("23", "\n 23. ", "\nBSD-2 permits", REWORK_MARKER, REWORKED);
+		assertNoticeItemListsItsRecords("23", "\n 23. ", "\n 24. ", REWORK_MARKER, REWORKED);
 	}
 
 	private static void assertNoticeItemListsItsRecords(String item, String from, String to,

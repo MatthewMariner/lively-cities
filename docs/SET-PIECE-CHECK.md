@@ -1337,9 +1337,8 @@ also passes `ct locs` with no named object on any tile of its lap.
 square has guards and knights who walk it; none of them is in the cache's map data, so
 whether one of them stands on, or walks through, a tile here is unknown. Players thieve
 from these stalls all day, and the shoppers stand where a thief would stand. All twenty
-wear Ardougne's livery (`docs/CITY-LIVERY-CHECK.md`), red at three lightnesses over red
-or white legs, which is the rule as the build holds it today; a calmer pass like the
-Grand Exchange's is a separate change.
+wore Ardougne's red until 2026-12-30, when fifteen of them went into plain clothes
+(issue #13, `docs/CITY-LIVERY-CHECK.md`).
 
 **What to look for.** Every shopper standing at a stall's open face rather than inside
 it, and facing it; the three at the north silk stall reading as a family (two at the

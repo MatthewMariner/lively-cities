@@ -878,7 +878,7 @@ public class EntitySceneTest
 	 * standing, not what the file asked for.
 	 */
 	@Test
-	public void exactlyThreeShippedWanderersPaceAcrossARegionBorder()
+	public void exactlyTwoShippedWanderersPaceAcrossARegionBorder()
 	{
 		RegionDataLoader loader = new RegionDataLoader(TestGson.injected());
 		int wanderers = 0;
@@ -914,22 +914,21 @@ public class EntitySceneTest
 		// 102 until the townsfolk and nostalgia scenes of 2026-12-30.
 		// 111 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("the shipped wander boxes", 119, wanderers);
-		assertEquals("wanderers pacing across a region border", 3, crossing.size());
-		assertTrue("and they are the three the comments name: " + crossing,
-			crossing.contains("Ava") && crossing.contains("Dark wizard")
-				&& crossing.contains("Zethrus"));
+		// 3 until "Dark wizard"'s box was cut short of a wall on 2026-12-30 (issue #14).
+		assertEquals("wanderers pacing across a region border", 2, crossing.size());
+		assertTrue("and they are these two: " + crossing,
+			crossing.contains("Ava") && crossing.contains("Zethrus"));
 	}
 
 	/**
-	 * Three of the 63 shipped wanderers have boxes that straddle a region border.
+	 * Two of the 119 shipped wanderers have boxes that straddle a region border.
 	 * Membership is pinned to the authored tile and does not follow the walk, so
 	 * neither of the two failure modes is reachable: the citizen cannot be listed
 	 * twice, and it cannot be left registered once its home region goes.
 	 *
-	 * <p>The fixture is the real one: "Dark wizard" is filed under 12853, stands
-	 * in 12852 and paces a box that spans both. Which three, and that there are
-	 * three, is counted from the shipped files by
-	 * {@link #exactlyThreeShippedWanderersPaceAcrossARegionBorder()}.
+	 * <p>The fixture is "Dark wizard" as he shipped until 2026-12-30: filed under 12853,
+	 * standing in 12852 and pacing a box that spans both. Which two do it now is counted from the shipped files by
+	 * {@link #exactlyTwoShippedWanderersPaceAcrossARegionBorder()}.
 	 */
 	@Test
 	public void aWandererWhoseBoxCrossesARegionBorderIsNeitherDoubledNorOrphaned()

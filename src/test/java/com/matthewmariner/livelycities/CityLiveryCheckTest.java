@@ -75,12 +75,13 @@ public class CityLiveryCheckTest
 	/**
 	 * The livery line, in both of the forms the document writes it.
 	 *
-	 * <p>Group 1 is the city and 2 the cut for a liveried figure; both are absent for an
+	 * <p>Group 1 is the city and 2 the cut for a liveried figure, the cut absent for one the
+	 * line calls {@code plain}; both are absent for an
 	 * Edgeville figure, whose line says {@code none} instead. Groups 3 and 4 are the
 	 * torso and legs words, group 5 the boots word where there is one.
 	 */
 	private static final Pattern LIVERY = Pattern.compile(
-		"Livery: (?:(\\w[\\w ]*?) cut (\\d) — torso `(\\d+)`, legs `(\\d+)`"
+		"Livery: (?:(\\w[\\w ]*?) (?:cut (\\d)|plain) — torso `(\\d+)`, legs `(\\d+)`"
 			+ "|none — donor's own colours, darkened)(?:; |, )?(?:boots `(\\d+)`)?");
 
 	private static final Pattern PLACED_NEAR = Pattern.compile(
@@ -187,6 +188,33 @@ public class CityLiveryCheckTest
 	 */
 	private static final TreeSet<Integer> NEUTRAL_TROUSERS = new TreeSet<>(
 		Arrays.asList(24, 45, 3980, 8472, 43420));
+
+	/**
+	 * Quiet tops for the cities in {@link #MIXED_CITIES}, each a {@code find 8741} colour
+	 * that at least four ordinary NPC definitions wear in the game's own cache (read
+	 * 2026-12-30): greys, olives, mosses, a slate and a khaki, none above saturation 2 and
+	 * none inside {@link CitizenEcho#isFlesh}'s gamut.
+	 */
+	private static final TreeSet<Integer> PLAIN_TOPS = new TreeSet<>(Arrays.asList(
+		33, 61, 8481, 8493, 9529, 10405, 10543, 12583, 14641, 16540, 43171, 43313));
+
+	/**
+	 * Cities where most people wear plain clothes and a minority the city's colours. The
+	 * player who opened issue #13 walked every city on 2026-12-07 and named these four, with
+	 * Draynor, which has no livery since it was reworked.
+	 */
+	private static final TreeSet<String> MIXED_CITIES = new TreeSet<>(Arrays.asList(
+		City.ARDOUGNE.getLabel(), City.CATHERBY.getLabel(),
+		City.GRAND_EXCHANGE.getLabel(), City.LUMBRIDGE.getLabel()));
+
+	/** @return whether this figure wears plain clothes in a city that mixes them in */
+	private static boolean isPlain(EntityDefinition record)
+	{
+		City city = City.of(record.getCityRegionId());
+		Integer torso = painted(record, TORSO_BASE);
+		return city != null && MIXED_CITIES.contains(city.getLabel())
+			&& torso != null && PLAIN_TOPS.contains(torso);
+	}
 
 	@Test
 	public void theChecklistNamesEveryLiveriedFigureExactlyOnce() throws IOException
@@ -465,6 +493,7 @@ public class CityLiveryCheckTest
 	{
 		TreeMap<String, EntityDefinition> ours = ours();
 		int liveried = 0;
+		int plain = 0;
 		int unliveried = 0;
 		int boots = 0;
 
@@ -490,7 +519,17 @@ public class CityLiveryCheckTest
 			}
 			else
 			{
-				liveried++;
+				if (livery.group(2) == null)
+				{
+					plain++;
+				}
+				else
+				{
+					liveried++;
+				}
+				assertEquals(entry.name + " is written up as " + livery.group()
+						+ ", and what it wears says otherwise",
+					isPlain(record), livery.group(2) == null);
 				assertNotNull(entry.name + " is in no city and claims a livery", city);
 				assertEquals(entry.name + "'s livery names the wrong city",
 					city.getLabel(), livery.group(1));
@@ -519,7 +558,9 @@ public class CityLiveryCheckTest
 			assertNotNull(entry.name + " has no legs slot", legs);
 		}
 
-		assertEquals("liveried figures", 95, liveried);
+		// 95 and none until 2026-12-30, when the mixed cities got plain clothes (issue #13).
+		assertEquals("figures in their city's colours", 61, liveried);
+		assertEquals("figures in plain clothes", 34, plain);
 		assertEquals("Edgeville's figures, which have no livery by design", 18, unliveried);
 		// 8 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("figures whose donor kit aimed at the boots base, so the pass had a "
@@ -604,7 +645,7 @@ public class CityLiveryCheckTest
 		{
 			Matcher livery = LIVERY.matcher(entry.body);
 			assertTrue(entry.name, livery.find());
-			if (livery.group(1) == null)
+			if (livery.group(2) == null)
 			{
 				continue;
 			}
@@ -643,6 +684,14 @@ public class CityLiveryCheckTest
 			Palette table = published.get(city.getLabel());
 			assertNotNull(name + " is in " + city + " and that city has no row in the "
 				+ "livery table", table);
+
+			if (isPlain(record))
+			{
+				assertTrue(name + " wears a plain top over " + painted(record, LEGS_BASE)
+						+ ", which is not one of the plain trousers " + NEUTRAL_TROUSERS,
+					NEUTRAL_TROUSERS.contains(painted(record, LEGS_BASE)));
+				continue;
+			}
 
 			int torso = painted(record, TORSO_BASE);
 			assertTrue(name + " wears " + describe(torso) + " on its torso, and " + city
@@ -712,8 +761,9 @@ public class CityLiveryCheckTest
 		// 31 until issue #13, when the Grand Exchange's four cuts became six: three shirt
 		// lightnesses over five plain trousers, so that no two of a group match. 33 until
 		// Draynor was reworked out of its livery on 2026-12-30 (NOTICE item 23).
+		// 29 until issue #13 put plain clothes on 34 of them later that day.
 		assertEquals("city-and-cut pairs, each of which has to name exactly one outfit",
-			29, outfitsByCut.size());
+			26, outfitsByCut.size());
 
 		TreeMap<String, Integer> cutCounts = new TreeMap<>();
 		for (String city : cutsByCity.keySet())
@@ -725,8 +775,8 @@ public class CityLiveryCheckTest
 		expected.put("Ardougne", 4);
 		expected.put("Catherby", 4);
 		expected.put("Falador", 4);
-		expected.put("Grand Exchange", 6);
-		expected.put("Lumbridge", 4);
+		expected.put("Grand Exchange", 4);
+		expected.put("Lumbridge", 3);
 		// Varrock's eight figures are three cuts. Its trim is measured and unworn —
 		// see VARROCKS_UNWORN_TRIM.
 		expected.put("Varrock", 3);
@@ -737,7 +787,7 @@ public class CityLiveryCheckTest
 	 * <b>Ardougne's market square wears Ardougne's livery.</b> The twenty set-piece figures
 	 * in {@code 10547.json} (issue #8) are {@code add3} records, so nothing above measures
 	 * them: every rule in this class reads the {@code add2} records this document lists.
-	 * They were dressed by Ardougne's rule as it stands, and this holds them to it, against
+	 * They were dressed by Ardougne's rule, and this holds the ones not in plain clothes to it, against
 	 * the same published table row: a torso that shares Ardougne's torso hue and
 	 * saturation, and legs that share its legs hue and saturation or are its trim exactly.
 	 * When Ardougne gets a calmer rule, as the Grand Exchange did, this is the test that
@@ -766,9 +816,14 @@ public class CityLiveryCheckTest
 			}
 		}
 
-		assertEquals("market figures off Ardougne's livery", new ArrayList<String>(),
-			ardougneLiveryOffences(market, ardougne));
-		assertEquals("market figures measured", 20, market.size());
+		// Fifteen of the twenty have worn plain clothes since 2026-12-30 (issue #13).
+		int all = market.size();
+		market.values().removeIf(worn -> PLAIN_TOPS.contains(worn[0])
+			&& NEUTRAL_TROUSERS.contains(worn[1]));
+		assertEquals("market figures in neither Ardougne's livery nor plain clothes",
+			new ArrayList<String>(), ardougneLiveryOffences(market, ardougne));
+		assertEquals("market figures measured", 20, all);
+		assertEquals("and the ones still in Ardougne's colours", 5, market.size());
 
 		// The rule fires, one way at a time.
 		Palette table = new Palette(1965, 1950, 99);
@@ -902,6 +957,51 @@ public class CityLiveryCheckTest
 			assertTrue(what + " " + describe(colour) + " is worn by " + use.get(colour)
 					+ " of " + total + ", more than a third of the city in one colour",
 				use.get(colour) * 3 <= total);
+		}
+	}
+
+	/**
+	 * <b>In a mixed city, the city's colour is worn by a minority of everybody.</b>
+	 *
+	 * <p>Issue #13 again, after the first calmer pass: a player walked every city and found
+	 * Ardougne red, Catherby light blue, the Grand Exchange purple and Lumbridge blue
+	 * wherever they looked. The rules above only measure the {@code add2} records, and most
+	 * of Ardougne's red was on set pieces and townsfolk, so this one asks every everyday
+	 * citizen of the four with a torso slot, whichever pass added them.
+	 */
+	@Test
+	public void theCityColourIsWornByAMinorityInTheMixedCities() throws IOException
+	{
+		TreeMap<String, Palette> published = published();
+		TreeMap<String, Integer> dressed = new TreeMap<>();
+		TreeMap<String, Integer> inColour = new TreeMap<>();
+		for (EntityDefinition entity : shipped())
+		{
+			City city = City.of(entity.getCityRegionId());
+			Integer torso = painted(entity, TORSO_BASE);
+			if (!entity.getType().isCitizen() || entity.isNostalgia() || torso == null
+				|| city == null || !MIXED_CITIES.contains(city.getLabel()))
+			{
+				continue;
+			}
+			dressed.merge(city.getLabel(), 1, Integer::sum);
+			if (sameShade(torso, published.get(city.getLabel()).torso))
+			{
+				inColour.merge(city.getLabel(), 1, Integer::sum);
+			}
+		}
+
+		TreeMap<String, Integer> expected = new TreeMap<>();
+		expected.put(City.ARDOUGNE.getLabel(), 19);
+		expected.put(City.CATHERBY.getLabel(), 8);
+		expected.put(City.GRAND_EXCHANGE.getLabel(), 5);
+		expected.put(City.LUMBRIDGE.getLabel(), 6);
+		assertEquals("figures in their city's colour", expected, inColour);
+		for (String city : inColour.keySet())
+		{
+			assertTrue(inColour.get(city) + " of " + dressed.get(city) + " in " + city
+					+ " wear the city's colour, which reads as a uniform",
+				inColour.get(city) * 5 <= dressed.get(city) * 2);
 		}
 	}
 
@@ -1076,7 +1176,7 @@ public class CityLiveryCheckTest
 					mirrored.add(record.getName());
 				}
 			}
-			else if (city == City.LUMBRIDGE)
+			else if (city == City.LUMBRIDGE && !isPlain(record))
 			{
 				lumbridgeTorsos++;
 				assertEquals(record.label() + " is a Lumbridge figure whose torso is not "
@@ -1089,7 +1189,8 @@ public class CityLiveryCheckTest
 		}
 
 		assertEquals("Falador's liveried figures", 16, faladorTorsos);
-		assertEquals("Lumbridge's", 14, lumbridgeTorsos);
+		// 14 until eight of them went into plain clothes on 2026-12-30 (issue #13).
+		assertEquals("Lumbridge's", 6, lumbridgeTorsos);
 		assertEquals("the cut-3 records whose trim is half the outfit",
 			new TreeSet<>(Arrays.asList(
 				"Berengar", "Editha", "Lisbeth", "Peveril")), mirrored);

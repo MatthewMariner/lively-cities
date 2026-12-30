@@ -281,7 +281,7 @@ pinned.
       Examine: "He keeps to the lane behind the bank on the grounds that people there carry sandwiches."
       Part: none
       Walk: `ct walk 3108,3242,0` STANDABLE, open edges N E S W (2026-12-06)
-      Box: `3106, 3241` to `3109, 3243`, 12 tiles, every one `ct walk` STANDABLE (2026-12-06)
+      Box: `3107, 3241` to `3109, 3243`, 9 tiles, every one `ct walk` STANDABLE (2026-12-30)
       Look: Stray dog 3829 (models 18168, 18169, 18167; recolour 33, 49, 24 to 6546, 6556, 6538), chocolate brown; DogIdle / DogWalk
       Where: Small grass court east of the bank between oak and hedge; not on any street.
 
@@ -444,14 +444,14 @@ pinned.
       Look: Stray dog 3829 (models 18168, 18169, 18167; recolour 33, 49, 24 to 7592, 7604, 7708), tan; DogIdle / DogWalk
       Where: Courtyard between the bank and the dock, beside the crate at 2805,3431.
 
-- [ ] **Haddock** — `2831, 3430, 0` facing south
+- [ ] **Haddock** — `2851, 3430, 0` facing south
       uuid `add40040-42be-4f68-b127-5b6e8a73051d`
       Examine: "Smells faintly of fish and is proud of it."
       Part: none
-      Walk: `ct walk 2831,3430,0` STANDABLE, open edges N E S W (2026-12-06)
-      Box: `2830, 3429` to `2833, 3432`, 16 tiles, every one `ct walk` STANDABLE (2026-12-06)
+      Walk: `ct walk 2851,3430,0` STANDABLE, open edges N E S W (2026-12-30)
+      Box: `2850, 3429` to `2852, 3431`, 9 tiles, every one `ct walk` STANDABLE (2026-12-30)
       Look: Chihuahua 16544 (models 61974), the model's own coat; SmallDogIdle / SmallDogWalk
-      Where: Sand and stones along the river's edge below the fishing shop, clear of the rocks at 2835,3431.
+      Where: Dry sand on the eastern beach. He shipped at 2831,3430, which is sea: the collision map calls it standable (issue #14).
 
 - [ ] **Toffee** — `2827, 3438, 0` facing north
       uuid `add40041-7138-49ca-b025-4b98abbf801c`
