@@ -124,7 +124,8 @@ public class BodySlotLintTest
 		// adults on whole copies of shipped kits.
 		// 301 until the nostalgia markets (NOTICE item 21): seven kits in dragon, four in trimmed rune.
 		// 312 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("kit-built human citizens the rule was asked about", 445, checked);
+		// 445 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("kit-built human citizens the rule was asked about", 438, checked);
 	}
 
 	/**
@@ -227,7 +228,8 @@ public class BodySlotLintTest
 		// one coat slot is asked about too. He paints it 6312, not the skin base.
 		// 744 until the nostalgia markets (NOTICE item 21): their eleven kits aim 17 more.
 		// 761 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("kit-base recolour slots the rule was asked about", 1114, slotsAsked);
+		// 1114 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("kit-base recolour slots the rule was asked about", 1089, slotsAsked);
 	}
 
 	/**
@@ -356,7 +358,8 @@ public class BodySlotLintTest
 		// Ardougne's market square (issue #8, 2026-12-05): its twenty aim one apiece too.
 		// 272 until the nostalgia markets (NOTICE item 21): three of their kits wear plain trousers.
 		// 275 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("legs-base recolour slots the rule was asked about", 394, slotsAsked);
+		// 394 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("legs-base recolour slots the rule was asked about", 385, slotsAsked);
 	}
 
 	/**
@@ -533,8 +536,9 @@ public class BodySlotLintTest
 		expected.put("Catherby", 8);
 		// 6, 4, 13 and 13 for the four below that moved on 2026-12-30: the woodcutters' kit
 		// (six in Draynor, three in Seers' Village) and dragon or trimmed rune platelegs.
-		expected.put("Draynor", 12);
-		expected.put("Edgeville", 6);
+		// Those two were 12 and 6 until later that day (NOTICE item 23).
+		expected.put("Draynor", 17);
+		expected.put("Edgeville", 8);
 		expected.put("Falador", 14);
 		expected.put("Grand Exchange", 5);
 		expected.put("Lumbridge", 14);
@@ -550,8 +554,9 @@ public class BodySlotLintTest
 		// until the markets (NOTICE item 21) added eight in dragon or rune platelegs, which
 		// are coloured on the armour's own bases.
 		// 99 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 113 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("citizens carrying a leg model that no recolour pair aims at, so "
-			+ "neither rule above has an opinion about their colour", 113, blind);
+			+ "neither rule above has an opinion about their colour", 120, blind);
 		assertEquals("and the city they are in, because Lumbridge's eight are the ones "
 			+ "the 2026-08-31 report was about", expected, byCity);
 		// The eight, and since the town strays (2026-12-06) Lumbridge's five strays too.
@@ -646,8 +651,9 @@ public class BodySlotLintTest
 		// 14 until the town strays (NOTICE item 20): "Squeak", Ardougne's rat, paints his
 		// model's fur colour 8741 (which is the kit torso base's number, not a torso) a rat
 		// brown, 6312 (hue 6, saturation 1, lightness 40).
+		// 15 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("torso slots painted a flesh-gamut colour — tan and leather jerkins, "
-			+ "left alone deliberately", 15, torso);
+			+ "left alone deliberately", 16, torso);
 		// 27 until "Maud" was re-based: her old kit had no hair slot, her new one paints
 		// the hair 5904, a dark brown, which is what hair is. Nobody was repainted.
 		// 28 until "Corliss" was re-based on 2026-10-15 onto "Eugene"'s kit, rotated so
@@ -924,15 +930,17 @@ public class BodySlotLintTest
 		// 2026-12-05) adds twenty kit-built adults and nothing else (301 of the 408). The
 		// town strays (NOTICE item 20, 2026-12-06) add fifty animals, none of them on the
 		// human skeleton (90), and no kit-built human (still 301, now of the 458).
-		assertEquals("citizens that are not on the human skeleton", 90, notOnTheHumanRig);
+		// 90 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("citizens that are not on the human skeleton", 102, notOnTheHumanRig);
 		assertEquals("citizens that are one whole-body mesh rather than a kit", 5, wholeFigure);
 		// 312 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("leaving the citizens the rule is asked about", 445, checked);
+		// 445 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("leaving the citizens the rule is asked about", 438, checked);
 		// 408 until the town strays (NOTICE item 20) added 50 animals.
 		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
 		// 547 until the townsfolk and nostalgia scenes of 2026-12-30.
 		assertEquals("and the five have to be the whole shipped dataset",
-			744, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
+			749, scenery + dressedFromAnNpc + notOnTheHumanRig + wholeFigure + checked);
 	}
 
 	/**
@@ -1006,8 +1014,9 @@ public class BodySlotLintTest
 		// since the town strays (NOTICE item 20) brought thirteen animal bodies, each with a
 		// measured row in BodySlots (seven LEGS and FEET, six FEET only).
 		// 342 until the markets (NOTICE item 21) brought eleven armour and weapon models.
+		// 353 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("the distinct-model-id figure this table is written against",
-			353, shippedIds.size());
+			362, shippedIds.size());
 		assertEquals("every shipped model id has a row and the table has no row for "
 				+ "anything else", shippedIds, BodySlots.classified());
 
@@ -1021,13 +1030,16 @@ public class BodySlotLintTest
 		// which reaches the ground.
 		// 156, 144 and 29 until the nostalgia markets (NOTICE item 21): legs and boots; six pieces of
 		// armour and headgear; a whip and two shields.
-		assertEquals("model ids that fill at least one slot", 158, fillsASlot.size());
+		// 158 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("model ids that fill at least one slot", 164, fillsASlot.size());
 		assertEquals("body geometry that fills none of the three", 150, BodySlots.NO_SLOT.size());
 		assertEquals("held props", 32, BodySlots.HELD_PROP.size());
-		assertEquals("whole-body meshes", 13, BodySlots.WHOLE_FIGURE.size());
+		// 13 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("whole-body meshes", 16, BodySlots.WHOLE_FIGURE.size());
 		// 342 until the markets (NOTICE item 21) brought eleven armour and weapon models.
-		assertEquals("and the four kinds have to be the 353",
-			353, fillsASlot.size() + BodySlots.NO_SLOT.size()
+		// 353 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("and the four kinds have to be the 362",
+			362, fillsASlot.size() + BodySlots.NO_SLOT.size()
 				+ BodySlots.HELD_PROP.size() + BodySlots.WHOLE_FIGURE.size());
 
 		assertTrue("a model cannot both fill a slot and fill none",
@@ -1187,7 +1199,8 @@ public class BodySlotLintTest
 		// the same; 301 since Ardougne's market square's twenty (issue #8), the same.
 		// 301 until the nostalgia markets (NOTICE item 21): seven kits in dragon, four in trimmed rune;
 		// 312 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("kit-built human citizens the rule was asked about", 445, checked);
+		// 445 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("kit-built human citizens the rule was asked about", 438, checked);
 	}
 
 	/**
@@ -1273,7 +1286,8 @@ public class BodySlotLintTest
 			+ "list", KNOWN_MEN_UNDER_THE_FEMALE_HEAD, found);
 		// 301 until the nostalgia markets (NOTICE item 21): seven kits in dragon, four in trimmed rune.
 		// 312 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("kit-built human citizens the rule was asked about", 445, checked);
+		// 445 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("kit-built human citizens the rule was asked about", 438, checked);
 	}
 
 	/**
@@ -1307,9 +1321,10 @@ public class BodySlotLintTest
 
 	/**
 	 * Citizens under a female head: 89 as of the issue #9 repair, 98 since the nine women
-	 * of Ardougne's market square (issue #8, 2026-12-05), 143 since 2026-12-30. See the test below.
+	 * of Ardougne's market square (issue #8, 2026-12-05), 143 and then
+	 * 141 since 2026-12-30. See the test below.
 	 */
-	private static final int WOMEN_CHECKED = 143;
+	private static final int WOMEN_CHECKED = 141;
 
 	/**
 	 * <b>No shipped woman is missing her chin.</b> A kit-built citizen that wears a female
@@ -1385,8 +1400,9 @@ public class BodySlotLintTest
 			WOMEN_CHECKED, women);
 		// 79 given it in the issue #9 repair, and the nine women of Ardougne's market
 		// square (issue #8), who were authored with it, as were the 45 of 2026-12-30.
+		// 133 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("of them, the ones wearing the chin piece 437",
-			133, wearing437);
+			131, wearing437);
 	}
 
 	/**
@@ -1572,7 +1588,8 @@ public class BodySlotLintTest
 		// (issue #8, 2026-12-05): eight of its twenty re-deal the face, each inside the
 		// gamut and above the floor.
 		// 102 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("face slots the rule was asked about", 144, slotsAsked);
+		// 144 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("face slots the rule was asked about", 146, slotsAsked);
 
 		// The measurement the floor rests on, taken from the data on every run so that it
 		// cannot be a number in a javadoc that stopped being true. See
@@ -1991,7 +2008,7 @@ public class BodySlotLintTest
 		// market square added 20 more (issue #8).
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
 		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
-		assertEquals("the whole shipped roster", 744, out.size());
+		assertEquals("the whole shipped roster", 749, out.size());
 		return out;
 	}
 }

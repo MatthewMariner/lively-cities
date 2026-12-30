@@ -39,7 +39,7 @@ install. Then walk into Varrock.
 | **Al Kharid** | Bank regulars, furnace gossip and a lizard. |
 | **Catherby** | Beach regulars, cooks and gulls. |
 | **Seers' Village** | New. The bank, the street and the inn. |
-| **Draynor** | The ghost tour, the market and a lot of garlic. |
+| **Draynor** | The ghost tour, the market and a lot of garlic. Count the sheep. |
 | **Edgeville** | Locals who live next to the Wilderness and have opinions about it. |
 | **Grand Exchange** | People with places to be, walking laps. |
 
@@ -61,13 +61,14 @@ The Nostalgia update is live, and the old days are back.
 They are not real players, you can't trade with them, and Examine says so on every one. The PK
 crowd stays away on PvP worlds. Rather have the present day? Untick **Nostalgia scenes**.
 
-For the full effect, turn on **Flashing nostalgia text** as well.
+Text flashing too much? Untick **Flashing nostalgia text**.
 
 ## Make it yours
 
 - **Crowd density** goes from `Sparse` to `Crowded`.
 - **Every city has its own checkbox**, so you can keep Varrock busy and Lumbridge quiet.
 - **Too chatty?** Slow the talking down, shorten its range, or turn overhead text off.
+- **Want them on the minimap?** Tick **Minimap dots**.
 - **Don't like someone?** Right-click them and choose **Hide** or **Mute**. The side panel
   lists everyone you have hidden or muted, so you can bring back just one.
 

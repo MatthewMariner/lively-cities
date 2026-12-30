@@ -779,7 +779,8 @@ public class RenderPolicyTest
 		// wanderer into a walker on the ring round its arches.
 		// 62 until the town strays (NOTICE item 20) added 40 wanderers.
 		// 102 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("the shipped dataset has 111 wandering citizens", 111, boxes.size());
+		// 111 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the shipped dataset has 111 wandering citizens", 119, boxes.size());
 
 		assertTrue("worst misfiling " + worstMisfiling + " (" + misfiledWhere
 				+ ") exceeds the " + allowance + "-tile overhang allowance",

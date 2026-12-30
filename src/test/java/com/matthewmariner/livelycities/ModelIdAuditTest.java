@@ -118,7 +118,8 @@ public class ModelIdAuditTest
 		// 440 and 18 until the nostalgia markets (NOTICE item 21): eleven sellers in dragon
 		// and trimmed rune from model ids, 78 figures from a composition.
 		// 451 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("entities dressed from raw model ids", 584, fromModelIds);
+		// 584 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("entities dressed from raw model ids", 589, fromModelIds);
 		// 96 until the townsfolk and nostalgia scenes of 2026-12-30.
 		assertEquals("entities dressed from an NPC appearance", 160, fromNpcAppearance);
 	}
@@ -279,10 +280,11 @@ public class ModelIdAuditTest
 	public void theDistinctModelIdFigureIsPinned()
 	{
 		// 342 until the markets (NOTICE item 21) brought eleven armour and weapon models.
+		// 353 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("distinct model ids across the shipped dataset — see the L0 audit in "
 				+ "plans/osrs-lively-cities.md; a change here means the durability tooling's "
 				+ "input list changed and should be re-reviewed",
-			353, ShippedModelIds.distinct().size());
+			362, ShippedModelIds.distinct().size());
 	}
 
 	/**

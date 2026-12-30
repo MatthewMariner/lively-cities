@@ -14,7 +14,7 @@ The files under src/main/resources/RegionData/ are derived from that project's
 region data (format version 0.8). Redistribution of those files retains the
 copyright notice above as the BSD 2-Clause License requires.
 
-They are no longer byte-identical to upstream, in twenty-two ways.
+They are no longer byte-identical to upstream, in twenty-three ways.
 
   1. Only a subset ships. This plugin carried 45 of their region files; as of
      2026-08-24 it carries 27, covering nine places. The other eighteen files —
@@ -171,11 +171,13 @@ They are no longer byte-identical to upstream, in twenty-two ways.
 
          grep '"uuid": "add1' src/main/resources/RegionData/*.json
 
-     returns exactly these thirty-three and nothing else. That claim is not left to
+     returned exactly these thirty-three. It returns twenty-seven since 2026-12-30, when
+     the six in Draynor village went home or were reworked under a new marker (item 23);
+     the table lists the twenty-seven. That claim is not left to
      this file to keep true:
      src/test/java/com/matthewmariner/livelycities/AuthoredRecordsTest.java reads
      the table below straight out of this NOTICE and checks it against the shipped
-     data, so a thirty-fourth record, or a moved one, fails the build.
+     data, so a twenty-eighth record, or a moved one, fails the build.
 
      Where they went:
 
@@ -187,7 +189,6 @@ They are no longer byte-identical to upstream, in twenty-two ways.
        11828   4   Falador park            Alwin, Berta, Dunstan, Nessa
        11829   1   North of Falador        Marta
        12083   1   The cabbage field       Tobias
-       12338   6   Draynor village         Bram, Odell, Corliss, Maud, Perrin, Hollis
        12340   2   Draynor Manor grounds   Marlow, Cuthbert
        13105   3   Al Kharid goat pen      Tarik, Nadir, Halima
        13106   2   North of the toll gate  Fahd, Reza
@@ -544,10 +545,12 @@ They are no longer byte-identical to upstream, in twenty-two ways.
 
          grep '"uuid": "add2' src/main/resources/RegionData/*.json
 
-     returns exactly these one hundred and twenty-seven and nothing else.
+     returned exactly these one hundred and twenty-seven. It returns one hundred and
+     thirteen since 2026-12-30, when Draynor's fourteen went home or were reworked under a
+     new marker (item 23); the table lists the hundred and thirteen.
      src/test/java/com/matthewmariner/livelycities/AuthoredRecordsTest.java reads
      the table below out of this NOTICE and checks it against the shipped data, so a
-     hundred and twenty-eighth record, or a moved one, fails the build.
+     hundred and fourteenth record, or a moved one, fails the build.
 
      Where they went:
 
@@ -560,8 +563,6 @@ They are no longer byte-identical to upstream, in twenty-two ways.
        11828   11   Falador park and church       Aymer, Godric, Isolde, Ranulf, Editha, Osbert, Amice, Thurstan, Sybilla, Gervase, Adela
        11829   2   North of Falador              Hamon, Eudo
        12083   2   The cabbage field             Rowan, Berengar
-       12338   11   Draynor village               Nettie, Corbin, Wilda, Bertram, Hessa, Orrick, Lark, Mabb, Rushen, Gorse, Thistle
-       12340   3   Draynor Manor grounds         Pell, Sowerby, Bryn
        12342   18   Edgeville                     Gorm, Sable, Hesk, Rand, Vorn, Dagg, Mirek, Ysolde, Brack, Krell, Torvig, Sefa, Ulf, Rask, Nimm, Bregg, Halla, Sten
        12594   3   West of the Lumbridge road    Symon, Alys, Peveril
        12595   2   The Lumbridge swamp road      Hulda, Doggett
@@ -1367,7 +1368,39 @@ They are no longer byte-identical to upstream, in twenty-two ways.
      and boxes were checked offline as item 21's were; none has been walked in game.
      docs/TOWNSFOLK-CHECK.md is the list for doing that.
 
-BSD-2 permits all twenty-two modifications, the subsetting at item 1 included — this
+ 23. Draynor was reworked on 2026-12-30, and twelve new figures were added there, in
+     Edgeville and in Catherby. They are ours, not theirs. Every uuid begins with "add7", so
+
+       grep -l '"add7' src/main/resources/RegionData/*.json
+
+     names the files. They are, by region file:
+
+       11317   1   Catherby shore          Retired river troll
+       12338   16   Draynor village         Bram, Odell, Corliss, Perrin, Nettie, Corbin, Wilda, Bertram, Orrick, Gorse, Thistle, Unusual sheep, Barrel, Crate, Short businessman, Tree spirit
+       12340   2   Draynor Manor           Pell, Bryn
+       12342   6   Edgeville bank          Acorn, Chestnut, Clover, Henrietta, Soot, Puddle
+
+     Thirteen of the twenty-five are townsfolk of items 8 and 12 with a new tile, and most
+     of them with new clothes and something to do: they had stood about in one livery, two
+     inside a house and one leaning on nothing. Their old records are gone, and so are seven
+     more that had no job at all (Maud, Hollis, Hessa, Lark, Mabb, Rushen and Sowerby). Seven
+     figures of items 14 and 20 kept their records and were edited: Ralf, Mirabel, Tibby,
+     Simkin and Herve wear something else, Ysmay moved to the jail she talks about, and the
+     dog Crumb came in off the sea. Cuthbert (item 8) turned to face the manor. No record of
+     theirs was touched.
+
+     The other twelve are new. Four are penguins in disguise at Draynor: the real pair in a
+     sheep's fleece (NPC 731, models 14084 and 14085), the real agent in a red tie (model
+     21552), and two of ours, the game's penguin (21547) inside the game's barrel (8232) and
+     crate (2141). The Tree spirit by the willows is NPC 1861 (model 2856) and the Retired
+     river troll on Catherby's beach is NPC 6732 (model 3752), each in the game's colours.
+     Edgeville's six are two squirrels, a rabbit (23901), a chicken, a rat and a frog (6947).
+     That is nine model ids new to the dataset, which makes 362, and seven animations new to
+     the table below. All twenty-five carry "noEcho": true. The names, lines and examine text
+     are ours. The tiles and boxes were checked offline as item 21's were; none has been
+     walked in game. docs/DRAYNOR-CHECK.md is the list for doing that.
+
+BSD-2 permits all twenty-three modifications, the subsetting at item 1 included — this
 note exists so nobody assumes the vendored data still matches the source it came
 from, or that what ships here is all of what they published.
 
@@ -1375,7 +1408,7 @@ The animation name -> id table in
 src/main/java/com/matthewmariner/livelycities/LivelyAnimation.java is likewise
 derived from that project (its AnimationID enum), because the region data
 addresses animations by those exact names — the names are part of the data
-format, not an implementation choice. Thirty-four constants in it are not theirs, each
+format, not an implementation choice. Forty-one constants in it are not theirs, each
 added because their table had no name for something a record here needed:
 
   HumanLeanReady    916    AnimationID.HUMAN_LEAN_READY
@@ -1412,6 +1445,13 @@ added because their table had no name for something a record here needed:
   DuckWalk          6819   AnimationID.DUCK_REWORK_WALK
   LizardIdle        2774   AnimationID.SLAYER_LIZARD_READY
   LizardWalk        2775   AnimationID.SLAYER_LIZARD_WALK
+  ThingIdle         3569   AnimationID.THE_THING_READY
+  ThingWalk         3568   AnimationID.THE_THING_WALK
+  TreeSpiritIdle    96     AnimationID.DRYHAD_READY
+  RabbitIdle        6089   AnimationID.RABBIT_UPDATE_READY
+  RabbitWalk        6088   AnimationID.RABBIT_UPDATE_WALK
+  FrogIdle          1796   AnimationID.GIANT_FROG_READY
+  FrogWalk          1797   AnimationID.GIANT_FROG_WALK
 
 The first four were added as standing poses for the cameo records above (MrCream
 no longer leans, and HumanLeanReady is now the townsfolk's); the next three are
@@ -1429,7 +1469,8 @@ rather than the player's; the Falador protest's cannon plays them in that order 
 (modification 19), each the one the game itself gives the NPC whose body the stray
 wears: a crow standing between hops, the 2018 dog rig's stand and walk for the
 small dogs, a rat's walk, a seagull's and a duck's stand on land and the waddle they
-share, and a small lizard's stand and walk. Every one is used by a record that ships.
+share, and a small lizard's stand and walk. The last seven are modification 23's, each the stand or
+walk of the NPC whose body the figure wears. Every one is used by a record that ships.
 
 Nothing was removed from that table when the eighteen region files went. It is a
 name -> id mapping transcribed from theirs, and a name means what it meant whether

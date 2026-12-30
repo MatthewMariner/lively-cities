@@ -125,7 +125,8 @@ public class PanelModelTest
 
 		assertEquals("a city with nothing up says so", 0, row(model, City.CATHERBY).getActive());
 		// 30 until the townsfolk of 2026-12-30, 51 until the nostalgia scenes were on by default.
-		assertEquals("but still knows its roster", 65, row(model, City.CATHERBY).getCitizens());
+		// 65 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("but still knows its roster", 66, row(model, City.CATHERBY).getCitizens());
 	}
 
 	/**

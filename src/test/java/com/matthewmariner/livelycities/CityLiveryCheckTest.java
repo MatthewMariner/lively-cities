@@ -48,12 +48,12 @@ public class CityLiveryCheckTest
 	/** The uuid prefix the livery pass's records carry; {@link AuthoredRecordsTest} owns it. */
 	private static final String MARKER = "add2";
 
-	private static final int FIGURES = 127;
+	private static final int FIGURES = 113;
 	/**
 	 * Wander boxes among the 127. Twelve until 2026-10-15, when the Grand Exchange's
 	 * re-staging put Deverell on a route round the arches and his box went.
 	 */
-	private static final int NEW_BOXES = 11;
+	private static final int NEW_BOXES = 10;
 
 	/** Ground Markers' own colour strings, as the block spells them. */
 	private static final String YELLOW = "#FFFFFF00";
@@ -519,10 +519,11 @@ public class CityLiveryCheckTest
 			assertNotNull(entry.name + " has no legs slot", legs);
 		}
 
-		assertEquals("liveried figures", 109, liveried);
+		assertEquals("liveried figures", 95, liveried);
 		assertEquals("Edgeville's figures, which have no livery by design", 18, unliveried);
+		// 8 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("figures whose donor kit aimed at the boots base, so the pass had a "
-			+ "boot slot to repaint", 8, boots);
+			+ "boot slot to repaint", 7, boots);
 	}
 
 	/**
@@ -621,7 +622,7 @@ public class CityLiveryCheckTest
 				.add(livery.group(2));
 		}
 
-		assertEquals("cities with a livery", 8, byCity.size());
+		assertEquals("cities with a livery", 7, byCity.size());
 
 		// Every record wears its own city's PUBLISHED colours, read out of the livery
 		// table rather than off the entries, so a document edited into agreeing with a
@@ -665,7 +666,7 @@ public class CityLiveryCheckTest
 					+ "and every other cut moves the lightness of the legs and nothing else",
 				sameShade(legs, table.legs) || legs == table.trim);
 		}
-		assertEquals("liveried records measured against the published table", 109, measured);
+		assertEquals("liveried records measured against the published table", 95, measured);
 
 		// And no two cities' sets overlap. The trim white 99 is not in any of these
 		// sets on its own — it reaches them only as a cut-3 leg colour — so this is
@@ -709,9 +710,10 @@ public class CityLiveryCheckTest
 				1, cutsByOutfit.get(outfit).size());
 		}
 		// 31 until issue #13, when the Grand Exchange's four cuts became six: three shirt
-		// lightnesses over five plain trousers, so that no two of a group match.
+		// lightnesses over five plain trousers, so that no two of a group match. 33 until
+		// Draynor was reworked out of its livery on 2026-12-30 (NOTICE item 23).
 		assertEquals("city-and-cut pairs, each of which has to name exactly one outfit",
-			33, outfitsByCut.size());
+			29, outfitsByCut.size());
 
 		TreeMap<String, Integer> cutCounts = new TreeMap<>();
 		for (String city : cutsByCity.keySet())
@@ -722,7 +724,6 @@ public class CityLiveryCheckTest
 		expected.put("Al Kharid", 4);
 		expected.put("Ardougne", 4);
 		expected.put("Catherby", 4);
-		expected.put("Draynor", 4);
 		expected.put("Falador", 4);
 		expected.put("Grand Exchange", 6);
 		expected.put("Lumbridge", 4);
@@ -1285,9 +1286,11 @@ public class CityLiveryCheckTest
 			}
 		}
 
-		assertEquals("entries anchored to a tile upstream authored", 72, proven);
+		// 72 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("entries anchored to a tile upstream authored", 70, proven);
+		// 55 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("entries anchored to a record that has never been walked either",
-			55, unwalked);
+			43, unwalked);
 	}
 
 	/**
@@ -1414,8 +1417,8 @@ public class CityLiveryCheckTest
 		assertEquals("the reach table has to have a row per far figure", measured.size(), rows);
 		assertEquals("the reach table and the measurement have to be the same set and the "
 			+ "same distances", measured, declared);
-		assertEquals("and there have to be 20 of them, not the seven this document "
-			+ "published until 2026-08-30", 20, measured.size());
+		assertEquals("and there have to be 15 of them, not the seven this document "
+			+ "published until 2026-08-30", 15, measured.size());
 	}
 
 	/**
@@ -1447,7 +1450,7 @@ public class CityLiveryCheckTest
 			rank.put(row.group(2), Integer.parseInt(row.group(1)));
 			tilesByRow.put(Integer.parseInt(row.group(1)), Integer.parseInt(row.group(4)));
 		}
-		assertEquals("the reach table has to have been found", 20, rank.size());
+		assertEquals("the reach table has to have been found", 15, rank.size());
 
 		int bands = 0;
 		int expectedFirstRow = 1;
@@ -1530,7 +1533,7 @@ public class CityLiveryCheckTest
 			}
 		}
 
-		assertEquals("the bands have to cover the whole table", 21, expectedFirstRow);
+		assertEquals("the bands have to cover the whole table", 16, expectedFirstRow);
 		assertEquals("and there have to be three of them", 3, bands);
 	}
 
@@ -1565,6 +1568,7 @@ public class CityLiveryCheckTest
 			if (entity.getUuid().toString().startsWith("add3")
 				|| entity.getUuid().toString().startsWith("add4") || entity.isNostalgia()
 				|| entity.getUuid().toString().startsWith("add6")
+				|| entity.getUuid().toString().startsWith("add7")
 				|| entity.isCameo())
 			{
 				continue;
@@ -1660,9 +1664,10 @@ public class CityLiveryCheckTest
 					Integer.parseInt(row.group(4)))));
 		}
 
+		// 8 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("the livery table has to have a row per liveried city — a pattern "
 			+ "that matched nothing would make every colour assertion in this file "
-			+ "vacuous", 8, out.size());
+			+ "vacuous", 7, out.size());
 		return out;
 	}
 

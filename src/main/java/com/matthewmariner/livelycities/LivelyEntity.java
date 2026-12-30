@@ -159,7 +159,7 @@ final class LivelyEntity
 
 	/**
 	 * What this citizen can say and what it is saying; {@code null} for the 509 of
-	 * 744 shipped entities with nothing authored.
+	 * 749 shipped entities with nothing authored.
 	 *
 	 * <p>Owned here, on the wrapper, rather than in the overlay — see
 	 * {@link CitizenRemarks}. The consequence that matters is one line down in

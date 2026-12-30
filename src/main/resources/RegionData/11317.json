@@ -1752,6 +1752,34 @@
                 11048
             ],
             "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Retired river troll",
+            "examineText": "He used to chase fishers off this beach. These days he only gives advice.",
+            "remarks": [
+                "Me not angry now. Me retired.",
+                "Fish good today?"
+            ],
+            "uuid": "add70019-12dc-4fa8-8cbc-4b1f00629029",
+            "regionId": 11317,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2862,
+                "y": 3428,
+                "plane": 0
+            },
+            "modelIds": [
+                3752
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                61
+            ],
+            "modelRecolorReplace": [
+                26925
+            ],
+            "idleAnimation": "TrollIdle"
         }
     ],
     "sceneryRoster": [],

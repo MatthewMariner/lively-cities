@@ -129,21 +129,21 @@ public interface LivelyCitiesConfig extends Config
 
 	@ConfigSection(
 		name = "Chatter",
-		description = "What citizens say over their heads, how often, and how to make them stop.",
+		description = "What people say, and how often.",
 		position = 10
 	)
 	String chatterSection = "chatter";
 
 	@ConfigSection(
 		name = "Individuals",
-		description = "Citizens you have hidden or muted with their own right-click menu.",
+		description = "People you have hidden or muted by right-clicking.",
 		position = 15
 	)
 	String individualsSection = "individuals";
 
 	@ConfigSection(
 		name = "Cities",
-		description = "Which places are populated. Unticking one deactivates its citizens straight away.",
+		description = "Which places have people in them.",
 		position = 20,
 		closedByDefault = true
 	)
@@ -152,14 +152,8 @@ public interface LivelyCitiesConfig extends Config
 	@ConfigItem(
 		keyName = "cullRadius",
 		name = "Render distance",
-		description = "How far away, in tiles, citizens and scenery keep rendering. "
-			+ "This is the dial that changes what you actually see: at 25 tiles a "
-			+ "typical Varrock spot has most of its crowd culled. "
-			+ "Above about 16 tiles, distant citizens will sometimes pop in and out as you "
-			+ "walk — the game only keeps a 104x104-tile scene loaded and does not recentre "
-			+ "it until you have crossed four chunks, so past 16 tiles there is no promise "
-			+ "the ground under a citizen is loaded yet. Lower this if the popping bothers "
-			+ "you more than the empty streets do; wandering citizens can pop at any setting.",
+		description = "How far away people are drawn, in tiles.<br>"
+			+ "Above 16, distant ones may pop in and out.",
 		position = 1
 	)
 	@Range(min = RenderPolicy.MIN_CULL_RADIUS, max = RenderPolicy.MAX_CULL_RADIUS)
@@ -171,15 +165,8 @@ public interface LivelyCitiesConfig extends Config
 	@ConfigItem(
 		keyName = KEY_CROWD_DENSITY,
 		name = "Crowd density",
-		description = "Thins the roster proportionally. The same people are always the ones kept, "
-			+ "so a street looks the same every time you walk down it. "
-			+ "\"Crowded\" goes the other way and adds to the crowd: every hand-placed "
-			+ "citizen stays, and extra ones are derived from them — differently dressed, "
-			+ "generically named, silent, and only ever on ground the game's own collision map "
-			+ "says a person could stand on. They are always the same extra people, and hiding "
-			+ "one does not hide the citizen it came from. Only a citizen whose own colours can "
-			+ "be rearranged without a skin tone landing on a garment can seed one, so some "
-			+ "streets gain several and some gain none.",
+		description = "How many people are out.<br>"
+			+ "Crowded adds extra passers-by.",
 		position = 2
 	)
 	default CrowdDensity crowdDensity()
@@ -196,31 +183,19 @@ public interface LivelyCitiesConfig extends Config
 	 * so these are inert to the settings panel and are only here to be the single
 	 * source of the string.
 	 *
-	 * <p><b>The description is load-bearing text, not a tooltip.</b> It has to tell a
-	 * user — and a hub reviewer — what the feature adds, that it is player-shaped, and
-	 * that being off is the deliberate default rather than an accident. Trimming it to
-	 * a label is what the test prevents.
-	 *
-	 * <p><b>The costume list is part of the promise, not decoration.</b> It said "a
-	 * barbarian" for a while after Peter stopped being one, because the guard checked
-	 * the length and several phrases and never the costumes. It does now: every word in
-	 * the list is tied to the actual roster in {@code CameoPlacementTest}. Change a
-	 * cameo's body and this string has to change with it.
+	 * <p><b>Short, like every tooltip here, and still load-bearing.</b> RuneLite does not
+	 * wrap a tooltip, so each description is two or three lines broken by hand, and the long
+	 * version lives in {@code docs/DETAILS.md}. What stays on the checkbox is what a user or a
+	 * hub reviewer has to know before ticking it: who they are, that they are player-shaped
+	 * and not players, and that off is the deliberate default. Which costume each one wears is
+	 * in the details page, and {@code CameoPlacementTest} holds that list to the roster.
 	 */
 	String CAMEOS_NAME = "Friend cameos (off by default)";
 
 	String CAMEOS_DESCRIPTION =
-		"Adds six named, human-looking figures standing as one crew on the north-west side of the "
-			+ "Grand Exchange: caricatures of the plugin author's friends, a king out in front with a "
-			+ "wizard, a sailor, a Shayzien soldier, a rogue and a White Knight in a wedge behind "
-			+ "him. This is player-shaped "
-			+ "content and it is deliberately switched off by default — everything else in this "
-			+ "plugin is a townsperson, and a cluster of named humans at the busiest bank in the "
-			+ "game is exactly what gets mistaken for real players. They are cosmetic and local "
-			+ "like every other figure here, they obey the Grand Exchange checkbox as well as this "
-			+ "one, Examine says outright that each is a likeness and not a player, and you can "
-			+ "hide or mute any of them individually. Turn it on if you want them; nobody will "
-			+ "ever see them by accident.";
+		"Six of the author's friends at the Grand Exchange.<br>"
+			+ "Player-shaped likenesses, not real players.<br>"
+			+ "Switched off by default.";
 
 	@ConfigItem(
 		keyName = "cameos",
@@ -244,14 +219,8 @@ public interface LivelyCitiesConfig extends Config
 	String NOSTALGIA_SCENES_NAME = "Nostalgia scenes";
 
 	String NOSTALGIA_SCENES_DESCRIPTION =
-		"Brings back 2007: the street markets of Falador and Varrock from before the Grand Exchange, "
-			+ "and a crowd each at Edgeville's Wilderness edge, Falador's Party Room, Draynor's willows, "
-			+ "Lumbridge's cow field, Al Kharid's bank, Catherby's beach and Seers' Village. They are "
-			+ "cosmetic and local, and nobody can trade with them or join them. Some wear rune armour and "
-			+ "party hats, and Examine says outright that each one is not a real player. The Edgeville "
-			+ "crowd stays away on PvP worlds. Crowd density decides how many turn up. They obey the city "
-			+ "checkboxes as well as this one, and you can hide or mute any of them. Untick this to send "
-			+ "them all home.";
+		"Old street markets and 2007 crowds.<br>"
+			+ "Cosmetic only. They are not real players.";
 
 	@ConfigItem(
 		keyName = KEY_NOSTALGIA_SCENES,
@@ -264,6 +233,21 @@ public interface LivelyCitiesConfig extends Config
 		// On since the owner's decision of 2026-12-30. cameos() stays off: those are named
 		// likenesses of real people, and these are nobody.
 		return true;
+	}
+
+	/** Permanent, like every other {@code keyName}. */
+	String KEY_MINIMAP_DOTS = "minimapDots";
+
+	@ConfigItem(
+		keyName = KEY_MINIMAP_DOTS,
+		name = "Minimap dots",
+		description = "Shows people on the minimap as dots,<br>"
+			+ "in your chatter colour.",
+		position = 6
+	)
+	default boolean minimapDots()
+	{
+		return false;
 	}
 
 	/** The newest update line this profile has been shown. Permanent, and written by the plugin only. */
@@ -290,9 +274,7 @@ public interface LivelyCitiesConfig extends Config
 	@ConfigItem(
 		keyName = KEY_SHOW_SIDEBAR_BUTTON,
 		name = "Show sidebar button",
-		description = "Shows the Lively Cities button in RuneLite's sidebar. Turn it off if you do not "
-			+ "want it there; everything else keeps working, and Unhide all / Unmute all are in "
-			+ "this settings screen.",
+		description = "Shows the Lively Cities button in the sidebar.",
 		position = 5
 	)
 	default boolean showSidebarButton()
@@ -312,11 +294,9 @@ public interface LivelyCitiesConfig extends Config
 	@ConfigItem(
 		keyName = "chatterColour",
 		name = "Chatter colour",
-		description = "The colour of what citizens say over their heads. \"Magenta\" is the "
-			+ "plugin's own colour and the default. \"Yellow, like the game\" matches the "
-			+ "game's overhead text, with a small magenta marker kept in front of each line "
-			+ "so citizens can still be told apart from real players. The right-click menu "
-			+ "stays magenta either way. Applies immediately.",
+		description = "The colour of what people say.<br>"
+			+ "Yellow looks like the game's own text,<br>"
+			+ "with a small magenta * in front.",
 		position = 0,
 		section = chatterSection
 	)
@@ -328,10 +308,7 @@ public interface LivelyCitiesConfig extends Config
 	@ConfigItem(
 		keyName = "overheadText",
 		name = "Overhead chatter",
-		description = "Whether citizens say anything at all over their heads. "
-			+ "Unticking this is the hard off switch: nothing is drawn, nothing is "
-			+ "rolled, and anything already on screen goes away on the click rather "
-			+ "than when it would have expired.",
+		description = "Whether people say anything over their heads.",
 		position = 1,
 		section = chatterSection
 	)
@@ -343,10 +320,8 @@ public interface LivelyCitiesConfig extends Config
 	@ConfigItem(
 		keyName = "remarkIntervalTicks",
 		name = "Chance every",
-		description = "How often each citizen gets a chance to say something, in game ticks. "
-			+ "One game tick is 0.6 seconds, so the default of 100 is one minute. It is a "
-			+ "chance, not a turn — roughly one in four — so at the default a citizen with "
-			+ "something to say speaks about once every four minutes. Higher means quieter.",
+		description = "How often each person may speak, in game ticks.<br>"
+			+ "100 ticks is one minute. Higher is quieter.",
 		position = 2,
 		section = chatterSection
 	)
@@ -360,11 +335,8 @@ public interface LivelyCitiesConfig extends Config
 	@ConfigItem(
 		keyName = "remarkDwellTicks",
 		name = "Stays up for",
-		description = "How long a remark stays on screen once it appears, in game ticks. "
-			+ "One game tick is 0.6 seconds, so the default of 8 is just under five seconds "
-			+ "and the maximum of 30 is eighteen. A remark is always taken down before that "
-			+ "citizen's next chance to speak, so if you set this longer than \"Chance every\" "
-			+ "above it is shortened to one tick less — otherwise the text would never clear.",
+		description = "How long a line stays up, in game ticks.<br>"
+			+ "8 ticks is about five seconds.",
 		position = 3,
 		section = chatterSection
 	)
@@ -378,9 +350,7 @@ public interface LivelyCitiesConfig extends Config
 	@ConfigItem(
 		keyName = "chatterRadius",
 		name = "Chatter distance",
-		description = "How close a citizen has to be, in tiles, before it will start talking. "
-			+ "Deliberately tighter than the render distance: a citizen twenty tiles away "
-			+ "is scenery.",
+		description = "How close you must be before people talk, in tiles.",
 		position = 4,
 		section = chatterSection
 	)
@@ -393,13 +363,8 @@ public interface LivelyCitiesConfig extends Config
 	@ConfigItem(
 		keyName = "maxConcurrentRemarks",
 		name = "At most on screen",
-		description = "How many remarks may be on screen at once. This is the setting that stops "
-			+ "a crowd becoming a wall of text — Varrock square holds forty citizens, and at "
-			+ "the tightest cadence the dials above allow, about nine of them would be talking "
-			+ "at any moment without a cap. Scripted conversations (a queue's banter, a "
-			+ "protest's chant) always say their lines and count towards it, so passing "
-			+ "remarks wait their turn. Nostalgia figures have up to five calls of their own "
-			+ "on top of this, and their haggles on top of those.",
+		description = "How many random lines can show at once.<br>"
+			+ "Conversations and market calls are extra.",
 		position = 5,
 		section = chatterSection
 	)
@@ -412,16 +377,14 @@ public interface LivelyCitiesConfig extends Config
 	@ConfigItem(
 		keyName = "marketColours",
 		name = "Flashing nostalgia text",
-		description = "Lets nostalgia figures use the old red, cyan, flashing and glowing "
-			+ "overhead text, whichever chatter colour you picked. Some of it flashes. A small magenta "
-			+ "marker stays in front of every line so they can still be told apart from real "
-			+ "players. Does nothing unless \"Nostalgia scenes\" is on.",
+		description = "The old red, cyan, flashing and glowing text.<br>"
+			+ "Some of it flashes. Needs Nostalgia scenes on.",
 		position = 6,
 		section = chatterSection
 	)
 	default boolean marketColours()
 	{
-		return false;
+		return true;
 	}
 
 	// --- Individual citizens -------------------------------------------------
@@ -442,8 +405,8 @@ public interface LivelyCitiesConfig extends Config
 	@ConfigItem(
 		keyName = CitizenOverrides.UNHIDE_ALL_KEY,
 		name = "Unhide all citizens",
-		description = "Tick to bring back every citizen you have hidden with its right-click "
-			+ "\"Hide\" option. It unticks itself.",
+		description = "Tick to bring back everyone you have hidden.<br>"
+			+ "It unticks itself.",
 		position = 1,
 		section = individualsSection
 	)
@@ -455,8 +418,8 @@ public interface LivelyCitiesConfig extends Config
 	@ConfigItem(
 		keyName = CitizenOverrides.UNMUTE_ALL_KEY,
 		name = "Unmute all citizens",
-		description = "Tick to let every citizen you have muted with its right-click \"Mute\" "
-			+ "option talk again. It unticks itself.",
+		description = "Tick to let everyone you have muted talk again.<br>"
+			+ "It unticks itself.",
 		position = 2,
 		section = individualsSection
 	)

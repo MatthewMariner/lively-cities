@@ -20,6 +20,7 @@ import net.runelite.api.events.ItemContainerChanged;
 import net.runelite.api.events.MenuOpened;
 import net.runelite.api.events.MenuOptionClicked;
 import net.runelite.api.gameval.InventoryID;
+import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
@@ -135,6 +136,9 @@ public class LivelyCitiesPlugin extends Plugin
 	OverheadPrayerOverlay prayerOverlay;
 
 	@Inject
+	MinimapOverlay minimapOverlay;
+
+	@Inject
 	CitizenMenu citizenMenu;
 
 	@Inject
@@ -225,11 +229,16 @@ public class LivelyCitiesPlugin extends Plugin
 	 * The number of the line below. Raise it with a new line to announce another update;
 	 * a profile is shown a line only while its {@code lastAnnouncement} is lower.
 	 */
-	static final int ANNOUNCEMENT = 1;
+	static final int ANNOUNCEMENT = 2;
 
-	/** Hot pink, in the shade that still reads on the opaque chatbox's parchment. */
 	static final String ANNOUNCEMENT_TEXT =
-		"<col=ff1493>Lively Cities: the Nostalgia update is now live!</col>";
+		"Lively Cities: the Nostalgia update is now live! Check out Falador and Varrock!";
+
+	/** Cyan, for the see-through chatbox, where the world is behind the text. */
+	static final String ANNOUNCEMENT_ON_TRANSPARENT = "00ffff";
+
+	/** A darker cyan, for the solid chatbox: the bright one disappears on its parchment. */
+	static final String ANNOUNCEMENT_ON_OPAQUE = "006d78";
 
 	@Override
 	protected void startUp()
@@ -239,6 +248,7 @@ public class LivelyCitiesPlugin extends Plugin
 
 		overlayRegistry.add(chatterOverlay);
 		overlayRegistry.add(prayerOverlay);
+		overlayRegistry.add(minimapOverlay);
 
 		// Enabled mid-session, the first inventory change is a first reading.
 		waterFills.forget();
@@ -305,6 +315,7 @@ public class LivelyCitiesPlugin extends Plugin
 		// that is being emptied underneath it.
 		overlayRegistry.remove(chatterOverlay);
 		overlayRegistry.remove(prayerOverlay);
+		overlayRegistry.remove(minimapOverlay);
 
 		// And the sidebar. Same class of leak as an overlay left in the manager: a
 		// NavigationButton left in the toolbar is a button that opens a panel whose
@@ -436,7 +447,13 @@ public class LivelyCitiesPlugin extends Plugin
 		}
 
 		configWriter.write(LivelyCitiesConfig.KEY_LAST_ANNOUNCEMENT, Integer.toString(ANNOUNCEMENT));
-		client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", ANNOUNCEMENT_TEXT, null);
+
+		// The chatbox is only ever see-through in the resizable layouts, whatever the setting says.
+		boolean transparent = client.isResized()
+			&& client.getVarbitValue(VarbitID.CHATBOX_TRANSPARENCY) != 0;
+		String colour = transparent ? ANNOUNCEMENT_ON_TRANSPARENT : ANNOUNCEMENT_ON_OPAQUE;
+		client.addChatMessage(ChatMessageType.GAMEMESSAGE, "",
+			"<col=" + colour + ">" + ANNOUNCEMENT_TEXT + "</col>", null);
 	}
 
 	/**

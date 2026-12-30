@@ -151,6 +151,13 @@ import java.util.TreeSet;
  * drake {@code 26873} ({@code -31..8}) and the seagull {@code 26874}
  * ({@code -36..8}) stop above {@code -55}, so they are {@link #FEET} only.
  *
+ * <p><b>NOTICE item 23's nine</b> were decoded the same way on 2026-12-30, as {@code y}
+ * ranges: the crate {@code 2141} {@code -80..0}, the barrel {@code 8232} {@code -99..0}, the
+ * frog {@code 6947} {@code -63..0}, the sheep's halves {@code 14084} {@code -73..0} and
+ * {@code 14085} {@code -106..-30}, the rabbit {@code 23901} {@code -52..2}, and the whole
+ * figures {@code 2856} {@code -203..0}, {@code 3752} {@code -211..1} and {@code 21547}
+ * {@code -161..0}.
+ *
  * <p>The three slot sets deliberately <b>overlap</b> — 143 model ids fill at least one
  * slot and several fill two or three. A long robe like {@code 12144} covers the shin
  * and reaches the floor and has sleeves at hand height; a full-length garment is
@@ -170,7 +177,9 @@ final class BodySlots
 		// The town strays (NOTICE item 20), measured below.
 		9831, 26260, 55847, 61972, 61974, 61976, 61978,
 		// The markets' dragon platelegs (NOTICE item 21), y -114..-18 like 28285.
-		5024);
+		5024,
+		// NOTICE item 23: the crate, the barrel, the frog and the two halves of the sheep.
+		2141, 6947, 8232, 14084, 14085);
 
 	/** Reaches the tile plane: a boot, a shoe, a sandal, a hem that is on the floor. */
 	static final Set<Integer> FEET = set(
@@ -182,7 +191,9 @@ final class BodySlots
 		// The town strays (NOTICE item 20), measured below.
 		9831, 26260, 26851, 26873, 26874, 55847, 55851, 61972, 61974, 61976, 61978, 61984, 61985,
 		// The markets' boots (NOTICE item 21), y -19..6.
-		4954);
+		4954,
+		// NOTICE item 23: the crate, the barrel, the frog, the sheep's lower half, the rabbit.
+		2141, 6947, 8232, 14084, 23901);
 
 	/** Fills {@code y = -95} out at {@code |x| >= 25}: a hand, a gauntlet, a long sleeve. */
 	static final Set<Integer> HANDS = set(
@@ -190,7 +201,9 @@ final class BodySlots
 		479, 1079, 1680, 2138, 2950, 2977, 2978, 2979, 3010, 3660, 3779, 4924, 5217, 5221,
 		5233, 9386, 9388, 10301, 10743, 11732, 11812, 12144, 12147, 13409, 13446, 14652, 15106, 18958,
 		21812, 23905, 24431, 24433, 24448, 24450, 24840, 25652, 26114, 26125, 27632, 31783, 31797, 32204,
-		56139, 56164);
+		56139, 56164,
+		// NOTICE item 23: the barrel and the sheep's upper half, both wide at that height.
+		8232, 14085);
 
 	/**
 	 * One mesh, crown to floor — an entire NPC rather than a kit part. A record built
@@ -202,7 +215,9 @@ final class BodySlots
 		// #2740), which meet the rule as measured rather than as figures: the dwarf
 		// multicannon 2328 runs Y -199..0 and the Asgarnia flagpole 2281 Y -332..0, both
 		// straddling the spine. Scenery, like 2260 and 3818 above it.
-		2281, 2328);
+		2281, 2328,
+		// NOTICE item 23: the Tree spirit, the river troll and the plain penguin.
+		2856, 3752, 21547);
 
 	/**
 	 * Hangs off one hand and never crosses the spine. Not body geometry, and counting

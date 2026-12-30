@@ -562,18 +562,18 @@ public class NostalgiaMarketTest
 	// --- how a line is drawn -----------------------------------------------------------
 
 	@Test
-	public void colourIsOffUntilAskedForAndTheMarkerComesWithIt()
+	public void aFreshInstallHasTheColoursWithAMarkerAndTheSwitchTakesThemAway()
 	{
 		RecordingOverlay overlay = overlay("", "red");
 		overlay.frame(0);
-		assertEquals("the plugin's own colour, and no marker needed",
-			Collections.singletonList("Selling lobs " + CitizenLabel.FAKE_COLOUR), overlay.drawn);
-
-		config.setMarketColours(true);
-		overlay.frame(1);
-		assertEquals("with the colour on, the magenta marker is what says it is not a player",
+		assertEquals("the magenta marker is what says it is not a player",
 			Arrays.asList("Selling lobs " + Color.RED,
 				ChatterOverlay.MARKER + " " + CitizenLabel.FAKE_COLOUR), overlay.drawn);
+
+		config.setMarketColours(false);
+		overlay.frame(1);
+		assertEquals("the plugin's own colour, and no marker needed",
+			Collections.singletonList("Selling lobs " + CitizenLabel.FAKE_COLOUR), overlay.drawn);
 	}
 
 	@Test

@@ -82,8 +82,11 @@ public class AuthoredRecordsTest
 	/** The uuid prefix every record this project authored in the top-up carries. */
 	private static final String MARKER = "add1";
 
-	/** What {@code NOTICE} item 8 claims, and what the region files have to show. */
-	private static final int AUTHORED = 33;
+	/**
+	 * What {@code NOTICE} item 8 claims, and what the region files have to show. 33 until
+	 * 2026-12-30, when the six in Draynor village went home or became {@code add7} records.
+	 */
+	private static final int AUTHORED = 27;
 
 	/**
 	 * The uuid prefix every record this project authored in the <b>livery</b> pass
@@ -98,8 +101,8 @@ public class AuthoredRecordsTest
 	 */
 	private static final String LIVERY_MARKER = "add2";
 
-	/** @see #LIVERY_MARKER */
-	private static final int LIVERIED = 127;
+	/** 127 until 2026-12-30 took Draynor's fourteen, as {@link #AUTHORED} says of its six. */
+	private static final int LIVERIED = 113;
 
 	/**
 	 * The uuid prefix every record the <b>set pieces</b> add carries ({@code NOTICE}
@@ -195,6 +198,17 @@ public class AuthoredRecordsTest
 	private static final int TOWNSFOLK = 101;
 
 	/**
+	 * The uuid prefix {@code NOTICE} item 23's figures carry: the reworked half of Draynor,
+	 * its penguins and Tree spirit, Edgeville's animals and Catherby's river troll. A marker
+	 * of their own because the reworked ones stopped being what "add1" and "add2" say a
+	 * record is: a donor's kit under a rotated palette, or a city's livery.
+	 */
+	private static final String REWORK_MARKER = "add7";
+
+	/** 13 reworked townsfolk and 12 new figures, all in {@code citizenRoster}. */
+	private static final int REWORKED = 25;
+
+	/**
 	 * The interactive characters of Draynor's quests, by name, with every NPC id the
 	 * cache gives them (ground truth: {@code FACTS.md} section E, read from OpenRS2
 	 * cache #2740, 2026-10-14). A set-piece record may be dressed from an NPC through
@@ -267,7 +281,7 @@ public class AuthoredRecordsTest
 		}
 
 		assertEquals("records carrying the '" + MARKER + "' uuid marker", AUTHORED, authored);
-		assertEquals("region files they were added to", 13, ours.size());
+		assertEquals("region files they are in", 12, ours.size());
 
 		int upstream = 0;
 		int liveried = 0;
@@ -275,6 +289,7 @@ public class AuthoredRecordsTest
 		int strays = 0;
 		int market = 0;
 		int townsfolk = 0;
+		int reworked = 0;
 		for (ShippedCitizens.Entry citizen : ShippedCitizens.all())
 		{
 			if (citizen.uuid.startsWith(MARKER))
@@ -301,6 +316,10 @@ public class AuthoredRecordsTest
 			{
 				townsfolk++;
 			}
+			else if (citizen.uuid.startsWith(REWORK_MARKER))
+			{
+				reworked++;
+			}
 			else
 			{
 				upstream++;
@@ -322,11 +341,10 @@ public class AuthoredRecordsTest
 		assertEquals("citizens carrying the '" + STRAY_MARKER + "' marker", STRAYS, strays);
 		assertEquals("citizens carrying the '" + MARKET_MARKER + "' marker", MARKET, market);
 		assertEquals("citizens carrying the '" + TOWNSFOLK_MARKER + "' marker", TOWNSFOLK, townsfolk);
-		assertEquals("and the seven parts are the whole roster: 269 before the set pieces, "
-				+ "plus the set pieces' citizens, plus the strays, plus the nostalgia figures, "
-				+ "plus the everyday townsfolk",
-			269 + SET_PIECE_CITIZENS + STRAYS + MARKET + TOWNSFOLK,
-			authored + liveried + setPieces + strays + market + townsfolk + upstream);
+		assertEquals("citizens carrying the '" + REWORK_MARKER + "' marker", REWORKED, reworked);
+		assertEquals("and the eight parts are the whole roster",
+			ShippedCitizens.all().size(),
+			authored + liveried + setPieces + strays + market + townsfolk + reworked + upstream);
 	}
 
 	/**
@@ -1183,7 +1201,7 @@ public class AuthoredRecordsTest
 		}
 
 		assertEquals("the parser has to find the whole table — a regex that matched "
-				+ "nothing would pass while checking nothing", 13, declared.size());
+				+ "nothing would pass while checking nothing", 12, declared.size());
 		assertEquals("the row counts have to sum to the total NOTICE claims in prose",
 			AUTHORED, declaredTotal);
 
@@ -1242,7 +1260,7 @@ public class AuthoredRecordsTest
 		}
 
 		assertEquals("the parser has to find the whole table — a regex that matched "
-			+ "nothing would pass while checking nothing", 21, declared.size());
+			+ "nothing would pass while checking nothing", 19, declared.size());
 		assertEquals("the row counts have to sum to the total NOTICE claims in prose",
 			LIVERIED, declaredTotal);
 
@@ -1347,6 +1365,7 @@ public class AuthoredRecordsTest
 		TreeSet<String> strays = new TreeSet<>();
 		TreeSet<String> market = new TreeSet<>();
 		TreeSet<String> townsfolk = new TreeSet<>();
+		TreeSet<String> reworked = new TreeSet<>();
 
 		RegionDataLoader loader = new RegionDataLoader(TestGson.injected());
 		List<EntityDefinition> entities = new ArrayList<>();
@@ -1361,7 +1380,8 @@ public class AuthoredRecordsTest
 		// item 20) added 50 more.
 		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
 		// 547 until 2026-12-30 added 96 nostalgia figures and 101 townsfolk (items 21 and 22).
-		assertEquals("the whole shipped roster", 744, entities.size());
+		// 744 until later that day Draynor was reworked (item 23): 20 records out, 25 in.
+		assertEquals("the whole shipped roster", 749, entities.size());
 
 		for (EntityDefinition entity : entities)
 		{
@@ -1390,6 +1410,10 @@ public class AuthoredRecordsTest
 			{
 				townsfolk.add(label);
 			}
+			if (entity.getUuid().toString().startsWith(REWORK_MARKER))
+			{
+				reworked.add(label);
+			}
 		}
 
 		// The set pieces carry the flag too (NOTICE item 14), so "exactly the liveried
@@ -1410,10 +1434,13 @@ public class AuthoredRecordsTest
 		// by hand to the object cap's margin.
 		assertEquals("townsfolk records", TOWNSFOLK, townsfolk.size());
 		expected.addAll(townsfolk);
+		// And item 23's, half of them animals and penguins, which are no source for an echo.
+		assertEquals("reworked records", REWORKED, reworked.size());
+		expected.addAll(reworked);
 		assertEquals("records carrying \"noEcho\": true",
-			LIVERIED + SET_PIECES + STRAYS + MARKET + TOWNSFOLK, refuse.size());
+			LIVERIED + SET_PIECES + STRAYS + MARKET + TOWNSFOLK + REWORKED, refuse.size());
 		assertEquals("and they are exactly the liveried ones, the set pieces, the strays, the "
-				+ "nostalgia figures and the townsfolk",
+				+ "nostalgia figures, the townsfolk and item 23's",
 			expected, refuse);
 	}
 
@@ -1470,7 +1497,7 @@ public class AuthoredRecordsTest
 		{
 			if (!"citizenRoster".equals(record.rosterKey) || record.modelIds.length == 0
 				|| !(record.isOurs() || record.isLiveried() || record.isSetPiece()
-					|| record.isStray()))
+					|| record.isStray() || record.uuid.startsWith(REWORK_MARKER)))
 			{
 				continue;
 			}
@@ -1487,7 +1514,8 @@ public class AuthoredRecordsTest
 			+ twins, twins.isEmpty());
 		// 224 until Ardougne's market square added 20 kit-built citizens (issue #8); 244
 		// until the town strays (NOTICE item 20) added 50 animals built from model ids.
-		assertEquals("kit-built citizens this project authored", 294, asked);
+		// 294 until 2026-12-30 took 20 out of Draynor and brought item 23's 25.
+		assertEquals("kit-built citizens this project authored", 299, asked);
 	}
 
 	private static TreeMap<Integer, List<String>> liveriedRecordsByRegion()
@@ -1812,7 +1840,19 @@ public class AuthoredRecordsTest
 	@Test
 	public void theTownsfolkNoticeTableMatchesWhatWasActuallyAdded() throws IOException
 	{
-		assertNoticeItemListsItsRecords("22", "\n 22. ", "\nBSD-2 permits", TOWNSFOLK_MARKER, TOWNSFOLK);
+		assertNoticeItemListsItsRecords("22", "\n 22. ", "\n 23. ", TOWNSFOLK_MARKER, TOWNSFOLK);
+	}
+
+	/**
+	 * And item 23's: Draynor reworked, and the twelve new figures of the same day.
+	 *
+	 * <p>Mutations (2026-12-30), each red here: "Tree spirit" misspelt in the table, and
+	 * {@code "noEcho"} turned off on that figure.
+	 */
+	@Test
+	public void theReworkNoticeTableMatchesWhatWasActuallyAdded() throws IOException
+	{
+		assertNoticeItemListsItsRecords("23", "\n 23. ", "\nBSD-2 permits", REWORK_MARKER, REWORKED);
 	}
 
 	private static void assertNoticeItemListsItsRecords(String item, String from, String to,

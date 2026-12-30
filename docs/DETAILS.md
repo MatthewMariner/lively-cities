@@ -15,11 +15,11 @@ limitation, and how to build it.
 
 | | |
 |---|---|
-| **744 entities** | 515 citizens + 185 nostalgia figures + 44 pieces of scenery |
-| **111 wander**, 31 stroll, 558 stand still | the thirty-one walk fifteen fixed loops, most of them in couples; 5 of the 558 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
-| **10 places** | Varrock (152), Lumbridge (59), Falador (133), Al Kharid (73), Ardougne (98), Catherby (65), Draynor (55), the Grand Exchange (30), Edgeville (49), Seers' Village (30). Every one but Ardougne and the Grand Exchange includes nostalgia figures, who are on by default |
-| **A colour per city** | Varrock's gold, Falador's white, Lumbridge's blue, Ardougne's red — measured off the game's own banners and armour. The other four liveried cities have no heraldry of their own, so their colours are named choices instead, and Edgeville has no livery at all |
-| **566 at Crowded** | the 515 citizens at an optional density that adds 51 derived extras on top |
+| **749 entities** | 520 citizens + 185 nostalgia figures + 44 pieces of scenery |
+| **119 wander**, 31 stroll, 555 stand still | the thirty-one walk fifteen fixed loops, most of them in couples; 5 of the 555 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
+| **10 places** | Varrock (152), Lumbridge (59), Falador (133), Al Kharid (73), Ardougne (98), Catherby (66), Draynor (53), the Grand Exchange (30), Edgeville (55), Seers' Village (30). Every one but Ardougne and the Grand Exchange includes nostalgia figures, who are on by default |
+| **A colour per city** | Varrock's gold, Falador's white, Lumbridge's blue, Ardougne's red — measured off the game's own banners and armour. The other three liveried cities have no heraldry of their own, so their colours are named choices instead, and Edgeville and Draynor have no livery at all |
+| **564 at Crowded** | the 520 citizens at an optional density that adds 44 derived extras on top |
 
 ## The side panel
 
@@ -117,11 +117,16 @@ overhead lines in the game's overhead yellow so the street blends in, and keeps 
 `*` in front of every line so a citizen can still be told from a real player. It applies on the
 next frame, with no restart. The right-click menu stays magenta in both.
 
-**Flashing nostalgia text** — off by default. Lets some of the nostalgia figures call out in the old red,
+**Flashing nostalgia text** — on by default. Lets some of the nostalgia figures call out in the old red,
 green, cyan, flashing and glowing text. The magenta `*` stays in front of every coloured line.
 The old wave, shake, scroll and slide are there with this off or on. The market has its own
 limit of five random calls at once, apart from **At most on screen** (the haggles are on top of both), and **Chance every**
 slows its sellers too, though a full market keeps all five going until well past the default.
+
+**Minimap dots** — off by default. Puts a dot on the minimap for everybody the plugin has on
+screen near you, in the chatter colour. The game draws real players and NPCs there too, so with
+the yellow chatter colour a citizen's dot looks like a real NPC's; keep `Magenta` if you want to
+tell them apart. Scenery gets no dot.
 
 **The water queues notice queue-jumpers.** Six towns have a queue at their water: Falador's
 pump, the south-west piece of Varrock square's fountain, Lumbridge's south fountain, and the
@@ -140,7 +145,7 @@ next region crossing.
 **Friend cameos** — off by default, and staying that way. Six named, human-looking figures
 standing as one crew on the north-west side of the Grand Exchange: caricatures of the author's
 friends, posted up in a wedge facing the courtyard. A king in a crown and crimson plate stands
-at the point with his arms folded; a White Knight with his sword on his shoulder and a Shayzien
+at the point, waving; a White Knight with his sword on his shoulder and a Shayzien
 soldier with folded arms are at his shoulders, a wizard and a sailor finish the two arms, and a
 hooded rogue looking pleased with himself stands right behind the king, inside the V. Everything else in this plugin is a townsperson; a cluster of named humans at the
 busiest bank in the game is the one thing here that could be mistaken for real players, so nobody
@@ -172,7 +177,7 @@ This is the part that matters more than the citizens, and it is deliberate.
   dataset held 311 after the 2026-09-01 livery pass, 388 after the Falador,
   Varrock and Draynor set pieces of 2026-10-14 and the four other water queues of 2026-10-15,
   held 408 after Ardougne's market square of 2026-12-05, and held 458 after the town strays
-  of 2026-12-06 and held 547 with the nostalgia markets and holds 744 with the scenes and townsfolk of 2026-12-30, and it has not been re-measured — that needs a live client and is
+  of 2026-12-06 held 547 with the nostalgia markets and 744 with the scenes and townsfolk of 2026-12-30 and holds 749 since Draynor was reworked the same day, and it has not been re-measured — that needs a live client and is
   outstanding.
   `./gradlew runWithTimings` reproduces it.
 
@@ -192,7 +197,7 @@ revived. The demand outlived the maintenance by well over a year.
 retained — that data is hundreds of hours of walking around Gielinor deciding where a person
 should stand, and throwing it away would have been vandalism. See [NOTICE](../NOTICE) for exactly
 what is derived: the dataset, the animation-name table, the model lighting constants, and the
-twenty-two modifications we have made to their data.
+twenty-three modifications we have made to their data.
 
 What is new is everything that stops it dying the same way:
 
@@ -217,7 +222,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **800 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **806 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ## Known limitations
@@ -225,7 +230,7 @@ What is new is everything that stops it dying the same way:
 Stated plainly, because you will find them anyway.
 
 - **The dataset is still lopsided, and it is ten places rather than twenty-four.**
-  515 citizens for the whole game (the nostalgia figures aside), 89 of them in Varrock. It is a good deal less lopsided
+  520 citizens for the whole game (the nostalgia figures aside), 89 of them in Varrock. It is a good deal less lopsided
   than it was — Varrock held 44% of the roster before the 2026-09-01 livery pass and held
   26% after it — but Varrock is still the flagship, and its centre is the one part of the
   map that pass could not add to: the densest thirty-tile window in the dataset is on
@@ -260,18 +265,10 @@ Stated plainly, because you will find them anyway.
   have had people since 2026-12-30, with their tiles in
   [docs/TOWNSFOLK-CHECK.md](TOWNSFOLK-CHECK.md). The market's tiles were checked
   offline against a collision map and are listed in
-  [docs/SET-PIECE-CHECK.md](SET-PIECE-CHECK.md); none has been walked in game. Draynor now holds 36 citizens in
-  two regions: 26 in region 12338, around Ned's house, the lanes beside it, the bank and the
-  market, and 10 in region 12340, six in the manor grounds beside the Ghost's box and four at
-  the manor gate. The 18 that predate the set pieces in 12338 are the thinnest evidence in
-  either pass rather than vouched-for ground — that file shipped exactly one citizen,
-  Sailor, and one piece of scenery before either pass touched it, so seventeen figures hang
-  off those same two proven tiles, and `docs/CITY-TOP-UP-CHECK.md` and
-  `docs/CITY-LIVERY-CHECK.md` between them say which two. On 2026-10-15 every Draynor tile
-  was checked offline against a collision map, and the five figures that were standing in a
-  wall, a bookcase, a tree, a fence or on a crate were moved a tile or two. Later the same
-  day every other tile the two passes placed was checked the same way, and the thirty that
-  stood inside a tree, a wall, a statue, a pew or the river were moved a few tiles too.
+  [docs/SET-PIECE-CHECK.md](SET-PIECE-CHECK.md); none has been walked in game. Draynor was
+  reworked on 2026-12-30: seven figures with nothing to do went home, thirteen were given a
+  new place and a reason to stand in it, and four penguins and a Tree spirit moved in. Its
+  tiles are in [docs/DRAYNOR-CHECK.md](DRAYNOR-CHECK.md), checked offline and not walked.
   The Grand Exchange's fifteen were then re-staged, also on 2026-10-15, from one figure to
   a tile into a queue at the north booth, two groups by the pillars and six walkers on two
   loops; those tiles were checked the same way and have not been walked in game either.
@@ -289,7 +286,7 @@ Stated plainly, because you will find them anyway.
   executes nothing. There is no script engine here and none is planned. The five records
   (Eugene in Edgeville, the Assistant Apothecary and the Gardener in Varrock, Mike in
   Lumbridge, Emme in Varrock) therefore stand exactly where they were placed, playing their
-  idle animation, indistinguishable in behaviour from the 553 `StationaryCitizen`s. The field
+  idle animation, indistinguishable in behaviour from the 550 `StationaryCitizen`s. The field
   is carried through the loader rather than dropped so that the shipped files stay a faithful
   copy of the format they came from — see `EntityRecord`, which says the same thing at the
   field. Anything a reader might think those five do, they do not.
@@ -311,8 +308,8 @@ Stated plainly, because you will find them anyway.
   the Dark wizard, Nightfire, Dofur and Simon — did have their *walk* corrected, for the
   skeleton reason in [NOTICE](../NOTICE); none of them moves, and none of them changed
   position or pose.) Every one is listed with its tile, pose and examine text in
-  [docs/SEATING-CHECK.md](SEATING-CHECK.md), together with thirteen more who *lean*
-  rather than sit and have the same problem in a different shape — forty-two figures on
+  [docs/SEATING-CHECK.md](SEATING-CHECK.md), together with twelve more who *lean*
+  rather than sit and have the same problem in a different shape — forty-one figures on
   one walk, with a Ground Markers import block covering all of them so the walk is a walk
   rather than a search.
 - **One cameo's costume is an approximation, and it is the one wearing armour.** Peter
@@ -374,8 +371,8 @@ Stated plainly, because you will find them anyway.
   `FrameTimings`' javadoc and in `docs/SUBMISSION.md`.
 - **Crowded adds derived figures, not authored ones.** They are silent, they do not wander,
   and they wear their source's colours rearranged. They are ambience, not characters.
-  It adds 51 of them against 515 authored citizens, and it adds them unevenly: 21 in
-  Varrock, 10 in Draynor, 9 in Falador, **none at all in Lumbridge or Ardougne**. That is a
+  It adds 44 of them against 520 authored citizens, and it adds them unevenly: 21 in
+  Varrock, 9 in Falador, 3 in Draynor, **none at all in Lumbridge, Ardougne or Seers' Village**. That is a
   smaller and patchier setting than it was — it used to add 184 — because most of what it used
   to add was wrong, and it is a smaller share of the crowd than it was again because the
   authored half nearly doubled on 2026-09-01 while this half did not move. The 127
@@ -404,7 +401,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 800 tests
+./gradlew build            # compile and run the 806 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)

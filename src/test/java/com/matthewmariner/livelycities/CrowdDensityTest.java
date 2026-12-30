@@ -225,7 +225,7 @@ public class CrowdDensityTest
 		// market square added 20 more (issue #8).
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
 		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
-		assertEquals("the whole shipped roster", 744, uuids.size());
+		assertEquals("the whole shipped roster", 749, uuids.size());
 
 		for (CrowdDensity density : CrowdDensity.values())
 		{

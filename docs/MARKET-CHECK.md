@@ -16,7 +16,7 @@ Set up: **Nostalgia scenes** on, **Crowd density** `Crowded`, **Render distance*
 5. **Weapons and staffs** are in the hand and not in the floor.
 6. **Lines** can be read, move as listed and are never all one seller's. A full scene keeps
    five calls up, plus haggles: is that too loud?
-7. **Colours.** Tick **Flashing nostalgia text**: the magenta `*` stays beside every coloured line.
+7. **Colours.** **Flashing nostalgia text** is on by default: the magenta `*` stays beside every coloured line.
 8. **Haggles.** Both halves are there together and answer each other, in plain text. With
    **Stay for** at 30 or **Chance every** at 30 or less they only haggle, so check the hagglers'
    own effects at the defaults.

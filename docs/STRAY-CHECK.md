@@ -285,14 +285,14 @@ pinned.
       Look: Stray dog 3829 (models 18168, 18169, 18167; recolour 33, 49, 24 to 6546, 6556, 6538), chocolate brown; DogIdle / DogWalk
       Where: Small grass court east of the bank between oak and hedge; not on any street.
 
-- [ ] **Crumb** — `3074, 3237, 0` facing north
+- [ ] **Crumb** — `3073, 3247, 0` facing north
       uuid `add40023-6a74-4671-81bc-4ad3c60e30a8`
       Examine: "A small dog at the village edge, undecided about whether he belongs to anyone."
       Part: none
-      Walk: `ct walk 3074,3237,0` STANDABLE, open edges N E S W (2026-12-06)
-      Box: `3073, 3236` to `3076, 3239`, 16 tiles, every one `ct walk` STANDABLE (2026-12-06)
+      Walk: `ct walk 3073,3247,0` STANDABLE, open edges N E S W (2026-12-30)
+      Box: `3072, 3246` to `3074, 3248`, 9 tiles, every one `ct walk` STANDABLE (2026-12-30)
       Look: Border Collie 16546 (models 61976), the model's own patched coat; SmallDogIdle / SmallDogWalk
-      Where: Open field edge on the village's west side, deliberately far from the busy centre.
+      Where: Grass at the market's west edge. His first box was sea, which the collision map calls open.
 
 - [ ] **Smudge** — `3110, 3252, 0` facing west
       uuid `add40024-f230-4aea-8f6b-62cb17f934eb`

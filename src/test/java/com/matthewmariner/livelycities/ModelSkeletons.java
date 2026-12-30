@@ -109,7 +109,10 @@ final class ModelSkeletons
 			// The set pieces (2026-10-14), each checked with `ct whois` against OpenRS2 cache
 			// #2740: the buckets 543 and 17371 are item wield models only, and the dwarf
 			// multicannon 2328 and the Asgarnia flagpole 2281 are object models only.
-			543, 2281, 2328, 17371)));
+			543, 2281, 2328, 17371,
+			// The crate and the barrel two penguins hide in at Draynor (NOTICE item 23): object
+			// models only.
+			2141, 8232)));
 
 	/**
 	 * Rigs read off <i>object</i> evidence, for model ids on {@link #NO_NPC_EVIDENCE} that
@@ -129,6 +132,16 @@ final class ModelSkeletons
 
 	static
 	{
+		// NOTICE item 23's animals, read from OpenRS2 cache #2740 on 2026-12-30: the frog, the
+		// Tree spirit, the two halves of the penguins' sheep, the river troll, the plain
+		// penguin and the rabbit.
+		rig(36, 6947);
+		rig(295, 2856);
+		rig(347, 14084, 14085);
+		rig(461, 3752);
+		rig(1310, 21547);
+		rig(1395, 23901);
+
 		// framemap 0 (human) — 267 model ids; the last row is the nostalgia markets' (NOTICE item 21)
 		rig(0,
 			150, 159, 164, 169, 176, 177, 179, 180, 182, 183, 184, 185, 194, 196, 201, 202, 206, 207,

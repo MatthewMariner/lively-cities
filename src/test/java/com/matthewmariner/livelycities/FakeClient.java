@@ -632,6 +632,23 @@ final class FakeClient extends StubClient
 
 	private boolean resized;
 
+	/** What {@code VarbitID.CHATBOX_TRANSPARENCY} reads; no other varbit is asked for. */
+	private int chatboxTransparency;
+
+	FakeClient setChatbox(boolean resized, int transparency)
+	{
+		this.resized = resized;
+		this.chatboxTransparency = transparency;
+		return this;
+	}
+
+	@Override
+	public int getVarbitValue(int varbit)
+	{
+		return varbit == net.runelite.api.gameval.VarbitID.CHATBOX_TRANSPARENCY
+			? chatboxTransparency : super.getVarbitValue(varbit);
+	}
+
 	private int topLevelInterfaceId = net.runelite.api.gameval.InterfaceID.TOPLEVEL;
 
 	@Override

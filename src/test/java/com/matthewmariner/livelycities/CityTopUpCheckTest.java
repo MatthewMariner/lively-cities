@@ -58,8 +58,8 @@ public class CityTopUpCheckTest
 	/** The uuid prefix the top-up's records carry; {@link AuthoredRecordsTest} owns it. */
 	private static final String MARKER = "add1";
 
-	private static final int FIGURES = 33;
-	private static final int NEW_BOXES = 12;
+	private static final int FIGURES = 27;
+	private static final int NEW_BOXES = 11;
 
 	/** Ground Markers' own colour strings, as the block spells them. */
 	private static final String YELLOW = "#FFFFFF00";
@@ -127,7 +127,7 @@ public class CityTopUpCheckTest
 		// entry that outlived the record for as long as nothing compared the two.
 		assertEquals("the checklist and the authored records have to be the same set",
 			authored, listed);
-		assertEquals("and there have to be 33 of them", FIGURES, listed.size());
+		assertEquals("and there have to be 27 of them", FIGURES, listed.size());
 	}
 
 	/**
@@ -294,7 +294,7 @@ public class CityTopUpCheckTest
 
 		// A sample guard with teeth: if every one of the 33 were silent, the loop above
 		// would compare 33 empty lists to 33 empty lists and prove nothing at all.
-		assertEquals("figures in this pass that have something to say", 10, withRemarks);
+		assertEquals("figures in this pass that have something to say", 8, withRemarks);
 	}
 
 	/**

@@ -56,7 +56,8 @@ public class CacheIdAuditTest
 		// multicannon and a flagpole, and 325 until the women's chin 437 (issue #9).
 		// 329 until the town strays (NOTICE item 20) brought 13 new model ids.
 		// 342 until the markets (NOTICE item 21) brought eleven armour and weapon models.
-		assertEquals(353, dataset.modelIds.size());
+		// 353 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals(362, dataset.modelIds.size());
 	}
 
 	/**
@@ -137,7 +138,8 @@ public class CacheIdAuditTest
 		// McannonTurn names in its animationCycle.
 		// 88 until the town strays (NOTICE item 20) brought 13 new animation names.
 		// 101 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals(102, dataset.animationIdsByName.size());
+		// 102 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals(111, dataset.animationIdsByName.size());
 		assertTrue("BeeIdle is used by the dataset and must be one of the collected names",
 			dataset.animationIdsByName.containsKey("BeeIdle"));
 		assertEquals(0, (int) dataset.animationIdsByName.get("BeeIdle"));

@@ -275,7 +275,8 @@ public class RegionDataLoaderTest
 		// 364 until the town strays (NOTICE item 20) added 50 citizens.
 		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
 		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("citizen count", 700, citizens);
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("citizen count", 705, citizens);
 		assertEquals("scenery count", 44, scenery);
 		assertEquals("nothing in the shipped data should be skipped", 0, skipped);
 	}
@@ -331,23 +332,26 @@ public class RegionDataLoaderTest
 		// 62 until the town strays (NOTICE item 20) added 40 wanderers.
 		// 22 and 285 below until the nostalgia markets (NOTICE item 21): 4 buyers, 85 sellers.
 		// 102 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("wandering citizens", 111, (int) byType.get(EntityType.WanderingCitizen));
+		// 111 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("wandering citizens", 119, (int) byType.get(EntityType.WanderingCitizen));
 		// 26 until the townsfolk and nostalgia scenes of 2026-12-30.
 		assertEquals("strolling citizens", 31, (int) byType.get(EntityType.StrollingCitizen));
 		// 275 until the town strays (NOTICE item 20) added ten animals that stay put.
 		// 370 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("stationary citizens", 553, (int) byType.get(EntityType.StationaryCitizen));
+		// 553 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("stationary citizens", 550, (int) byType.get(EntityType.StationaryCitizen));
 		assertEquals("scripted citizens, which behave exactly like stationary ones because "
 			+ "nothing runs their script", 5, (int) byType.get(EntityType.ScriptedCitizen));
 		assertEquals("scenery", 44, (int) byType.get(EntityType.Scenery));
 
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
 		// 547 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("the five flavours have to be the whole dataset", 744,
+		assertEquals("the five flavours have to be the whole dataset", 749,
 			byType.values().stream().mapToInt(Integer::intValue).sum());
 		// 280 until the town strays (NOTICE item 20) added ten animals that stay put.
-		assertEquals("and the details page's \"558 stand still\" is the two motionless flavours "
-				+ "added together", 558,
+		// 558 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("and the details page's \"555 stand still\" is the two motionless flavours "
+				+ "added together", 555,
 			byType.get(EntityType.StationaryCitizen) + byType.get(EntityType.ScriptedCitizen));
 	}
 
@@ -454,7 +458,8 @@ public class RegionDataLoaderTest
 		documented.put("cameos", "**Friend cameos** — off by default");
 		documented.put(LivelyCitiesConfig.KEY_NOSTALGIA_SCENES,
 			"**Nostalgia scenes** — on by default");
-		documented.put("marketColours", "**Flashing nostalgia text** — off by default");
+		documented.put("marketColours", "**Flashing nostalgia text** — on by default");
+		documented.put(LivelyCitiesConfig.KEY_MINIMAP_DOTS, "**Minimap dots** — off by default");
 		documented.put("overheadText", "**Overhead text** — a hard off switch");
 		documented.put("chatterColour", "**Chatter colour** — `Magenta`");
 		documented.put("remarkIntervalTicks", "how often anyone speaks");
@@ -519,6 +524,7 @@ public class RegionDataLoaderTest
 		constants.put("KEY_CROWD_DENSITY", LivelyCitiesConfig.KEY_CROWD_DENSITY);
 		// Named once for the plugin's onConfigChanged to match on, not by the panel.
 		constants.put("KEY_NOSTALGIA_SCENES", LivelyCitiesConfig.KEY_NOSTALGIA_SCENES);
+		constants.put("KEY_MINIMAP_DOTS", LivelyCitiesConfig.KEY_MINIMAP_DOTS);
 		constants.put("KEY_LAST_ANNOUNCEMENT", LivelyCitiesConfig.KEY_LAST_ANNOUNCEMENT);
 		constants.put("KEY_SHOW_SIDEBAR_BUTTON", LivelyCitiesConfig.KEY_SHOW_SIDEBAR_BUTTON);
 		for (City city : City.values())
@@ -578,8 +584,9 @@ public class RegionDataLoaderTest
 		}
 
 		// 25 until the townsfolk and nostalgia scenes of 2026-12-30, 26 until the update line.
+		// 27 until "Minimap dots".
 		assertEquals("the scan has to find every @ConfigItem in the file, or this test is "
-			+ "checking a subset it picked for itself", 27, declarations);
+			+ "checking a subset it picked for itself", 28, declarations);
 		return keys;
 	}
 
@@ -678,7 +685,7 @@ public class RegionDataLoaderTest
 		// 364 until the four other water queues added 24 more; 388 until Ardougne's market
 		// square added 20 more (issue #8).
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("and they have to be the whole dataset", 744, total);
+		assertEquals("and they have to be the whole dataset", 749, total);
 	}
 
 	/**
@@ -722,15 +729,16 @@ public class RegionDataLoaderTest
 		// And 2026-12-30 (NOTICE items 21 and 22) added, townsfolk then nostalgia: Al Kharid
 		// 24 and 14, Ardougne 42 and none, Catherby 21 and 14, Draynor 12, Edgeville 14,
 		// Falador 14 and Lumbridge 12 of nostalgia alone, and the whole of Seers' Village.
+		// Then item 23, the same day: Catherby 65, Draynor 54 and Edgeville 48 before it.
 		expected.put(City.AL_KHARID, 73);
 		// And Ardougne 30 until its market square, 10547.json (issue #8, 2026-12-05), added
 		// twenty: shoppers at the stalls, two groups talking and four walkers.
 		expected.put(City.ARDOUGNE, 98);
-		expected.put(City.CATHERBY, 65);
+		expected.put(City.CATHERBY, 66);
 		// 24 until Draynor's set pieces (same day) added twelve figures beside the quests:
 		// eight in the village (12338.json) and four at the manor gate (12340.json).
-		expected.put(City.DRAYNOR, 54);
-		expected.put(City.EDGEVILLE, 48);
+		expected.put(City.DRAYNOR, 52);
+		expected.put(City.EDGEVILLE, 54);
 		// 26 until the Falador set pieces (NOTICE item 14) added a water queue of eight, a
 		// protest of eleven and three couples on two loops. 57 until its market (NOTICE item
 		// 21): 58 sellers and 2 buyers, who only show with the markets on.
@@ -772,7 +780,8 @@ public class RegionDataLoaderTest
 			33, regions);
 		// 364 until the town strays (NOTICE item 20) added 50 citizens.
 		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
-		assertEquals("and hold every shipped citizen", 700, total);
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("and hold every shipped citizen", 705, total);
 	}
 
 	private static void assertArrayEqualsInt(int[] expected, int[] actual)
@@ -909,8 +918,9 @@ public class RegionDataLoaderTest
 		// arms folded; his lean read in game as bending over. 16 until Marchant and Pettigrew
 		// at the Grand Exchange pillars went upright for the same reason. 13 now that Sten, by
 		// the Edgeville canoe station, stands with his arms folded (issue #12): nothing behind
-		// him either, so the lean read as a man falling over.
-		assertEquals("leaning citizens (HumanLeanReady, DwarfLean)", 13, leaning);
+		// him either, so the lean read as a man falling over. 12 since Orrick in Draynor yawns
+		// instead (NOTICE item 23).
+		assertEquals("leaning citizens (HumanLeanReady, DwarfLean)", 12, leaning);
 
 		String seated_word = spellOut(seated);
 		String leaning_word = spellOut(leaning);

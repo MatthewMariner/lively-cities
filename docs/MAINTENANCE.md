@@ -32,19 +32,21 @@ and `RegionDataLoaderTest` already assert, over the shipped JSON alone:
   weight (the `npcAppearanceId` wins when a record carries both)
 - every `npcAppearanceId` is inside the same plausible range, which bites
   harder there: `gameval.NpcID`'s highest constant in 1.12.36 is 16346
-- the dataset's distinct-model-id count is pinned (currently 353; 324 until the
+- the dataset's distinct-model-id count is pinned (currently 362; 324 until the
   Falador set pieces brought two buckets, a multicannon and a flagpole, 328 until
   the women's chin 437, 329 until the town strays
-  brought thirteen animal bodies, and 342 until the nostalgia markets brought eleven
-  pieces of armour and weapons) and its
+  brought thirteen animal bodies, 342 until the nostalgia markets brought eleven
+  pieces of armour and weapons, and 353 until Draynor's rework brought penguins,
+  a Tree spirit, a troll and other animals) and its
   distinct-`npcAppearanceId` count is pinned (currently 49; 7 until the same set
   pieces dressed their protest as nine of the game's protesters, 16 until the markets
   wore 33 more) — if either test
   fails after you *intentionally* changed the dataset, update the pinned
   number in `ModelIdAuditTest`; if you did not touch the dataset, something
-  else changed it. (The crowd at `Crowded` is 566 — 515 authored citizens
-  plus 51 derived ones. The nostalgia scenes' 185 come on top while they are switched
-  on, and seed nothing. It read 465 until 2026-12-30 added 101 townsfolk that seed
+  else changed it. (The crowd at `Crowded` is 564 — 520 authored citizens
+  plus 44 derived ones. The nostalgia scenes' 185 come on top while they are switched
+  on, and seed nothing. It read 566 until
+  Draynor was reworked later on 2026-12-30, 465 until 2026-12-30 added 101 townsfolk that seed
   nothing, 415 until the town strays added 50 citizens that
   seed nothing, 395 until Ardougne's market square added 20 citizens
   that seed nothing, 371 until the four other water queues added 24 citizens

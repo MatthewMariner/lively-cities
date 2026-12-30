@@ -523,10 +523,11 @@ public class LivelyCitiesPluginLifecycleTest
 		LivelyCitiesPlugin plugin = plugin(scene);
 
 		plugin.startUp();
-		assertEquals("exactly two overlays, the chatter and the prayer icons",
-			2, overlays.live().size());
+		assertEquals("exactly three overlays: the chatter, the prayer icons and the minimap dots",
+			3, overlays.live().size());
 		assertTrue(overlays.live().contains(plugin.chatterOverlay));
 		assertTrue(overlays.live().contains(plugin.prayerOverlay));
+		assertTrue(overlays.live().contains(plugin.minimapOverlay));
 
 		plugin.shutDown();
 		assertTrue("shutdown must leave nothing registered", overlays.live().isEmpty());
@@ -1283,12 +1284,35 @@ public class LivelyCitiesPluginLifecycleTest
 		plugin.onGameTick(new GameTick());
 		plugin.onGameTick(new GameTick());
 		plugin(new RecordingScene(), config).onGameTick(new GameTick());
-		assertEquals(Collections.singletonList(LivelyCitiesPlugin.ANNOUNCEMENT_TEXT), client.chatMessages());
+		assertEquals(Collections.singletonList(
+			"<col=006d78>" + LivelyCitiesPlugin.ANNOUNCEMENT_TEXT + "</col>"), client.chatMessages());
 		assertEquals(1, config.writes().size());
 
 		plugin.onConfigChanged(configChanged(
 			LivelyCitiesConfig.GROUP, LivelyCitiesConfig.KEY_LAST_ANNOUNCEMENT, "1"));
 		assertEquals("remembering it is not a settings change", 0, scene.settingsChanges);
+	}
+
+	/**
+	 * Bright cyan only where the chatbox is see-through, which takes a resizable layout as
+	 * well as the setting; on the solid one it could not be read.
+	 */
+	@Test
+	public void theUpdateLineIsInACyanThatReadsOnThatChatbox()
+	{
+		assertEquals("00ffff", announcedIn(true, 1));
+		assertEquals("006d78", announcedIn(true, 0));
+		assertEquals("the setting does nothing in fixed mode", "006d78", announcedIn(false, 1));
+	}
+
+	private String announcedIn(boolean resized, int transparency)
+	{
+		client.setChatbox(resized, transparency);
+		client.setLocalPlayer(player);
+		plugin(new RecordingScene(), new FakeConfig().setLastAnnouncement(1)).onGameTick(new GameTick());
+		String line = client.chatMessages().get(client.chatMessages().size() - 1);
+		assertTrue(line, line.endsWith(">" + LivelyCitiesPlugin.ANNOUNCEMENT_TEXT + "</col>"));
+		return line.substring("<col=".length(), "<col=".length() + 6);
 	}
 
 	/** A profile that has never been written to is one that has not been told. */
@@ -1451,6 +1475,7 @@ public class LivelyCitiesPluginLifecycleTest
 		// No SpriteManager: its constructor is private, and nothing here renders a frame.
 		// The lookup stands in for it and answers as a client with no sprites loaded would.
 		plugin.prayerOverlay = new OverheadPrayerOverlay(plugin, client, scene, (archive, frame) -> null);
+		plugin.minimapOverlay = new MinimapOverlay(plugin, client, scene, config);
 		plugin.citizenMenu = new CitizenMenu(client, scene, config.overrides());
 		plugin.overrides = config.overrides();
 		plugin.configWriter = config.writer();

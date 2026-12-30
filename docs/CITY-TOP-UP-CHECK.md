@@ -8,6 +8,11 @@ figures across 13 region files. Al Kharid, Catherby, Falador and Ardougne went
 from three or four figures to ten; Draynor went from two citizens (plus one
 scenery prop) to ten.
 
+**27 of the 33 are left on this list.** The six in Draynor village came off it on 2026-12-30,
+when the village was reworked (NOTICE item 23): Maud and Hollis went home, and Bram, Odell,
+Corliss and Perrin have new places and records, listed in `docs/DRAYNOR-CHECK.md`. The counts
+below are of the 27 unless they say otherwise.
+
 **Revised the same day, after review.** Two records in the Ardougne monastery
 were re-authored — "Brother Alfric" became "Anselm" on a kit that can actually be
 re-dealt, and "Brother Edwy" moved off a Zamorakian monk's robes — and several
@@ -20,12 +25,9 @@ wrong: see the notes marked *2026-08-29* below.
 *Since 2026-10-15 the first sentence below is out of date.* Every tile in this file
 has now been checked offline against Skretzo's collision map through the cache
 toolkit, which says whether a tile can be stood on and nothing about whether a figure
-looks right there. Four of the 33 have moved since: Bram off a crate and Hollis out
-of Ned's front room in the Draynor pass, then Aldous out of a yew and Tarik out of a
-rockslide; Bram, Aldous and Tarik were on ground the map calls blocked, and Hollis
-was indoors where nobody could see him. Their entries say so, and Odell's box was
-narrowed. Seven of the
-twelve wander boxes, Peri's, Wynn's, Ilsa's, Marta's, Nadir's, Fahd's and Reza's,
+looks right there. Two of the 27 have moved since: Aldous out of a yew and Tarik out of a
+rockslide, both on ground the map calls blocked. Their entries say so. Seven of the
+eleven wander boxes, Peri's, Wynn's, Ilsa's, Marta's, Nadir's, Fahd's and Reza's,
 still hold blocked tiles around a standable start and were not re-drawn, so walking
 the rectangle still matters. The walk itself is still needed: the map cannot see a
 figure facing a wall, crowding a doorway, or reading wrong.
@@ -54,7 +56,7 @@ chosen by the only rule that is honest from outside the game:
 Both are inferences, not facts. A figure standing inside a wall is exactly the
 defect this list exists to find.
 
-### The thirteen with no box under them at all
+### The seven with no box under them at all
 
 These stand on ground whose only evidence is a nearby figure — no
 `WanderingCitizen`'s authored rectangle covers them, so "somebody decided a
@@ -62,10 +64,9 @@ citizen could walk here" is not available for any of them, only "somebody stood
 three tiles away". **This is the set to walk first**, and it is derivable from
 the table below but was never stated:
 
-**Anselm · Brother Edwy · Aldous · Ilsa · Bram · Odell · Corliss · Maud ·
-Perrin · Hollis · Tarik · Nadir · Halima**
+**Anselm · Brother Edwy · Aldous · Ilsa · Tarik · Nadir · Halima**
 
-Two notes on reading that list. Odell, Nadir and Ilsa carry a box of *their own*
+Two notes on reading that list. Nadir and Ilsa carry a box of *their own*
 — invented for this pass, not inherited — so they have a rectangle to walk but no
 prior human judgement behind it, which is why they are here rather than with the
 twenty. And Aldous is the one whose **pose** needs scenery as well as ground: he
@@ -76,11 +77,11 @@ two inferences this pass had available. Fourteen of those twenty are inside a bo
 drawn for a walking human; the other six borrow a pig's, a bee swarm's, a
 squirrel's, a ghost's (twice) and the Brassican Mage's.
 
-**Twelve of the 33 are wanderers, and their boxes are unverified too.** A box is
+**Eleven of the 27 are wanderers, and their boxes are unverified too.** A box is
 a rectangle of tiles, and the walk visits all of it — so a box with a tree in the
 middle produces a citizen who walks through the tree. The Ground Markers block at
-the bottom therefore carries **57** markers, not 33: one yellow marker per figure,
-plus a cyan marker on the south-west and north-east corner of each of the twelve
+the bottom therefore carries **49** markers, not 27: one yellow marker per figure,
+plus a cyan marker on the south-west and north-east corner of each of the eleven
 new boxes. Walk the rectangle, not just the middle of it.
 
 ## How to find them
@@ -89,8 +90,8 @@ Every tile below is given as `x, y, plane`. Copy the JSON block at the bottom of
 this file, then right-click the **Ground Markers** plugin in the sidebar and
 choose **Import**.
 
-- **Yellow** squares are the 33 figures, labelled with the citizen's name.
-- **Cyan** squares are the 24 wander-box corners, labelled `<name> box SW` and
+- **Yellow** squares are the 27 figures, labelled with the citizen's name.
+- **Cyan** squares are the 22 wander-box corners, labelled `<name> box SW` and
   `<name> box NE`.
 
 Turn **Lively Cities** on, set **Crowd density** to `Full` (not `Crowded` — see
@@ -492,143 +493,9 @@ These four stand along it, which reads as a queue.
 
 ---
 
-## Draynor — 8
+## Draynor — 2
 
-*Getting there: Draynor Village lodestone or an Amulet of glory. 12338 is the
-village; 12340 is Draynor Manor's grounds.*
-
-### Region 12338 — the village, north end
-
-**The thinnest evidence in the whole pass.** Region 12338 shipped exactly two
-entities before this — the Sailor at `3099,3260` and a scenery prop at
-`3101,3259` — so six new figures are hung off two proven tiles. They are spread
-between `x 3093..3106` and `y 3256..3261`, which is the ground north of Ned's
-house and the road east toward the manor gate. Every one of the six is a genuine
-guess about a building edge. **Expect to move one or two.**
-
-Nothing here is placed above `y 3261`, deliberately: `y 3264` leaves region 12338
-for region 12339, which ships no file and no city claims, and a `Crowded` extra
-derived from a citizen at `y 3262` can land there. **That fix has zero margin.**
-`Bram` and `Odell` sit at `y 3261`, which is the last value that keeps every ring
-candidate a `Crowded` extra could use inside 12338. Do not move either of them
-north, and if the walk says one of them has to move, move it west, east or south.
-
-**Walk them in this order**, which is nearest-proven-tile distance, furthest
-first — the ranking the walk should follow, and not the same as the order they
-are listed in:
-
-| | Figure | Nearest proven tile | Box? |
-|---|---|---|---|
-| 1 | Maud | 6 (Sailor) | no |
-| 2 | Bram | 6 (Sailor) | no |
-| 3 | Corliss | 5 (prop) | no |
-| 4 | Perrin | 3 (prop) | no |
-| 5 | Odell | 2 (prop) | his own, unverified |
-| 6 | Hollis | 2 (Sailor) | no |
-
-Distances are Chebyshev (the number of steps a player takes), measured from the
-two proven tiles named above.
-
-- [ ] **Bram** — `3093, 3261, 0`, stationary, facing west
-      Examine: "Minding somebody else's cart, and taking it seriously."
-      Kit: "Charlie" (12852), palette re-dealt · `HumanIdle` / `HumanWalk`
-      Placed near: Sailor, 6 tiles
-      **Moved 2026-10-15.** He stood on `3096, 3261`, which is a crate in the
-      north-west corner of Ned's house, inside its wall. Now on the open ground two
-      tiles east of the cart he is minding (`3090..3092, 3261..3262`), facing it, and
-      still at `y 3261`. Checked offline with the collision map: `ct walk 3093,3261,0`
-      STANDABLE open=NES- walls=----.
-
-- [ ] **Odell** — `3103, 3261, 0`, **wanders** `3103,3260 .. 3105,3262`, facing south
-      Examine: "He starts up the manor path and thinks better of it."
-      Kit: "Craftsman Jim" (11571), palette re-dealt · `HumanIdle` / `HumanWalk`
-      Placed near: the scenery prop at 3101,3259, 2 tiles
-      Says: "Not today."
-      **Re-based 2026-10-14.** He used to wear the Krazok dark-wizard kit, which
-      carries two heads (a hooded one and the Elder Chaos hood, which is a head with a
-      hood on it), under a palette dealt for somebody else. Now a plain villager kit
-      with one head: grey hair, an olive tunic and pale trousers. **What to look for:**
-      one face, and whether he reads as a Draynor local who is wandering the lane.
-      **Box narrowed 2026-10-15.** It ran from `x 3101`, which put two of its tiles
-      inside Ned's east wall: the anchor at `3101, 3261` and a crate at `3102, 3261`,
-      both blocked, and `3101, 3260`, which is indoors. It now starts at `x 3103`, all
-      nine tiles outside the wall. His own tile did not move. Checked offline with the
-      collision map: `ct walk 3103,3261,0` STANDABLE open=NES- walls=----, and every
-      tile of `3103,3260 .. 3105,3262` STANDABLE.
-
-- [ ] **Corliss** — `3106, 3259, 0`, stationary, facing west
-      Examine: "Somebody gave him directions and he is still working through them."
-      Kit: "Eugene" (12342), palette re-dealt · `HumanIdle` / `HumanWalk`
-      **Re-based 2026-10-15.** He wore Sefton's kit, which is a man's body under the
-      female hair-and-head kit `391`. Now Craftsman Jim's, the one-headed male kit
-      Odell wears, dealt the other way round: a light grey tunic and trousers and
-      brown hair. **What to look for:** a man's face, and that he does not read as
-      Odell's twin three tiles away. Checked offline with the collision map:
-      `ct walk 3106,3259,0` STANDABLE open=NES- walls=---W.
-      **Re-based again the same day.** Craftsman Jim's palette has three colours and so
-      two rotations, and Dunstan in Falador and Odell here had taken them both: he was
-      Dunstan's exact twin and a rotation of Odell three tiles away. Now a whole copy of
-      Eugene's kit (one head, `12137`), Eugene's palette rotated by one: a dark olive
-      tunic and sleeves with a dark red-brown trim on the sleeves, blue cuffs (`39574`,
-      on the hands model `179`), khaki trousers and brown hair. **What to look for:**
-      that he reads as nobody else in the lane, and in particular not as Lark, two
-      tiles east at `3108, 3258`, who wears the same Eugene kit in Draynor's green
-      livery (`docs/CITY-LIVERY-CHECK.md`). Look at the two of them in one frame.
-      Placed near: the scenery prop at 3101,3259, 5 tiles
-      **Note:** the furthest east of the six, and **the second-weakest placement in
-      the group** — five tiles from the nearest proven tile, with no box under him.
-      Walk him before Perrin. (Until 2026-08-29 this entry carried no note at all
-      while Perrin, three tiles out, carried one; the ranking was by how alarming
-      the neighbour sounded rather than by how far the evidence reached.)
-
-- [ ] **Maud** — `3093, 3258, 0`, stationary, facing east
-      Examine: "Out at the west end, where it is quiet."
-      Kit: "Jofridr" (12853), palette re-dealt · `HumanIdle` / `HumanWalk`
-      Placed near: Sailor, 6 tiles
-      **Note:** the furthest west of the six, the closest to Aggie's house, and
-      **the weakest placement in the group** — six tiles from the Sailor and eight
-      from the prop, with no box under her. The likeliest of the six to be inside a
-      wall. Walk her first.
-      (Her examine text used to read "Keeping an eye on the market from a safe
-      distance", which was fiction invented to justify a tile chosen for lack of
-      vouched-for ground. She is at the west end because that is where the evidence
-      ran out, and the note above is where that belongs.)
-      **Re-based 2026-10-14.** She used to wear the Jo kit, which carries the Elder
-      Chaos hood beside two heads of its own (three faces in one space). Now a plain
-      one-headed villager kit: a yellow-tan tunic, olive sleeves and trousers, dark
-      brown hair. **What to look for:** one face, and that she is not standing in a
-      wall (the placement note above still stands).
-      **Re-based again 2026-10-15.** The Eugene kit is the Student look: a man's head
-      (`12137`), jaw and torso, so she read as a man under a woman's name. Now a whole
-      copy of Jofridr's, a woman's kit with one head (`378`), Jofridr's palette rotated
-      by five: a grey bodice and sleeves, a dark grey skirt, pale grey shoes and light
-      brown hair. **What to look for:** a woman, with one face.
-
-- [ ] **Perrin** — `3103, 3256, 0`, stationary, facing south
-      Examine: "Counting windows. He says he likes the architecture."
-      Kit: "Master Thief" (12852), palette re-dealt · `HumanIdle` / `HumanWalk`
-      Placed near: the scenery prop at 3101,3259, 3 tiles
-      **Note:** the furthest south of the six, and the closest to Ned's house — but
-      three tiles from a proven tile, so **fourth of six by evidence**, not second.
-      (His examine used to read "He has not moved for an hour and is not resting",
-      which is a description of what a `StationaryCitizen` *is* rather than of who
-      he is. Every figure in this pass has not moved for an hour.)
-
-- [ ] **Hollis** — `3103, 3254, 0`, stationary, facing north
-      Examine: "He is here about the willow trees."
-      Kit: "Charlie" (12852), palette re-dealt · `HumanIdle` / `HumanWalk`
-      Placed near: the scenery prop at 3101,3259, 5 tiles
-      Says: "They are not all mine."
-      **Re-based 2026-10-15.** He wore Andre's kit, a man's body under the female
-      hair-and-head kit `391`. Charlie's is the same body with a man's head and the same
-      palette, so his colours did not move. **What to look for:** a man's face.
-      **Moved 2026-10-15.** He stood indoors, on the rug in Ned's front room
-      (`3099, 3258`), where nobody outside could see him. Now outdoors, four tiles
-      south of the doorstep Tibby and Simkin queue at (`3102, 3258` stays clear), facing
-      north up the lane towards it: in sight of the queue, and two tiles clear of Perrin,
-      Hessa and Orrick on three sides (the two-tile separation the echoes
-      keep). Checked offline with the collision map: `ct walk 3103,3254,0` STANDABLE
-      open=NE-W walls=--S-.
+*Getting there: Draynor Village lodestone or an Amulet of glory, then north.*
 
 ### Region 12340 — Draynor Manor grounds
 
@@ -649,11 +516,12 @@ Both stand inside the Ghost's authored box or one tile off it.
       which came with the gardener kit. **What to look for:** one shirt, brown in the
       body and grey only in the sleeves, and a face.
 
-- [ ] **Cuthbert** — `3118, 3376, 0`, stationary, facing east
+- [ ] **Cuthbert** — `3118, 3376, 0`, stationary, facing south
       Examine: "He came to value the manor, and now cannot get the smell of it out
       of his coat."
-      Kit: "Nick" (12852), palette re-dealt · `HumanIdle` / `HumanWalk`
+      Kit: "Nick" (12852), palette re-dealt · `Think` / `HumanWalk`
       Placed near: Ghost, 2 tiles
+      **Turned 2026-12-30.** He faced a tree. Now he faces the manor and strokes his chin.
 
 ---
 
@@ -685,12 +553,12 @@ Both stand inside the Ghost's authored box or one tile off it.
 
 ## Ground markers
 
-Copy this whole line, then Ground Markers → Import. **57 tiles**: the 33 figures
-in yellow, and the south-west and north-east corners of the twelve new wander
+Copy this whole line, then Ground Markers → Import. **49 tiles**: the 27 figures
+in yellow, and the south-west and north-east corners of the eleven new wander
 boxes in cyan.
 
 ```json
-[{"regionId":13105,"regionX":46,"regionY":8,"z":0,"color":"#FFFFFF00","label":"Tarik"},{"regionId":13105,"regionX":45,"regionY":3,"z":0,"color":"#FFFFFF00","label":"Nadir"},{"regionId":13105,"regionX":52,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Halima"},{"regionId":13106,"regionX":20,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Fahd"},{"regionId":13106,"regionX":23,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Reza"},{"regionId":13361,"regionX":11,"regionY":15,"z":0,"color":"#FFFFFF00","label":"Yusra"},{"regionId":11317,"regionX":11,"regionY":52,"z":0,"color":"#FFFFFF00","label":"Merryn"},{"regionId":11317,"regionX":10,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Osric"},{"regionId":11317,"regionX":13,"regionY":50,"z":0,"color":"#FFFFFF00","label":"Wynn"},{"regionId":11317,"regionX":35,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Ilsa"},{"regionId":11061,"regionX":8,"regionY":42,"z":0,"color":"#FFFFFF00","label":"Aldous"},{"regionId":11061,"regionX":5,"regionY":51,"z":0,"color":"#FFFFFF00","label":"Peri"},{"regionId":11828,"regionX":21,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Alwin"},{"regionId":11828,"regionX":18,"regionY":55,"z":0,"color":"#FFFFFF00","label":"Berta"},{"regionId":11828,"regionX":23,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Dunstan"},{"regionId":11828,"regionX":24,"regionY":60,"z":0,"color":"#FFFFFF00","label":"Nessa"},{"regionId":12083,"regionX":51,"regionY":28,"z":0,"color":"#FFFFFF00","label":"Tobias"},{"regionId":11829,"regionX":16,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Marta"},{"regionId":10290,"regionX":34,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Anselm"},{"regionId":10290,"regionX":37,"regionY":13,"z":0,"color":"#FFFFFF00","label":"Brother Edwy"},{"regionId":10548,"regionX":38,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Hesper"},{"regionId":10804,"regionX":40,"regionY":34,"z":0,"color":"#FFFFFF00","label":"Coren"},{"regionId":10804,"regionX":41,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Idris"},{"regionId":10804,"regionX":40,"regionY":26,"z":0,"color":"#FFFFFF00","label":"Wilhelm"},{"regionId":10804,"regionX":41,"regionY":24,"z":0,"color":"#FFFFFF00","label":"Sela"},{"regionId":12338,"regionX":21,"regionY":61,"z":0,"color":"#FFFFFF00","label":"Bram"},{"regionId":12338,"regionX":31,"regionY":61,"z":0,"color":"#FFFFFF00","label":"Odell"},{"regionId":12338,"regionX":34,"regionY":59,"z":0,"color":"#FFFFFF00","label":"Corliss"},{"regionId":12338,"regionX":21,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Maud"},{"regionId":12338,"regionX":31,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Perrin"},{"regionId":12338,"regionX":31,"regionY":54,"z":0,"color":"#FFFFFF00","label":"Hollis"},{"regionId":12340,"regionX":44,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Marlow"},{"regionId":12340,"regionX":46,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Cuthbert"},{"regionId":13105,"regionX":42,"regionY":1,"z":0,"color":"#FF00FFFF","label":"Nadir box SW"},{"regionId":13105,"regionX":47,"regionY":6,"z":0,"color":"#FF00FFFF","label":"Nadir box NE"},{"regionId":13106,"regionX":17,"regionY":42,"z":0,"color":"#FF00FFFF","label":"Fahd box SW"},{"regionId":13106,"regionX":23,"regionY":46,"z":0,"color":"#FF00FFFF","label":"Fahd box NE"},{"regionId":13106,"regionX":19,"regionY":40,"z":0,"color":"#FF00FFFF","label":"Reza box SW"},{"regionId":13106,"regionX":26,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Reza box NE"},{"regionId":11317,"regionX":10,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Wynn box SW"},{"regionId":11317,"regionX":13,"regionY":54,"z":0,"color":"#FF00FFFF","label":"Wynn box NE"},{"regionId":11317,"regionX":33,"regionY":41,"z":0,"color":"#FF00FFFF","label":"Ilsa box SW"},{"regionId":11317,"regionX":37,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Ilsa box NE"},{"regionId":11061,"regionX":3,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Peri box SW"},{"regionId":11061,"regionX":6,"regionY":53,"z":0,"color":"#FF00FFFF","label":"Peri box NE"},{"regionId":11828,"regionX":19,"regionY":56,"z":0,"color":"#FF00FFFF","label":"Dunstan box SW"},{"regionId":11828,"regionX":26,"regionY":59,"z":0,"color":"#FF00FFFF","label":"Dunstan box NE"},{"regionId":11829,"regionX":14,"regionY":40,"z":0,"color":"#FF00FFFF","label":"Marta box SW"},{"regionId":11829,"regionX":18,"regionY":43,"z":0,"color":"#FF00FFFF","label":"Marta box NE"},{"regionId":10548,"regionX":38,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Hesper box SW"},{"regionId":10548,"regionX":41,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Hesper box NE"},{"regionId":10804,"regionX":40,"regionY":23,"z":0,"color":"#FF00FFFF","label":"Sela box SW"},{"regionId":10804,"regionX":41,"regionY":28,"z":0,"color":"#FF00FFFF","label":"Sela box NE"},{"regionId":12338,"regionX":31,"regionY":60,"z":0,"color":"#FF00FFFF","label":"Odell box SW"},{"regionId":12338,"regionX":33,"regionY":62,"z":0,"color":"#FF00FFFF","label":"Odell box NE"},{"regionId":12340,"regionX":44,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Marlow box SW"},{"regionId":12340,"regionX":47,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Marlow box NE"}]
+[{"regionId":13105,"regionX":46,"regionY":8,"z":0,"color":"#FFFFFF00","label":"Tarik"},{"regionId":13105,"regionX":45,"regionY":3,"z":0,"color":"#FFFFFF00","label":"Nadir"},{"regionId":13105,"regionX":52,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Halima"},{"regionId":13106,"regionX":20,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Fahd"},{"regionId":13106,"regionX":23,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Reza"},{"regionId":13361,"regionX":11,"regionY":15,"z":0,"color":"#FFFFFF00","label":"Yusra"},{"regionId":11317,"regionX":11,"regionY":52,"z":0,"color":"#FFFFFF00","label":"Merryn"},{"regionId":11317,"regionX":10,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Osric"},{"regionId":11317,"regionX":13,"regionY":50,"z":0,"color":"#FFFFFF00","label":"Wynn"},{"regionId":11317,"regionX":35,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Ilsa"},{"regionId":11061,"regionX":8,"regionY":42,"z":0,"color":"#FFFFFF00","label":"Aldous"},{"regionId":11061,"regionX":5,"regionY":51,"z":0,"color":"#FFFFFF00","label":"Peri"},{"regionId":11828,"regionX":21,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Alwin"},{"regionId":11828,"regionX":18,"regionY":55,"z":0,"color":"#FFFFFF00","label":"Berta"},{"regionId":11828,"regionX":23,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Dunstan"},{"regionId":11828,"regionX":24,"regionY":60,"z":0,"color":"#FFFFFF00","label":"Nessa"},{"regionId":12083,"regionX":51,"regionY":28,"z":0,"color":"#FFFFFF00","label":"Tobias"},{"regionId":11829,"regionX":16,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Marta"},{"regionId":10290,"regionX":34,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Anselm"},{"regionId":10290,"regionX":37,"regionY":13,"z":0,"color":"#FFFFFF00","label":"Brother Edwy"},{"regionId":10548,"regionX":38,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Hesper"},{"regionId":10804,"regionX":40,"regionY":34,"z":0,"color":"#FFFFFF00","label":"Coren"},{"regionId":10804,"regionX":41,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Idris"},{"regionId":10804,"regionX":40,"regionY":26,"z":0,"color":"#FFFFFF00","label":"Wilhelm"},{"regionId":10804,"regionX":41,"regionY":24,"z":0,"color":"#FFFFFF00","label":"Sela"},{"regionId":12340,"regionX":44,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Marlow"},{"regionId":12340,"regionX":46,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Cuthbert"},{"regionId":13105,"regionX":42,"regionY":1,"z":0,"color":"#FF00FFFF","label":"Nadir box SW"},{"regionId":13105,"regionX":47,"regionY":6,"z":0,"color":"#FF00FFFF","label":"Nadir box NE"},{"regionId":13106,"regionX":17,"regionY":42,"z":0,"color":"#FF00FFFF","label":"Fahd box SW"},{"regionId":13106,"regionX":23,"regionY":46,"z":0,"color":"#FF00FFFF","label":"Fahd box NE"},{"regionId":13106,"regionX":19,"regionY":40,"z":0,"color":"#FF00FFFF","label":"Reza box SW"},{"regionId":13106,"regionX":26,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Reza box NE"},{"regionId":11317,"regionX":10,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Wynn box SW"},{"regionId":11317,"regionX":13,"regionY":54,"z":0,"color":"#FF00FFFF","label":"Wynn box NE"},{"regionId":11317,"regionX":33,"regionY":41,"z":0,"color":"#FF00FFFF","label":"Ilsa box SW"},{"regionId":11317,"regionX":37,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Ilsa box NE"},{"regionId":11061,"regionX":3,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Peri box SW"},{"regionId":11061,"regionX":6,"regionY":53,"z":0,"color":"#FF00FFFF","label":"Peri box NE"},{"regionId":11828,"regionX":19,"regionY":56,"z":0,"color":"#FF00FFFF","label":"Dunstan box SW"},{"regionId":11828,"regionX":26,"regionY":59,"z":0,"color":"#FF00FFFF","label":"Dunstan box NE"},{"regionId":11829,"regionX":14,"regionY":40,"z":0,"color":"#FF00FFFF","label":"Marta box SW"},{"regionId":11829,"regionX":18,"regionY":43,"z":0,"color":"#FF00FFFF","label":"Marta box NE"},{"regionId":10548,"regionX":38,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Hesper box SW"},{"regionId":10548,"regionX":41,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Hesper box NE"},{"regionId":10804,"regionX":40,"regionY":23,"z":0,"color":"#FF00FFFF","label":"Sela box SW"},{"regionId":10804,"regionX":41,"regionY":28,"z":0,"color":"#FF00FFFF","label":"Sela box NE"},{"regionId":12340,"regionX":44,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Marlow box SW"},{"regionId":12340,"regionX":47,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Marlow box NE"}]
 ```
 
 ## Suggested route
@@ -704,9 +572,7 @@ One circuit, west to east, five stops:
 3. **Falador** — lodestone, north wall first (Marta), then the park
    (Berta, Dunstan, Alwin, Nessa). 5 here, plus Tobias in the cabbage field on
    the way out south-east. 6.
-4. **Draynor** — lodestone. The village six (Maud, Bram, Hollis, Perrin, Odell,
-   Corliss) are all within ten tiles of each other; then north to the manor
-   grounds for Marlow and Cuthbert. 8.
+4. **Draynor** — lodestone, then north to the manor grounds for Marlow and Cuthbert. 2.
 5. **Al Kharid** — lodestone, north of the toll gate first (Fahd, Reza), then
    south to the goat pen (Nadir, Tarik, Halima), then east into the desert for
    Yusra. 6.

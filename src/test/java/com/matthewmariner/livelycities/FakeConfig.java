@@ -54,9 +54,12 @@ final class FakeConfig implements LivelyCitiesConfig
 	 */
 	private boolean cameos = LivelyCitiesConfig.super.cameos();
 
-	/** The real defaults, scenes on and colours off, for the reason {@link #cameos} is. */
+	/** The real defaults, both on, for the reason {@link #cameos} is. */
 	private boolean nostalgiaScenes = LivelyCitiesConfig.super.nostalgiaScenes();
 	private boolean marketColours = LivelyCitiesConfig.super.marketColours();
+
+	/** The real default, which is off. */
+	private boolean minimapDots = LivelyCitiesConfig.super.minimapDots();
 
 	/** Already shown, so that only a test about the update line has one in its chatbox. */
 	private int lastAnnouncement = LivelyCitiesPlugin.ANNOUNCEMENT;
@@ -132,6 +135,12 @@ final class FakeConfig implements LivelyCitiesConfig
 	FakeConfig setMarketColours(boolean marketColours)
 	{
 		this.marketColours = marketColours;
+		return this;
+	}
+
+	FakeConfig setMinimapDots(boolean minimapDots)
+	{
+		this.minimapDots = minimapDots;
 		return this;
 	}
 
@@ -286,6 +295,12 @@ final class FakeConfig implements LivelyCitiesConfig
 	public boolean marketColours()
 	{
 		return marketColours;
+	}
+
+	@Override
+	public boolean minimapDots()
+	{
+		return minimapDots;
 	}
 
 	@Override

@@ -51,11 +51,13 @@ public class CitizenDirectoryTest
 		expected.put(City.AL_KHARID, 59);
 		// And Ardougne 30 until its market square (issue #8, 2026-12-05) added twenty.
 		expected.put(City.ARDOUGNE, 98);
-		expected.put(City.CATHERBY, 51);
+		expected.put(City.CATHERBY, 52);
 		// 24 until Draynor's set pieces (same day) added eight in the village and four at
 		// the manor gate.
-		expected.put(City.DRAYNOR, 42);
-		expected.put(City.EDGEVILLE, 34);
+		expected.put(City.DRAYNOR, 40);
+		// 51, 42 and 34 in Catherby, Draynor and here until Draynor was reworked on
+		// 2026-12-30 (NOTICE item 23).
+		expected.put(City.EDGEVILLE, 40);
 		// 26 until the Falador set pieces (NOTICE item 14) added 25 citizens.
 		expected.put(City.FALADOR, 57);
 		expected.put(City.GRAND_EXCHANGE, 29);
@@ -78,8 +80,9 @@ public class CitizenDirectoryTest
 
 		// 364 until the town strays (NOTICE item 20) added 50 more.
 		// The market figures are counted apart (NOTICE item 21), so this did not move.
+		// 515 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("and the ten cards between them account for every ordinary citizen",
-			515, total);
+			520, total);
 		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
 		// 60 until the Party Room (2026-12-30), which also gave six other cities a scene.
 		assertEquals("Falador's market and Party Room", 74, directory.nostalgiaCount(City.FALADOR));
@@ -87,7 +90,8 @@ public class CitizenDirectoryTest
 		assertEquals("Ardougne has none", 0, directory.nostalgiaCount(City.ARDOUGNE));
 		assertEquals("nor has the Exchange, which ended the markets", 0,
 			directory.nostalgiaCount(City.GRAND_EXCHANGE));
-		assertEquals("the index holds both", 700, directory.size());
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the index holds both", 705, directory.size());
 	}
 
 	/**
@@ -137,7 +141,8 @@ public class CitizenDirectoryTest
 		// 364 until the town strays (NOTICE item 20) added 50 more.
 		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
 		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("a walk that checked nothing would pass", 700, checked);
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("a walk that checked nothing would pass", 705, checked);
 	}
 
 	/**
@@ -200,7 +205,8 @@ public class CitizenDirectoryTest
 		// 364 until the town strays (NOTICE item 20) added 50 more.
 		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
 		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("the fixture has to have asked about something", 700,
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the fixture has to have asked about something", 705,
 			directory.authoredUuids().size());
 
 		assertFalse("414 authored lookups must not have derived a single echo",
@@ -358,7 +364,8 @@ public class CitizenDirectoryTest
 		// 364 until the town strays (NOTICE item 20) added 50 more.
 		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
 		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals(700, seen.size());
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals(705, seen.size());
 	}
 
 	private static CitizenDirectory shipped()

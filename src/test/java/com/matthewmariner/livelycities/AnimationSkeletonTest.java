@@ -105,7 +105,7 @@ public class AnimationSkeletonTest
 	 *
 	 * <p>374 until the townsfolk and nostalgia scenes of 2026-12-30.
 	 */
-	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 478;
+	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 479;
 
 	/**
 	 * The one that would have caught all thirteen.
@@ -196,7 +196,7 @@ public class AnimationSkeletonTest
 	 * bodies an NPC in the cache is built from, so all 50 landed here too.
 	 * 507 until the townsfolk and nostalgia scenes of 2026-12-30.
 	 */
-	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 704;
+	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 709;
 
 	/**
 	 * The other side of that split, pinned so it cannot quietly grow.
@@ -420,14 +420,17 @@ public class AnimationSkeletonTest
 
 		// 28 until the town strays (NOTICE item 20) brought bodies on the lizard (814), 2018
 		// dog (1491), crow (1534) and duck (1539) rigs.
-		assertEquals("distinct framemaps across the model table", 32, framemaps.size());
+		// 32 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("distinct framemaps across the model table", 36, framemaps.size());
 		// 341 until the town strays (NOTICE item 20) brought thirteen animal bodies.
 		// 354 until the nostalgia markets (NOTICE item 21) brought eleven human models.
-		assertEquals("shipped model ids with a rig recorded", 365, ModelSkeletons.all().size());
+		// 365 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("shipped model ids with a rig recorded", 372, ModelSkeletons.all().size());
 		// 36 and 7 until the Falador set pieces (NOTICE item 14): four model ids on no NPC
 		// (the two buckets, the multicannon and the flagpole) and nine Protester bodies.
+		// 40 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("shipped model ids no NPC is built out of, so no rig can be inferred",
-			40, ModelSkeletons.NO_NPC_EVIDENCE.size());
+			42, ModelSkeletons.NO_NPC_EVIDENCE.size());
 		// 16 until the nostalgia markets (NOTICE item 21) wore 33 more.
 		assertEquals("npcAppearanceId bodies", 49, ModelSkeletons.bodies().size());
 
@@ -511,8 +514,10 @@ public class AnimationSkeletonTest
 		// 291 until the town strays (NOTICE item 20) brought 13 new model ids, each
 		// rigged.
 		// 304 until the markets' eleven (NOTICE item 21), all human.
-		assertEquals("shipped model ids with a rig recorded", 315, rigged);
-		assertEquals("shipped model ids no NPC is built out of", 38, unriggable);
+		// 315 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("shipped model ids with a rig recorded", 322, rigged);
+		// 38 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("shipped model ids no NPC is built out of", 40, unriggable);
 		assertEquals("and the two buckets have to account for the whole dataset",
 			ShippedModelIds.distinct().size(), rigged + unriggable);
 	}
@@ -589,8 +594,9 @@ public class AnimationSkeletonTest
 		// framemap 759 into the table; they share it, so the count moved by one. 34 until
 		// the town strays (NOTICE item 20) brought the lizard's (814), the 2018 dog's
 		// (1491) and the duck and seagull's (1539).
+		// 37 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("distinct framemaps across the animation table",
-			37, new TreeSet<>(AnimationSkeletons.all().values()).size());
+			41, new TreeSet<>(AnimationSkeletons.all().values()).size());
 	}
 
 	/**

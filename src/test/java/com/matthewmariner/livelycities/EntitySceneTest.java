@@ -912,7 +912,8 @@ public class EntitySceneTest
 		// box was inside region 12598 and crossed nothing, so the three below are unchanged.
 		// 62 until the town strays (NOTICE item 20) added 40 wanderers.
 		// 102 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("the shipped wander boxes", 111, wanderers);
+		// 111 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the shipped wander boxes", 119, wanderers);
 		assertEquals("wanderers pacing across a region border", 3, crossing.size());
 		assertTrue("and they are the three the comments name: " + crossing,
 			crossing.contains("Ava") && crossing.contains("Dark wizard")

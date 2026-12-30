@@ -774,11 +774,11 @@ a stall rather than a queue.
       Examine: "He whittles stakes, and nobody who buys one has ever said what for."
       Part: conversation `dra-garlic-lane`, lines 5 and 7 of 10
       Walk: `ct walk 3101,3263,0` STANDABLE open=NESW walls=---- (2026-10-15)
-      Look: kit-built (the Fletching apprentice's kit, knife included), idle `Fletching`
+      Look: kit-built (the Fletching apprentice's kit, knife included, his apron-like robe front left off since 2026-12-30), idle `Fletching`
 
 **Aggie's and Ned's doors** (region 12338). Aggie's door is on the east wall of her house
 at `3088, 3258`, and Mirabel queues one tile back from its step (`3089, 3258` is left
-clear), facing it; Bertram, a liveried figure already there, stands beside the step. Ned's
+clear), facing it. Ned's
 door is on his east wall at `3101, 3258`; Tibby, with wool for a wig, and Simkin, a sailor
 who wants a boat to Crandor, queue one and two tiles back from its step (`3102, 3258` is
 left clear), facing it. They talk in `dra-ned-door`, eight lines, one every 12 ticks;
@@ -790,40 +790,39 @@ queue of two rather than a collision.
       Examine: "She is the whole of the queue outside Aggie's, and is taking it seriously."
       Part: none
       Walk: `ct walk 3090,3258,0` STANDABLE open=NESW walls=---- (2026-10-15)
-      Look: kit-built (Jofridr's kit), idle `Think`, dressed drab on purpose
+      Look: kit-built (Lucia's hooded kit since 2026-12-30), idle `ArmsCrossedReady`
 
 - [ ] **Tibby** — `3103, 3258, 0` facing west
       uuid `add30050-ea8a-48bf-b742-99206d955ca4`
       Examine: "She has an armful of wool and an appointment Ned does not know about yet."
       Part: conversation `dra-ned-door`, lines 2, 4, 6 and 8 of 8
       Walk: `ct walk 3103,3258,0` STANDABLE open=NESW walls=---- (2026-10-15)
-      Look: kit-built (Grace's kit), idle `HumanIdle`, a wool-white top
+      Look: kit-built (Leonora's kit since 2026-12-30), idle `HumanIdle`, a wool-white top
 
 - [ ] **Simkin** — `3104, 3258, 0` facing west
       uuid `add30051-9db8-45cd-b644-474679e374c0`
       Examine: "A sailor in want of a captain, and he has heard that Ned will do."
       Part: conversation `dra-ned-door`, lines 1, 3, 5 and 7 of 8
       Walk: `ct walk 3104,3258,0` STANDABLE open=NESW walls=---- (2026-10-15)
-      Look: kit-built (Charlie's kit in navy and white), idle `HumanIdle`
+      Look: kit-built (a sailor's kit with cap and rod since 2026-12-30), idle `HumanIdle`
 
 **The bank and the market** (region 12338). Herve stands outside the bank with its north
 wall at his back, two tiles east of its doors (`3092..3093`), facing the Wise Old Man's
-house across the lane. Ysmay stands at the west side of the rag market stall (`3083..3084,
-3251..3252`), facing it. Neither speaks; their examine lines carry them. Look for: the
-bank doors clear, and Ysmay not inside the stall's counter.
+house across the lane. Ysmay stands at the jail's north wall, looking in. Look for: the
+bank doors clear, and Ysmay outside the jail.
 
 - [ ] **Herve** — `3095, 3247, 0` facing north
       uuid `add30052-11b3-454e-b315-90887db30c56`
       Examine: "He guarded the bank the day it was robbed and still keeps an eye on the house across the lane."
       Part: none
       Walk: `ct walk 3095,3247,0` STANDABLE open=NE-W walls=--S- (2026-10-15)
-      Look: kit-built (Craftsman Jim's kit, white-haired), idle `ArmsCrossedReady`
+      Look: kit-built (Godfried's dark working clothes since 2026-12-30), idle `ArmsCrossedReady`
 
-- [ ] **Ysmay** — `3082, 3251, 0` facing east
+- [ ] **Ysmay** — `3125, 3248, 0` facing south
       uuid `add30053-d1a5-462f-80aa-d9e945f63c4d`
       Examine: "She knows who is in the jail, what for, and what they had for breakfast."
       Part: none
-      Walk: `ct walk 3082,3251,0` STANDABLE open=N-SW walls=---- (2026-10-15)
+      Walk: `ct walk 3125,3248,0` STANDABLE open=NE-W walls=---- (2026-12-30)
       Look: kit-built (Mary's kit), idle `SuzieIdle`
 
 ### The other four water queues (regions 12850, 13105, 12342 and 10290)

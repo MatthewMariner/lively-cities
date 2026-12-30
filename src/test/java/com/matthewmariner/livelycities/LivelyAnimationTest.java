@@ -285,9 +285,11 @@ public class LivelyAnimationTest
 		// red when it was written: dropping the cycle from either left that count at 80.
 		// Both were 88 until the town strays (NOTICE item 20) brought 13 new animation names.
 		// 101 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("distinct animation names in the dataset", 102, ShippedAnimationNames.all().size());
+		// 102 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("distinct animation names in the dataset", 111, ShippedAnimationNames.all().size());
 		// 101 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("distinct animations resolved onto definitions", 102, seen.size());
+		// 102 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("distinct animations resolved onto definitions", 111, seen.size());
 	}
 
 	/**

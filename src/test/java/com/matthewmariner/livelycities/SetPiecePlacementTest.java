@@ -120,7 +120,7 @@ public class SetPiecePlacementTest
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
 		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
 		// 547 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("records checked against the routes", 744, shipped.records.size());
+		assertEquals("records checked against the routes", 749, shipped.records.size());
 		// Eight until the nostalgia markets' four buyers (NOTICE item 21): 52 and 47 tiles in
 		// Falador, 52 and 73 in Varrock.
 		// 12 until the townsfolk and nostalgia scenes of 2026-12-30.
@@ -270,7 +270,8 @@ public class SetPiecePlacementTest
 		// his box away (63 before).
 		// 62 until the town strays (NOTICE item 20) added 40 wanderers.
 		// 102 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("wander boxes checked", 111, wanderers.size());
+		// 111 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("wander boxes checked", 119, wanderers.size());
 		// 77 until Ardougne's market square added twenty (issue #8).
 		assertEquals("set pieces checked against them", 97, setPieces.size());
 		// 97 anchors, eight more tiles for the cannon's 3x3, and the statue.

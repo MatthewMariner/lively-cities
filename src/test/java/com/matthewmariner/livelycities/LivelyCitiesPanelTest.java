@@ -70,11 +70,12 @@ public class LivelyCitiesPanelTest
 		}
 
 		// Varrock 85 and Edgeville 28 until the town strays (NOTICE item 20) added four and six.
-		// 89 and 34 until the nostalgia scenes were on by default.
+		// 89 and 34 until the nostalgia scenes were on by default, and Edgeville 48 until its
+		// six animals of 2026-12-30.
 		assertTrue("Varrock's roster has to be on its card: " + text,
 			text.contains("118 citizens"));
 		assertTrue("and Edgeville's, which is a different number",
-			text.contains("48 citizens"));
+			text.contains("54 citizens"));
 	}
 
 	/**
@@ -100,7 +101,8 @@ public class LivelyCitiesPanelTest
 
 		List<String> text = labels(panel);
 		// Varrock 85 and Edgeville 28 until the town strays (NOTICE item 20) added four and six.
-		// 89 and 34 until the nostalgia scenes were on by default.
+		// 89 and 34 until the nostalgia scenes were on by default, and Edgeville 48 until its
+		// six animals of 2026-12-30.
 		assertTrue("Varrock's card has to carry both numbers and the marker: " + text,
 			text.contains("118 citizens · 34 on screen · you are here"));
 		assertTrue("and a city a region away still reports what is up there",
@@ -169,9 +171,10 @@ public class LivelyCitiesPanelTest
 		assertEquals("every card has to say whether its city is on",
 			City.values().length, count(text, "on"));
 		// Varrock 85 and Edgeville 28 until the town strays (NOTICE item 20) added four and six.
-		// 89 and 34 until the nostalgia scenes were on by default.
+		// 89 and 34 until the nostalgia scenes were on by default, and Edgeville 48 until its
+		// six animals of 2026-12-30.
 		assertTrue("with the dataset's own count on it: " + text, text.contains("118 citizens"));
-		assertTrue("and Edgeville's, which is a different number", text.contains("48 citizens"));
+		assertTrue("and Edgeville's, which is a different number", text.contains("54 citizens"));
 		assertTrue("the overrides section says something rather than nothing: " + text,
 			text.contains("Nobody is hidden or muted."));
 		assertTrue("and its header counts them",
