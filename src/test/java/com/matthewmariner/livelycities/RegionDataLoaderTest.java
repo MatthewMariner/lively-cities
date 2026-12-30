@@ -453,7 +453,7 @@ public class RegionDataLoaderTest
 			"**Show sidebar button** — on by default");
 		documented.put("cameos", "**Friend cameos** — off by default");
 		documented.put(LivelyCitiesConfig.KEY_NOSTALGIA_SCENES,
-			"**Nostalgia scenes** — off by default");
+			"**Nostalgia scenes** — on by default");
 		documented.put("marketColours", "**Flashing nostalgia text** — off by default");
 		documented.put("overheadText", "**Overhead text** — a hard off switch");
 		documented.put("chatterColour", "**Chatter colour** — `Magenta`");
@@ -519,6 +519,7 @@ public class RegionDataLoaderTest
 		constants.put("KEY_CROWD_DENSITY", LivelyCitiesConfig.KEY_CROWD_DENSITY);
 		// Named once for the plugin's onConfigChanged to match on, not by the panel.
 		constants.put("KEY_NOSTALGIA_SCENES", LivelyCitiesConfig.KEY_NOSTALGIA_SCENES);
+		constants.put("KEY_LAST_ANNOUNCEMENT", LivelyCitiesConfig.KEY_LAST_ANNOUNCEMENT);
 		constants.put("KEY_SHOW_SIDEBAR_BUTTON", LivelyCitiesConfig.KEY_SHOW_SIDEBAR_BUTTON);
 		for (City city : City.values())
 		{
@@ -576,9 +577,9 @@ public class RegionDataLoaderTest
 			}
 		}
 
-		// 25 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 25 until the townsfolk and nostalgia scenes of 2026-12-30, 26 until the update line.
 		assertEquals("the scan has to find every @ConfigItem in the file, or this test is "
-			+ "checking a subset it picked for itself", 26, declarations);
+			+ "checking a subset it picked for itself", 27, declarations);
 		return keys;
 	}
 

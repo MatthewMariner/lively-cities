@@ -6,8 +6,11 @@ the region files. Nothing here has been seen in a live client yet.
 
 Set up: **Nostalgia scenes** on, **Crowd density** `Crowded`, **Render distance** 30.
 
-1. **Off by default.** On a fresh profile no scene is there.
-2. **The switch.** Tick it in Falador: sellers appear within a few seconds. Untick: gone at once.
+1. **On by default.** On a fresh profile the scenes are there without touching a setting. A profile that
+   ran an earlier build of this branch keeps the "off" it saved, so tick it there.
+2. **The switch.** Untick it in Falador: the sellers go at once. Tick: back within a few seconds.
+   **The update line.** The first login prints one hot pink line in the chatbox. Log out and in: no second one.
+   **PvP worlds.** On one, Edgeville's bank and ditch have no pker crowd, and its townsfolk are still there.
 3. **Density.** Step `Sparse` to `Crowded`; each step only adds. The tier column says who.
 4. **Bodies.** No missing legs or heads, no second head under a helm, hats sit on heads.
 5. **Weapons and staffs** are in the hand and not in the floor.

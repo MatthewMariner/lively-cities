@@ -1316,8 +1316,8 @@ They are no longer byte-identical to upstream, in twenty-two ways.
        12851   4   Cow field, north half   Hide collector, Cow fighter, Beginner archer, Tan runner
        13105   14   Al Kharid hide run      Leather seller, Hide runner, Bar buyer, Smelter, Scimitar buyer, Second hide runner, Jewellery maker, Ore carrier, Toll complainer, Hide counter, Desert tourist, Rune trader, Smith in training, Bank stander
 
-     None of them is shown unless the player turns on "Nostalgia scenes", which is off
-     by default. Each names the lowest crowd density it appears at ("nostalgiaDensity"), and
+     All of them are shown by "Nostalgia scenes", which is on by default, except that
+     Edgeville's stay away on PvP worlds. Each names the lowest crowd density it appears at ("nostalgiaDensity"), and
      some name how their text moves ("chatEffect") and its colour ("chatColour"): three
      fields of ours that their format does not have. A "mergedObjects" entry may now also
      carry "recolorFind" and "recolorReplace", which paint that part alone.

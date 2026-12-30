@@ -1261,6 +1261,45 @@ public class LivelyCitiesPluginLifecycleTest
 			0.5f, fractionAt(plugin, scene, 1015), 1e-6f);
 	}
 
+	// --- the update line -------------------------------------------------------
+
+	/**
+	 * Printed once per profile, on the first tick that has a player, and not again after a
+	 * restart. Mutations run on 2026-12-30, each red here: the write dropped, the comparison
+	 * flipped, printed without waiting for a full tick, the key's early return removed.
+	 */
+	@Test
+	public void theUpdateLineIsPrintedOnceAndRemembered()
+	{
+		FakeConfig config = new FakeConfig().setLastAnnouncement(0);
+		RecordingScene scene = new RecordingScene();
+		LivelyCitiesPlugin plugin = plugin(scene, config);
+
+		client.setLocalPlayer(null);
+		plugin.onGameTick(new GameTick());
+		assertEquals("nobody to tell yet", Collections.emptyList(), client.chatMessages());
+
+		client.setLocalPlayer(player);
+		plugin.onGameTick(new GameTick());
+		plugin.onGameTick(new GameTick());
+		plugin(new RecordingScene(), config).onGameTick(new GameTick());
+		assertEquals(Collections.singletonList(LivelyCitiesPlugin.ANNOUNCEMENT_TEXT), client.chatMessages());
+		assertEquals(1, config.writes().size());
+
+		plugin.onConfigChanged(configChanged(
+			LivelyCitiesConfig.GROUP, LivelyCitiesConfig.KEY_LAST_ANNOUNCEMENT, "1"));
+		assertEquals("remembering it is not a settings change", 0, scene.settingsChanges);
+	}
+
+	/** A profile that has never been written to is one that has not been told. */
+	@Test
+	public void aProfileStartsUntold()
+	{
+		assertTrue(new LivelyCitiesConfig()
+		{
+		}.lastAnnouncement() < LivelyCitiesPlugin.ANNOUNCEMENT);
+	}
+
 	// --- helpers -------------------------------------------------------------
 
 	// --- the water queues: the inventory read --------------------------------

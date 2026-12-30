@@ -54,9 +54,12 @@ final class FakeConfig implements LivelyCitiesConfig
 	 */
 	private boolean cameos = LivelyCitiesConfig.super.cameos();
 
-	/** The real defaults, both off, for the reason {@link #cameos} is. */
+	/** The real defaults, scenes on and colours off, for the reason {@link #cameos} is. */
 	private boolean nostalgiaScenes = LivelyCitiesConfig.super.nostalgiaScenes();
 	private boolean marketColours = LivelyCitiesConfig.super.marketColours();
+
+	/** Already shown, so that only a test about the update line has one in its chatbox. */
+	private int lastAnnouncement = LivelyCitiesPlugin.ANNOUNCEMENT;
 
 	/** The real default, which is on. */
 	private boolean showSidebarButton = LivelyCitiesConfig.super.showSidebarButton();
@@ -111,6 +114,12 @@ final class FakeConfig implements LivelyCitiesConfig
 	FakeConfig setCameos(boolean cameos)
 	{
 		this.cameos = cameos;
+		return this;
+	}
+
+	FakeConfig setLastAnnouncement(int lastAnnouncement)
+	{
+		this.lastAnnouncement = lastAnnouncement;
 		return this;
 	}
 
@@ -264,6 +273,13 @@ final class FakeConfig implements LivelyCitiesConfig
 	public boolean nostalgiaScenes()
 	{
 		return nostalgiaScenes;
+	}
+
+	@Override
+	public int lastAnnouncement()
+	{
+		String written = stored.get(KEY_LAST_ANNOUNCEMENT);
+		return written == null ? lastAnnouncement : Integer.parseInt(written);
 	}
 
 	@Override

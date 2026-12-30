@@ -1,6 +1,7 @@
 package com.matthewmariner.livelycities;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -14,6 +15,7 @@ import net.runelite.api.ModelData;
 import net.runelite.api.Player;
 import net.runelite.api.RuneLiteObject;
 import net.runelite.api.RuneLiteObjectController;
+import net.runelite.api.WorldType;
 import net.runelite.api.WorldView;
 
 /**
@@ -547,6 +549,8 @@ final class FakeClient extends StubClient
 
 	private final List<String> chatMessages = new ArrayList<>();
 
+	private final EnumSet<WorldType> worldType = EnumSet.of(WorldType.MEMBERS);
+
 	private boolean widgetSelected;
 
 	@Nullable
@@ -668,6 +672,13 @@ final class FakeClient extends StubClient
 		this.resized = true;
 		this.topLevelInterfaceId = topLevelInterfaceId;
 		return this;
+	}
+
+	/** An ordinary world until a test says otherwise. */
+	@Override
+	public EnumSet<WorldType> getWorldType()
+	{
+		return worldType;
 	}
 
 	/**

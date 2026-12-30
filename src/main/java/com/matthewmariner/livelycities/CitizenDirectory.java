@@ -91,7 +91,7 @@ class CitizenDirectory
 	/**
 	 * @return how many citizens the shipped dataset places in this city — scenery
 	 * excluded, echoes excluded, and nostalgia figures counted apart in
-	 * {@link #nostalgiaCount}, because most players never see them. The number on a city card.
+	 * {@link #nostalgiaCount}, because the player can switch them off as one. The number on a city card.
 	 */
 	int citizenCount(City city)
 	{

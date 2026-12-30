@@ -21,6 +21,7 @@ import java.util.UUID;
 import java.util.regex.Pattern;
 import javax.annotation.Nullable;
 import net.runelite.api.Point;
+import net.runelite.api.WorldType;
 import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.coords.WorldPoint;
 import org.junit.Before;
@@ -36,7 +37,7 @@ import static org.junit.Assert.assertTrue;
  * shipped records.
  *
  * <p>Mutations run on 2026-12-28, each red here: the {@code nostalgiaAllowed} gate removed or
- * the setting defaulting to on, {@code CrowdDensity.reaches} flipped or skipped, an unknown
+ * the setting ignored, {@code CrowdDensity.reaches} flipped or skipped, an unknown
  * density read as Sparse, a market source allowed to seed echoes, the seller's ground check
  * removed, {@code cloneColors} or the recolour dropped from a merged part, the market filling
  * from the street's count or with no cap of its own, its cadence ignoring the dial, a colour
@@ -73,22 +74,58 @@ public class NostalgiaMarketTest
 	// --- the switch ------------------------------------------------------------
 
 	@Test
-	public void aFreshInstallShowsNoMarket()
+	public void aFreshInstallShowsTheMarketAndTheSwitchSendsItHome()
 	{
 		EntityDefinition seller = seller(3221, 3421, "Sparse");
 		EntityDefinition citizen = regions.citizen(VARROCK, 3223, 3421, 0);
 		spawn(seller, citizen);
 
-		assertFalse("off unless the player ticks it", active(seller));
+		assertTrue("on until the player unticks it", active(seller));
+
+		config.setNostalgiaScenes(false);
+		scene.onSettingsChanged(PLAYER, view);
+		assertFalse("off on the click", active(seller));
 		assertTrue("and the townsfolk are not part of it", active(citizen));
 
 		config.setNostalgiaScenes(true);
 		scene.onSettingsChanged(PLAYER, view);
-		assertTrue("on the click", active(seller));
+		assertTrue("and back on the click", active(seller));
+	}
 
-		config.setNostalgiaScenes(false);
-		scene.onSettingsChanged(PLAYER, view);
-		assertFalse("and off on the click", active(seller));
+	/**
+	 * Edgeville's crowd stays away wherever a real player killer could be standing beside it;
+	 * its townsfolk and every other scene do not. Mutations run on 2026-12-30, each red here:
+	 * the world check removed, the city check removed, the nostalgia check removed.
+	 */
+	@Test
+	public void edgevillesCrowdStaysAwayOnPvpWorlds()
+	{
+		final int edgeville = 12342;
+		final WorldPoint ditch = new WorldPoint(3092, 3515, 0);
+		EntityDefinition pker = regions.market(edgeville, regions.marketRecord(3092, 3517, "Sparse", "Pking"));
+		EntityDefinition local = regions.citizen(edgeville, 3094, 3512, 0);
+		regions.file(edgeville, pker, local);
+		FakeWorldView edge = FakeWorldView.around(ditch, edgeville);
+		scene.syncRegions(edge);
+		VisibilityPasses.settle(scene, ditch, edge);
+		assertTrue("on an ordinary world", active(pker));
+
+		for (WorldType type : new WorldType[]{WorldType.PVP, WorldType.DEADMAN})
+		{
+			client.getWorldType().add(type);
+			scene.onSettingsChanged(ditch, edge);
+			assertFalse(type + " hides the crowd", active(pker));
+			assertTrue(type + " keeps the townsfolk", active(local));
+
+			client.getWorldType().remove(type);
+			scene.onSettingsChanged(ditch, edge);
+			assertTrue("and they are back after " + type, active(pker));
+		}
+
+		EntityDefinition seller = seller(3221, 3421, "Sparse");
+		client.getWorldType().add(WorldType.PVP);
+		spawn(seller);
+		assertTrue("Varrock's market is not a PK crowd", active(seller));
 	}
 
 	@Test

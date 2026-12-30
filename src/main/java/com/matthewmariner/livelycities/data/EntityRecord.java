@@ -152,11 +152,11 @@ public class EntityRecord
 	 *
 	 * <p><b>Its presence is what makes a record a nostalgia figure</b>, one field rather
 	 * than a flag and a level that could disagree. A nostalgia figure is shown only while
-	 * {@code nostalgiaScenes} is on, which it is not by default, and is thinned by this
+	 * {@code nostalgiaScenes} is on, and is thinned by this
 	 * level instead of by its hash: a market has to keep its famous goods when it
 	 * shrinks, and a hash would keep whichever sellers it happened to land on. An
 	 * unknown name is read as {@code "Crowded"}, the rarest, and never as "not a nostalgia
-	 * figure", which would put the record on screen for people who never asked for it.
+	 * figure", which would put the record on screen for people who switched the scenes off.
 	 */
 	public String nostalgiaDensity;
 

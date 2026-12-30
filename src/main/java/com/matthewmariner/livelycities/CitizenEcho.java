@@ -457,7 +457,7 @@ final class CitizenEcho
 			return NONE;
 		}
 
-		// A nostalgia figure is opt-in on the same terms, so it seeds nothing either.
+		// A nostalgia figure has its own checkbox on the same terms, so it seeds nothing either.
 		if (source.isCameo() || source.isNostalgia())
 		{
 			// A cameo is opt-in content behind its own checkbox, and an echo is not:

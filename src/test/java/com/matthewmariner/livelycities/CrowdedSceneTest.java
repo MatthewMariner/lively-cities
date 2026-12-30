@@ -331,6 +331,9 @@ public class CrowdedSceneTest
 		// the couples to the square, 2026-10-14), on the Varrock side of the wall;
 		// 12597 contributes from the north.
 		WorldPoint spot = new WorldPoint(3226, 3411, 0);
+		// The market has a tier of its own at Crowded, so with it on FULL is not the authored
+		// count. Everything at once is RenderPolicyTest's subject.
+		config.setNostalgiaScenes(false);
 		config.setCullRadius(RenderPolicy.MAX_CULL_RADIUS);
 
 		FakeWorldView view = FakeWorldView.around(spot, VARROCK_NORTH, VARROCK_SOUTH, 12597);

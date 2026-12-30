@@ -110,7 +110,8 @@ public class PanelModelTest
 			new SceneCensus(41, 190, 12, 2, active), directory());
 
 		// Varrock 85 and Edgeville 28 until the town strays (NOTICE item 20) added four and six.
-		assertEquals("Varrock's roster", 89, row(model, City.VARROCK).getCitizens());
+		// 89 and 34 until the nostalgia scenes were on by default.
+		assertEquals("Varrock's roster", 118, row(model, City.VARROCK).getCitizens());
 		assertEquals("and what is on screen of it", 34, row(model, City.VARROCK).getActive());
 
 		// The Grand Exchange is a region away, so it is not where the player is and its
@@ -123,8 +124,8 @@ public class PanelModelTest
 		assertFalse(row(model, City.GRAND_EXCHANGE).isHere());
 
 		assertEquals("a city with nothing up says so", 0, row(model, City.CATHERBY).getActive());
-		// 30 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("but still knows its roster", 51, row(model, City.CATHERBY).getCitizens());
+		// 30 until the townsfolk of 2026-12-30, 51 until the nostalgia scenes were on by default.
+		assertEquals("but still knows its roster", 65, row(model, City.CATHERBY).getCitizens());
 	}
 
 	/**
@@ -144,8 +145,9 @@ public class PanelModelTest
 		assertEquals(0, model.getRegionId());
 		assertEquals(City.values().length, model.getCities().size());
 		// Varrock 85 and Edgeville 28 until the town strays (NOTICE item 20) added four and six.
+		// 89 and 34 until the nostalgia scenes were on by default.
 		assertEquals("the roster is a fact about the jar, not the session",
-			89, row(model, City.VARROCK).getCitizens());
+			118, row(model, City.VARROCK).getCitizens());
 		assertEquals("what is on screen is a fact about the session",
 			0, row(model, City.VARROCK).getActive());
 		assertTrue("and nobody is overridden by default", model.getOverrides().isEmpty());

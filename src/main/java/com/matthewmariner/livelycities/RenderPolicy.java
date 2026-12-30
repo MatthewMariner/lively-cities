@@ -18,8 +18,8 @@ public final class RenderPolicy
 	 * <p>The densest neighbourhood in the shipped dataset is in Varrock (regions
 	 * 12852/12853, which hold 96 of the 744 entities between them): 74 entities
 	 * inside a 25-tile square, 91 inside a {@link #MAX_CULL_RADIUS}-tile one. So
-	 * this is headroom rather than a routine constraint while the nostalgia scenes
-	 * are off. With them on at {@code Crowded} the same window holds exactly this many,
+	 * this is headroom rather than a routine constraint for the townsfolk
+	 * alone. With the nostalgia scenes, on by default, at {@code Crowded} the same window holds exactly this many,
 	 * and there is no room for another figure. The cap exists so a future region file
 	 * cannot make the client build hundreds of models in one tick.
 	 * {@code RenderPolicyTest} recomputes that density from the shipped files

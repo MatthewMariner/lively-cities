@@ -6,6 +6,7 @@ import javax.annotation.Nullable;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
 import net.runelite.api.Constants;
 import net.runelite.api.GameState;
@@ -220,6 +221,16 @@ public class LivelyCitiesPlugin extends Plugin
 	 */
 	private boolean sidebarShown;
 
+	/**
+	 * The number of the line below. Raise it with a new line to announce another update;
+	 * a profile is shown a line only while its {@code lastAnnouncement} is lower.
+	 */
+	static final int ANNOUNCEMENT = 1;
+
+	/** Hot pink, in the shade that still reads on the opaque chatbox's parchment. */
+	static final String ANNOUNCEMENT_TEXT =
+		"<col=ff1493>Lively Cities: the Nostalgia update is now live!</col>";
+
 	@Override
 	protected void startUp()
 	{
@@ -400,12 +411,32 @@ public class LivelyCitiesPlugin extends Plugin
 	public void onGameTick(GameTick event)
 	{
 		processedGameTick = tick();
+		if (processedGameTick)
+		{
+			announceOnce();
+		}
 
 		// The panel's clock. Everything on it either moves every tick (how many figures
 		// are on screen, who is talking) or changes on a click, and a click already runs
 		// a pass of its own through onConfigChanged — so the game tick is the only
 		// cadence it needs, and it is the cadence the numbers are true at.
 		refreshPanel();
+	}
+
+	/**
+	 * Prints the update line the first time a profile plays this version, and never again.
+	 * After a full tick, so there is a player and a chatbox to print into. Local to this
+	 * client, like every other line the plugin prints.
+	 */
+	private void announceOnce()
+	{
+		if (config.lastAnnouncement() >= ANNOUNCEMENT)
+		{
+			return;
+		}
+
+		configWriter.write(LivelyCitiesConfig.KEY_LAST_ANNOUNCEMENT, Integer.toString(ANNOUNCEMENT));
+		client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", ANNOUNCEMENT_TEXT, null);
 	}
 
 	/**
@@ -454,6 +485,12 @@ public class LivelyCitiesPlugin extends Plugin
 			// answer then is the default, which only the config knows. Nothing here
 			// changes who is visible, so no visibility pass.
 			applySidebarButton(config.showSidebarButton());
+			return;
+		}
+
+		if (LivelyCitiesConfig.KEY_LAST_ANNOUNCEMENT.equals(event.getKey()))
+		{
+			// Bookkeeping. It changes nobody on screen.
 			return;
 		}
 

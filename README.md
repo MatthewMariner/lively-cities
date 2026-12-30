@@ -47,7 +47,7 @@ Every town has its strays too: dogs, sleeping cats, and here and there a raccoon
 
 ## Take me back to 2007
 
-Tick **Nostalgia scenes** and the old days come back.
+The Nostalgia update is live, and the old days are back.
 
 - **The Falador and Varrock street markets**, from before the Grand Exchange, with sellers
   calling out real prices from late 2007
@@ -58,8 +58,8 @@ Tick **Nostalgia scenes** and the old days come back.
 - **The hide run** in Al Kharid, **the fishing beach** in Catherby and **the flax sellers** in
   Seers' Village
 
-It is off until you ask for it, because a crowd in rune armour and party hats could pass for
-real players. They aren't, you can't trade with them, and Examine says so on every one.
+They are not real players, you can't trade with them, and Examine says so on every one. The PK
+crowd stays away on PvP worlds. Rather have the present day? Untick **Nostalgia scenes**.
 
 For the full effect, turn on **Flashing nostalgia text** as well.
 

@@ -18,6 +18,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
+import net.runelite.api.WorldType;
 import net.runelite.api.WorldView;
 import net.runelite.api.coords.WorldPoint;
 
@@ -594,9 +595,10 @@ class EntityScene
 		// config read and at most one parse per pass, not one per entity.
 		Set<UUID> hiddenUuids = overrides.hiddenUuids();
 
-		// Read once per pass like the other dials. Default false — see the config item.
+		// Read once per pass like the other dials. Cameos default to off, nostalgia to on.
 		boolean cameosAllowed = config.cameos();
 		boolean nostalgiaAllowed = config.nostalgiaScenes();
+		boolean pvpWorld = WorldType.isPvpWorld(client.getWorldType());
 
 		List<LivelyEntity> candidates = new ArrayList<>();
 		int offByConfig = 0;
@@ -615,7 +617,7 @@ class EntityScene
 			{
 				continue;
 			}
-			if (!allowedByConfig(entity, density, hiddenUuids, cameosAllowed, nostalgiaAllowed))
+			if (!allowedByConfig(entity, density, hiddenUuids, cameosAllowed, nostalgiaAllowed, pvpWorld))
 			{
 				// Not a candidate, so the deactivate pass below despawns it. That
 				// is the whole mechanism behind "unticking a city takes effect
@@ -1254,7 +1256,8 @@ class EntityScene
 		CrowdDensity density,
 		Set<UUID> hiddenUuids,
 		boolean cameosAllowed,
-		boolean nostalgiaAllowed)
+		boolean nostalgiaAllowed,
+		boolean pvpWorld)
 	{
 		EntityDefinition definition = entity.getDefinition();
 
@@ -1290,14 +1293,22 @@ class EntityScene
 			return false;
 		}
 
-		// The third opt-in, gated apart from the city for the same reason: a nostalgia
-		// figure is player-shaped too.
+		// Gated apart from the city for the same reason: a nostalgia figure is
+		// player-shaped too.
 		if (definition.isNostalgia() && !nostalgiaAllowed)
 		{
 			return false;
 		}
 
 		int regionId = definition.getCityRegionId();
+
+		// Edgeville's crowd is dressed as player killers at the Wilderness ditch. On a PvP
+		// world somebody there has to tell a real one at a glance, so it stays away.
+		if (pvpWorld && definition.isNostalgia() && City.of(regionId) == City.EDGEVILLE)
+		{
+			return false;
+		}
+
 		if (City.of(regionId) == null && unmappedReported.add(regionId))
 		{
 			// Only ever an authored entity now: an echo is judged by its source's

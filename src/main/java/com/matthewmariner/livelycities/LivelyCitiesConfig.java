@@ -241,16 +241,17 @@ public interface LivelyCitiesConfig extends Config
 	/** The nostalgia scenes' key, named for the panel, which writes it too. Permanent. */
 	String KEY_NOSTALGIA_SCENES = "nostalgiaScenes";
 
-	String NOSTALGIA_SCENES_NAME = "Nostalgia scenes (off by default)";
+	String NOSTALGIA_SCENES_NAME = "Nostalgia scenes";
 
 	String NOSTALGIA_SCENES_DESCRIPTION =
 		"Brings back 2007: the street markets of Falador and Varrock from before the Grand Exchange, "
 			+ "and a crowd each at Edgeville's Wilderness edge, Falador's Party Room, Draynor's willows, "
 			+ "Lumbridge's cow field, Al Kharid's bank, Catherby's beach and Seers' Village. They are "
-			+ "cosmetic and local, and nobody can trade with them or join them. This is off by default "
-			+ "because figures in rune armour and party hats look like real players; Examine says outright "
-			+ "that each one is not. Crowd density decides how many turn up. They obey the city checkboxes "
-			+ "as well as this one, and you can hide or mute any of them.";
+			+ "cosmetic and local, and nobody can trade with them or join them. Some wear rune armour and "
+			+ "party hats, and Examine says outright that each one is not a real player. The Edgeville "
+			+ "crowd stays away on PvP worlds. Crowd density decides how many turn up. They obey the city "
+			+ "checkboxes as well as this one, and you can hide or mute any of them. Untick this to send "
+			+ "them all home.";
 
 	@ConfigItem(
 		keyName = KEY_NOSTALGIA_SCENES,
@@ -260,9 +261,24 @@ public interface LivelyCitiesConfig extends Config
 	)
 	default boolean nostalgiaScenes()
 	{
-		// False for the reason cameos() is: player-shaped figures are asked for, never
-		// found by accident.
-		return false;
+		// On since the owner's decision of 2026-12-30. cameos() stays off: those are named
+		// likenesses of real people, and these are nobody.
+		return true;
+	}
+
+	/** The newest update line this profile has been shown. Permanent, and written by the plugin only. */
+	String KEY_LAST_ANNOUNCEMENT = "lastAnnouncement";
+
+	@ConfigItem(
+		keyName = KEY_LAST_ANNOUNCEMENT,
+		name = "Last announcement",
+		description = "The newest update line already shown in the chatbox, so each is shown once.",
+		position = 99,
+		hidden = true
+	)
+	default int lastAnnouncement()
+	{
+		return 0;
 	}
 
 	/**

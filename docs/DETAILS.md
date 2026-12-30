@@ -17,7 +17,7 @@ limitation, and how to build it.
 |---|---|
 | **744 entities** | 515 citizens + 185 nostalgia figures + 44 pieces of scenery |
 | **111 wander**, 31 stroll, 558 stand still | the thirty-one walk fifteen fixed loops, most of them in couples; 5 of the 558 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
-| **10 places** | Varrock (152), Lumbridge (59), Falador (133), Al Kharid (73), Ardougne (98), Catherby (65), Draynor (55), the Grand Exchange (30), Edgeville (49), Seers' Village (30). Every one but Ardougne and the Grand Exchange includes nostalgia figures, who are off by default |
+| **10 places** | Varrock (152), Lumbridge (59), Falador (133), Al Kharid (73), Ardougne (98), Catherby (65), Draynor (55), the Grand Exchange (30), Edgeville (49), Seers' Village (30). Every one but Ardougne and the Grand Exchange includes nostalgia figures, who are on by default |
 | **A colour per city** | Varrock's gold, Falador's white, Lumbridge's blue, Ardougne's red — measured off the game's own banners and armour. The other four liveried cities have no heraldry of their own, so their colours are named choices instead, and Edgeville has no livery at all |
 | **566 at Crowded** | the 515 citizens at an optional density that adds 51 derived extras on top |
 
@@ -70,15 +70,16 @@ was having none.
 same people are always the ones kept, so a street looks the same every time you walk down it
 rather than reshuffling every login. `Crowded` goes the other way and adds derived extras.
 
-**Nostalgia scenes** — off by default. Brings back 2007. A player-killing crowd at Edgeville's ditch, a drop
+**Nostalgia scenes** — on by default. Brings back 2007. A player-killing crowd at Edgeville's ditch, a drop
 party at Falador's Party Room, woodcutters on Draynor's willows, Lumbridge's cow field, hide runners in Al
 Kharid, fishers on Catherby's beach, flax and maples in Seers' Village, and the street markets: 58 sellers in
 Falador, from the park to the east bank, and 27 around Varrock's west bank, with a buyer
 walking each from `Normal` and a second from `Full`. They stand in dragon, trimmed rune, Barrows and dragonhide, a few in a party hat
 or a santa hat, and call out goods at the prices of October and November 2007, haggling with each other
 now and then. How many turn up follows **Crowd density**: 12, 24, 42 or 58 sellers in Falador and 6,
-10, 20 or 27 in Varrock, and the goods each market was famous for are the last to go. They are off
-by default because a crowd in player gear could be taken for one. Nobody in any scene has a player's
+10, 20 or 27 in Varrock, and the goods each market was famous for are the last to go. Untick
+it and they all go home. Edgeville's crowd stays away on PvP and Deadman worlds, where somebody at the
+ditch has to tell a real player killer at a glance. Nobody in any scene has a player's
 name: each is called after what they are there for ("Whip seller", "Willow cutter"). Examine
 says that it is not a real player, and what the goods went for where a price is known, and none
 of them can be traded with. Every side panel card with a scene has the same switch.
@@ -216,7 +217,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **797 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **800 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ## Known limitations
@@ -403,7 +404,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 797 tests
+./gradlew build            # compile and run the 800 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)
