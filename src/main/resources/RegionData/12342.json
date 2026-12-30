@@ -1441,6 +1441,608 @@
             "modelRecolorFind": [],
             "modelRecolorReplace": [],
             "idleAnimation": "CrowPerch"
+        },
+        {
+            "name": "Barrows pker",
+            "examineText": "Looking for somebody to go into the Wilderness with. Not a real player.",
+            "remarks": [
+                "ne1 pking?",
+                "Any1 wildy?"
+            ],
+            "uuid": "add50090-bdcb-4864-8b66-a5812824a73d",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "chatEffect": "wave",
+            "chatColour": "red",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3086,
+                "y": 3519,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 16606,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Whip pker",
+            "examineText": "Waiting for the rest of the team. Not a real player.",
+            "remarks": [],
+            "uuid": "add50091-9fde-4eeb-8607-d1b4e4362499",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3088,
+                "y": 3519,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "modelIds": [
+                217,
+                246,
+                3820,
+                156,
+                176,
+                28285,
+                185,
+                5409
+            ],
+            "modelRecolorFind": [
+                61,
+                4626,
+                25238,
+                6798
+            ],
+            "modelRecolorReplace": [
+                926,
+                4,
+                22420,
+                6
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Team captain",
+            "examineText": "Trying to put a team together. Not a real player.",
+            "remarks": [
+                "need 2 more",
+                "1 more then we go"
+            ],
+            "uuid": "add50092-7912-4fe7-8112-6e0e7addb88e",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3093,
+                "y": 3519,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "modelIds": [
+                218,
+                3379,
+                164,
+                3330,
+                176,
+                268,
+                4954,
+                486
+            ],
+            "modelRecolorFind": [
+                61,
+                41,
+                24,
+                57,
+                926,
+                7054,
+                11187
+            ],
+            "modelRecolorReplace": [
+                36133,
+                37270,
+                22416,
+                22416,
+                22416,
+                22416,
+                22416
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Hybrid pker",
+            "examineText": "Brought robes and hides and will wear both. Not a real player.",
+            "remarks": [
+                "brid here",
+                "brid lf team"
+            ],
+            "uuid": "add50093-e5d1-4b63-8945-4fee7949b6be",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "chatColour": "cyan",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3099,
+                "y": 3519,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 3249,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Archer pker",
+            "examineText": "Counting arrows. Not a real player.",
+            "remarks": [],
+            "uuid": "add50094-ae0d-41a3-82f1-5e5273ea6c6d",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3089,
+                "y": 3517,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 2643,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Food buyer",
+            "examineText": "Stocking up before crossing the ditch. Not a real player.",
+            "remarks": [
+                "Buying food",
+                "Buying sharks, any amount"
+            ],
+            "uuid": "add50095-3614-43d9-8078-b05d0b68a944",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3087,
+                "y": 3505,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 16618,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Axe pker",
+            "examineText": "On the team already. Not a real player.",
+            "remarks": [],
+            "uuid": "add50096-fd14-4a5f-8100-5f3d573b247a",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3095,
+                "y": 3519,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 4420,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Pker with a dark bow",
+            "examineText": "Says one more trip and then the bank. Not a real player.",
+            "remarks": [],
+            "uuid": "add50097-4f80-4228-8c43-8152fb25ceff",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3101,
+                "y": 3518,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 1576,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Rune pker",
+            "examineText": "Carrying nothing worth losing. Not a real player.",
+            "remarks": [
+                "risking nothing lol"
+            ],
+            "uuid": "add50098-ae47-4bcc-8a55-bdf81444b415",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3096,
+                "y": 3517,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 6019,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Loot carrier",
+            "examineText": "Just back from the Wilderness with somebody else\u0027s bones. Not a real player.",
+            "remarks": [
+                "gf",
+                "good fight"
+            ],
+            "uuid": "add50099-2901-4e85-8567-6845cee5f628",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3095,
+                "y": 3505,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 2659,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Mage pker",
+            "examineText": "Has the runes for one more teleport. Not a real player.",
+            "remarks": [],
+            "uuid": "add50100-bb33-4609-8e0b-9a45a1a44b55",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3092,
+                "y": 3505,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 1578,
+            "idleAnimation": "HumanWithStickIdle"
+        },
+        {
+            "name": "Pure",
+            "examineText": "Keeps one skill low on purpose. Not a real player.",
+            "remarks": [],
+            "uuid": "add50101-32f0-496f-8e8c-7d3e54a75a1e",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3085,
+                "y": 3516,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 1157,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Trimmed pker",
+            "examineText": "Too well dressed for the Wilderness. Not a real player.",
+            "remarks": [],
+            "uuid": "add50102-27c7-4285-8e1a-0217e36deb86",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3097,
+                "y": 3506,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                218,
+                3379,
+                164,
+                176,
+                268,
+                4954,
+                486
+            ],
+            "modelRecolorFind": [
+                61,
+                41,
+                24,
+                57,
+                926,
+                7054,
+                11187
+            ],
+            "modelRecolorReplace": [
+                36133,
+                37270,
+                38226,
+                38226,
+                38226,
+                38226,
+                38226
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Watcher",
+            "examineText": "Came to watch and will not cross the ditch. Not a real player.",
+            "remarks": [],
+            "uuid": "add50103-f2b0-4047-812a-64aeb589850c",
+            "regionId": 12342,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3099,
+                "y": 3505,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 2661,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Acorn",
+            "examineText": "She buried something here and is not telling anyone what.",
+            "remarks": [
+                "Chk!"
+            ],
+            "moveAnimation": "SquirrelWalk",
+            "wanderBoxBL": {
+                "x": 3087,
+                "y": 3502,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3089,
+                "y": 3504,
+                "plane": 0
+            },
+            "uuid": "add70020-a0b4-43cb-8703-cb6a02e2f7b1",
+            "regionId": 12342,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3088,
+                "y": 3503,
+                "plane": 0
+            },
+            "modelIds": [
+                11723
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                4300,
+                7240,
+                61,
+                5173
+            ],
+            "modelRecolorReplace": [
+                5165,
+                7227,
+                45,
+                5157
+            ],
+            "idleAnimation": "SquirrelIdle"
+        },
+        {
+            "name": "Chestnut",
+            "examineText": "He is quite sure the bank keeps nuts.",
+            "remarks": [
+                "Chk chk!"
+            ],
+            "moveAnimation": "SquirrelWalk",
+            "wanderBoxBL": {
+                "x": 3089,
+                "y": 3505,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3091,
+                "y": 3506,
+                "plane": 0
+            },
+            "uuid": "add70021-5380-431a-8d6e-cd8c7332a62a",
+            "regionId": 12342,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3091,
+                "y": 3505,
+                "plane": 0
+            },
+            "modelIds": [
+                11723
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                4300,
+                7240,
+                61,
+                5173,
+                30
+            ],
+            "modelRecolorReplace": [
+                3742,
+                4514,
+                4514,
+                4764,
+                3738
+            ],
+            "idleAnimation": "SquirrelIdle"
+        },
+        {
+            "name": "Clover",
+            "examineText": "She came through the Wilderness on foot and does not see the fuss.",
+            "remarks": [],
+            "moveAnimation": "RabbitWalk",
+            "wanderBoxBL": {
+                "x": 3100,
+                "y": 3502,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3103,
+                "y": 3504,
+                "plane": 0
+            },
+            "uuid": "add70022-0995-4dc5-8ef3-dbf20bfd28dc",
+            "regionId": 12342,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3101,
+                "y": 3503,
+                "plane": 0
+            },
+            "modelIds": [
+                23901
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                5413,
+                5417,
+                5421
+            ],
+            "modelRecolorReplace": [
+                7492,
+                7630,
+                7630
+            ],
+            "idleAnimation": "RabbitIdle"
+        },
+        {
+            "name": "Henrietta",
+            "examineText": "She has never been to a farm and means to keep it that way.",
+            "remarks": [
+                "Bk-bk."
+            ],
+            "moveAnimation": "ChickenWalk",
+            "wanderBoxBL": {
+                "x": 3088,
+                "y": 3488,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3090,
+                "y": 3490,
+                "plane": 0
+            },
+            "uuid": "add70023-6146-4ef2-831a-97ff2b42b922",
+            "regionId": 12342,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3090,
+                "y": 3489,
+                "plane": 0
+            },
+            "scale": [
+                -0.375,
+                -0.375,
+                -0.375
+            ],
+            "modelIds": [
+                23905
+            ],
+            "baseOrientation": 1024,
+            "modelRecolorFind": [
+                6466,
+                6470,
+                6474,
+                8896
+            ],
+            "modelRecolorReplace": [
+                98,
+                102,
+                106,
+                90
+            ],
+            "idleAnimation": "ChickenIdle"
+        },
+        {
+            "name": "Soot",
+            "examineText": "He knows a way into the vault and there is nothing in there he can eat.",
+            "remarks": [
+                "Squeak."
+            ],
+            "moveAnimation": "RatWalk",
+            "wanderBoxBL": {
+                "x": 3098,
+                "y": 3485,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3101,
+                "y": 3487,
+                "plane": 0
+            },
+            "uuid": "add70024-9c45-43c7-8bfe-be8fb702ea94",
+            "regionId": 12342,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3099,
+                "y": 3487,
+                "plane": 0
+            },
+            "modelIds": [
+                9610
+            ],
+            "baseOrientation": 512,
+            "modelRecolorFind": [
+                8741
+            ],
+            "modelRecolorReplace": [
+                18
+            ],
+            "idleAnimation": "RatIdle"
+        },
+        {
+            "name": "Puddle",
+            "examineText": "She walked up from the river and has forgotten why.",
+            "remarks": [
+                "Ribbit."
+            ],
+            "moveAnimation": "FrogWalk",
+            "wanderBoxBL": {
+                "x": 3102,
+                "y": 3491,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3104,
+                "y": 3493,
+                "plane": 0
+            },
+            "uuid": "add70025-bcac-48f2-8d6e-42f0ebbcee9a",
+            "regionId": 12342,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3103,
+                "y": 3492,
+                "plane": 0
+            },
+            "scale": [
+                -0.75,
+                -0.75,
+                -0.75
+            ],
+            "modelIds": [
+                6947
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "FrogIdle"
         }
     ],
     "sceneryRoster": [
@@ -1539,6 +2141,40 @@
                     "Twice! Not even the skeletons up there do that."
                 ]
             }
+        },
+        {
+            "id": "edge-team-talk",
+            "everyTicks": 13,
+            "lines": [
+                {
+                    "speaker": "add50091-9fde-4eeb-8607-d1b4e4362499",
+                    "text": "ne1 got spare food?"
+                },
+                {
+                    "speaker": "add50090-bdcb-4864-8b66-a5812824a73d",
+                    "text": "2 sharks, thats it"
+                },
+                {
+                    "speaker": "add50091-9fde-4eeb-8607-d1b4e4362499",
+                    "text": "what lvl wildy?"
+                },
+                {
+                    "speaker": "add50090-bdcb-4864-8b66-a5812824a73d",
+                    "text": "20ish"
+                },
+                {
+                    "speaker": "add50091-9fde-4eeb-8607-d1b4e4362499",
+                    "text": "last time u said that we died"
+                },
+                {
+                    "speaker": "add50090-bdcb-4864-8b66-a5812824a73d",
+                    "text": "last time u ran"
+                },
+                {
+                    "speaker": "add50091-9fde-4eeb-8607-d1b4e4362499",
+                    "text": "...ok lets go"
+                }
+            ]
         }
     ]
 }

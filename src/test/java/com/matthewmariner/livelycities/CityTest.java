@@ -25,7 +25,7 @@ import static org.junit.Assert.assertTrue;
  * The consistency guard on the city mapping.
  *
  * <p>Two tables have to line up and neither one can be derived from the other:
- * the region ids live in {@link City}, the 9 checkboxes live in
+ * the region ids live in {@link City}, the 10 checkboxes live in
  * {@link LivelyCitiesConfig}, and RuneLite's config annotations make generating
  * one from the other impossible. So this file's whole job is to make a mismatch a
  * red build rather than a checkbox that quietly does nothing, or does someone
@@ -182,7 +182,8 @@ public class CityTest
 			assertTrue(city + " claims no regions", city.getRegionIds().length > 0);
 		}
 
-		assertEquals("9 checkboxes, one per city", 9, City.values().length);
+		// Nine until Seers' Village on 2026-12-30.
+		assertEquals("10 checkboxes, one per city", 10, City.values().length);
 	}
 
 	/**
@@ -353,7 +354,7 @@ public class CityTest
 			}
 		}
 
-		assertEquals("nine distinct keys", City.values().length, keys.size());
+		assertEquals("ten distinct keys", City.values().length, keys.size());
 	}
 
 	/**
@@ -498,9 +499,35 @@ public class CityTest
 		}
 
 		@Override
+		public boolean citySeers()
+		{
+			return is("citySeers");
+		}
+
+		@Override
 		public boolean cityVarrock()
 		{
 			return is("cityVarrock");
+		}
+	}
+
+	/**
+	 * Every city is on for a fresh install, and none has taken over a retired key.
+	 *
+	 * <p>Mutations (2026-12-30), each red here: {@code citySeers()} defaulting to false, and
+	 * {@code KEY_SEERS_VILLAGE} set to the retired {@code citySeersVillage}.
+	 */
+	@Test
+	public void everyCityIsOnByDefaultUnderAKeyOfItsOwn()
+	{
+		LivelyCitiesConfig fresh = new LivelyCitiesConfig()
+		{
+		};
+		for (City city : City.values())
+		{
+			assertTrue(city.getLabel() + " has to be on for a fresh install", city.enabledIn(fresh));
+			assertFalse(city.getLabel() + " reuses the key of the old Camelot checkbox",
+				"citySeersVillage".equals(city.getConfigKey()));
 		}
 	}
 

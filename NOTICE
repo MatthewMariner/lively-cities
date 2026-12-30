@@ -14,7 +14,7 @@ The files under src/main/resources/RegionData/ are derived from that project's
 region data (format version 0.8). Redistribution of those files retains the
 copyright notice above as the BSD 2-Clause License requires.
 
-They are no longer byte-identical to upstream, in twenty ways.
+They are no longer byte-identical to upstream, in twenty-three ways.
 
   1. Only a subset ships. This plugin carried 45 of their region files; as of
      2026-08-24 it carries 27, covering nine places. The other eighteen files —
@@ -171,11 +171,13 @@ They are no longer byte-identical to upstream, in twenty ways.
 
          grep '"uuid": "add1' src/main/resources/RegionData/*.json
 
-     returns exactly these thirty-three and nothing else. That claim is not left to
+     returned exactly these thirty-three. It returns twenty-seven since 2026-12-30, when
+     the six in Draynor village went home or were reworked under a new marker (item 23);
+     the table lists the twenty-seven. That claim is not left to
      this file to keep true:
      src/test/java/com/matthewmariner/livelycities/AuthoredRecordsTest.java reads
      the table below straight out of this NOTICE and checks it against the shipped
-     data, so a thirty-fourth record, or a moved one, fails the build.
+     data, so a twenty-eighth record, or a moved one, fails the build.
 
      Where they went:
 
@@ -187,7 +189,6 @@ They are no longer byte-identical to upstream, in twenty ways.
        11828   4   Falador park            Alwin, Berta, Dunstan, Nessa
        11829   1   North of Falador        Marta
        12083   1   The cabbage field       Tobias
-       12338   6   Draynor village         Bram, Odell, Corliss, Maud, Perrin, Hollis
        12340   2   Draynor Manor grounds   Marlow, Cuthbert
        13105   3   Al Kharid goat pen      Tarik, Nadir, Halima
        13106   2   North of the toll gate  Fahd, Reza
@@ -544,10 +545,12 @@ They are no longer byte-identical to upstream, in twenty ways.
 
          grep '"uuid": "add2' src/main/resources/RegionData/*.json
 
-     returns exactly these one hundred and twenty-seven and nothing else.
+     returned exactly these one hundred and twenty-seven. It returns one hundred and
+     thirteen since 2026-12-30, when Draynor's fourteen went home or were reworked under a
+     new marker (item 23); the table lists the hundred and thirteen.
      src/test/java/com/matthewmariner/livelycities/AuthoredRecordsTest.java reads
      the table below out of this NOTICE and checks it against the shipped data, so a
-     hundred and twenty-eighth record, or a moved one, fails the build.
+     hundred and fourteenth record, or a moved one, fails the build.
 
      Where they went:
 
@@ -560,8 +563,6 @@ They are no longer byte-identical to upstream, in twenty ways.
        11828   11   Falador park and church       Aymer, Godric, Isolde, Ranulf, Editha, Osbert, Amice, Thurstan, Sybilla, Gervase, Adela
        11829   2   North of Falador              Hamon, Eudo
        12083   2   The cabbage field             Rowan, Berengar
-       12338   11   Draynor village               Nettie, Corbin, Wilda, Bertram, Hessa, Orrick, Lark, Mabb, Rushen, Gorse, Thistle
-       12340   3   Draynor Manor grounds         Pell, Sowerby, Bryn
        12342   18   Edgeville                     Gorm, Sable, Hesk, Rand, Vorn, Dagg, Mirek, Ysolde, Brack, Krell, Torvig, Sefa, Ulf, Rask, Nimm, Bregg, Halla, Sten
        12594   3   West of the Lumbridge road    Symon, Alys, Peveril
        12595   2   The Lumbridge swamp road      Hulda, Doggett
@@ -1289,7 +1290,117 @@ They are no longer byte-identical to upstream, in twenty ways.
      there. docs/STRAY-CHECK.md says how, and is the list of what still has to be
      walked in game. None of them has been.
 
-BSD-2 permits all twenty modifications, the subsetting at item 1 included — this
+ 21. One hundred and eighty-five citizen records were added for the nostalgia scenes: 89
+     on 2026-12-28 for the street markets that stood in Falador and by Varrock's west bank
+     in 2007, and 96 on 2026-12-30 for a player-killing crowd at Edgeville's Wilderness
+     edge, a drop party at Falador's Party Room, Draynor's willows, Lumbridge's cow field,
+     Al Kharid's bank and tanner, Catherby's fishing beach and Seers' Village. They are
+     ours, not theirs. Every uuid begins with "add5", so
+
+       grep -l '"add5' src/main/resources/RegionData/*.json
+
+     names the files. Three of them were new with these scenes: 12084.json (Falador),
+     12851.json (Lumbridge) and 10806.json (Seers' Village, shared with item 22). 178
+     stand still and 7 walk, on six routes of ours (fal-market-park and fal-market-bank in
+     11828.json, var-market-west and var-market-east in 12597.json, alk-hide-run in
+     13105.json and cath-fish-run in 11317.json). They are, by region file:
+
+       10806   16   Seers' Village scene    Flax seller, Bowstring buyer, Maple cutter, Bow seller, Flax picker, Second cutter, Spinner, Dragon trader, Santa hat trader, Yew seeker, Third cutter, Courthouse visitor, Camelot tourist, Rune carrier, Bow stringer, Log carrier
+       11317   14   Catherby beach          Lobster fisher, Shark fisher, Raw fish seller, Swordfish fisher, Shore fisher, Fish runner, Range hopeful, Net caster, Certificate hunter, Food stocker, Beach idler, Quiet fisher, Bait collector, Beginner fisher
+       11828   34   Falador, north side     Dharok seller, Green hide seller, Nature rune seller, Whip seller, Rune armour seller, Odd armour seller, Third age seller, Bandos seller, Enchanted robe seller, Dark bow seller, Blessed hide seller, Dragon full helm seller, Dragonfire shield seller, Vestment seller, Black mask seller, Dragon axe seller, Berserker ring seller, Gnome scarf seller, Beret seller, Obsidian seller, Fury seller, Infinity seller, Verac buyer, Cannonball seller, Law rune seller, Whip buyer, Godsword buyer, Elegant clothes swapper, Dark bow buyer, Ahrim seller, Black hide seller, Essence buyer, Bulk buyer, Window shopper
+       11829   3   Falador, north gate     Dragon chain seller, Blue party hat seller, Red party hat buyer
+       12084   37   Falador, park side      Shark seller, Ranarr seed seller, Mystic seller, Dragon legs seller, Dragon bones seller, Jewellery seller, Glory seller, Santa hat seller, Dragon scimitar seller, Key half seller, Rock-shell seller, Robin hood hat seller, Saradomin armour seller, Rune boots seller, Cavalier seller, Gilded armour seller, God page buyer, Price checker, Lobster seller, Ranarr seller, Mystic buyer, Dragon boots seller, Halloween mask seller, Party host, Santa hat wearer, Guest in robes, Guest in a mask, Whip wearer, Dancer, Red hat hopeful, Early guest, Gilded guest, Guest with a full bag, Late guest, Robed guest, Second dancer, Guest by the door
+       12338   12   Draynor willows         Willow cutter, Axe collector, Fire lighter, Woodcutter, Bank runner, Log buyer, Patient cutter, Second fire lighter, Beginner with an axe, Idle cutter, Night cutter, Axe admirer
+       12342   14   Edgeville, PK crowd     Barrows pker, Whip pker, Team captain, Hybrid pker, Archer pker, Food buyer, Axe pker, Pker with a dark bow, Rune pker, Loot carrier, Mage pker, Pure, Trimmed pker, Watcher
+       12597   29   Varrock, west bank      Death rune seller, Rune platebody seller, Lobby seller, Hide body seller, Trimmed rune seller, Clean herb seller, Coal seller, Yew log seller, Big bones seller, Two-handed sword buyer, Chaos rune seller, Rune scimitar seller, Swordfish seller, Mithril arrow seller, Gold-trimmed rune seller, Vial buyer, Iron ore buyer, Yew log buyer, Big bones buyer, Odds and ends swapper, Rune essence buyer, Plateskirt seller, Lobby buyer, Feather seller, Dragon med helm seller, Newt seller, Runite ore seller, Bargain hunter, Browser
+       12850   8   Lumbridge cow field     Hide buyer, Beggar, First day fighter, Bone burier, Generous stranger, Beef collector, Learning mage, Field regular
+       12851   4   Cow field, north half   Hide collector, Cow fighter, Beginner archer, Tan runner
+       13105   14   Al Kharid hide run      Leather seller, Hide runner, Bar buyer, Smelter, Scimitar buyer, Second hide runner, Jewellery maker, Ore carrier, Toll complainer, Hide counter, Desert tourist, Rune trader, Smith in training, Bank stander
+
+     All of them are shown by "Nostalgia scenes", which is on by default, except that
+     Edgeville's stay away on PvP worlds. Each names the lowest crowd density it appears at ("nostalgiaDensity"), and
+     some name how their text moves ("chatEffect") and its colour ("chatColour"): three
+     fields of ours that their format does not have. A "mergedObjects" entry may now also
+     carry "recolorFind" and "recolorReplace", which paint that part alone.
+
+     142 wear the composition of one of the game's own NPCs through "npcAppearanceId", eight
+     of those with a hat or a mask merged on (models 187, 189, 3188 and 15935). The other
+     43 are dressed from model ids. The markets' eleven, in dragon and in trimmed rune,
+     brought eleven ids new to the dataset (156, 218, 239, 486, 565, 3330, 3379, 3820, 4954,
+     5024 and 5409), which makes 353 distinct model ids; the 96 of 2026-12-30 wear only
+     model and NPC ids that already shipped: compositions the markets use (three with the
+     same hat or mask), whole kits of items 12 and 14 or of the markets, some unchanged, and
+     the kits of their own woodcutter and fisherman. All 185 carry
+     "noEcho": true.
+
+     Nine conversations are between two of them. The names, lines and examine text are
+     ours. No name is a player's: each is what the figure is there for, and Examine says of
+     every one that it is not a real player. The prices are the ones published in archived
+     October and November 2007 price guides, and an item with no price found says "offer".
+     The tiles were checked offline against the collision map used for items 14 and 20;
+     none has been walked in game. docs/MARKET-CHECK.md is the list for doing that.
+
+ 22. One hundred and one citizen records were added on 2026-12-30 as everyday townsfolk,
+     shown like any other citizen: Ardougne's castle road, zoo, church and two banks (42),
+     Al Kharid (24), Catherby (21) and Seers' Village (14), which is a tenth place with a
+     checkbox of its own. They are ours, not theirs. Every uuid begins with "add6", so
+
+       grep -l '"add6' src/main/resources/RegionData/*.json
+
+     names the files. Two were new with them (10291.json and 10292.json), and 10806.json is
+     shared with item 21. 90 stand, 9 wander a small box and 2 walk one new route together
+     (ard-castle-road in 10291.json). They are, by region file:
+
+       10291   25   Ardougne castle, zoo    Aldith, Baldwin, Marjory, Sander, Hob the cooper, Lucia, Ferris, Tilda, Oswald, Gerda, Rollo, Wilfreda, Piet, Klara, Dirk, Elsbeth, Father Aubrey, Rikard, Agatha, Mildred, Tobiah, Cornelia, Lubbert, Ambrose, Leonora
+       10292   8   Ardougne north bank     Anneke, Bastian, Dorothea, Godfried, Rosina, Willem, Heloise, Casper
+       10547   9   Ardougne south bank     Marieke, Joost, Annis, Hendrik, Philippa, Lambrecht, Beatrice, Emeric, Sibyl
+       10806   14   Seers' Village          Prudie, Alberic, Seraphina, Linus, Hester, Gawen, Odelia, Tristram, Muriel, Osgood, Brunhild, Percival, Edwina, Humphrey
+       11061   10   Catherby, west          Eleanor, Rodric, Avelina, Garret, Tessa, Lowell, Marian, Hartley, Juliana, Corwen
+       11317   11   Catherby, east          Philomena, Barnaby, Rosalie, Ellery, Annabel, Dunmore, Verity, Eamon, Lorna, Fergus, Isolda
+       13105   24   Al Kharid               Faisal, Zahra, Mansur, Amira, Idrees, Safiya, Hamza, Nadia, Bashir, Leila, Kareema, Yusuf, Tariq, Mariam, Rafiq, Dalila, Sayid, Hanan, Omar, Rashida, Jamal, Zaynab, Khalid, Munir
+
+     Each wears the whole kit ("modelIds" and "modelRecolorFind") of a citizen from item 12
+     or 14, with a mix of the colours that kit already wears elsewhere in the dataset, so
+     they bring no new model or NPC id. "Philomena" is the first record to use RangeCook,
+     an animation their table already named. No two figures in the dataset wear the
+     same kit in the same colours because of them. All 101 carry "noEcho": true. Five
+     conversations are between them. The names, lines and examine text are ours. The tiles
+     and boxes were checked offline as item 21's were; none has been walked in game.
+     docs/TOWNSFOLK-CHECK.md is the list for doing that.
+
+ 23. Draynor was reworked on 2026-12-30, and twelve new figures were added there, in
+     Edgeville and in Catherby. They are ours, not theirs. Every uuid begins with "add7", so
+
+       grep -l '"add7' src/main/resources/RegionData/*.json
+
+     names the files. They are, by region file:
+
+       11317   1   Catherby shore          Retired river troll
+       12338   16   Draynor village         Bram, Odell, Corliss, Perrin, Nettie, Corbin, Wilda, Bertram, Orrick, Gorse, Thistle, Unusual sheep, Barrel, Crate, Short businessman, Tree spirit
+       12340   2   Draynor Manor           Pell, Bryn
+       12342   6   Edgeville bank          Acorn, Chestnut, Clover, Henrietta, Soot, Puddle
+
+     Thirteen of the twenty-five are townsfolk of items 8 and 12 with a new tile, and most
+     of them with new clothes and something to do: they had stood about in one livery, two
+     inside a house and one leaning on nothing. Their old records are gone, and so are seven
+     more that had no job at all (Maud, Hollis, Hessa, Lark, Mabb, Rushen and Sowerby). Seven
+     figures of items 14 and 20 kept their records and were edited: Ralf, Mirabel, Tibby,
+     Simkin and Herve wear something else, Ysmay moved to the jail she talks about, and the
+     dog Crumb came in off the sea. Cuthbert (item 8) turned to face the manor. No record of
+     theirs was touched.
+
+     The other twelve are new. Four are penguins in disguise at Draynor: the real pair in a
+     sheep's fleece (NPC 731, models 14084 and 14085), the real agent in a red tie (model
+     21552), and two of ours, the game's penguin (21547) inside the game's barrel (8232) and
+     crate (2141). The Tree spirit by the willows is NPC 1861 (model 2856) and the Retired
+     river troll on Catherby's beach is NPC 6732 (model 3752), each in the game's colours.
+     Edgeville's six are two squirrels, a rabbit (23901), a chicken, a rat and a frog (6947).
+     That is nine model ids new to the dataset, which makes 362, and seven animations new to
+     the table below. All twenty-five carry "noEcho": true. The names, lines and examine text
+     are ours. The tiles and boxes were checked offline as item 21's were; none has been
+     walked in game. docs/DRAYNOR-CHECK.md is the list for doing that.
+
+BSD-2 permits all twenty-three modifications, the subsetting at item 1 included — this
 note exists so nobody assumes the vendored data still matches the source it came
 from, or that what ships here is all of what they published.
 
@@ -1297,7 +1408,7 @@ The animation name -> id table in
 src/main/java/com/matthewmariner/livelycities/LivelyAnimation.java is likewise
 derived from that project (its AnimationID enum), because the region data
 addresses animations by those exact names — the names are part of the data
-format, not an implementation choice. Thirty-four constants in it are not theirs, each
+format, not an implementation choice. Forty-one constants in it are not theirs, each
 added because their table had no name for something a record here needed:
 
   HumanLeanReady    916    AnimationID.HUMAN_LEAN_READY
@@ -1334,6 +1445,13 @@ added because their table had no name for something a record here needed:
   DuckWalk          6819   AnimationID.DUCK_REWORK_WALK
   LizardIdle        2774   AnimationID.SLAYER_LIZARD_READY
   LizardWalk        2775   AnimationID.SLAYER_LIZARD_WALK
+  ThingIdle         3569   AnimationID.THE_THING_READY
+  ThingWalk         3568   AnimationID.THE_THING_WALK
+  TreeSpiritIdle    96     AnimationID.DRYHAD_READY
+  RabbitIdle        6089   AnimationID.RABBIT_UPDATE_READY
+  RabbitWalk        6088   AnimationID.RABBIT_UPDATE_WALK
+  FrogIdle          1796   AnimationID.GIANT_FROG_READY
+  FrogWalk          1797   AnimationID.GIANT_FROG_WALK
 
 The first four were added as standing poses for the cameo records above (MrCream
 no longer leans, and HumanLeanReady is now the townsfolk's); the next three are
@@ -1351,7 +1469,8 @@ rather than the player's; the Falador protest's cannon plays them in that order 
 (modification 19), each the one the game itself gives the NPC whose body the stray
 wears: a crow standing between hops, the 2018 dog rig's stand and walk for the
 small dogs, a rat's walk, a seagull's and a duck's stand on land and the waddle they
-share, and a small lizard's stand and walk. Every one is used by a record that ships.
+share, and a small lizard's stand and walk. The last seven are modification 23's, each the stand or
+walk of the NPC whose body the figure wears. Every one is used by a record that ships.
 
 Nothing was removed from that table when the eighteen region files went. It is a
 name -> id mapping transcribed from theirs, and a name means what it meant whether

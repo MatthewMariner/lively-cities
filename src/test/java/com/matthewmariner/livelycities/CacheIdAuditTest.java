@@ -47,13 +47,17 @@ public class CacheIdAuditTest
 		CacheIdAudit.DatasetIds dataset = CacheIdAudit.collect(loader);
 
 		// 27 until Ardougne claimed its market square, 10547 (issue #8).
-		assertEquals("every City-claimed region has to load", 28, dataset.regionsLoaded);
+		// 28 until Falador claimed 12084 for its market (NOTICE item 21).
+		// 29 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("every City-claimed region has to load", 33, dataset.regionsLoaded);
 		assertEquals("collect() must see exactly the raw dataset's distinct model ids",
 			ShippedModelIds.distinct(), dataset.modelIds);
 		// 324 until the Falador set pieces (NOTICE item 14) brought two buckets, a
 		// multicannon and a flagpole, and 325 until the women's chin 437 (issue #9).
 		// 329 until the town strays (NOTICE item 20) brought 13 new model ids.
-		assertEquals(342, dataset.modelIds.size());
+		// 342 until the markets (NOTICE item 21) brought eleven armour and weapon models.
+		// 353 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals(362, dataset.modelIds.size());
 	}
 
 	/**
@@ -99,8 +103,10 @@ public class CacheIdAuditTest
 			ShippedModelIds.distinctNpcAppearanceIds(), dataset.npcAppearanceIds);
 		// 7 until the Falador set pieces (NOTICE item 14) dressed their protest as eight
 		// of the game's Protesters and one ghost protester.
-		assertEquals("the six cameos' NPC ids, the one \"Rufus\" wears and the protest's nine",
-			16, dataset.npcAppearanceIds.size());
+		// 16 until the nostalgia markets (NOTICE item 21) wore 33 more.
+		assertEquals("the six cameos' NPC ids, the one \"Rufus\" wears, the protest's nine and "
+				+ "the markets' thirty-three",
+			49, dataset.npcAppearanceIds.size());
 		// Collections.disjoint, not containsAll: the message claims a property of every
 		// element, and containsAll() only says "not all of them" — one stray id landing
 		// in modelIds would have gone on passing as long as a second one did not.
@@ -131,7 +137,9 @@ public class CacheIdAuditTest
 		// until the Falador protest's cannon (same day) turned through the eight
 		// McannonTurn names in its animationCycle.
 		// 88 until the town strays (NOTICE item 20) brought 13 new animation names.
-		assertEquals(101, dataset.animationIdsByName.size());
+		// 101 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 102 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals(111, dataset.animationIdsByName.size());
 		assertTrue("BeeIdle is used by the dataset and must be one of the collected names",
 			dataset.animationIdsByName.containsKey("BeeIdle"));
 		assertEquals(0, (int) dataset.animationIdsByName.get("BeeIdle"));

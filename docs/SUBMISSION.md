@@ -32,16 +32,16 @@ against your pushed HEAD and shows the plugin as **outdated** the moment they di
 
 | Check | Command | Expected |
 |---|---|---|
-| Tests | `./gradlew clean test` | all green (762) |
-| Every new placement walked in game | `docs/CITY-TOP-UP-CHECK.md` · `docs/CITY-LIVERY-CHECK.md` · `docs/SET-PIECE-CHECK.md` · `docs/STRAY-CHECK.md` | 57 + 151 markers imported, all 33 + 127 + 77 + 50 boxes ticked (the 77 set-piece tiles and routes and the 50 strays' tiles and wander boxes have been walked offline only) — **still outstanding** |
+| Tests | `./gradlew clean test` | all green (806) |
+| Every new placement walked in game | `docs/CITY-TOP-UP-CHECK.md` · `docs/CITY-LIVERY-CHECK.md` · `docs/SET-PIECE-CHECK.md` · `docs/STRAY-CHECK.md` · `docs/MARKET-CHECK.md` · `docs/TOWNSFOLK-CHECK.md` · `docs/DRAYNOR-CHECK.md` | 49 + 133 markers imported, all 27 + 113 + 77 + 50 + 185 + 101 + 33 boxes ticked (the 77 set-piece tiles and routes and the 50 strays' tiles and wander boxes and the 185 nostalgia figures and the 101 townsfolk have been walked offline only) — **still outstanding** |
 | Offline dataset audit | *(part of the above)* | green |
 | No filesystem API in `src/main` | *(part of the above — `ShippedSourceTest`)* | green; see [below](#no-filesystem-writes-in-the-shipped-jar) |
-| Cache ids still resolve | `./run-windows.sh --audit` | no failing ids outside the known-permanent-null section — re-run 2026-10-17 on the 1.13.2 client over the merged set pieces: 328 model, 1 merged-object, 16 NPC-appearance and 88 animation ids, 0 failing, 0 known-permanent-null |
-| Frame cost still inside its thresholds | `./run-windows.sh --timings`, then play for a few minutes | measured 2026-08-29 at 184 entities: per-frame p99 **8µs**, per-tick p99 **5.50ms**. The dataset is now 458 entities (311 after the 2026-09-01 livery pass, 27 more from the Falador set pieces of 2026-10-14, 14 more from Varrock's, 12 more from Draynor's, 24 more from the four other water queues of 2026-10-15, 20 more from Ardougne's market square of 2026-12-05, 50 more from the town strays of 2026-12-06) — **re-measure outstanding, needs a live client** |
+| Cache ids still resolve | `./run-windows.sh --audit` | no failing ids outside the known-permanent-null section — re-run 2026-10-17 on the 1.13.2 client over the merged set pieces: 328 model, 1 merged-object, 16 NPC-appearance and 88 animation ids, 0 failing, 0 known-permanent-null. **Re-run outstanding** for the nostalgia markets' 11 model, 4 merged and 33 NPC ids, several newer than 1.13.2 |
+| Frame cost still inside its thresholds | `./run-windows.sh --timings`, then play for a few minutes | measured 2026-08-29 at 184 entities: per-frame p99 **8µs**, per-tick p99 **5.50ms**. The dataset is now 749 entities (311 after the 2026-09-01 livery pass, 27 more from the Falador set pieces of 2026-10-14, 14 more from Varrock's, 12 more from Draynor's, 24 more from the four other water queues of 2026-10-15, 20 more from Ardougne's market square of 2026-12-05, 50 more from the town strays of 2026-12-06, 89 more from the nostalgia markets of 2026-12-28 and 96 more from the other nostalgia scenes of 2026-12-30, and 101 townsfolk the same day, and 5 more on balance from Draynor's rework) — **re-measure outstanding, needs a live client** |
 | Hub file-level preflight | `yarn workspace @toolchain/server osrs:preflight "/path/to/lively-cities"` | `Result: PASS` — re-run 2026-12-07 over `update/queue-strays`, same result as 2026-10-17 and 2026-12-05: 0 fatal, 0 warn, 3 advisories (two denylisted names that appear only in comments, and the NOTICE hand-check, which items 14–16 and 20 cover) |
-| Compiles under the hub's own build | see [Verifying the hub build](#verifying-the-hub-build) | `BUILD SUCCESSFUL`, 79 classes — re-run 2026-12-07 over `update/queue-strays` against client 1.13.9 (74 until the queue complaints: `WaterQueue`, `WaterFills`, `QueueComplaints` and its nested `Memory` and `Pending`; 73 until `ChatterColour`, issue #11) |
+| Compiles under the hub's own build | see [Verifying the hub build](#verifying-the-hub-build) | `BUILD SUCCESSFUL`, 84 classes expected with the nostalgia scenes, Seers' Village and the minimap dots, counted in the local jar (`ChatterEffect`, `MarketColour`, one more listener in `LivelyCitiesPanel` one more `City` constant and `MinimapOverlay`); **hub-build re-run outstanding**. 79 classes when last run, 2026-12-07 over `update/queue-strays` against client 1.13.9 (74 until the queue complaints: `WaterQueue`, `WaterFills`, `QueueComplaints` and its nested `Memory` and `Pending`; 73 until `ChatterColour`, issue #11) |
 | Side panel driven in a live client | open the sidebar button, walk between two cities, toggle a card, move the density dial, hide somebody and restore them from the row | **still outstanding** — the panel's live counts and every colour on it need a running client |
-| Side panel opened at the login screen | hide somebody, restart the client, and open the sidebar button before logging in | **still outstanding** — nine named cards with their rosters, a density chip lit, and the hidden-and-muted section carrying the real count. It was blank here until 2026-09-05 |
+| Side panel opened at the login screen | hide somebody, restart the client, and open the sidebar button before logging in | **still outstanding** — ten named cards with their rosters, a density chip lit, and the hidden-and-muted section carrying the real count. It was blank here until 2026-09-05 |
 | Women wearing the older jaw 431 | stand next to Afrah (Varrock) and Halima, Layla, Soraya and Samira (Al Kharid) and look at the chin | **still outstanding** — the 79 women given chin 437 (issue #9) were fixed by id; these five already wore jaw 431, so were left alone, and nobody has seen whether 431 reads as a full chin or wants 437 as well |
 | Water queues complain in a live client | fill a bucket at each queue's water (the `Complaints:` lines in `docs/SET-PIECE-CHECK.md`), again within five minutes, then at Varrock's other three fountain pieces and Lumbridge's north fountain | **still outstanding** — added 2026-12-06 and only tested offline. Expected: the front of the line says a complaint overhead and the next one along a different line about two seconds later; the second visit opens with a repeat; nothing at the other pieces; nothing with Overhead text off. Also unverified offline: that a fill at each of the six objects really arrives as one inventory change per container |
 | Screenshots in the README | — | *deliberately deferred (2026-08-24) — the page ships with placeholders* |
@@ -335,7 +335,7 @@ appears verbatim in merged hub PRs — it answers the reviewer's actual question
 > is where skin belongs; they are counted and named by a test so the figure cannot grow in
 > silence.
 >
-> The same fault existed in the derivation and shipped: two of the 51 echoes at `Crowded`
+> The same fault existed in the derivation and shipped: two of the echoes then at `Crowded`
 > wore the face colour on a garment, one of them on the legs. The re-deal rule compared
 > flesh-*classes*, so a dark leather brown swapping places with the face colour looked
 > class-preserving. The face colour is now its own class and cannot be moved off the slot the
@@ -370,11 +370,11 @@ appears verbatim in merged hub PRs — it answers the reviewer's actual question
 > this project's own "acceptable" line (2ms) and its "a problem" line (8ms). The first
 > measurement failed outright at ≥11ms p99 and a 53.73ms worst tick; splitting the meters
 > showed that spike was a region load being averaged in with ordinary ticks rather than the
-> model-building burst it was assumed to be. The README carries the full before-and-after.
+> model-building burst it was assumed to be. [DETAILS.md](DETAILS.md) carries the full before-and-after.
 
 **The frame-cost figures above are as submitted, and are now stale by entity count.**
 They were measured 2026-08-29 at 184 entities; the dataset has since grown to 311 after
-the 2026-09-01 livery pass, to 338 with the Falador set pieces of 2026-10-14, to 352 with Varrock's, to 364 with Draynor's, to 388 with the four other water queues' to 408 with Ardougne's market square of 2026-12-05 and to 458 with the town strays of 2026-12-06. The table in [Before you file an
+the 2026-09-01 livery pass, to 338 with the Falador set pieces of 2026-10-14, to 352 with Varrock's, to 364 with Draynor's, to 388 with the four other water queues' to 408 with Ardougne's market square of 2026-12-05 to 458 with the town strays of 2026-12-06 and to 547 with the nostalgia markets of 2026-12-28 and to 744 with the scenes and townsfolk of 2026-12-30 and 749 with Draynor's rework that day. The table in [Before you file an
 update](#before-you-file-an-update) carries the re-measure as outstanding rather than
 guessing a new number — that needs a live client, which this document cannot supply.
 
@@ -398,7 +398,7 @@ your pushed HEAD and marks the plugin **outdated** the moment they diverge.
 
 ## Known at release, and deliberately shipped
 
-Neither blocks anything; both are disclosed in the README rather than hidden. They are the
+Neither blocks anything; both are disclosed in [DETAILS.md](DETAILS.md) rather than hidden. They are the
 first candidates for an update.
 
 - **A hundred and sixty placements have never been walked** — 33 from 2026-08-29 and 127 from 2026-09-01. `docs/CITY-TOP-UP-CHECK.md` is the

@@ -178,6 +178,102 @@
                 11146
             ],
             "idleAnimation": "NervousIdle"
+        },
+        {
+            "name": "Dragon chain seller",
+            "examineText": "Selling a dragon chainbody. About 11.5m in October 2007. Not a real player.",
+            "remarks": [
+                "Selling d chain 11.5m",
+                "D chain 11.5m, pm offer"
+            ],
+            "uuid": "add50007-1f5d-44b4-8c32-1adb31da5a9d",
+            "regionId": 11829,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "chatColour": "glow1",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3006,
+                "y": 3393,
+                "plane": 0
+            },
+            "baseOrientation": 1792,
+            "modelIds": [
+                219,
+                239,
+                246,
+                3820,
+                156,
+                176,
+                5024,
+                185,
+                5409,
+                565
+            ],
+            "modelRecolorFind": [
+                61,
+                4626
+            ],
+            "modelRecolorReplace": [
+                926,
+                4
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Blue party hat seller",
+            "examineText": "Selling a blue party hat. About 575m in November 2007. Not a real player.",
+            "remarks": [
+                "Blue phat 575m, no lowballs",
+                "Selling blue phat 575m"
+            ],
+            "uuid": "add50022-f22e-4cc2-8a69-3c72f1525758",
+            "regionId": 11829,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "chatEffect": "wave",
+            "chatColour": "flash2",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2992,
+                "y": 3398,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 6019,
+            "idleAnimation": "HumanIdle",
+            "mergedObjects": [
+                {
+                    "objectID": 187,
+                    "recolorFind": [
+                        926
+                    ],
+                    "recolorReplace": [
+                        43968
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Red party hat buyer",
+            "examineText": "Buying a red party hat. About 275m in November 2007. Not a real player.",
+            "remarks": [
+                "Buying red phat 270m",
+                "Buying red phat, have 270m"
+            ],
+            "uuid": "add50055-eba2-4e89-8061-acd4528666c4",
+            "regionId": 11829,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2987,
+                "y": 3398,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 2662,
+            "idleAnimation": "HumanIdle"
         }
     ],
     "sceneryRoster": []

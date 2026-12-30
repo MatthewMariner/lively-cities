@@ -18,6 +18,9 @@ import java.awt.Color;
  * bystander, which is the property the hub reviewers and the predecessor's removal
  * were about.
  *
+ * <p>{@link LivelyCitiesConfig#marketColours()} can give a nostalgia seller's own
+ * lines other colours, and brings the marker with it for the same reason.
+ *
  * <p>Nothing else is user-settable. The menu target colour is fixed in
  * {@link CitizenLabel}, because that is where a mistaken click would happen; this
  * setting never reaches it.

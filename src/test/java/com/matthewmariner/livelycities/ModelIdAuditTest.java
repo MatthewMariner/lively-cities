@@ -115,8 +115,13 @@ public class ModelIdAuditTest
 		// market square (issue #8, 2026-12-05): twenty more.
 		// 390 until the town strays (NOTICE item 20) added 50 animals dressed from model
 		// ids.
-		assertEquals("entities dressed from raw model ids", 440, fromModelIds);
-		assertEquals("entities dressed from an NPC appearance", 18, fromNpcAppearance);
+		// 440 and 18 until the nostalgia markets (NOTICE item 21): eleven sellers in dragon
+		// and trimmed rune from model ids, 78 figures from a composition.
+		// 451 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 584 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("entities dressed from raw model ids", 589, fromModelIds);
+		// 96 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("entities dressed from an NPC appearance", 160, fromNpcAppearance);
 	}
 
 	/**
@@ -142,9 +147,10 @@ public class ModelIdAuditTest
 			violations.isEmpty());
 		// 7 until the Falador set pieces (NOTICE item 14) dressed their protest as eight of
 		// the game's Protesters (10897, 10901, 10902, 10906, 11004, 11007, 11008, 11011)
-		// and its ghost as Gravingas (2987), all well inside the bound.
+		// and its ghost as Gravingas (2987), all well inside the bound. 16 until the nostalgia
+		// markets (NOTICE item 21) dressed their sellers as 33 more of the game's own NPCs.
 		assertEquals("the dataset has to actually use the mechanism for this to mean anything",
-			16, ShippedModelIds.distinctNpcAppearanceIds().size());
+			49, ShippedModelIds.distinctNpcAppearanceIds().size());
 	}
 
 	/**
@@ -220,6 +226,7 @@ public class ModelIdAuditTest
 		// are counted apart: this claim is about records that were repaired this way.
 		List<ShippedCitizens.Entry> dressedFromAnNpc = new ArrayList<>();
 		int setPiecesInAComposition = 0;
+		int marketInAComposition = 0;
 		for (ShippedCitizens.Entry citizen : ShippedCitizens.all())
 		{
 			if (citizen.npcAppearanceId != 0 && !citizen.cameo)
@@ -227,6 +234,12 @@ public class ModelIdAuditTest
 				if (citizen.uuid.startsWith("add3"))
 				{
 					setPiecesInAComposition++;
+					continue;
+				}
+				// The markets (NOTICE item 21, "add5") were authored that way as well.
+				if (citizen.uuid.startsWith("add5"))
+				{
+					marketInAComposition++;
 					continue;
 				}
 				dressedFromAnNpc.add(citizen);
@@ -238,6 +251,9 @@ public class ModelIdAuditTest
 		assertEquals("and it is him", "Rufus", dressedFromAnNpc.get(0).name);
 		assertEquals("the Falador protest's eleven, authored that way, and nobody else",
 			11, setPiecesInAComposition);
+		// 78 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("and the markets', all but the eleven in dragon and trimmed rune",
+			142, marketInAComposition);
 	}
 
 	/**
@@ -254,7 +270,8 @@ public class ModelIdAuditTest
  * head (GitHub issue #9), with its own BodySlots and ModelSkeletons rows. It is 342 now:
 	 * the town strays (NOTICE item 20, 2026-12-06) brought thirteen animal bodies (house
 	 * dogs, a jackal, a lizard, a crow, a drake and a seagull), each measured and given
-	 * its BodySlots and ModelSkeletons rows. A dataset
+	 * its BodySlots and ModelSkeletons rows, and 353 since the markets (NOTICE item 21,
+	 * 2026-12-28) brought eleven pieces of armour and a whip. A dataset
 	 * change that adds or removes model ids has to move this number, which is what makes
 	 * the change visible in review rather than silently changing what the durability
 	 * tooling covers.
@@ -262,10 +279,12 @@ public class ModelIdAuditTest
 	@Test
 	public void theDistinctModelIdFigureIsPinned()
 	{
+		// 342 until the markets (NOTICE item 21) brought eleven armour and weapon models.
+		// 353 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("distinct model ids across the shipped dataset — see the L0 audit in "
 				+ "plans/osrs-lively-cities.md; a change here means the durability tooling's "
 				+ "input list changed and should be re-reviewed",
-			342, ShippedModelIds.distinct().size());
+			362, ShippedModelIds.distinct().size());
 	}
 
 	/**

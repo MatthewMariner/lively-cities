@@ -158,8 +158,8 @@ final class LivelyEntity
 	private final CitizenStroll stroll;
 
 	/**
-	 * What this citizen can say and what it is saying; {@code null} for the 365 of
-	 * 458 shipped entities with nothing authored.
+	 * What this citizen can say and what it is saying; {@code null} for the 509 of
+	 * 749 shipped entities with nothing authored.
 	 *
 	 * <p>Owned here, on the wrapper, rather than in the overlay — see
 	 * {@link CitizenRemarks}. The consequence that matters is one line down in
@@ -1099,6 +1099,19 @@ final class LivelyEntity
 			{
 				part.cloneVertices();
 				part.rotateY90Ccw();
+			}
+
+			// The part's own paint, on its own copy of the colours: loadModelData shares
+			// them with every other user of the model. Before the merge, so it reaches
+			// this part and nothing else.
+			short[] find = entry.getRecolorFind();
+			if (find.length > 0)
+			{
+				part.cloneColors();
+				for (int i = 0; i < find.length; i++)
+				{
+					part.recolor(find[i], entry.getRecolorReplace()[i]);
+				}
 			}
 			parts.add(part);
 		}

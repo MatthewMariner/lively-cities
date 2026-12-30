@@ -46,18 +46,23 @@ public class CitizenDirectoryTest
 		// Edgeville 28, Falador 51, Grand Exchange 24, Lumbridge 36 and Varrock 85.
 		// 24 and 24 until the four other water queues (2026-10-15) added six citizens each
 		// to Al Kharid, Ardougne, Edgeville and Lumbridge.
-		expected.put(City.AL_KHARID, 35);
+		// Then the everyday townsfolk of 2026-12-30 (NOTICE item 22) took Al Kharid from 35,
+		// Ardougne from 56 and Catherby from 30, and Seers' Village from nothing.
+		expected.put(City.AL_KHARID, 59);
 		// And Ardougne 30 until its market square (issue #8, 2026-12-05) added twenty.
-		expected.put(City.ARDOUGNE, 56);
-		expected.put(City.CATHERBY, 30);
+		expected.put(City.ARDOUGNE, 98);
+		expected.put(City.CATHERBY, 52);
 		// 24 until Draynor's set pieces (same day) added eight in the village and four at
 		// the manor gate.
-		expected.put(City.DRAYNOR, 42);
-		expected.put(City.EDGEVILLE, 34);
+		expected.put(City.DRAYNOR, 40);
+		// 51, 42 and 34 in Catherby, Draynor and here until Draynor was reworked on
+		// 2026-12-30 (NOTICE item 23).
+		expected.put(City.EDGEVILLE, 40);
 		// 26 until the Falador set pieces (NOTICE item 14) added 25 citizens.
 		expected.put(City.FALADOR, 57);
 		expected.put(City.GRAND_EXCHANGE, 29);
 		expected.put(City.LUMBRIDGE, 42);
+		expected.put(City.SEERS_VILLAGE, 14);
 		// 71 until Varrock's set pieces (same day) added the fountain queue and three couples.
 		expected.put(City.VARROCK, 89);
 		assertEquals("every city has to be listed, or one could empty out unnoticed",
@@ -74,9 +79,19 @@ public class CitizenDirectoryTest
 		}
 
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals("and the nine cards between them account for every shipped citizen",
-			414, total);
-		assertEquals("which is also how many the index holds", 414, directory.size());
+		// The market figures are counted apart (NOTICE item 21), so this did not move.
+		// 515 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("and the ten cards between them account for every ordinary citizen",
+			520, total);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 60 until the Party Room (2026-12-30), which also gave six other cities a scene.
+		assertEquals("Falador's market and Party Room", 74, directory.nostalgiaCount(City.FALADOR));
+		assertEquals("Varrock's market", 29, directory.nostalgiaCount(City.VARROCK));
+		assertEquals("Ardougne has none", 0, directory.nostalgiaCount(City.ARDOUGNE));
+		assertEquals("nor has the Exchange, which ended the markets", 0,
+			directory.nostalgiaCount(City.GRAND_EXCHANGE));
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the index holds both", 705, directory.size());
 	}
 
 	/**
@@ -124,7 +139,10 @@ public class CitizenDirectoryTest
 		// Varrock's added 14 more; 308 until Draynor's added 12 more; 320 until the four
 		// other water queues added 24 more.
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals("a walk that checked nothing would pass", 414, checked);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("a walk that checked nothing would pass", 705, checked);
 	}
 
 	/**
@@ -185,7 +203,10 @@ public class CitizenDirectoryTest
 			assertNotNull(directory.find(uuid));
 		}
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals("the fixture has to have asked about something", 414,
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the fixture has to have asked about something", 705,
 			directory.authoredUuids().size());
 
 		assertFalse("414 authored lookups must not have derived a single echo",
@@ -341,7 +362,10 @@ public class CitizenDirectoryTest
 		assertEquals("a uuid in two files is a row that names whichever city won: "
 			+ duplicates, 0, duplicates.size());
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals(414, seen.size());
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals(705, seen.size());
 	}
 
 	private static CitizenDirectory shipped()

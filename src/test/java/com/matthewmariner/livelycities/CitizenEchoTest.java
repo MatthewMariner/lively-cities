@@ -200,7 +200,8 @@ public class CitizenEchoTest
 		// 2026-10-15 moved who seeds them and not how many: "Corliss" (Eugene's kit) is
 		// back to one, "Maud" (Jofridr's) seeds none where she seeded one, and "Marlow"
 		// ("Charlie"'s) seeds two where the gardener palette seeded none. -1 -1 +2.
-		assertEquals("the whole shipped echo roster has to have been asked", 51, checked);
+		// 51 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the whole shipped echo roster has to have been asked", 44, checked);
 	}
 
 	/**
@@ -261,13 +262,20 @@ public class CitizenEchoTest
 		// other water queues (2026-10-15) added 24 more; 344 until Ardougne's market square
 		// (issue #8, 2026-12-05) added 20 more.
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals("the citizen roster", 414, citizens);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the citizen roster", 705, citizens);
 		// 48 until Draynor's set pieces (same day): "Ralf" whittles stakes with the
 		// Fletching apprentice's knife in his hand. He carries "noEcho" too, so this costs
 		// the crowd nothing; it is the rule recognising a body at work. 49 until the town
 		// strays (NOTICE item 20) added twenty animals drawn at a scale of their own: the
 		// eighteen cats, the lizard and the hen. All carry "noEcho" as well.
-		assertEquals("citizens whose body is doing something", 69, refusedCount);
+		// 69 until the nostalgia markets (NOTICE item 21): seven stand with a staff or rod and four
+		// // wear a merged hat or mask.
+		// 80 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 105 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("citizens whose body is doing something", 109, refusedCount);
 	}
 
 	// --- The flesh rule -------------------------------------------------------
@@ -364,8 +372,9 @@ public class CitizenEchoTest
 		// 2026-10-15 moved who seeds them and not how many: "Corliss" (Eugene's kit) is
 		// back to one, "Maud" (Jofridr's) seeds none where she seeded one, and "Marlow"
 		// ("Charlie"'s) seeds two where the gardener palette seeded none. -1 -1 +2.
+		// 51 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("and the whole shipped echo roster has to have been asked",
-			51, echoesChecked);
+			44, echoesChecked);
 	}
 
 	/**
@@ -507,11 +516,15 @@ public class CitizenEchoTest
 		// to 607: the fifty animal coats admit 74 rotations and the rule refuses 25 of them.
 		// Every stray carries "noEcho", so none of it is a cost. Eleven strays have every
 		// rotation refused, which is the 132 to 143.
+		// 607 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 883 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("distinct re-deals the palette rule refuses across the dataset — "
 				+ "607 of the 1219 the shipped citizen palettes admit",
-			607, refused);
+			885, refused);
+		// 143 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 196 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("citizens whose whole wardrobe is refused by it",
-			143, citizensLeftWithNothing);
+			199, citizensLeftWithNothing);
 
 		assertNotNull("the worked example has to still be in the dataset", mary);
 		assertArray("Mary's authored find slots",
@@ -637,15 +650,20 @@ public class CitizenEchoTest
 		// lost some, none of them a complexion on the trousers. 459 until Ardougne's market
 		// square (issue #8, 2026-12-05): its palettes' surviving deals add 34, again all
 		// asked and none painted a complexion.
-		assertEquals("legs slots across every surviving deal", 493, legsSlotsChecked);
+		// 493 until the nostalgia markets (NOTICE item 21). Their palettes are asked here though none
+		// // of them seeds an echo.
+		// 501 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 702 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("legs slots across every surviving deal", 666, legsSlotsChecked);
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
 		// Sefton's had one, so he asks for and gets a second echo. The re-bases of
 		// 2026-10-15 moved who seeds them and not how many: "Corliss" (Eugene's kit) is
 		// back to one, "Maud" (Jofridr's) seeds none where she seeded one, and "Marlow"
 		// ("Charlie"'s) seeds two where the gardener palette seeded none. -1 -1 +2.
+		// 51 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("and the whole shipped echo roster has to have been asked",
-			51, echoesChecked);
+			44, echoesChecked);
 	}
 
 	/**
@@ -1422,7 +1440,11 @@ public class CitizenEchoTest
 			if (entity.getType().isCitizen())
 			{
 				citizens++;
-				authoredPerCity.merge(City.of(entity.getCityRegionId()), 1, Integer::sum);
+				// Not the nostalgia figures, whom a default install never shows.
+				if (!entity.isNostalgia())
+				{
+					authoredPerCity.merge(City.of(entity.getCityRegionId()), 1, Integer::sum);
+				}
 			}
 		}
 
@@ -1448,15 +1470,20 @@ public class CitizenEchoTest
 		// added 24 more, the same again; 344 until Ardougne's market square (issue #8,
 		// 2026-12-05) added 20, every one "noEcho" or a stroller, the same once more.
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals("the authored citizen roster", 414, citizens);
-		assertEquals("citizens that seeded at least one echo", 28, seeds.size());
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the authored citizen roster", 705, citizens);
+		// 28 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("citizens that seeded at least one echo", 24, seeds.size());
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
 		// Sefton's had one, so he asks for and gets a second echo. The re-bases of
 		// 2026-10-15 moved who seeds them and not how many: "Corliss" (Eugene's kit) is
 		// back to one, "Maud" (Jofridr's) seeds none where she seeded one, and "Marlow"
 		// ("Charlie"'s) seeds two where the gardener palette seeded none. -1 -1 +2.
-		assertEquals("echoes derived from them", 51, echoes);
+		// 51 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("echoes derived from them", 44, echoes);
 		// 49, 27 and 22 before the follow-up repainted the faces. "Tarik" stopped seeding
 		// (two off-box echoes gone: his one flesh face is now where no rotation may move
 		// it), and "Nadir" (a wanderer, two echoes inside his box) and "Alwin" (one
@@ -1467,9 +1494,11 @@ public class CitizenEchoTest
 		// through Ned's east wall onto the anchor and a crate, and one of his two echoes
 		// stood on that anchor; the box now stops at the wall, which leaves room for one
 		// echo, so the other goes to the ring. "Corliss"'s second echo is off-box too.
-		assertEquals("of which this many stand inside an authored wander box", 28, fromBoxes);
+		// 28 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("of which this many stand inside an authored wander box", 27, fromBoxes);
+		// 23 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("the rest stand on a derived offset the collision map has to vouch for",
-			23, echoes - fromBoxes);
+			17, echoes - fromBoxes);
 
 		// The floor, stated as the two rosters rather than as `echoes >= 0`, which is
 		// what this line used to say: `echoes` is a counter that is only ever
@@ -1531,8 +1560,9 @@ public class CitizenEchoTest
 		// read 0.2727 (9 against 24) until Draynor's set pieces (2026-10-14) added twelve
 		// authored figures and "Corliss"'s new palette gave him a second echo: 10 against 36.
 		// It read 0.2174 until the town strays (NOTICE item 20) added six more authored
-		// figures there and none derived: 10 against 42.
-		assertEquals("the worst city's derived share", 0.1923, worstShare, 0.0001);
+		// figures there and none derived: 10 against 42. Draynor's seeds were reworked on
+		// 2026-12-30 (NOTICE item 23), which left the worst share to Varrock: 21 against 89.
+		assertEquals("the worst city's derived share", 0.1909, worstShare, 0.0001);
 
 		// There used to be a `total/authored` assertion here pinning the ratio to four
 		// decimal places. It could not fail: `citizens` and `echoes` are both pinned
@@ -1654,8 +1684,10 @@ public class CitizenEchoTest
 		// re-staging (2026-10-15) put six of its own townsfolk on two loops of its own; 18
 		// until Ardougne's market square (issue #8, 2026-12-05) put a couple on one loop and
 		// two walkers on another.
+		// 22 until the nostalgia markets (NOTICE item 21) and its four buyers.
+		// 26 until the townsfolk and nostalgia scenes of 2026-12-30.
 		assertEquals("strollers, refused by type before anything else is asked",
-			22, strollers);
+			31, strollers);
 		assertEquals("cameos, refused before anything else is asked", 6, cameos);
 		assertEquals("dressed from a composition, so there is no palette to re-deal",
 			1, dressedFromAnNpc);
@@ -1670,32 +1702,40 @@ public class CitizenEchoTest
 		// Ardougne's market square (issue #8, 2026-12-05): sixteen more standing figures,
 		// every one "noEcho"; its four strollers are refused by type. 200 until the town
 		// strays (NOTICE item 20, 2026-12-06): fifty animals, every one "noEcho".
-		assertEquals("records that refuse the derivation outright, which is the 127 "
+		// 250 until the nostalgia markets (NOTICE item 21): 85 standing sellers.
+		// 335 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 527 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("records that refuse the derivation outright, which is the "
 				+ "liveried townsfolk of 2026-09-01, the set pieces' standing figures "
-				+ "less the six of those who now walk, and the town strays, and nothing "
-				+ "else — see EntityRecord.noEcho", 250, refusedByTheirOwnRecord);
+				+ "less the six of those who now walk, the town strays and the markets' sellers, and nothing "
+				+ "else — see EntityRecord.noEcho", 538, refusedByTheirOwnRecord);
 		assertEquals("sitting on something, miming a tool, welded to a bench, scaled or "
 				+ "nudged — a body an anonymous passer-by cannot have", 48, bodyIsDoingSomething);
-		assertEquals("citizens that get as far as the palette check", 87, reachThePaletteCheck);
+		// 87 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("citizens that get as far as the palette check", 81, reachThePaletteCheck);
 		assertEquals("of those, the ones with no second slot to deal into", 22, tooFewPairs);
 		assertEquals("and the ones whose every re-deal is the deal it started with",
 			1, everyRedealIsTheSame);
 		// 37 before the face repaint of the same day: "Alwin" and "Nadir" left this class
 		// (their palettes now have a rotation that crosses nothing) and "Tarik" joined it.
+		// 36 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("and the ones whose every re-deal would move a colour across the "
-				+ "flesh boundary", 36, everyRedealCrossesTheSkin);
-		assertEquals("leaving the seeds", 28, seeds);
+				+ "flesh boundary", 34, everyRedealCrossesTheSkin);
+		// 28 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("leaving the seeds", 24, seeds);
 
 		assertEquals("the palette check sees everything the three gates above it let through",
 			reachThePaletteCheck,
 			tooFewPairs + everyRedealIsTheSame + everyRedealCrossesTheSkin + seeds);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("and the gates between them account for every citizen in the dataset "
 				+ "exactly once — a set of counts that does not add up is the drift this "
 				+ "test exists to catch",
-			414, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
+			705, strollers + cameos + dressedFromAnNpc + refusedByTheirOwnRecord + bodyIsDoingSomething
 				+ reachThePaletteCheck);
-		// 364 and 200 until the town strays (NOTICE item 20) added 50 "noEcho" animals.
-		assertEquals("citizens that seed nothing", 22 + 22 + 1 + 36 + 48 + 6 + 1 + 250, 414 - seeds);
+		assertEquals("citizens that seed nothing", 681, 705 - seeds);
 	}
 
 	/**
@@ -1737,11 +1777,18 @@ public class CitizenEchoTest
 		// Ardougne's market square (issue #8, 2026-12-05) added 20, none with a box (282 to 302).
 		// 364 until the town strays (NOTICE item 20) added 50 citizens, 40 with a box and 10
 		// without (302 to 312).
-		assertEquals("the authored citizen roster", 414, citizens);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the authored citizen roster", 705, citizens);
+		// 401 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 589 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("citizens with no authored box, for whom the ring is the only source "
-				+ "of candidate ground", 312, withNoBox);
+				+ "of candidate ground", 586, withNoBox);
 		// 62 until the town strays (NOTICE item 20) added 40 wanderers.
-		assertEquals("the rest carry one", 102, citizens - withNoBox);
+		// 102 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 111 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the rest carry one", 119, citizens - withNoBox);
 
 		int toppedUpFromTheRing = 0;
 		int echoesPushedOffABox = 0;
@@ -1804,8 +1851,9 @@ public class CitizenEchoTest
 		// was re-based (2026-10-15) onto "Charlie"'s kit, whose palette deals where the
 		// gardener's dealt none: his box is two rows of four inside the manor grounds,
 		// beside Cuthbert, Bryn and the Ghost, and holds neither of his.
+		// 4 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("wanderers whose own box could not supply every echo they asked for: "
-				+ where, 4, toppedUpFromTheRing);
+				+ where, 3, toppedUpFromTheRing);
 
 		// The same fact counted in echoes rather than in sources, because CitizenEcho's
 		// "What that costs" paragraph quotes it in echoes and said "four" for as long as
@@ -1813,9 +1861,10 @@ public class CitizenEchoTest
 		// own box contributes two to this and one to the count above.
 		// 4 until "Marlow"'s re-base (2026-10-15): neither of his two new echoes finds a
 		// box tile far enough from his neighbours, so both stand on the ring.
+		// 6 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("echoes whose source carries a box but which stand on a ring offset "
 				+ "instead, because no box tile was far enough from everything else",
-			6, echoesPushedOffABox);
+			5, echoesPushedOffABox);
 	}
 
 	/**
@@ -1857,7 +1906,9 @@ public class CitizenEchoTest
 		// until Ardougne's market square (issue #8) added 20 more, all "noEcho" too.
 		// 459 until the town strays (NOTICE item 20) added 50 citizens, all noEcho, so
 		// the echoes stay 51.
-		assertEquals("458 authored entities plus 51 echoes", 509, seen.size());
+		// 598 until the townsfolk and nostalgia scenes of 2026-12-30, all noEcho.
+		// 795 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("749 authored entities plus 44 echoes", 793, seen.size());
 	}
 
 	/**
@@ -1949,7 +2000,9 @@ public class CitizenEchoTest
 		// until the four other water queues added 24 more; 388 until Ardougne's market
 		// square added 20 more (issue #8).
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("the fixture has to be the whole authored roster", 458, authoredCount);
+		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 547 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("the fixture has to be the whole authored roster", 749, authoredCount);
 		assertTrue("separation violation(s) involving a derived citizen: " + violations,
 			violations.isEmpty());
 		// 42 until the Falador set pieces (NOTICE item 14): a queue and a protest are people
@@ -1983,9 +2036,14 @@ public class CitizenEchoTest
 		// silk stall stand in a row (two pairs), the gem stall's two side by side, the
 		// three gossips in a triangle (two diagonal pairs), the baker's customer one
 		// diagonal from the silver stall's, and the ring couple's two anchors side by side.
+		// The markets (NOTICE item 21) added one: a buyer's route starts next to Reynold.
+		// 138 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 174 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("hand-placed entities closer than the minimum to each other, which is "
-				+ "authored content and none of this feature's business", 137, authoredPairs);
-		assertEquals("of which this many share a tile exactly", 8, authoredCollisions);
+				+ "authored content and none of this feature's business", 176, authoredPairs);
+		// 8 until then too: a couple in Ardougne and two runners in Al Kharid start a route from
+		// one tile, a lane or half a lap apart.
+		assertEquals("of which this many share a tile exactly", 10, authoredCollisions);
 	}
 
 	/**
@@ -2119,7 +2177,8 @@ public class CitizenEchoTest
 		// 2026-10-15 moved who seeds them and not how many: "Corliss" (Eugene's kit) is
 		// back to one, "Maud" (Jofridr's) seeds none where she seeded one, and "Marlow"
 		// ("Charlie"'s) seeds two where the gardener palette seeded none. -1 -1 +2.
-		assertEquals("the whole shipped echo roster has to have been asked", 51, checked);
+		// 51 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the whole shipped echo roster has to have been asked", 44, checked);
 
 		assertEquals("echoes standing in a region their source's city does not claim — the "
 				+ "shipped data no longer contains this case at all: " + strayRegions,
@@ -2165,7 +2224,8 @@ public class CitizenEchoTest
 		}
 
 		// 50 until Draynor's set pieces (2026-10-14) gave "Corliss" a second echo.
-		assertEquals("the shipped echo roster", 51, checked);
+		// 51 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the shipped echo roster", 44, checked);
 	}
 
 	private static String describe(EntityDefinition entity)
@@ -2300,7 +2360,8 @@ public class CitizenEchoTest
 		// until the four other water queues added 24 more; 388 until Ardougne's market
 		// square added 20 more (issue #8).
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("the whole shipped roster", 458, out.size());
+		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("the whole shipped roster", 749, out.size());
 		return out;
 	}
 

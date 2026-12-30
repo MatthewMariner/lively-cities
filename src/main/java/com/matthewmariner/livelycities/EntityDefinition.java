@@ -38,7 +38,7 @@ public final class EntityDefinition
 	private static final int JAU_FULL_ROTATION = 2048;
 	private static final int MAX_PLANE = 3;
 
-	/** Shared, so 365 of the 458 entities do not each allocate an empty array. */
+	/** Shared, so 498 of the 749 entities do not each allocate an empty array. */
 	private static final String[] NO_REMARKS = new String[0];
 
 	private final UUID uuid;
@@ -68,6 +68,17 @@ public final class EntityDefinition
 
 	/** See {@link #isNoEcho()}. */
 	private final boolean noEcho;
+
+	/** See {@link #getNostalgiaDensity()}; {@code null} for everything but a nostalgia figure. */
+	@Nullable
+	private final CrowdDensity nostalgiaDensity;
+
+	/** See {@link #getChatEffect()}. Never null. */
+	private final ChatterEffect chatEffect;
+
+	/** See {@link #getMarketColour()}. */
+	@Nullable
+	private final MarketColour marketColour;
 
 	private final short[] recolorFind;
 	private final short[] recolorReplace;
@@ -132,6 +143,9 @@ public final class EntityDefinition
 		int npcAppearanceId,
 		boolean cameo,
 		boolean noEcho,
+		@Nullable CrowdDensity nostalgiaDensity,
+		ChatterEffect chatEffect,
+		@Nullable MarketColour marketColour,
 		short[] recolorFind,
 		short[] recolorReplace,
 		@Nullable float[] scale,
@@ -164,6 +178,9 @@ public final class EntityDefinition
 		this.npcAppearanceId = npcAppearanceId;
 		this.cameo = cameo;
 		this.noEcho = noEcho;
+		this.nostalgiaDensity = nostalgiaDensity;
+		this.chatEffect = chatEffect;
+		this.marketColour = marketColour;
 		this.recolorFind = recolorFind;
 		this.recolorReplace = recolorReplace;
 		this.scale = scale;
@@ -321,6 +338,9 @@ public final class EntityDefinition
 			npcAppearanceId,
 			cameo(record, type, label),
 			record.noEcho != null && record.noEcho,
+			nostalgiaDensity(record.nostalgiaDensity, label),
+			chatEffect(record.chatEffect, label),
+			marketColour(record.chatColour, label),
 			find,
 			replace,
 			vector3(record.scale, "scale", label),
@@ -414,6 +434,10 @@ public final class EntityDefinition
 			// an echo on its first line, and a flag that said "derive from me" while
 			// nothing can would be a second, disagreeing statement of the same fact.
 			true,
+			// Nor a nostalgia figure: CitizenEcho refuses to derive anything from one.
+			null,
+			ChatterEffect.NONE,
+			null,
 			recolorFind,
 			recolorReplace,
 			source.scale == null ? null : source.scale.clone(),
@@ -712,6 +736,58 @@ public final class EntityDefinition
 		return true;
 	}
 
+	/**
+	 * The level a nostalgia figure appears at, or {@code null} for a record that is not one.
+	 *
+	 * <p>A name that is no level is still a nostalgia figure, at {@link CrowdDensity#CROWDED}:
+	 * the field is also the opt-in, and a typo must not carry a seller past the checkbox.
+	 */
+	@Nullable
+	private static CrowdDensity nostalgiaDensity(@Nullable String raw, String label)
+	{
+		if (raw == null)
+		{
+			return null;
+		}
+		CrowdDensity density = CrowdDensity.fromName(raw);
+		if (density == null)
+		{
+			log.warn("{}: unknown nostalgiaDensity '{}' — showing it at Crowded only", label, raw);
+			return CrowdDensity.CROWDED;
+		}
+		return density;
+	}
+
+	private static ChatterEffect chatEffect(@Nullable String raw, String label)
+	{
+		if (raw == null)
+		{
+			return ChatterEffect.NONE;
+		}
+		ChatterEffect effect = ChatterEffect.fromName(raw);
+		if (effect == null)
+		{
+			log.warn("{}: unknown chatEffect '{}' — its text will stand still", label, raw);
+			return ChatterEffect.NONE;
+		}
+		return effect;
+	}
+
+	@Nullable
+	private static MarketColour marketColour(@Nullable String raw, String label)
+	{
+		if (raw == null)
+		{
+			return null;
+		}
+		MarketColour colour = MarketColour.fromName(raw);
+		if (colour == null)
+		{
+			log.warn("{}: unknown chatColour '{}' — using the ordinary chatter colour", label, raw);
+		}
+		return colour;
+	}
+
 	private static int[] usableModelIds(@Nullable int[] ids, String label)
 	{
 		if (ids == null || ids.length == 0)
@@ -972,6 +1048,16 @@ public final class EntityDefinition
 		return new float[]{raw[0], raw[1], raw[2]};
 	}
 
+	private static short[] narrowed(@Nullable int[] values)
+	{
+		short[] out = new short[values == null ? 0 : values.length];
+		for (int i = 0; i < out.length; i++)
+		{
+			out[i] = (short) values[i];
+		}
+		return out;
+	}
+
 	private static List<MergedObject> mergedObjects(@Nullable List<MergedObjectRecord> raw, String label)
 	{
 		if (raw == null || raw.isEmpty())
@@ -996,7 +1082,17 @@ public final class EntityDefinition
 				rotations = 0;
 			}
 
-			out.add(new MergedObject(entry.objectId, rotations % 4));
+			short[] find = narrowed(entry.recolorFind);
+			short[] replace = narrowed(entry.recolorReplace);
+			if (find.length != replace.length)
+			{
+				log.warn("{}: mergedObject {} has {} recolour finds and {} replacements — leaving it unpainted",
+					label, entry.objectId, find.length, replace.length);
+				find = new short[0];
+				replace = new short[0];
+			}
+
+			out.add(new MergedObject(entry.objectId, rotations % 4, find, replace));
 		}
 
 		return Collections.unmodifiableList(out);
@@ -1170,6 +1266,35 @@ public final class EntityDefinition
 	public boolean isNoEcho()
 	{
 		return noEcho;
+	}
+
+	/** @return whether this is a nostalgia figure, shown only by {@code nostalgiaScenes} */
+	public boolean isNostalgia()
+	{
+		return nostalgiaDensity != null;
+	}
+
+	/**
+	 * @return the lowest {@link CrowdDensity} this nostalgia figure appears at, or
+	 * {@code null} for a record that is not one — see {@link EntityRecord#nostalgiaDensity}
+	 */
+	@Nullable
+	public CrowdDensity getNostalgiaDensity()
+	{
+		return nostalgiaDensity;
+	}
+
+	/** @return how this figure's own lines move; {@link ChatterEffect#NONE} for nearly all */
+	ChatterEffect getChatEffect()
+	{
+		return chatEffect;
+	}
+
+	/** @return the colour of its own lines under {@code marketColours}, or {@code null} */
+	@Nullable
+	MarketColour getMarketColour()
+	{
+		return marketColour;
 	}
 
 	public short[] getRecolorFind()
@@ -1459,11 +1584,27 @@ public final class EntityDefinition
 	{
 		private final int objectId;
 		private final int rotations;
+		private final short[] recolorFind;
+		private final short[] recolorReplace;
 
-		MergedObject(int objectId, int rotations)
+		MergedObject(int objectId, int rotations, short[] recolorFind, short[] recolorReplace)
 		{
 			this.objectId = objectId;
 			this.rotations = rotations;
+			this.recolorFind = recolorFind;
+			this.recolorReplace = recolorReplace;
+		}
+
+		/** @return the colours to repaint on this part alone, before it is merged; never null */
+		short[] getRecolorFind()
+		{
+			return recolorFind;
+		}
+
+		/** @return what to paint them; always as long as {@link #getRecolorFind()} */
+		short[] getRecolorReplace()
+		{
+			return recolorReplace;
 		}
 
 		public int getObjectId()

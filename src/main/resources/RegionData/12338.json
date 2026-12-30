@@ -32,12 +32,12 @@
             "name": "Bram",
             "examineText": "Minding somebody else's cart, and taking it seriously.",
             "moveAnimation": "HumanWalk",
-            "uuid": "add10026-1025-4b03-9448-71c6ea25d098",
+            "uuid": "add70001-9820-4ce9-8032-e1d7c320edf3",
             "regionId": 12338,
             "entityType": "StationaryCitizen",
             "worldLocation": {
                 "x": 3093,
-                "y": 3261,
+                "y": 3262,
                 "plane": 0
             },
             "modelIds": [
@@ -50,7 +50,7 @@
                 26630,
                 176
             ],
-            "baseOrientation": 512,
+            "baseOrientation": 0,
             "modelRecolorFind": [
                 25238,
                 8741,
@@ -67,7 +67,9 @@
                 8481,
                 8472
             ],
-            "idleAnimation": "HumanIdle"
+            "idleAnimation": "ArmsCrossedReady",
+            "remarks": [],
+            "noEcho": true
         },
         {
             "name": "Odell",
@@ -86,7 +88,7 @@
                 "y": 3262,
                 "plane": 0
             },
-            "uuid": "add10027-1026-4f87-8b12-3e05d7a49c61",
+            "uuid": "add70002-1b6a-4c48-80ea-fa221aa0d96f",
             "regionId": 12338,
             "entityType": "WanderingCitizen",
             "worldLocation": {
@@ -95,119 +97,76 @@
                 "plane": 0
             },
             "modelIds": [
-                214,
-                247,
-                302,
-                27139,
-                179,
-                28285,
-                185
+                18086,
+                244,
+                248,
+                15007,
+                8915,
+                176,
+                13925,
+                18129
             ],
             "baseOrientation": 0,
             "modelRecolorFind": [
-                25238,
-                6798,
-                8741
+                21526,
+                12
             ],
             "modelRecolorReplace": [
-                7236,
-                61,
-                8472
+                6695,
+                24
             ],
-            "idleAnimation": "HumanIdle"
+            "idleAnimation": "HumanIdle",
+            "noEcho": true
         },
         {
             "name": "Corliss",
-            "examineText": "Somebody gave him directions and he is still working through them.",
+            "examineText": "He feeds the pigs twice a day and counts them three times.",
             "moveAnimation": "HumanWalk",
-            "uuid": "add10028-1027-4a34-9e70-c8615b03f2d7",
+            "uuid": "add70003-7fbc-4ab1-8d63-9f124bc69a14",
             "regionId": 12338,
             "entityType": "StationaryCitizen",
             "worldLocation": {
-                "x": 3106,
-                "y": 3259,
+                "x": 3080,
+                "y": 3260,
                 "plane": 0
             },
             "modelIds": [
-                12137,
+                223,
+                26630,
                 246,
-                28515,
-                10723,
-                10980,
-                179,
-                28285,
-                185
+                299,
+                26619,
+                176,
+                260,
+                185,
+                543
             ],
             "baseOrientation": 512,
             "modelRecolorFind": [
-                8741,
-                8860,
-                10004,
                 25238,
-                6798,
-                933
+                8741
             ],
             "modelRecolorReplace": [
-                14226,
-                5904,
-                39574,
-                8757,
-                5532,
-                13978
+                9500,
+                10404
             ],
-            "idleAnimation": "HumanIdle"
-        },
-        {
-            "name": "Maud",
-            "examineText": "Out at the west end, where it is quiet.",
-            "moveAnimation": "HumanWalk",
-            "uuid": "add10029-1028-4d61-8025-96af3c74e1b0",
-            "regionId": 12338,
-            "entityType": "StationaryCitizen",
-            "worldLocation": {
-                "x": 3093,
-                "y": 3258,
-                "plane": 0
-            },
-            "modelIds": [
-                378,
-                18914,
-                479,
-                3848,
-                433,
-                11357,
-                19950,
-                437
+            "idleAnimation": "HumanIdle",
+            "remarks": [
+                "That is one too many.",
+                "Odd-looking pig, that."
             ],
-            "baseOrientation": 1536,
-            "modelRecolorFind": [
-                25238,
-                8741,
-                6798,
-                6032,
-                5276,
-                5400
-            ],
-            "modelRecolorReplace": [
-                10279,
-                61,
-                5421,
-                11187,
-                6817,
-                10308
-            ],
-            "idleAnimation": "HumanIdle"
+            "noEcho": true
         },
         {
             "name": "Perrin",
-            "examineText": "Counting windows. He says he likes the architecture.",
+            "examineText": "Counting the bank's windows. He says he likes the architecture.",
             "moveAnimation": "HumanWalk",
-            "uuid": "add10030-1029-4c48-b396-08d2f571a6e4",
+            "uuid": "add70004-42a7-485c-86c9-ae3b3b7a01c5",
             "regionId": 12338,
             "entityType": "StationaryCitizen",
             "worldLocation": {
-                "x": 3103,
-                "y": 3256,
+                "x": 3087,
+                "y": 3246,
                 "plane": 0
             },
             "modelIds": [
@@ -220,7 +179,7 @@
                 246,
                 25651
             ],
-            "baseOrientation": 0,
+            "baseOrientation": 1536,
             "modelRecolorFind": [
                 43072,
                 25238,
@@ -247,64 +206,24 @@
                 5384,
                 7634
             ],
-            "idleAnimation": "HumanIdle"
-        },
-        {
-            "name": "Hollis",
-            "examineText": "He is here about the willow trees.",
-            "remarks": [
-                "They are not all mine."
-            ],
-            "moveAnimation": "HumanWalk",
-            "uuid": "add10031-1030-4b12-9583-d764e0a219cf",
-            "regionId": 12338,
-            "entityType": "StationaryCitizen",
-            "worldLocation": {
-                "x": 3103,
-                "y": 3254,
-                "plane": 0
-            },
-            "modelIds": [
-                217,
-                246,
-                25676,
-                14373,
-                185,
-                12138,
-                26630,
-                176
-            ],
-            "baseOrientation": 1024,
-            "modelRecolorFind": [
-                25238,
-                8741,
-                8860,
-                16,
-                8,
-                922
-            ],
-            "modelRecolorReplace": [
-                8481,
-                8472,
-                8481,
-                8472,
-                35908,
-                11146
-            ],
-            "idleAnimation": "HumanIdle"
+            "idleAnimation": "Think",
+            "remarks": [],
+            "noEcho": true
         },
         {
             "name": "Nettie",
             "examineText": "She has willows of her own and opinions about everyone else's.",
-            "remarks": [],
+            "remarks": [
+                "You are cutting it too low."
+            ],
             "moveAnimation": "HumanWalk",
-            "uuid": "add20076-8f6f-410e-81b8-1e841376f3dd",
+            "uuid": "add70005-f2d3-4adf-84d1-a63fe03148c5",
             "regionId": 12338,
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3097,
-                "y": 3256,
+                "x": 3086,
+                "y": 3239,
                 "plane": 0
             },
             "modelIds": [
@@ -318,7 +237,7 @@
                 7366,
                 437
             ],
-            "baseOrientation": 512,
+            "baseOrientation": 0,
             "modelRecolorFind": [
                 6798,
                 4550,
@@ -330,8 +249,8 @@
             "modelRecolorReplace": [
                 34213,
                 4541,
-                23351,
-                23334,
+                18858,
+                8478,
                 4558,
                 13859
             ],
@@ -340,15 +259,17 @@
         {
             "name": "Corbin",
             "examineText": "He is the third person today to ask where the bank is.",
-            "remarks": [],
+            "remarks": [
+                "Which way is the bank?"
+            ],
             "moveAnimation": "HumanWalk",
-            "uuid": "add20077-8f18-40b2-99ca-d855abf0ce77",
+            "uuid": "add70006-7e29-4d60-8bec-5ee472405095",
             "regionId": 12338,
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3095,
-                "y": 3253,
+                "x": 3091,
+                "y": 3249,
                 "plane": 0
             },
             "modelIds": [
@@ -361,7 +282,7 @@
                 26630,
                 176
             ],
-            "baseOrientation": 0,
+            "baseOrientation": 1024,
             "modelRecolorFind": [
                 25238,
                 8741,
@@ -371,12 +292,12 @@
                 922
             ],
             "modelRecolorReplace": [
-                23346,
-                23363,
-                35908,
-                11146,
-                8481,
-                8472
+                8410,
+                44692,
+                127,
+                44692,
+                44692,
+                127
             ],
             "idleAnimation": "NervousIdle"
         },
@@ -385,53 +306,54 @@
             "examineText": "Out where she can see who is coming up the road.",
             "remarks": [],
             "moveAnimation": "HumanWalk",
-            "uuid": "add20078-93ae-45e1-af0e-a0e03b86fff9",
+            "uuid": "add70007-b3da-4b85-89d2-86d437c118b7",
             "regionId": 12338,
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3092,
-                "y": 3256,
+                "x": 3102,
+                "y": 3238,
                 "plane": 0
             },
             "modelIds": [
-                217,
-                246,
-                28515,
-                26632,
-                176,
-                28285,
-                26630,
-                194,
-                185
+                393,
+                18914,
+                3848,
+                353,
+                14397,
+                14395,
+                185,
+                437
             ],
-            "baseOrientation": 1024,
+            "baseOrientation": 1536,
             "modelRecolorFind": [
                 25238,
-                8741,
-                43072,
-                6798
+                5532,
+                4550,
+                8741
             ],
             "modelRecolorReplace": [
-                23324,
-                23341,
-                40485,
-                39
+                8476,
+                8752,
+                4645,
+                43312
             ],
-            "idleAnimation": "HumanIdle"
+            "idleAnimation": "SuzieIdle"
         },
         {
             "name": "Bertram",
             "examineText": "He came for the market and is a day early.",
-            "remarks": [],
+            "remarks": [
+                "Tomorrow. It is tomorrow."
+            ],
             "moveAnimation": "HumanWalk",
-            "uuid": "add20079-61b2-473d-bebc-b4ceb951a88b",
+            "uuid": "add70008-5830-4e81-8d01-141bc9b58ef4",
             "regionId": 12338,
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3089,
-                "y": 3259,
+                "x": 3081,
+                "y": 3254,
                 "plane": 0
             },
             "modelIds": [
@@ -453,232 +375,69 @@
                 6798
             ],
             "modelRecolorReplace": [
-                23334,
-                23351,
+                8474,
+                8754,
                 8472,
                 8481
             ],
-            "idleAnimation": "Think"
-        },
-        {
-            "name": "Hessa",
-            "examineText": "She has been told about the manor and went anyway.",
-            "remarks": [],
-            "moveAnimation": "HumanWalk",
-            "uuid": "add20080-11ec-469a-8b2d-8f2ecacc4921",
-            "regionId": 12338,
-            "entityType": "StationaryCitizen",
-            "noEcho": true,
-            "worldLocation": {
-                "x": 3101,
-                "y": 3254,
-                "plane": 0
-            },
-            "modelIds": [
-                390,
-                18554,
-                483,
-                3476,
-                353,
-                14395,
-                14395,
-                185,
-                437
-            ],
-            "baseOrientation": 1536,
-            "modelRecolorFind": [
-                8741,
-                25238,
-                6798,
-                43072
-            ],
-            "modelRecolorReplace": [
-                23351,
-                54049,
-                322,
-                8472
-            ],
-            "idleAnimation": "SuzieIdle"
+            "idleAnimation": "SlapHead"
         },
         {
             "name": "Orrick",
             "examineText": "Waiting on a cart that is coming from Lumbridge, apparently.",
-            "remarks": [],
+            "remarks": [
+                "Any minute now."
+            ],
             "moveAnimation": "HumanWalk",
-            "uuid": "add20081-60eb-421d-9174-0c1ff24f7e52",
+            "uuid": "add70009-4e92-419d-8862-27b86a365cf3",
             "regionId": 12338,
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3105,
-                "y": 3254,
+                "x": 3102,
+                "y": 3240,
                 "plane": 0
             },
             "modelIds": [
-                217,
-                246,
-                25676,
-                14373,
-                185,
-                12138,
+                206,
+                21886,
                 26630,
-                176
-            ],
-            "baseOrientation": 0,
-            "modelRecolorFind": [
-                25238,
-                8741,
-                8860,
-                16,
-                8,
-                922
-            ],
-            "modelRecolorReplace": [
-                23346,
-                23363,
-                8481,
-                8472,
-                35908,
-                11146
-            ],
-            "idleAnimation": "HumanLeanReady"
-        },
-        {
-            "name": "Lark",
-            "examineText": "He has the road east to himself and prefers it that way.",
-            "remarks": [],
-            "moveAnimation": "HumanWalk",
-            "uuid": "add20082-e03f-45bf-a66d-396a3587b0e3",
-            "regionId": 12338,
-            "entityType": "StationaryCitizen",
-            "noEcho": true,
-            "worldLocation": {
-                "x": 3108,
-                "y": 3258,
-                "plane": 0
-            },
-            "modelIds": [
-                12137,
-                246,
-                28515,
-                10723,
-                10980,
-                179,
-                28285,
-                185
+                14380,
+                253,
+                19945,
+                4391,
+                176,
+                194
             ],
             "baseOrientation": 1536,
             "modelRecolorFind": [
+                6798,
+                23326,
                 8741,
-                8860,
-                10004,
-                25238,
-                6798,
-                933
+                7741,
+                43569
             ],
             "modelRecolorReplace": [
-                23341,
-                14226,
-                5904,
-                23324,
-                8757,
-                5532
+                2590,
+                5404,
+                9505,
+                5400,
+                8078
             ],
-            "idleAnimation": "HumanIdle"
-        },
-        {
-            "name": "Mabb",
-            "examineText": "Minding a barrow with nothing in it.",
-            "remarks": [],
-            "moveAnimation": "HumanWalk",
-            "uuid": "add20083-16d8-4ce0-b6a3-0d064cb09bd9",
-            "regionId": 12338,
-            "entityType": "StationaryCitizen",
-            "noEcho": true,
-            "worldLocation": {
-                "x": 3094,
-                "y": 3260,
-                "plane": 0
-            },
-            "modelIds": [
-                378,
-                18914,
-                479,
-                3848,
-                433,
-                11357,
-                19950,
-                437
-            ],
-            "baseOrientation": 1024,
-            "modelRecolorFind": [
-                25238,
-                8741,
-                6798,
-                6032,
-                5276,
-                5400
-            ],
-            "modelRecolorReplace": [
-                23334,
-                23351,
-                6817,
-                10308,
-                10279,
-                61
-            ],
-            "idleAnimation": "HumanIdle"
-        },
-        {
-            "name": "Rushen",
-            "examineText": "Down from the north end, and glad of it.",
-            "remarks": [
-                "It is quieter down here."
-            ],
-            "moveAnimation": "HumanWalk",
-            "uuid": "add20084-275e-4627-8476-5431ebc3d298",
-            "regionId": 12338,
-            "entityType": "StationaryCitizen",
-            "noEcho": true,
-            "worldLocation": {
-                "x": 3099,
-                "y": 3251,
-                "plane": 0
-            },
-            "modelIds": [
-                214,
-                247,
-                302,
-                27139,
-                179,
-                28285,
-                185
-            ],
-            "baseOrientation": 0,
-            "modelRecolorFind": [
-                25238,
-                6798,
-                8741
-            ],
-            "modelRecolorReplace": [
-                23346,
-                18,
-                23363
-            ],
-            "idleAnimation": "Think"
+            "idleAnimation": "Yawn"
         },
         {
             "name": "Gorse",
-            "examineText": "She has walked the whole village and found nobody in.",
+            "examineText": "She found nobody in, so she is cooking her own supper on the fire behind the bank.",
             "remarks": [],
             "moveAnimation": "HumanWalk",
-            "uuid": "add20085-140c-4ff7-9eed-3b9a50c5a427",
+            "uuid": "add70010-a3cd-4562-8bef-c017e5a432ec",
             "regionId": 12338,
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3086,
-                "y": 3256,
+                "x": 3097,
+                "y": 3237,
                 "plane": 0
             },
             "modelIds": [
@@ -700,13 +459,13 @@
                 6798
             ],
             "modelRecolorReplace": [
-                23324,
+                9498,
                 8472,
-                23341,
+                1690,
                 2524,
                 7613
             ],
-            "idleAnimation": "SuzieIdle"
+            "idleAnimation": "FireCook"
         },
         {
             "name": "Thistle",
@@ -714,22 +473,22 @@
             "remarks": [],
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
-                "x": 3102,
-                "y": 3248,
+                "x": 3092,
+                "y": 3258,
                 "plane": 0
             },
             "wanderBoxTR": {
-                "x": 3105,
-                "y": 3250,
+                "x": 3094,
+                "y": 3260,
                 "plane": 0
             },
-            "uuid": "add20086-3d29-4eaf-aaae-9a5a3220c36c",
+            "uuid": "add70011-786c-4606-88da-4018a8bde66e",
             "regionId": 12338,
             "entityType": "WanderingCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3103,
-                "y": 3249,
+                "x": 3093,
+                "y": 3259,
                 "plane": 0
             },
             "modelIds": [
@@ -752,10 +511,10 @@
             ],
             "modelRecolorReplace": [
                 54049,
-                23351,
+                9560,
                 8613,
                 5572,
-                23351
+                9560
             ],
             "idleAnimation": "HumanIdle"
         },
@@ -857,7 +616,6 @@
                 248,
                 28515,
                 10980,
-                8925,
                 4045,
                 28512,
                 26630,
@@ -886,7 +644,9 @@
         {
             "name": "Mirabel",
             "examineText": "She is the whole of the queue outside Aggie's, and is taking it seriously.",
-            "remarks": [],
+            "remarks": [
+                "Is she in?"
+            ],
             "moveAnimation": "HumanWalk",
             "uuid": "add30049-86e6-4be2-b3c5-88e02fc2525f",
             "regionId": 12338,
@@ -898,33 +658,32 @@
                 "plane": 0
             },
             "modelIds": [
-                378,
-                18914,
-                479,
                 3848,
-                433,
-                11357,
-                19950,
+                353,
+                14395,
+                14421,
+                18554,
+                5434,
+                398,
+                5433,
+                317,
+                185,
                 437
             ],
             "baseOrientation": 512,
             "modelRecolorFind": [
-                25238,
                 8741,
-                6798,
-                6032,
-                5276,
-                5400
+                25238,
+                7952,
+                4550
             ],
             "modelRecolorReplace": [
-                8345,
-                8360,
-                10905,
-                8360,
-                8345,
-                10279
+                5400,
+                8472,
+                8741,
+                4564
             ],
-            "idleAnimation": "Think"
+            "idleAnimation": "ArmsCrossedReady"
         },
         {
             "name": "Tibby",
@@ -941,32 +700,28 @@
                 "plane": 0
             },
             "modelIds": [
-                11352,
-                391,
-                418,
-                23957,
-                10692,
-                356,
-                433,
-                7366,
+                390,
+                18554,
+                483,
+                3476,
+                353,
+                14395,
+                14395,
+                185,
                 437
             ],
             "baseOrientation": 512,
             "modelRecolorFind": [
-                6798,
-                4550,
                 8741,
                 25238,
-                908,
-                5652
+                6798,
+                43072
             ],
             "modelRecolorReplace": [
-                8481,
-                4545,
-                9444,
-                43294,
-                916,
-                23976
+                9564,
+                39332,
+                6798,
+                8472
             ],
             "idleAnimation": "HumanIdle"
         },
@@ -985,31 +740,34 @@
                 "plane": 0
             },
             "modelIds": [
-                217,
-                246,
-                25676,
-                14373,
+                230,
+                299,
+                26632,
+                179,
+                27639,
                 185,
-                12138,
-                26630,
-                176
+                194,
+                251,
+                562,
+                236,
+                26630
             ],
             "baseOrientation": 512,
             "modelRecolorFind": [
-                25238,
                 8741,
-                8860,
-                16,
-                8,
-                922
+                25238,
+                43569,
+                6798,
+                4550,
+                54397
             ],
             "modelRecolorReplace": [
-                8410,
-                44692,
-                127,
-                44692,
-                44692,
-                127
+                103,
+                43177,
+                33694,
+                4626,
+                6817,
+                4626
             ],
             "idleAnimation": "HumanIdle"
         },
@@ -1028,39 +786,48 @@
                 "plane": 0
             },
             "modelIds": [
-                214,
-                247,
-                302,
-                27139,
+                12137,
+                246,
+                28515,
+                10723,
+                10980,
                 179,
                 28285,
                 185
             ],
             "baseOrientation": 1024,
             "modelRecolorFind": [
+                8741,
+                8860,
+                10004,
                 25238,
                 6798,
-                8741
+                933
             ],
             "modelRecolorReplace": [
-                20,
-                120,
-                41133
+                8741,
+                14226,
+                5904,
+                10644,
+                74,
+                6798
             ],
             "idleAnimation": "ArmsCrossedReady"
         },
         {
             "name": "Ysmay",
             "examineText": "She knows who is in the jail, what for, and what they had for breakfast.",
-            "remarks": [],
+            "remarks": [
+                "Porridge again, poor lamb."
+            ],
             "moveAnimation": "HumanWalk",
             "uuid": "add30053-d1a5-462f-80aa-d9e945f63c4d",
             "regionId": 12338,
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3082,
-                "y": 3251,
+                "x": 3125,
+                "y": 3248,
                 "plane": 0
             },
             "modelIds": [
@@ -1074,7 +841,7 @@
                 185,
                 437
             ],
-            "baseOrientation": 1536,
+            "baseOrientation": 0,
             "modelRecolorFind": [
                 8741,
                 25238,
@@ -1141,13 +908,13 @@
             ],
             "moveAnimation": "SmallDogWalk",
             "wanderBoxBL": {
-                "x": 3073,
-                "y": 3236,
+                "x": 3072,
+                "y": 3246,
                 "plane": 0
             },
             "wanderBoxTR": {
-                "x": 3076,
-                "y": 3239,
+                "x": 3074,
+                "y": 3248,
                 "plane": 0
             },
             "uuid": "add40023-6a74-4671-81bc-4ad3c60e30a8",
@@ -1155,8 +922,8 @@
             "entityType": "WanderingCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 3074,
-                "y": 3237,
+                "x": 3073,
+                "y": 3247,
                 "plane": 0
             },
             "modelIds": [
@@ -1326,6 +1093,597 @@
             "modelRecolorFind": [],
             "modelRecolorReplace": [],
             "idleAnimation": "SeagullIdle"
+        },
+        {
+            "name": "Willow cutter",
+            "examineText": "Cutting willows by the bank. Not a real player.",
+            "remarks": [
+                "willows lvl?",
+                "wc lvls?"
+            ],
+            "uuid": "add50118-1a5a-45fc-8dc3-461fa8ae8675",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3082,
+                "y": 3237,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                7566,
+                13200,
+                10378,
+                6032
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Axe collector",
+            "examineText": "On the third tree this minute. Not a real player.",
+            "remarks": [],
+            "uuid": "add50119-bdc4-4a97-8004-91e1723a3241",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3090,
+                "y": 3235,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                6032,
+                11148,
+                10508,
+                10378
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Fire lighter",
+            "examineText": "Burns every log and banks none of them. Not a real player.",
+            "remarks": [
+                "burning logs",
+                "fm lvl 45 :)"
+            ],
+            "uuid": "add50120-6079-4132-8c29-fc962cc13adc",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3095,
+                "y": 3229,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "modelIds": [
+                12137,
+                246,
+                28515,
+                10723,
+                10980,
+                179,
+                28285,
+                185
+            ],
+            "modelRecolorFind": [
+                8741,
+                8860,
+                10004,
+                25238,
+                6798,
+                933
+            ],
+            "modelRecolorReplace": [
+                13958,
+                14226,
+                5904,
+                23324,
+                8757,
+                5532
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Woodcutter",
+            "examineText": "Counting down to the next level. Not a real player.",
+            "remarks": [
+                "60 wc :)",
+                "61 soon"
+            ],
+            "uuid": "add50121-02e1-4721-89b7-1017c940620d",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3089,
+                "y": 3231,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                6032,
+                10508,
+                5921,
+                10378
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Bank runner",
+            "examineText": "Cuts a load, banks it, and does it again. Not a real player.",
+            "remarks": [],
+            "uuid": "add50122-90a6-4c01-8991-665653b74105",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3092,
+                "y": 3238,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 2659,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Log buyer",
+            "examineText": "Buying logs from whoever is tired of carrying them. Not a real player.",
+            "remarks": [
+                "Buying willow logs",
+                "Buying willows, any amount"
+            ],
+            "uuid": "add50123-27cd-4c79-8020-50380ac63d0d",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3091,
+                "y": 3233,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 5832,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Patient cutter",
+            "examineText": "Has all night and one tree. Not a real player.",
+            "remarks": [],
+            "uuid": "add50124-3650-4020-8e5b-cee0c3b3609b",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3087,
+                "y": 3227,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                8472,
+                10378,
+                13200,
+                5921
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Second fire lighter",
+            "examineText": "Starts where the last fire went out. Not a real player.",
+            "remarks": [],
+            "uuid": "add50125-50a8-4b91-86e9-21c12a78de03",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3096,
+                "y": 3230,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                1940,
+                25128,
+                8744,
+                11146,
+                10,
+                11048
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Beginner with an axe",
+            "examineText": "New axe, same old tree. Not a real player.",
+            "remarks": [
+                "what lvl for yews?"
+            ],
+            "uuid": "add50126-e1d5-4544-897e-fbc84e823363",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3087,
+                "y": 3228,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                7566,
+                10508,
+                6032,
+                5921
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Idle cutter",
+            "examineText": "Taking a break from standing still. Not a real player.",
+            "remarks": [],
+            "uuid": "add50127-a4ae-4433-8efe-a4e43794335a",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3093,
+                "y": 3230,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 2813,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Night cutter",
+            "examineText": "Has been here since before the last update. Not a real player.",
+            "remarks": [],
+            "uuid": "add50128-8728-4b39-8fcd-cb722da008f3",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3086,
+                "y": 3232,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "modelIds": [
+                217,
+                247,
+                28515,
+                26632,
+                179,
+                28346,
+                26630,
+                196,
+                27139,
+                323,
+                510,
+                185
+            ],
+            "modelRecolorFind": [
+                7700,
+                8741,
+                43072,
+                11200
+            ],
+            "modelRecolorReplace": [
+                12700,
+                11148,
+                5921,
+                10508
+            ],
+            "idleAnimation": "Woodcutting"
+        },
+        {
+            "name": "Axe admirer",
+            "examineText": "Has a better axe at the bank and says so. Not a real player.",
+            "remarks": [],
+            "uuid": "add50129-d5ff-4935-8cbc-a6a9f9846759",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3097,
+                "y": 3227,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 3653,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Unusual sheep",
+            "examineText": "A sheep in with the pigs. It has orange feet, and more of them than it should.",
+            "remarks": [
+                "Baa.",
+                "Oink. No. Baa."
+            ],
+            "moveAnimation": "ThingWalk",
+            "wanderBoxBL": {
+                "x": 3075,
+                "y": 3260,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3079,
+                "y": 3261,
+                "plane": 0
+            },
+            "uuid": "add70014-1e03-473c-8f91-dec092b3e0ed",
+            "regionId": 12338,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3077,
+                "y": 3260,
+                "plane": 0
+            },
+            "modelIds": [
+                14084,
+                14085
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "ThingIdle"
+        },
+        {
+            "name": "Barrel",
+            "examineText": "A barrel by the cart. This one is listening.",
+            "remarks": [
+                "Act natural."
+            ],
+            "uuid": "add70015-0f70-4120-8a6f-2cf0b66c32a3",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3092,
+                "y": 3263,
+                "plane": 0
+            },
+            "modelIds": [
+                21547,
+                8232
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "PenguinIdle"
+        },
+        {
+            "name": "Crate",
+            "examineText": "It was nearer the door a minute ago.",
+            "remarks": [
+                "Nobody saw that."
+            ],
+            "moveAnimation": "PenguinWalk",
+            "wanderBoxBL": {
+                "x": 3089,
+                "y": 3248,
+                "plane": 0
+            },
+            "wanderBoxTR": {
+                "x": 3090,
+                "y": 3249,
+                "plane": 0
+            },
+            "uuid": "add70016-6f64-4fe5-811a-b106a2b5decc",
+            "regionId": 12338,
+            "entityType": "WanderingCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3090,
+                "y": 3248,
+                "plane": 0
+            },
+            "modelIds": [
+                21547,
+                2141
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [],
+            "modelRecolorReplace": [],
+            "idleAnimation": "PenguinIdle"
+        },
+        {
+            "name": "Short businessman",
+            "examineText": "A short gentleman in a red tie. He has asked twice how the clockwork works.",
+            "remarks": [
+                "Purely a business trip.",
+                "How much for the clockwork?"
+            ],
+            "uuid": "add70017-5fde-4c29-86f5-1665a28c8fa3",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3078,
+                "y": 3246,
+                "plane": 0
+            },
+            "modelIds": [
+                21552
+            ],
+            "baseOrientation": 1536,
+            "modelRecolorFind": [
+                43030,
+                43038,
+                43047
+            ],
+            "modelRecolorReplace": [
+                5398,
+                5406,
+                5415
+            ],
+            "idleAnimation": "PenguinIdle"
+        },
+        {
+            "name": "Tree spirit",
+            "examineText": "It used to chase woodcutters away. Now it just counts the axes.",
+            "remarks": [
+                "Mind the roots.",
+                "Leave some for the birds."
+            ],
+            "uuid": "add70018-e510-4843-8d71-719f1b05e27b",
+            "regionId": 12338,
+            "entityType": "StationaryCitizen",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3086,
+                "y": 3234,
+                "plane": 0
+            },
+            "modelIds": [
+                2856
+            ],
+            "baseOrientation": 0,
+            "modelRecolorFind": [
+                7717,
+                4550,
+                4680,
+                127
+            ],
+            "modelRecolorReplace": [
+                3470,
+                10638,
+                7566,
+                22430
+            ],
+            "idleAnimation": "TreeSpiritIdle"
         }
     ],
     "sceneryRoster": [

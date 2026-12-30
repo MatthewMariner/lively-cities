@@ -12,4 +12,12 @@ public class MergedObjectRecord
 	public Integer objectId;
 
 	public Integer count90CCWRotations;
+
+	/**
+	 * This part's own recolour, applied to it before it is merged: a party hat is one
+	 * white model that the game paints six ways, and the figure's palette cannot say
+	 * which. Two arrays of one length, like the record's {@code modelRecolor*}.
+	 */
+	public int[] recolorFind;
+	public int[] recolorReplace;
 }

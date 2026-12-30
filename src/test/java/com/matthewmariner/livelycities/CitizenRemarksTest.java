@@ -280,7 +280,10 @@ public class CitizenRemarksTest
 
 		// 54 until the town strays (NOTICE item 20) added 39 animals with a remark of
 		// their own.
-		assertEquals("citizens carrying at least one remark", 93, carryRemarks);
+		// 93 until the nostalgia markets (NOTICE item 21), whose 89 figures all have lines.
+		// 182 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 235 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("citizens carrying at least one remark", 251, carryRemarks);
 		// 183 and 42 until the Falador set pieces (NOTICE item 14): their 25 citizens
 		// carry "remarks": [] and speak only in their conversations, and their two props
 		// carry no field. 208 until Varrock's (same day): its 14 citizens do the same. 222
@@ -288,8 +291,11 @@ public class CitizenRemarksTest
 		// queues (2026-10-15): their 24 do the same. 258 until Ardougne's market square
 		// (issue #8, 2026-12-05): its 20 do the same. 278 until the town strays (NOTICE
 		// item 20): the 11 of its 50 animals that have nothing to say carry it too.
-		assertEquals("citizens carrying \"remarks\": []", 289, carryAnEmptyArray);
-		assertEquals("citizens carrying no remarks field at all", 32, carryNoField);
+		// 289 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 433 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("citizens carrying \"remarks\": []", 427, carryAnEmptyArray);
+		// 32 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("citizens carrying no remarks field at all", 27, carryNoField);
 		assertEquals("scenery records, none of which carry the field", 44, scenery);
 		assertEquals("and none of them carry it", 0, sceneryWithARemarksField);
 
@@ -297,18 +303,25 @@ public class CitizenRemarksTest
 				+ "more — a split that does not add up is the failure this test exists for",
 			citizens, carryRemarks + carryAnEmptyArray + carryNoField);
 		// 364 until the town strays (NOTICE item 20) added 50 more.
-		assertEquals("and the roster is the shipped one", 414, citizens);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("and the roster is the shipped one", 705, citizens);
 
 		assertEquals("every spelling of silence ends up as one empty array, which is what "
 				+ "EntityDefinition.NO_REMARKS is shared across",
 			carryAnEmptyArray + carryNoField + scenery, silent);
 		// 354 of 408 until the town strays (NOTICE item 20) added 50 entities, 11 of them
 		// with nothing to say.
+		// 365 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 509 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("and that shared array covers this many of the shipped entities — the "
 				+ "figure EntityDefinition.NO_REMARKS and LivelyEntity.remarks both quote",
-			365, silent);
-		assertEquals("458 shipped entities, and the ones with nothing to say",
-			458, silent + carryRemarks);
+			498, silent);
+		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 547 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("749 shipped entities, and the ones with nothing to say",
+			749, silent + carryRemarks);
 	}
 
 	/**

@@ -284,9 +284,9 @@
         },
         {
             "name": "MrCream",
-            "examineText": "A cameo — one of the plugin author's friends, drawn as a king in a gold crown and crimson plate, arms folded, holding court at the Exchange. A likeness, not a player.",
+            "examineText": "A cameo — one of the plugin author\u0027s friends, drawn as a king in a gold crown and crimson plate, waving, holding court at the Exchange. A likeness, not a player.",
             "remarks": [
-                "You're late."
+                "Thank you for using my plugin!"
             ],
             "uuid": "0ca20005-1a6b-4d73-8f92-b30c58e2417d",
             "regionId": 12598,
@@ -299,7 +299,7 @@
             },
             "npcAppearanceId": 9005,
             "baseOrientation": 1792,
-            "idleAnimation": "ArmsCrossedReady"
+            "idleAnimation": "WaveLoop"
         },
         {
             "name": "Havelock",

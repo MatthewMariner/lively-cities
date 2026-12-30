@@ -529,6 +529,37 @@ public enum LivelyAnimation
 	 */
 	LizardWalk(2775),
 
+	/**
+	 * Two penguins under one fleece, standing.
+	 *
+	 * <p>{@code AnimationID.THE_THING_READY = 3569}, the {@code stand} of NPC 731, models
+	 * 14084 and 14085.
+	 */
+	ThingIdle(3569),
+
+	/** The matching walk, {@code AnimationID.THE_THING_WALK = 3568}. */
+	ThingWalk(3568),
+
+	/**
+	 * A tree spirit swaying on its stump.
+	 *
+	 * <p>{@code AnimationID.DRYHAD_READY = 96}, the {@code stand} of {@code Tree spirit}
+	 * (1861), model 2856.
+	 */
+	TreeSpiritIdle(96),
+
+	/** A rabbit sitting up, {@code AnimationID.RABBIT_UPDATE_READY = 6089}, model 23901. */
+	RabbitIdle(6089),
+
+	/** The matching hop, {@code AnimationID.RABBIT_UPDATE_WALK = 6088}. */
+	RabbitWalk(6088),
+
+	/** A frog at rest, {@code AnimationID.GIANT_FROG_READY = 1796}, model 6947. */
+	FrogIdle(1796),
+
+	/** The matching hop, {@code AnimationID.GIANT_FROG_WALK = 1797}. */
+	FrogWalk(1797),
+
 	GoblinFishIdle(6061),
 	GoblinFishWalk(6062),
 

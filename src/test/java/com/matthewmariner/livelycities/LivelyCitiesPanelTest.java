@@ -49,7 +49,7 @@ public class LivelyCitiesPanelTest
 	// --- what it draws ---------------------------------------------------------
 
 	/**
-	 * The nine places are on it, with the dataset's counts, before anything has been
+	 * The ten places are on it, with the dataset's counts, before anything has been
 	 * pushed to it at all.
 	 *
 	 * <p>The cards are built in the constructor and repainted from each model, so the
@@ -70,10 +70,12 @@ public class LivelyCitiesPanelTest
 		}
 
 		// Varrock 85 and Edgeville 28 until the town strays (NOTICE item 20) added four and six.
+		// 89 and 34 until the nostalgia scenes were on by default, and Edgeville 48 until its
+		// six animals of 2026-12-30.
 		assertTrue("Varrock's roster has to be on its card: " + text,
-			text.contains("89 citizens"));
+			text.contains("118 citizens"));
 		assertTrue("and Edgeville's, which is a different number",
-			text.contains("34 citizens"));
+			text.contains("54 citizens"));
 	}
 
 	/**
@@ -99,8 +101,10 @@ public class LivelyCitiesPanelTest
 
 		List<String> text = labels(panel);
 		// Varrock 85 and Edgeville 28 until the town strays (NOTICE item 20) added four and six.
+		// 89 and 34 until the nostalgia scenes were on by default, and Edgeville 48 until its
+		// six animals of 2026-12-30.
 		assertTrue("Varrock's card has to carry both numbers and the marker: " + text,
-			text.contains("89 citizens · 34 on screen · you are here"));
+			text.contains("118 citizens · 34 on screen · you are here"));
 		assertTrue("and a city a region away still reports what is up there",
 			text.contains("29 citizens · 7 on screen"));
 		assertTrue("the header names where the player is", text.contains("Varrock"));
@@ -112,8 +116,8 @@ public class LivelyCitiesPanelTest
 	/**
 	 * A card follows its city's checkbox, and only its own.
 	 *
-	 * <p>The panel repaints nine cards from a nine-row list in a loop, which is the shape
-	 * that makes an off-by-one plausible. Nine different labels is what would notice.
+	 * <p>The panel repaints ten cards from a ten-row list in a loop, which is the shape
+	 * that makes an off-by-one plausible. Ten different labels is what would notice.
 	 */
 	@Test
 	public void eachCardShowsItsOwnCitysState()
@@ -167,8 +171,10 @@ public class LivelyCitiesPanelTest
 		assertEquals("every card has to say whether its city is on",
 			City.values().length, count(text, "on"));
 		// Varrock 85 and Edgeville 28 until the town strays (NOTICE item 20) added four and six.
-		assertTrue("with the dataset's own count on it: " + text, text.contains("89 citizens"));
-		assertTrue("and Edgeville's, which is a different number", text.contains("34 citizens"));
+		// 89 and 34 until the nostalgia scenes were on by default, and Edgeville 48 until its
+		// six animals of 2026-12-30.
+		assertTrue("with the dataset's own count on it: " + text, text.contains("118 citizens"));
+		assertTrue("and Edgeville's, which is a different number", text.contains("54 citizens"));
 		assertTrue("the overrides section says something rather than nothing: " + text,
 			text.contains("Nobody is hidden or muted."));
 		assertTrue("and its header counts them",
@@ -252,7 +258,7 @@ public class LivelyCitiesPanelTest
 		drain();
 
 		Container cards = labelReading(panel, City.VARROCK.getLabel()).getParent().getParent();
-		assertEquals("nine cards and nine struts to start with",
+		assertEquals("ten cards and ten struts to start with",
 			City.values().length * 2, showingChildren(cards));
 
 		type(panel, "var");
@@ -603,6 +609,33 @@ public class LivelyCitiesPanelTest
 			assertEquals("one write", 1, config.writes().size());
 			assertEquals(city.getConfigKey() + "=false", config.writes().get(0));
 		}
+	}
+
+	/**
+	 * The market line is on the two cards that have a market, and a press on it changes that
+	 * setting and not the city under it.
+	 */
+	@Test
+	public void theMarketLineTogglesTheMarketsAndNotTheCity()
+	{
+		FakeConfig config = new FakeConfig();
+		LivelyCitiesPanel panel = new LivelyCitiesPanel(plugin(config));
+		panel.accept(loggedOut(config));
+		drain();
+
+		List<JLabel> lines = new ArrayList<>();
+		for (JLabel line : actionsLabelled(panel, "Nostalgia scenes: on"))
+		{
+			if (line.isVisible())
+			{
+				lines.add(line);
+			}
+		}
+		// Two, Falador and Varrock, until the other scenes of 2026-12-30.
+		assertEquals("every city but Ardougne and the Grand Exchange", 8, lines.size());
+		click(lines.get(0));
+		assertEquals(Collections.singletonList(LivelyCitiesConfig.KEY_NOSTALGIA_SCENES + "=false"),
+			config.writes());
 	}
 
 	// --- opening and closing --------------------------------------------------

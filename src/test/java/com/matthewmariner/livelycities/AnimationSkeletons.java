@@ -273,6 +273,15 @@ final class AnimationSkeletons
 		// framemap 1493
 		put(LivelyAnimation.WheatFieldIdle, 1493); // II_MAGIC_WHEAT_M
 
+		// NOTICE item 23's seven, read from OpenRS2 cache #2740 on 2026-12-30
+		put(LivelyAnimation.ThingIdle, 347); // THE_THING_READY
+		put(LivelyAnimation.ThingWalk, 347); // THE_THING_WALK
+		put(LivelyAnimation.TreeSpiritIdle, 295); // DRYHAD_READY
+		put(LivelyAnimation.RabbitIdle, 1395); // RABBIT_UPDATE_READY
+		put(LivelyAnimation.RabbitWalk, 1395); // RABBIT_UPDATE_WALK
+		put(LivelyAnimation.FrogIdle, 36); // GIANT_FROG_READY
+		put(LivelyAnimation.FrogWalk, 36); // GIANT_FROG_WALK
+
 		// framemap 1491 (the 2018 dog rig: Dog, Jackal, the house and follower breeds)
 		put(LivelyAnimation.SmallDogIdle, 1491); // DOG_UPDATE_SMALL_DOG_READY
 		put(LivelyAnimation.SmallDogWalk, 1491); // DOG_UPDATE_WALK

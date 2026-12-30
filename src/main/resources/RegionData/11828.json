@@ -122,6 +122,122 @@
                     "plane": 0
                 }
             ]
+        },
+        {
+            "id": "fal-market-bank",
+            "waypoints": [
+                {
+                    "x": 3001,
+                    "y": 3362,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3010,
+                    "y": 3363,
+                    "plane": 0
+                },
+                {
+                    "x": 3018,
+                    "y": 3362,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3022,
+                    "y": 3362,
+                    "plane": 0
+                },
+                {
+                    "x": 3024,
+                    "y": 3360,
+                    "plane": 0
+                },
+                {
+                    "x": 3022,
+                    "y": 3363,
+                    "plane": 0
+                },
+                {
+                    "x": 3013,
+                    "y": 3364,
+                    "plane": 0
+                },
+                {
+                    "x": 3006,
+                    "y": 3362,
+                    "plane": 0
+                },
+                {
+                    "x": 3006,
+                    "y": 3354,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3006,
+                    "y": 3361,
+                    "plane": 0
+                }
+            ]
+        },
+        {
+            "id": "fal-market-park",
+            "waypoints": [
+                {
+                    "x": 2997,
+                    "y": 3376,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 2999,
+                    "y": 3381,
+                    "plane": 0
+                },
+                {
+                    "x": 2999,
+                    "y": 3386,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3003,
+                    "y": 3387,
+                    "plane": 0
+                },
+                {
+                    "x": 3008,
+                    "y": 3386,
+                    "plane": 0
+                },
+                {
+                    "x": 3010,
+                    "y": 3383,
+                    "plane": 0
+                },
+                {
+                    "x": 3010,
+                    "y": 3376,
+                    "plane": 0
+                },
+                {
+                    "x": 3013,
+                    "y": 3374,
+                    "plane": 0,
+                    "pauseTicks": 4
+                },
+                {
+                    "x": 3007,
+                    "y": 3376,
+                    "plane": 0
+                },
+                {
+                    "x": 3001,
+                    "y": 3377,
+                    "plane": 0
+                }
+            ]
         }
     ],
     "citizenRoster": [
@@ -1810,6 +1926,842 @@
             "modelRecolorFind": [],
             "modelRecolorReplace": [],
             "idleAnimation": "DuckIdle"
+        },
+        {
+            "name": "Dharok seller",
+            "examineText": "Selling a Dharok's set. About 2.5m in October 2007. Not a real player.",
+            "remarks": [
+                "Selling dh set 2.5m",
+                "Full dharoks, 2.5m"
+            ],
+            "uuid": "add50001-5aab-4671-86c4-cd83c9564bf7",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "chatEffect": "wave",
+            "chatColour": "red",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2998,
+                "y": 3385,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 16606,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Green hide seller",
+            "examineText": "Selling green dragonhide. A body went for about 4.5k in October 2007. Not a real player.",
+            "remarks": [
+                "Green hide bodies 4.5k",
+                "Selling green hides 1.65k ea"
+            ],
+            "uuid": "add50002-2936-4f6c-8ab5-78d6ade43076",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "chatColour": "green",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2996,
+                "y": 3358,
+                "plane": 0
+            },
+            "baseOrientation": 1280,
+            "npcAppearanceId": 16618,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Nature rune seller",
+            "examineText": "Selling nature runes. About 310 each in November 2007. Not a real player.",
+            "remarks": [
+                "Selling nats 310 ea",
+                "Nats 310 ea, bulk ok"
+            ],
+            "uuid": "add50003-e1c7-433c-8b69-e5a0fa45a9da",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3005,
+                "y": 3351,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 3249,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Whip seller",
+            "examineText": "Selling an abyssal whip. About 1.35m in October 2007. Not a real player.",
+            "remarks": [
+                "Selling whip 1.35m",
+                "Whip 1.35m, no lowballs"
+            ],
+            "uuid": "add50006-9c03-47a8-8b9b-27ee4309a377",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "chatEffect": "wave",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3007,
+                "y": 3390,
+                "plane": 0
+            },
+            "baseOrientation": 1280,
+            "modelIds": [
+                217,
+                246,
+                3820,
+                156,
+                176,
+                28285,
+                185,
+                5409
+            ],
+            "modelRecolorFind": [
+                61,
+                4626,
+                25238,
+                6798
+            ],
+            "modelRecolorReplace": [
+                926,
+                4,
+                43440,
+                6
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Rune armour seller",
+            "examineText": "Selling rune armour. A platebody went for about 52k in October 2007. Not a real player.",
+            "remarks": [
+                "Selling full rune, plate 52k",
+                "Rune legs 50k, helm 25k"
+            ],
+            "uuid": "add50010-180d-494b-80c6-590d97fa4c02",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3004,
+                "y": 3365,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 6019,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Odd armour seller",
+            "examineText": "Selling whatever armour is left over. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling random armour, look",
+                "Bits of armour, take a look"
+            ],
+            "uuid": "add50013-e6b1-47cf-837e-dbbacb81dd47",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3007,
+                "y": 3365,
+                "plane": 0
+            },
+            "baseOrientation": 256,
+            "npcAppearanceId": 2659,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Third age seller",
+            "examineText": "Selling a third age platebody. About 38m in October 2007. Not a real player.",
+            "remarks": [
+                "Third age plate 38m",
+                "3rd age, serious only"
+            ],
+            "uuid": "add50017-7be8-4ccb-8af5-88fbda4d840b",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "chatEffect": "wave2",
+            "chatColour": "glow1",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2974,
+                "y": 3380,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 1578,
+            "idleAnimation": "HumanWithStickIdle"
+        },
+        {
+            "name": "Bandos seller",
+            "examineText": "Selling a Bandos chestplate. About 24m in November 2007. Not a real player.",
+            "remarks": [
+                "Selling bcp 24m",
+                "Bandos chest 24m"
+            ],
+            "uuid": "add50018-38d4-49c5-83d5-0f62b51cd493",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "chatColour": "flash1",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2965,
+                "y": 3365,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 8213,
+            "idleAnimation": "TwoHandedReady"
+        },
+        {
+            "name": "Enchanted robe seller",
+            "examineText": "Selling enchanted robes. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling enchanted robes, offer",
+                "Enchanted hat n robes, offer"
+            ],
+            "uuid": "add50019-7056-48ed-859e-9e5be56f9337",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "chatColour": "cyan",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2984,
+                "y": 3378,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 1575,
+            "idleAnimation": "HumanWithStickIdle"
+        },
+        {
+            "name": "Dark bow seller",
+            "examineText": "Selling a dark bow. About 3m in October 2007. Not a real player.",
+            "remarks": [
+                "Selling dark bow 3m",
+                "D bow 3m"
+            ],
+            "uuid": "add50020-8756-492d-83f9-870a7e4fe586",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2963,
+                "y": 3376,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 2643,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Blessed hide seller",
+            "examineText": "Selling blessed dragonhide. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling blessed hides, all gods",
+                "Blessed hides, pm offer"
+            ],
+            "uuid": "add50023-7ee8-4104-89eb-9ce774e988e5",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "chatColour": "green",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2977,
+                "y": 3376,
+                "plane": 0
+            },
+            "baseOrientation": 1280,
+            "npcAppearanceId": 1576,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Dragon full helm seller",
+            "examineText": "Selling a dragon full helm. About 48m in October 2007. Not a real player.",
+            "remarks": [
+                "Selling d full helm 48m",
+                "D full helm 48m, serious only"
+            ],
+            "uuid": "add50024-498c-48ea-817b-b6c9c1fc940b",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "chatColour": "red",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2967,
+                "y": 3373,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "modelIds": [
+                219,
+                239,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                185,
+                565
+            ],
+            "modelRecolorFind": [
+                61,
+                4626,
+                8741,
+                25238
+            ],
+            "modelRecolorReplace": [
+                926,
+                4,
+                43,
+                20
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Dragonfire shield seller",
+            "examineText": "Selling a dragonfire shield. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling dragonfire shield, offer",
+                "DFS, pm offer"
+            ],
+            "uuid": "add50025-ace1-4ee1-8b54-45be9728922c",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "chatEffect": "slide",
+            "chatColour": "flash1",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2965,
+                "y": 3371,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "modelIds": [
+                217,
+                246,
+                3820,
+                156,
+                176,
+                5024,
+                185,
+                565
+            ],
+            "modelRecolorFind": [
+                61,
+                4626,
+                6798
+            ],
+            "modelRecolorReplace": [
+                926,
+                4,
+                8
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Vestment seller",
+            "examineText": "Selling god vestments. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling god cloaks n robes",
+                "God robes, all three gods"
+            ],
+            "uuid": "add50026-3291-4364-80cd-c0f346e82fe2",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "chatColour": "white",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2974,
+                "y": 3365,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 8532,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Black mask seller",
+            "examineText": "Selling a black mask. About 475k in October 2007. Not a real player.",
+            "remarks": [
+                "Selling black mask 475k",
+                "Black mask (10) 475k"
+            ],
+            "uuid": "add50027-fd43-492e-859f-7518e84ba96a",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2995,
+                "y": 3378,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 2876,
+            "idleAnimation": "HumanIdle",
+            "mergedObjects": [
+                {
+                    "objectID": 15935
+                }
+            ]
+        },
+        {
+            "name": "Dragon axe seller",
+            "examineText": "Selling a dragon axe. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling dragon axe, pm offer",
+                "Dragon axe, make an offer"
+            ],
+            "uuid": "add50028-0238-4798-862f-8da465da1788",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2997,
+                "y": 3380,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 3653,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Berserker ring seller",
+            "examineText": "Selling a berserker ring. About 2.55m in October 2007. Not a real player.",
+            "remarks": [
+                "Selling b ring 2.55m",
+                "B ring 2.55m"
+            ],
+            "uuid": "add50029-4b4b-4937-8315-226a1978846c",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "chatEffect": "shake",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2998,
+                "y": 3374,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 4420,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Gnome scarf seller",
+            "examineText": "Selling gnome clothes. A scarf went for about 975k in October 2007. Not a real player.",
+            "remarks": [
+                "Gnome scarf 975k, goggles 210k",
+                "Selling gnome scarf 975k"
+            ],
+            "uuid": "add50030-ead8-477f-8b85-d35f8498dc8a",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "chatEffect": "scroll",
+            "chatColour": "green",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2991,
+                "y": 3373,
+                "plane": 0
+            },
+            "baseOrientation": 1280,
+            "npcAppearanceId": 2660,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Beret seller",
+            "examineText": "Selling berets and boaters. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling berets n boaters",
+                "Berets, all colours"
+            ],
+            "uuid": "add50031-e72c-4cc7-8abc-ec0551dfb4eb",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2997,
+                "y": 3370,
+                "plane": 0
+            },
+            "baseOrientation": 1280,
+            "npcAppearanceId": 500,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Obsidian seller",
+            "examineText": "Selling obsidian armour. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling obby shield + cape",
+                "Obby shield, pm offer"
+            ],
+            "uuid": "add50032-18ee-4dbc-8941-7c7fdad49194",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3007,
+                "y": 3380,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 6019,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Fury seller",
+            "examineText": "Selling an amulet of fury. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling fury, offer",
+                "Fury n onyx, serious only"
+            ],
+            "uuid": "add50033-5b67-4996-88a3-152259d9d3a7",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "chatEffect": "wave",
+            "chatColour": "red",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3001,
+                "y": 3374,
+                "plane": 0
+            },
+            "baseOrientation": 256,
+            "npcAppearanceId": 3246,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Infinity seller",
+            "examineText": "Selling infinity robes. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Selling infinity set, offer",
+                "Infinity robes, pm offer"
+            ],
+            "uuid": "add50035-e2dd-48dc-8439-01443efdd883",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "chatColour": "cyan",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3005,
+                "y": 3370,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 3470,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Verac buyer",
+            "examineText": "Buying a Verac's set. About 3.1m in November 2007. Not a real player.",
+            "remarks": [
+                "Buying verac set 3.1m",
+                "Buying veracs 3.1m"
+            ],
+            "uuid": "add50043-505e-451d-8f28-8d8e080a6f6a",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2993,
+                "y": 3387,
+                "plane": 0
+            },
+            "baseOrientation": 1280,
+            "npcAppearanceId": 4420,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Cannonball seller",
+            "examineText": "Selling cannonballs. About 190 each in October 2007. Not a real player.",
+            "remarks": [
+                "Selling cballs 190 ea",
+                "5k cballs, 190 ea"
+            ],
+            "uuid": "add50044-f1e0-4bd4-8a8b-936659e5608e",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3001,
+                "y": 3358,
+                "plane": 0
+            },
+            "baseOrientation": 1792,
+            "npcAppearanceId": 2882,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Law rune seller",
+            "examineText": "Selling law runes. About 320 each in October 2007. Not a real player.",
+            "remarks": [
+                "Selling laws 320 ea",
+                "Law runes 320 ea, bulk ok"
+            ],
+            "uuid": "add50045-eabe-4594-85d7-a6b9dc133acd",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "chatEffect": "scroll",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3007,
+                "y": 3358,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 1578,
+            "idleAnimation": "HumanWithStickIdle"
+        },
+        {
+            "name": "Whip buyer",
+            "examineText": "Buying an abyssal whip. About 1.35m in October 2007. Not a real player.",
+            "remarks": [
+                "Buying whip 1.3m",
+                "Buying whip 1.3m, have cash"
+            ],
+            "uuid": "add50048-56db-4d41-83d9-0cb825a9c4c1",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3004,
+                "y": 3391,
+                "plane": 0
+            },
+            "baseOrientation": 256,
+            "npcAppearanceId": 16618,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Godsword buyer",
+            "examineText": "Buying an Armadyl godsword. About 135m in October 2007. Not a real player.",
+            "remarks": [
+                "Buying ags, have items + cash",
+                "Buying ags 135m"
+            ],
+            "uuid": "add50052-018f-4eec-8bf1-bac46cfcda9e",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2970,
+                "y": 3366,
+                "plane": 0
+            },
+            "baseOrientation": 768,
+            "modelIds": [
+                218,
+                3379,
+                164,
+                3330,
+                176,
+                268,
+                4954,
+                486
+            ],
+            "modelRecolorFind": [
+                61,
+                41,
+                24,
+                57,
+                926,
+                7054,
+                11187
+            ],
+            "modelRecolorReplace": [
+                36133,
+                37270,
+                926,
+                926,
+                926,
+                926,
+                926
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Elegant clothes swapper",
+            "examineText": "Swapping elegant clothes. No 2007 price on record. Not a real player.",
+            "remarks": [
+                "Swapping elegant for clue bits",
+                "Swapping elegant, look"
+            ],
+            "uuid": "add50053-9503-4aac-8bd8-a9b21c7efefd",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2979,
+                "y": 3380,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 2690,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Dark bow buyer",
+            "examineText": "Buying a dark bow. About 3m in October 2007. Not a real player.",
+            "remarks": [
+                "Buying d bow 2.9m",
+                "Buying dark bow 2.9m"
+            ],
+            "uuid": "add50054-9e93-4314-8992-2f71bf365759",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2965,
+                "y": 3376,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 1157,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Ahrim seller",
+            "examineText": "Selling an Ahrim's set. About 1.5m in November 2007. Not a real player.",
+            "remarks": [
+                "Selling ahrim set 1.5m",
+                "Ahrims 1.5m, no staff swaps"
+            ],
+            "uuid": "add50056-b7bb-49d4-88ce-d004012bf968",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2997,
+                "y": 3388,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "npcAppearanceId": 3470,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Black hide seller",
+            "examineText": "Selling black dragonhide. About 3.8k each in October 2007. Not a real player.",
+            "remarks": [
+                "Black hides 3.8k",
+                "Selling black hides 3.8k ea"
+            ],
+            "uuid": "add50057-00e4-4d94-802f-e3f6b73f830e",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2996,
+                "y": 3363,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 2643,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Essence buyer",
+            "examineText": "Buying rune essence. About 33 each in October 2007. Not a real player.",
+            "remarks": [
+                "Buying ess 33 ea",
+                "Buying ess 33 ea, any amount"
+            ],
+            "uuid": "add50058-2387-4bc9-87df-7175be43d21f",
+            "regionId": 11828,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3007,
+                "y": 3346,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 3246,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Bulk buyer",
+            "examineText": "Shopping for supplies. Not a real player.",
+            "remarks": [
+                "Buying in bulk, pm me",
+                "Buying ess, coal, anything"
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add50086-579b-482e-814e-e6827f424308",
+            "regionId": 11828,
+            "entityType": "StrollingCitizen",
+            "nostalgiaDensity": "Normal",
+            "route": "fal-market-bank",
+            "routePhaseTicks": 0,
+            "routeLane": 0,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3001,
+                "y": 3362,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 6019,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Window shopper",
+            "examineText": "Mostly looking. Not a real player.",
+            "remarks": [
+                "Just looking ty",
+                "nice phat"
+            ],
+            "moveAnimation": "HumanWalk",
+            "uuid": "add50087-2dd8-4f2d-87ef-6bc5de5023f9",
+            "regionId": 11828,
+            "entityType": "StrollingCitizen",
+            "nostalgiaDensity": "Full",
+            "route": "fal-market-park",
+            "routePhaseTicks": 0,
+            "routeLane": 0,
+            "noEcho": true,
+            "worldLocation": {
+                "x": 2997,
+                "y": 3376,
+                "plane": 0
+            },
+            "baseOrientation": 0,
+            "npcAppearanceId": 15605,
+            "idleAnimation": "HumanIdle"
         }
     ],
     "sceneryRoster": [
@@ -2150,6 +3102,44 @@
                 {
                     "speaker": "add30027-795f-4204-9261-f11059bdc4f5",
                     "text": "That's the one I like."
+                }
+            ]
+        },
+        {
+            "id": "fal-haggle-whip",
+            "everyTicks": 13,
+            "lines": [
+                {
+                    "speaker": "add50001-5aab-4671-86c4-cd83c9564bf7",
+                    "text": "Whip 1.2m?"
+                },
+                {
+                    "speaker": "add50006-9c03-47a8-8b9b-27ee4309a377",
+                    "text": "1.35m."
+                },
+                {
+                    "speaker": "add50001-5aab-4671-86c4-cd83c9564bf7",
+                    "text": "1.25m, final."
+                },
+                {
+                    "speaker": "add50006-9c03-47a8-8b9b-27ee4309a377",
+                    "text": "nty."
+                },
+                {
+                    "speaker": "add50001-5aab-4671-86c4-cd83c9564bf7",
+                    "text": "Dh set for whip + 1.2m?"
+                },
+                {
+                    "speaker": "add50006-9c03-47a8-8b9b-27ee4309a377",
+                    "text": "I have 1m."
+                },
+                {
+                    "speaker": "add50001-5aab-4671-86c4-cd83c9564bf7",
+                    "text": "1.1m and it is yours."
+                },
+                {
+                    "speaker": "add50006-9c03-47a8-8b9b-27ee4309a377",
+                    "text": "Ok, trade me."
                 }
             ]
         }

@@ -1,5 +1,9 @@
 package com.matthewmariner.livelycities;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -229,12 +233,12 @@ public class CameoPlacementTest
 		// 9005 = NpcID.KINGLATHAS_VIS, "King Lathas": the royal crown (model 1808, the
 		// same one the Royal crown item and King Roald wear), a knight's platebody and a
 		// cape, recoloured crimson and white. Stand 808, framemap 0, no held item — so
-		// ArmsCrossedReady (RD_KNIGHT_CROSSED_ARMS, 2256, framemap 0) folds his arms
-		// without a sword or a staff to fight with, which King Arthur's sword and
-		// shield would have. The friend asked to be "a regal king badass" in place of
+		// WaveLoop (EMOTE_WAVE_LOOP, 197, framemap 0) waves a free hand, which King
+		// Arthur's sword and shield would not have left him. He folded his arms until
+		// 2026-12-30, when the owner asked for a wave and a thank-you. The friend asked to be "a regal king badass" in place of
 		// NpcID.HOBBES_THE_BUTLER (4214) on HumanLeanReady (916), whose lean read in game
 		// as a man bending over; mrCreamIsTheKing pins both halves of that.
-		new Cameo("MrCream", "0ca20005-1a6b-4d73-8f92-b30c58e2417d", 3161, 3494, 9005, 1792, "ArmsCrossedReady"),
+		new Cameo("MrCream", "0ca20005-1a6b-4d73-8f92-b30c58e2417d", 3161, 3494, 9005, 1792, "WaveLoop"),
 	};
 
 	// --- Identity ------------------------------------------------------------
@@ -328,7 +332,8 @@ public class CameoPlacementTest
 		LivelyAnimation.MageReady,
 		LivelyAnimation.ArmsCrossedReady,
 		LivelyAnimation.HumanSmugIdle,
-		LivelyAnimation.TwoHandedReady
+		LivelyAnimation.TwoHandedReady,
+		LivelyAnimation.WaveLoop
 	);
 
 	/**
@@ -370,6 +375,10 @@ public class CameoPlacementTest
 		// were read from.
 		evidence.put(LivelyAnimation.TwoHandedReady,
 			new PoseEvidence(2561, "HUMAN_DH_WEAPON_READY", 51));
+
+		// The looping half of the Wave emote, which a player does with empty hands. No NPC
+		// stands on it (counted over the same cache); it is admitted on its name.
+		evidence.put(LivelyAnimation.WaveLoop, new PoseEvidence(197, "EMOTE_WAVE_LOOP", 0));
 
 		return Collections.unmodifiableMap(evidence);
 	}
@@ -529,8 +538,9 @@ public class CameoPlacementTest
 			NpcID.HOBBES_THE_BUTLER, king.getNpcAppearanceId());
 		assertNotEquals("and so is the lean, which read as bending over",
 			LivelyAnimation.HumanLeanReady, king.getIdleAnimation());
-		assertEquals("a king with his arms folded", LivelyAnimation.ArmsCrossedReady,
-			king.getIdleAnimation());
+		assertEquals("a king who waves", LivelyAnimation.WaveLoop, king.getIdleAnimation());
+		assertEquals(Collections.singletonList("Thank you for using my plugin!"),
+			Arrays.asList(king.getRemarks()));
 		assertTrue("his examine has to say what he is drawn as: " + king.getExamineText(),
 			king.getExamineText().toLowerCase().contains("king"));
 	}
@@ -895,12 +905,10 @@ public class CameoPlacementTest
 	}
 
 	/**
-	 * The setting has to explain itself where the user reads it.
-	 *
-	 * <p>A checkbox whose description said only "adds six cameos" would leave a
-	 * reviewer to work out that this is the player-shaped content their own rules are
-	 * about. The description is therefore load-bearing text, and this is what stops it
-	 * being trimmed to a label.
+	 * The setting has to say, where the user reads it, what a user or a hub reviewer must
+	 * know before ticking it. It used to be a paragraph, held to over 300 characters; the
+	 * owner asked for short tooltips on 2026-12-30, so the essentials stay here and the rest
+	 * is held to the details page by the test below.
 	 */
 	@Test
 	public void theCameosSettingDescriptionSaysWhatItAddsAndWhyItIsOff()
@@ -910,15 +918,9 @@ public class CameoPlacementTest
 		assertTrue("it must say where they are", lower.contains("grand exchange"));
 		assertTrue("it must say how many", lower.contains("six"));
 		assertTrue("it must say what they look like", lower.contains("player-shaped"));
-		assertTrue("it must say being off is the deliberate default",
-			lower.contains("switched off by default"));
+		assertTrue("it must say they are not players", lower.contains("not real players"));
+		assertTrue("it must say being off is the default", lower.contains("switched off by default"));
 		assertTrue("it must say whose likenesses they are", lower.contains("friend"));
-		assertTrue("it must say the city checkbox applies too", lower.contains("grand exchange checkbox"));
-
-		// Long enough to have said all of that, and buried in nothing: this is the
-		// text the user reads on the checkbox itself.
-		assertTrue("the description must not be trimmed to a tooltip",
-			LivelyCitiesConfig.CAMEOS_DESCRIPTION.length() > 300);
 
 		assertTrue("the label itself must not bury it — it is one row in a list of checkboxes",
 			LivelyCitiesConfig.CAMEOS_NAME.toLowerCase().contains("cameo"));
@@ -927,7 +929,7 @@ public class CameoPlacementTest
 	}
 
 	/**
-	 * What the description says they are dressed as has to be what they are dressed as.
+	 * What the details page says they are dressed as has to be what they are dressed as.
 	 *
 	 * <p>The check above pins the phrases that make the text honest about the
 	 * <i>feature</i>, and it went on passing for a description that said "a barbarian"
@@ -943,9 +945,16 @@ public class CameoPlacementTest
 	 * any more than {@code NpcID.BARBARIAN} can come back into the data.
 	 */
 	@Test
-	public void theCameosSettingDescriptionNamesTheCostumesTheCameosActuallyWear()
+	public void theDetailsPageNamesTheCostumesTheCameosActuallyWear() throws IOException
 	{
-		String lower = LivelyCitiesConfig.CAMEOS_DESCRIPTION.toLowerCase();
+		String details = new String(
+			Files.readAllBytes(new File("docs/DETAILS.md").toPath()), StandardCharsets.UTF_8);
+		int from = details.indexOf("**Friend cameos**");
+		assertTrue("no cameos paragraph", from >= 0);
+		String lower = details.substring(from, details.indexOf("\n\n", from))
+			.toLowerCase().replaceAll("\\s+", " ");
+		assertTrue("it must say the city checkbox applies too",
+			lower.contains("grand exchange checkbox"));
 
 		Set<Integer> worn = new HashSet<>();
 		for (EntityDefinition cameo : shippedCameos())
@@ -1187,6 +1196,7 @@ public class CameoPlacementTest
 		{
 			return gamevalName.endsWith("_READY")
 				|| gamevalName.endsWith("_IDLE")
+				|| gamevalName.startsWith("EMOTE_") && gamevalName.endsWith("_LOOP")
 				|| standOfNpcCount > 0;
 		}
 

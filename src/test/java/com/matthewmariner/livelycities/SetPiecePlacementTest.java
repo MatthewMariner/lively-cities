@@ -118,15 +118,20 @@ public class SetPiecePlacementTest
 		}
 		assertEquals("set-piece records checked for a shared tile", 97, setPieces);
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("records checked against the routes", 458, shipped.records.size());
-		assertEquals("routes walked", 8, shipped.routes.size());
+		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 547 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("records checked against the routes", 749, shipped.records.size());
+		// Eight until the nostalgia markets' four buyers (NOTICE item 21): 52 and 47 tiles in
+		// Falador, 52 and 73 in Varrock.
+		// 12 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("routes walked", 15, shipped.routes.size());
 		int tiles = 0;
 		for (TreeSet<String> path : shipped.routes.values())
 		{
 			tiles += path.size();
 		}
-		assertEquals("distinct tiles across all eight loops",
-			88 + 81 + 85 + 83 + 76 + 44 + 34 + 68, tiles);
+		assertEquals("distinct tiles across all fifteen loops",
+			88 + 81 + 85 + 83 + 76 + 44 + 34 + 68 + 52 + 47 + 52 + 73 + 123, tiles);
 	}
 
 	@Test
@@ -264,7 +269,9 @@ public class SetPiecePlacementTest
 		// 62 since the Grand Exchange re-staging made Deverell a StrollingCitizen and took
 		// his box away (63 before).
 		// 62 until the town strays (NOTICE item 20) added 40 wanderers.
-		assertEquals("wander boxes checked", 102, wanderers.size());
+		// 102 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 111 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("wander boxes checked", 119, wanderers.size());
 		// 77 until Ardougne's market square added twenty (issue #8).
 		assertEquals("set pieces checked against them", 97, setPieces.size());
 		// 97 anchors, eight more tiles for the cannon's 3x3, and the statue.
@@ -357,7 +364,8 @@ public class SetPiecePlacementTest
 		// 2026-12-05) puts two solo walkers half a lap apart on its round of the stall
 		// blocks, phases 0 and 34 of a 68-tick lap, which is a fifth pair; its plaza ring
 		// carries one couple.
-		assertEquals("pairs of phases checked on a shared route", 5, pairs);
+		// 5 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("pairs of phases checked on a shared route", 6, pairs);
 	}
 
 	/**

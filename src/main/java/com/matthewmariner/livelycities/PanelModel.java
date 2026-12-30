@@ -40,7 +40,7 @@ final class PanelModel
 	/**
 	 * What the panel shows before the first game tick.
 	 *
-	 * <p>Not "no cities": the nine cards are a fact about the plugin rather than about
+	 * <p>Not "no cities": the ten cards are a fact about the plugin rather than about
 	 * the session, and a panel that emptied itself at the login screen would look
 	 * broken at the exact moment somebody opens it to find out what the plugin does.
 	 * The live numbers are the part that goes to zero.
@@ -131,6 +131,8 @@ final class PanelModel
 		List<CityRow> cities = new ArrayList<>(City.values().length);
 		for (City city : City.values())
 		{
+			int market = directory.nostalgiaCount(city);
+			boolean marketOn = config.nostalgiaScenes();
 			cities.add(new CityRow(
 				city,
 				// The city's own getter, not City.isEnabled(regionId, config). The two
@@ -139,9 +141,11 @@ final class PanelModel
 				// that lands before its checkbox — and a card asking about its own
 				// checkbox has no such question to ask. enabledIn is the checkbox.
 				city.enabledIn(config),
-				directory.citizenCount(city),
+				directory.citizenCount(city) + (marketOn ? market : 0),
 				census.activeIn(city),
-				city == here));
+				city == here,
+				market > 0,
+				marketOn));
 		}
 
 		return new PanelModel(playerLocation != null, regionId, here, census, density,
@@ -246,14 +250,19 @@ final class PanelModel
 		private final int citizens;
 		private final int active;
 		private final boolean here;
+		private final boolean hasNostalgia;
+		private final boolean nostalgiaEnabled;
 
-		CityRow(City city, boolean enabled, int citizens, int active, boolean here)
+		CityRow(City city, boolean enabled, int citizens, int active, boolean here,
+			boolean hasNostalgia, boolean nostalgiaEnabled)
 		{
 			this.city = city;
 			this.enabled = enabled;
 			this.citizens = citizens;
 			this.active = active;
 			this.here = here;
+			this.hasNostalgia = hasNostalgia;
+			this.nostalgiaEnabled = nostalgiaEnabled;
 		}
 
 		City getCity()
@@ -266,7 +275,22 @@ final class PanelModel
 			return enabled;
 		}
 
-		/** @return how many citizens the dataset places here, whatever is on screen */
+		/** @return whether this city has a nostalgia scene to switch on */
+		boolean hasNostalgia()
+		{
+			return hasNostalgia;
+		}
+
+		/** @return the one {@code nostalgiaScenes} setting, the same on every row */
+		boolean isNostalgiaEnabled()
+		{
+			return nostalgiaEnabled;
+		}
+
+		/**
+		 * @return how many citizens the dataset places here, whatever is on screen — its
+		 * nostalgia figures among them only while the scenes are on
+		 */
 		int getCitizens()
 		{
 			return citizens;

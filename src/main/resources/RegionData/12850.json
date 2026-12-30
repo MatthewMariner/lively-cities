@@ -1206,6 +1206,256 @@
                 6817
             ],
             "idleAnimation": "ChickenIdle"
+        },
+        {
+            "name": "Hide buyer",
+            "examineText": "Buying cow hides at the gate. Not a real player.",
+            "remarks": [
+                "Buying cow hides",
+                "Buying hides, any amount"
+            ],
+            "uuid": "add50132-28d9-40ba-83ed-aae6f8e24282",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3251,
+                "y": 3262,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 5832,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Beggar",
+            "examineText": "Asking for armour. It has worked once. Not a real player.",
+            "remarks": [
+                "plz can i have armour",
+                "free armour plz"
+            ],
+            "uuid": "add50133-4b95-4f52-8aec-844275436ade",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Sparse",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3249,
+                "y": 3261,
+                "plane": 0
+            },
+            "baseOrientation": 1536,
+            "modelIds": [
+                217,
+                246,
+                28515,
+                26632,
+                176,
+                28285,
+                26630,
+                194,
+                185
+            ],
+            "modelRecolorFind": [
+                25238,
+                8741,
+                43072,
+                6798
+            ],
+            "modelRecolorReplace": [
+                41254,
+                14008,
+                43565,
+                8481
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "First day fighter",
+            "examineText": "First day out of Lumbridge. Not a real player.",
+            "remarks": [],
+            "uuid": "add50134-2a25-49f3-87d3-d83526d0bce9",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3257,
+                "y": 3260,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "modelIds": [
+                12137,
+                246,
+                28515,
+                10723,
+                10980,
+                179,
+                28285,
+                185
+            ],
+            "modelRecolorFind": [
+                8741,
+                8860,
+                10004,
+                25238,
+                6798,
+                933
+            ],
+            "modelRecolorReplace": [
+                23341,
+                14226,
+                5904,
+                39558,
+                8757,
+                5532
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Bone burier",
+            "examineText": "Buries every bone, one at a time. Not a real player.",
+            "remarks": [],
+            "uuid": "add50135-9bd8-422a-818d-23748908286c",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3260,
+                "y": 3263,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "modelIds": [
+                217,
+                246,
+                25676,
+                14373,
+                185,
+                12138,
+                26630,
+                176
+            ],
+            "modelRecolorFind": [
+                25238,
+                8741,
+                8860,
+                16,
+                8,
+                922
+            ],
+            "modelRecolorReplace": [
+                23346,
+                25128,
+                8481,
+                8472,
+                8481,
+                8472
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Generous stranger",
+            "examineText": "Too kind to walk past a beggar. Not a real player.",
+            "remarks": [],
+            "uuid": "add50136-8f3c-4fa3-886b-fe613e2b8d0f",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Normal",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3251,
+                "y": 3261,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "modelIds": [
+                218,
+                3379,
+                164,
+                176,
+                268,
+                4954,
+                486
+            ],
+            "modelRecolorFind": [
+                61,
+                41,
+                24,
+                57,
+                926,
+                7054,
+                11187
+            ],
+            "modelRecolorReplace": [
+                36133,
+                37270,
+                38226,
+                38226,
+                38226,
+                38226,
+                38226
+            ],
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Beef collector",
+            "examineText": "Somebody has to cook it all. Not a real player.",
+            "remarks": [],
+            "uuid": "add50138-ef04-4bee-8813-e79c77bc9783",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3249,
+                "y": 3258,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 3208,
+            "idleAnimation": "HumanIdle"
+        },
+        {
+            "name": "Learning mage",
+            "examineText": "Has run out of air runes. Not a real player.",
+            "remarks": [],
+            "uuid": "add50139-32dd-47df-8382-880b6929ed26",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Full",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3259,
+                "y": 3258,
+                "plane": 0
+            },
+            "baseOrientation": 512,
+            "npcAppearanceId": 1575,
+            "idleAnimation": "HumanWithStickIdle"
+        },
+        {
+            "name": "Field regular",
+            "examineText": "Has a favourite cow. Not a real player.",
+            "remarks": [
+                "my cow"
+            ],
+            "uuid": "add50140-d61a-48fc-8957-20d7fbc3e5e5",
+            "regionId": 12850,
+            "entityType": "StationaryCitizen",
+            "nostalgiaDensity": "Crowded",
+            "noEcho": true,
+            "worldLocation": {
+                "x": 3256,
+                "y": 3257,
+                "plane": 0
+            },
+            "baseOrientation": 1024,
+            "npcAppearanceId": 2813,
+            "idleAnimation": "HumanIdle"
         }
     ],
     "sceneryRoster": [
@@ -1302,6 +1552,36 @@
                     "Twice now. I shall write to the castle."
                 ]
             }
+        },
+        {
+            "id": "cow-field-beggar",
+            "everyTicks": 15,
+            "lines": [
+                {
+                    "speaker": "add50133-4b95-4f52-8aec-844275436ade",
+                    "text": "can i have free armour plz"
+                },
+                {
+                    "speaker": "add50132-28d9-40ba-83ed-aae6f8e24282",
+                    "text": "bring me 20 hides"
+                },
+                {
+                    "speaker": "add50133-4b95-4f52-8aec-844275436ade",
+                    "text": "i have 2"
+                },
+                {
+                    "speaker": "add50132-28d9-40ba-83ed-aae6f8e24282",
+                    "text": "then u have 2 hides"
+                },
+                {
+                    "speaker": "add50133-4b95-4f52-8aec-844275436ade",
+                    "text": "how much is armour"
+                },
+                {
+                    "speaker": "add50132-28d9-40ba-83ed-aae6f8e24282",
+                    "text": "more than 2 hides"
+                }
+            ]
         }
     ]
 }

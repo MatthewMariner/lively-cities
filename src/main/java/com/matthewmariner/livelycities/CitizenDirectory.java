@@ -71,6 +71,9 @@ class CitizenDirectory
 	@Nullable
 	private Map<City, Integer> counts;
 
+	/** Nostalgia figures per city, likewise, and in no other count. */
+	private final Map<City, Integer> nostalgiaCounts = new EnumMap<>(City.class);
+
 	/**
 	 * Echo uuids, built only when {@link #authored} cannot place one — see the class
 	 * javadoc. Null means "not built"; an empty map after a build is a legitimate
@@ -87,12 +90,20 @@ class CitizenDirectory
 
 	/**
 	 * @return how many citizens the shipped dataset places in this city — scenery
-	 * excluded, echoes excluded. The number on a city card.
+	 * excluded, echoes excluded, and nostalgia figures counted apart in
+	 * {@link #nostalgiaCount}, because the player can switch them off as one. The number on a city card.
 	 */
 	int citizenCount(City city)
 	{
 		Integer n = index().get(city);
 		return n == null ? 0 : n;
+	}
+
+	/** @return how many nostalgia figures it places in this city; 0 for most */
+	int nostalgiaCount(City city)
+	{
+		buildAuthored();
+		return nostalgiaCounts.getOrDefault(city, 0);
 	}
 
 	/**
@@ -175,7 +186,14 @@ class CitizenDirectory
 						continue;
 					}
 
-					citizens++;
+					if (definition.isNostalgia())
+					{
+						nostalgiaCounts.merge(city, 1, Integer::sum);
+					}
+					else
+					{
+						citizens++;
+					}
 					byUuid.put(definition.getUuid(), new Entry(nameOf(definition), city));
 				}
 			}

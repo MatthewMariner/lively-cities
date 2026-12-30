@@ -1,6 +1,7 @@
 package com.matthewmariner.livelycities;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -14,6 +15,7 @@ import net.runelite.api.ModelData;
 import net.runelite.api.Player;
 import net.runelite.api.RuneLiteObject;
 import net.runelite.api.RuneLiteObjectController;
+import net.runelite.api.WorldType;
 import net.runelite.api.WorldView;
 
 /**
@@ -105,6 +107,7 @@ final class FakeClient extends StubClient
 	private int mergeCalls;
 	private int lastMergePartCount;
 	private FakeModelData lastMerged;
+	private final Map<Integer, FakeModelData> lastLoaded = new HashMap<>();
 
 	@Override
 	public RuneLiteObject createRuneLiteObject()
@@ -209,7 +212,15 @@ final class FakeClient extends StubClient
 			return null;
 		}
 
-		return new FakeModelData();
+		FakeModelData loaded = new FakeModelData();
+		lastLoaded.put(id, loaded);
+		return loaded;
+	}
+
+	/** The last copy of model {@code id} handed out, for what was done to it before the merge. */
+	FakeModelData lastLoaded(int id)
+	{
+		return lastLoaded.get(id);
 	}
 
 	@Override
@@ -538,6 +549,8 @@ final class FakeClient extends StubClient
 
 	private final List<String> chatMessages = new ArrayList<>();
 
+	private final EnumSet<WorldType> worldType = EnumSet.of(WorldType.MEMBERS);
+
 	private boolean widgetSelected;
 
 	@Nullable
@@ -619,6 +632,23 @@ final class FakeClient extends StubClient
 
 	private boolean resized;
 
+	/** What {@code VarbitID.CHATBOX_TRANSPARENCY} reads; no other varbit is asked for. */
+	private int chatboxTransparency;
+
+	FakeClient setChatbox(boolean resized, int transparency)
+	{
+		this.resized = resized;
+		this.chatboxTransparency = transparency;
+		return this;
+	}
+
+	@Override
+	public int getVarbitValue(int varbit)
+	{
+		return varbit == net.runelite.api.gameval.VarbitID.CHATBOX_TRANSPARENCY
+			? chatboxTransparency : super.getVarbitValue(varbit);
+	}
+
 	private int topLevelInterfaceId = net.runelite.api.gameval.InterfaceID.TOPLEVEL;
 
 	@Override
@@ -659,6 +689,13 @@ final class FakeClient extends StubClient
 		this.resized = true;
 		this.topLevelInterfaceId = topLevelInterfaceId;
 		return this;
+	}
+
+	/** An ordinary world until a test says otherwise. */
+	@Override
+	public EnumSet<WorldType> getWorldType()
+	{
+		return worldType;
 	}
 
 	/**

@@ -6,6 +6,7 @@ import javax.annotation.Nullable;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
 import net.runelite.api.Constants;
 import net.runelite.api.GameState;
@@ -19,6 +20,7 @@ import net.runelite.api.events.ItemContainerChanged;
 import net.runelite.api.events.MenuOpened;
 import net.runelite.api.events.MenuOptionClicked;
 import net.runelite.api.gameval.InventoryID;
+import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
@@ -134,6 +136,9 @@ public class LivelyCitiesPlugin extends Plugin
 	OverheadPrayerOverlay prayerOverlay;
 
 	@Inject
+	MinimapOverlay minimapOverlay;
+
+	@Inject
 	CitizenMenu citizenMenu;
 
 	@Inject
@@ -220,6 +225,21 @@ public class LivelyCitiesPlugin extends Plugin
 	 */
 	private boolean sidebarShown;
 
+	/**
+	 * The number of the line below. Raise it with a new line to announce another update;
+	 * a profile is shown a line only while its {@code lastAnnouncement} is lower.
+	 */
+	static final int ANNOUNCEMENT = 2;
+
+	static final String ANNOUNCEMENT_TEXT =
+		"Lively Cities: the Nostalgia update is now live! Check out Falador and Varrock!";
+
+	/** Cyan, for the see-through chatbox, where the world is behind the text. */
+	static final String ANNOUNCEMENT_ON_TRANSPARENT = "00ffff";
+
+	/** A darker cyan, for the solid chatbox: the bright one disappears on its parchment. */
+	static final String ANNOUNCEMENT_ON_OPAQUE = "006d78";
+
 	@Override
 	protected void startUp()
 	{
@@ -228,6 +248,7 @@ public class LivelyCitiesPlugin extends Plugin
 
 		overlayRegistry.add(chatterOverlay);
 		overlayRegistry.add(prayerOverlay);
+		overlayRegistry.add(minimapOverlay);
 
 		// Enabled mid-session, the first inventory change is a first reading.
 		waterFills.forget();
@@ -294,6 +315,7 @@ public class LivelyCitiesPlugin extends Plugin
 		// that is being emptied underneath it.
 		overlayRegistry.remove(chatterOverlay);
 		overlayRegistry.remove(prayerOverlay);
+		overlayRegistry.remove(minimapOverlay);
 
 		// And the sidebar. Same class of leak as an overlay left in the manager: a
 		// NavigationButton left in the toolbar is a button that opens a panel whose
@@ -400,12 +422,38 @@ public class LivelyCitiesPlugin extends Plugin
 	public void onGameTick(GameTick event)
 	{
 		processedGameTick = tick();
+		if (processedGameTick)
+		{
+			announceOnce();
+		}
 
 		// The panel's clock. Everything on it either moves every tick (how many figures
 		// are on screen, who is talking) or changes on a click, and a click already runs
 		// a pass of its own through onConfigChanged — so the game tick is the only
 		// cadence it needs, and it is the cadence the numbers are true at.
 		refreshPanel();
+	}
+
+	/**
+	 * Prints the update line the first time a profile plays this version, and never again.
+	 * After a full tick, so there is a player and a chatbox to print into. Local to this
+	 * client, like every other line the plugin prints.
+	 */
+	private void announceOnce()
+	{
+		if (config.lastAnnouncement() >= ANNOUNCEMENT)
+		{
+			return;
+		}
+
+		configWriter.write(LivelyCitiesConfig.KEY_LAST_ANNOUNCEMENT, Integer.toString(ANNOUNCEMENT));
+
+		// The chatbox is only ever see-through in the resizable layouts, whatever the setting says.
+		boolean transparent = client.isResized()
+			&& client.getVarbitValue(VarbitID.CHATBOX_TRANSPARENCY) != 0;
+		String colour = transparent ? ANNOUNCEMENT_ON_TRANSPARENT : ANNOUNCEMENT_ON_OPAQUE;
+		client.addChatMessage(ChatMessageType.GAMEMESSAGE, "",
+			"<col=" + colour + ">" + ANNOUNCEMENT_TEXT + "</col>", null);
 	}
 
 	/**
@@ -454,6 +502,12 @@ public class LivelyCitiesPlugin extends Plugin
 			// answer then is the default, which only the config knows. Nothing here
 			// changes who is visible, so no visibility pass.
 			applySidebarButton(config.showSidebarButton());
+			return;
+		}
+
+		if (LivelyCitiesConfig.KEY_LAST_ANNOUNCEMENT.equals(event.getKey()))
+		{
+			// Bookkeeping. It changes nobody on screen.
 			return;
 		}
 
@@ -705,7 +759,7 @@ public class LivelyCitiesPlugin extends Plugin
 	 * thing that ever hands a model over, and it is driven by {@link GameTick} — which the
 	 * client does not post while there is no world. So enabling the plugin at the login
 	 * screen, or opening the panel there, left it with the null model it was constructed
-	 * with until the player logged in: nine bordered cards with no name, no on/off and no
+	 * with until the player logged in: a bordered card per city with no name, no on/off and no
 	 * counts, no density selected, and an overrides section with nothing in it at all.
 	 *
 	 * <p><b>Client-free, and that is what makes it callable from Swing.</b> The dials, the
@@ -768,6 +822,17 @@ public class LivelyCitiesPlugin extends Plugin
 		}
 
 		configWriter.write(LivelyCitiesConfig.KEY_CROWD_DENSITY, density.name());
+	}
+
+	/** Turns the nostalgia scenes on or off, from the panel. Same rules as {@link #setCityEnabled}. */
+	void setNostalgiaScenes(boolean enabled)
+	{
+		if (config.nostalgiaScenes() == enabled)
+		{
+			return;
+		}
+
+		configWriter.write(LivelyCitiesConfig.KEY_NOSTALGIA_SCENES, Boolean.toString(enabled));
 	}
 
 	/**

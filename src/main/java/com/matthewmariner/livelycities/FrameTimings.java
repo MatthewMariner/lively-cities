@@ -180,7 +180,7 @@ import javax.inject.Singleton;
  * decision work on its own, and {@code game tick} adds all of it back up so the split
  * cannot be used to make a slow tick look fast.
  *
- * <p>Once measured, the figures belong in the README's Known limitations section and
+ * <p>Once measured, the figures belong in {@code docs/DETAILS.md}'s Known limitations section and
  * in the performance sentence of {@code docs/SUBMISSION.md}'s PR body.
  *
  * <h2>Cost when nobody is looking</h2>

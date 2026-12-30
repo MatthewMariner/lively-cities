@@ -70,22 +70,23 @@ import net.runelite.api.coords.WorldPoint;
  *       scenery. An echo keeps all of that and answers to the name "Passer-by",
  *       which is the gardener-with-a-watering-can photograph. See
  *       {@link #isAnOrdinaryStandingBody};</li>
- *   <li>of the 87 that remain, 22 have fewer than two recolour pairs — no second
+ *   <li>of the 81 that remain, 22 have fewer than two recolour pairs — no second
  *       slot to deal into, so they seed nothing;</li>
  *   <li>1 more carries two or more pairs whose {@code replace} values are all
  *       identical, so every re-deal is the deal it started with;</li>
- *   <li><b>36</b> more have a palette that can be re-dealt but not
+ *   <li><b>34</b> more have a palette that can be re-dealt but not
  *       <i>honestly</i>: every rotation of it would move a skin colour onto a
  *       garment, a garment colour onto a face, or the game's own face colour off
  *       the slot the author put it on. See
  *       {@link #keepsEachColourOnItsOwnSideOfTheSkin};</li>
- *   <li>the remaining <b>28</b> seed {@link #MAX_ECHOES_PER_CITIZEN} echoes each
+ *   <li>the remaining <b>24</b> seed {@link #MAX_ECHOES_PER_CITIZEN} echoes each
  *       where their palette supports two <i>distinct</i> re-deals, and one where it
- *       supports only one — 23 of them ask for two and 5 for one, so <b>51</b> echoes
- *       are asked for and all 51 find somewhere legal to stand (see below).</li>
+ *       supports only one — 20 of them ask for two and 4 for one, so <b>44</b> echoes
+ *       are asked for and all 44 find somewhere legal to stand (see below).</li>
  * </ul>
- * That comes to <b>51 echoes against 364 authored citizens — 415 in total,
- * 1.14×</b> (269, 319 and 1.19× until the Falador set pieces of 2026-10-14 added 25
+ * That comes to <b>44 echoes against 520 authored citizens — 564 in total,
+ * 1.08×</b>, the nostalgia figures aside (51 echoes until Draynor was reworked on
+ * 2026-12-30; before that 269, 319 and 1.19× until the Falador set pieces of 2026-10-14 added 25
  * citizens that seed nothing, 294, 344 and 1.17× until Varrock's added 14 more, and 50
  * echoes, 308 and 358 until Draynor's added 12 more that seed nothing and re-based
  * "Corliss" onto a kit whose palette deals two ways rather than one, and 320, 371
@@ -165,8 +166,8 @@ import net.runelite.api.coords.WorldPoint;
  * {@link #MIN_SEPARATION_TILES} from all of them, whoever they belong to.
  *
  * <p><b>What that costs.</b> An echo with nowhere legal left to stand is not derived
- * at all. Across the shipped files that now costs nothing — all <b>51</b> asked for
- * find a tile — but it still moves <b>6</b> of them, belonging to 4 wanderers, off a
+ * at all. Across the shipped files that now costs nothing — all <b>44</b> asked for
+ * find a tile — but it still moves <b>5</b> of them, belonging to 3 wanderers, off a
  * wander-box tile onto a ring offset the collision map then has to vouch for.
  * Skipping is the same answer this class already gives an echo whose tile the
  * collision map refuses, and for the same reason: the alternative is moving it
@@ -178,8 +179,8 @@ import net.runelite.api.coords.WorldPoint;
  * "four others" when the real figure was in double digits. Nothing was checking
  * them. Everything is now — {@code CitizenEchoTest}'s
  * {@code theRingServesTheCitizensWithNoBoxAndTheWanderersWhoseBoxIsNotEnough}
- * recomputes the 6 and the 4, and {@code theShippedRosterIsHalfAgainAsBigUnderCrowded}
- * the 51. The one echo that used to have nowhere to stand — the "Mysterious Old
+ * recomputes the 5 and the 3, and {@code theShippedRosterIsHalfAgainAsBigUnderCrowded}
+ * the 44. The one echo that used to have nowhere to stand — the "Mysterious Old
  * Man"'s second, in Varrock — is not blocked any more, because the flesh rule took
  * away the neighbours that were crowding it out. Nothing about the placement rule
  * changed; there is simply less to place.)
@@ -197,7 +198,7 @@ import net.runelite.api.coords.WorldPoint;
  * two sources of known-good ground are used, in this order:
  *
  * <ol>
- *   <li><b>The source's authored wander box.</b> The 51 {@code WanderingCitizen}s
+ *   <li><b>The source's authored wander box.</b> The 119 {@code WanderingCitizen}s
  *       carry a box a human drew, so every tile in it is ground that person already
  *       decided a citizen could walk on. Box tiles are tried first, in a
  *       hash-rotated pass over the box, and an echo placed on one is marked
@@ -286,9 +287,9 @@ final class CitizenEcho
 	 *
 	 * <p>It is <b>not</b> the number that produces a doubling, and this javadoc said it
 	 * was until the 2026-08-30 pass: two per citizen would turn 364 into 1,092 only if
-	 * every citizen seeded two, and after the record, flesh and body rules 28 of them
+	 * every citizen seeded two, and after the record, flesh and body rules 24 of them
 	 * seed at all. The figure it actually produces is the one in this class's javadoc —
-	 * 51 echoes, 415 in total, 1.14× — and this constant is only its ceiling. A cap and a
+	 * 44 echoes, 564 in total, 1.08× — and this constant is only its ceiling. A cap and a
 	 * total are different claims, and stating the cap as though it were the total is
 	 * how "roughly twice as many" outlived the arithmetic that supported it.
 	 */
@@ -457,7 +458,8 @@ final class CitizenEcho
 			return NONE;
 		}
 
-		if (source.isCameo())
+		// A nostalgia figure has its own checkbox on the same terms, so it seeds nothing either.
+		if (source.isCameo() || source.isNostalgia())
 		{
 			// A cameo is opt-in content behind its own checkbox, and an echo is not:
 			// it is gated on the crowd density and on its source's city, and nothing
@@ -926,7 +928,7 @@ final class CitizenEcho
 	 * price of the feature having been wrong rather than a regression in it: over the
 	 * shipped files this rule alone takes the seeds from 97 to 44 and the echoes asked
 	 * for from 186 to 81; the body rule in {@link #isAnOrdinaryStandingBody} then takes
-	 * them to 28 and 51. A citizen whose wardrobe simply has no re-deal that keeps skin
+	 * them to 28 and 51, which are 24 and 44 since 2026-12-30. A citizen whose wardrobe simply has no re-deal that keeps skin
 	 * on skin now seeds nothing, which is the same answer this class already gives a
 	 * citizen with one recolour pair.
 	 *

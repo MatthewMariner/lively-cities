@@ -16,7 +16,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 /**
- * <b>Every city has somebody standing at its centre.</b> For each of the nine cities, one
+ * <b>Every city has somebody standing at its centre.</b> For each of the ten cities, one
  * or more landmark tiles a player would call the middle of it, each of which has to be in
  * a region that city claims, in a region a data file ships for, and within the default
  * render distance of at least one citizen shipped under that city.
@@ -51,10 +51,10 @@ import static org.junit.Assert.assertTrue;
  *       side.</li>
  *   <li>Moving the Ardougne market landmark to the castle's tile turns it red three ways
  *       at once: unclaimed, unshipped and nobody within reach.</li>
- *   <li>Deleting the castle from {@link #KNOWN_GAPS} and adding it to {@link #LANDMARKS}
- *       turns it red, which is what the second Ardougne pass has to fix; leaving it in
- *       both turns {@link #aKnownGapIsStillAGapAndSaysWhy} red.</li>
  * </ul>
+ *
+ * <p>Ardougne's castle was a known gap until 2026-12-30, when 10291.json gave it people and
+ * {@link #aKnownGapIsStillAGapAndSaysWhy} went red until it was moved into the table.
  *
  * <p>Each rule is also broken one at a time against a fixture in
  * {@link #theCheckCatchesEachWayALandmarkCanBeEmpty}.
@@ -78,6 +78,8 @@ public class CityLandmarkTest
 		new Landmark(City.AL_KHARID, "the palace gate", 3293, 3167),
 		new Landmark(City.ARDOUGNE, "the market square", 2662, 3307),
 		new Landmark(City.ARDOUGNE, "the monastery", 2606, 3215),
+		new Landmark(City.ARDOUGNE, "the castle", 2576, 3295),
+		new Landmark(City.ARDOUGNE, "the north bank", 2616, 3333),
 		new Landmark(City.CATHERBY, "the bank", 2809, 3440),
 		new Landmark(City.CATHERBY, "the beach outside the fishing shop", 2833, 3442),
 		new Landmark(City.DRAYNOR, "the bank", 3092, 3245),
@@ -87,6 +89,7 @@ public class CityLandmarkTest
 		new Landmark(City.FALADOR, "the park", 2995, 3375),
 		new Landmark(City.GRAND_EXCHANGE, "the Exchange floor", 3165, 3487),
 		new Landmark(City.LUMBRIDGE, "the castle courtyard", 3222, 3218),
+		new Landmark(City.SEERS_VILLAGE, "the bank", 2725, 3491),
 		new Landmark(City.VARROCK, "the square by the fountain", 3212, 3428)));
 
 	/**
@@ -94,11 +97,7 @@ public class CityLandmarkTest
 	 * item, and {@link #aKnownGapIsStillAGapAndSaysWhy} makes sure it is removed from this
 	 * list the day it is fixed rather than left as a standing excuse.
 	 */
-	private static final List<KnownGap> KNOWN_GAPS = Collections.unmodifiableList(Arrays.asList(
-		new KnownGap(new Landmark(City.ARDOUGNE, "the castle", 2576, 3295),
-			"Ardougne's castle and zoo are region 10291, which no file covers yet. Issue #8 "
-				+ "filled the market square (10547) only; the castle and the zoo are the "
-				+ "second Ardougne pass.")));
+	private static final List<KnownGap> KNOWN_GAPS = Collections.emptyList();
 
 	@Test
 	public void everyCityHasSomebodyAtItsLandmarks()
@@ -113,7 +112,7 @@ public class CityLandmarkTest
 		}
 		assertEquals("every city has to have at least one landmark, or it could empty out "
 			+ "unnoticed", EnumSet.allOf(City.class), covered);
-		assertEquals("landmarks checked", 14, LANDMARKS.size());
+		assertEquals("landmarks checked", 17, LANDMARKS.size());
 	}
 
 	@Test
@@ -133,9 +132,7 @@ public class CityLandmarkTest
 				problems(Collections.singletonList(gap.landmark), claims, shipped, citizens)
 					.isEmpty());
 		}
-		assertEquals("known gaps", 1, KNOWN_GAPS.size());
-		assertEquals("the castle is region 10291", 10291,
-			RenderPolicy.regionIdOf(KNOWN_GAPS.get(0).landmark.x, KNOWN_GAPS.get(0).landmark.y));
+		assertEquals("known gaps: the castle was the last, until 2026-12-30", 0, KNOWN_GAPS.size());
 	}
 
 	/**
@@ -266,7 +263,9 @@ public class CityLandmarkTest
 			City city = City.of(region);
 			for (EntityDefinition entity : loader.loadRegion(region).getEntities())
 			{
-				if (city != null && entity.getType().isCitizen())
+				// Somebody a default install shows, so neither opt-in counts.
+				if (city != null && entity.getType().isCitizen() && !entity.isNostalgia()
+					&& !entity.isCameo())
 				{
 					figures.add(new Figure(city, entity.getWorldLocation()));
 				}

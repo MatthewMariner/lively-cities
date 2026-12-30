@@ -18,6 +18,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
+import net.runelite.api.WorldType;
 import net.runelite.api.WorldView;
 import net.runelite.api.coords.WorldPoint;
 
@@ -594,8 +595,10 @@ class EntityScene
 		// config read and at most one parse per pass, not one per entity.
 		Set<UUID> hiddenUuids = overrides.hiddenUuids();
 
-		// Read once per pass like the other dials. Default false — see the config item.
+		// Read once per pass like the other dials. Cameos default to off, nostalgia to on.
 		boolean cameosAllowed = config.cameos();
+		boolean nostalgiaAllowed = config.nostalgiaScenes();
+		boolean pvpWorld = WorldType.isPvpWorld(client.getWorldType());
 
 		List<LivelyEntity> candidates = new ArrayList<>();
 		int offByConfig = 0;
@@ -614,7 +617,7 @@ class EntityScene
 			{
 				continue;
 			}
-			if (!allowedByConfig(entity, density, hiddenUuids, cameosAllowed))
+			if (!allowedByConfig(entity, density, hiddenUuids, cameosAllowed, nostalgiaAllowed, pvpWorld))
 			{
 				// Not a candidate, so the deactivate pass below despawns it. That
 				// is the whole mechanism behind "unticking a city takes effect
@@ -822,7 +825,7 @@ class EntityScene
 				// a log.
 				String summary = "Lively Cities: player at {} (region {}) — regions {}, "
 					+ "{} definitions in scope ({} of them echoes), {} active ({} echoes), {} walking, "
-					+ "{} switched off by the city/density/cameo settings, "
+					+ "{} switched off by the city/density/cameo/nostalgia settings, "
 					+ "{} entity(ies) skipped because the collision map would not vouch for their tile, "
 					+ "{} beyond the {}-tile cull or off-plane, {} deferred by the {}-object cap, "
 					+ "{} model build(s) held over by the {}-per-pass build budget, {} unbuildable";
@@ -1252,7 +1255,9 @@ class EntityScene
 		LivelyEntity entity,
 		CrowdDensity density,
 		Set<UUID> hiddenUuids,
-		boolean cameosAllowed)
+		boolean cameosAllowed,
+		boolean nostalgiaAllowed,
+		boolean pvpWorld)
 	{
 		EntityDefinition definition = entity.getDefinition();
 
@@ -1288,7 +1293,22 @@ class EntityScene
 			return false;
 		}
 
+		// Gated apart from the city for the same reason: a nostalgia figure is
+		// player-shaped too.
+		if (definition.isNostalgia() && !nostalgiaAllowed)
+		{
+			return false;
+		}
+
 		int regionId = definition.getCityRegionId();
+
+		// Edgeville's crowd is dressed as player killers at the Wilderness ditch. On a PvP
+		// world somebody there has to tell a real one at a glance, so it stays away.
+		if (pvpWorld && definition.isNostalgia() && City.of(regionId) == City.EDGEVILLE)
+		{
+			return false;
+		}
+
 		if (City.of(regionId) == null && unmappedReported.add(regionId))
 		{
 			// Only ever an authored entity now: an echo is judged by its source's
@@ -1303,14 +1323,16 @@ class EntityScene
 	}
 
 	/**
-	 * Whether the crowd-density dial keeps this wrapper: by its conversation's key if it
-	 * has a line in one, by its own uuid otherwise. Static and package-visible so
+	 * Whether the crowd-density dial keeps this wrapper: a nostalgia figure by the
+	 * level it names, and that wins over any conversation it is in; anything else by its
+	 * conversation's key if it has a line in one, by its own uuid otherwise. Static and package-visible so
 	 * {@code ConversationThinningTest} can put every shipped record through the same
 	 * call the visibility pass makes.
 	 */
 	static boolean keptByDensity(LivelyEntity entity, CrowdDensity density)
 	{
-		return density.keeps(entity.thinningHash());
+		CrowdDensity from = entity.getDefinition().getNostalgiaDensity();
+		return from != null ? density.reaches(from) : density.keeps(entity.thinningHash());
 	}
 
 	/**
@@ -1318,7 +1340,7 @@ class EntityScene
 	 * only of the entities whose tile <b>this plugin</b> chose rather than a human
 	 * standing on it in game.
 	 *
-	 * <p>Two such kinds, and they are disjoint:
+	 * <p>Three such kinds, and they are disjoint:
 	 * <ul>
 	 *   <li><b>An echo</b>, whose tile is arithmetic. {@link CitizenEcho#isPlaceable}
 	 *       owns that case, including its wander-box fallback for
@@ -1331,6 +1353,9 @@ class EntityScene
 	 *       before. In practice that is the tick the scene finishes building, because
 	 *       an entity outside the loaded scene has already failed
 	 *       {@code LocalPoint.fromWorld} in {@code LivelyEntity.spawn}.</li>
+	 *   <li><b>A nostalgia figure that stands still</b>, whose tile was read off a map,
+	 *       on the cameo's terms. One that strolls is not asked: it walks a route, and
+	 *       the tile here would be its anchor rather than where it is.</li>
 	 * </ul>
 	 *
 	 * <p>The failure mode this buys is the right one: a cameo standing inside a bank
@@ -1343,7 +1368,7 @@ class EntityScene
 	 */
 	private static boolean groundIsUsable(WorldView worldView, EntityDefinition definition)
 	{
-		if (definition.isCameo())
+		if (definition.isCameo() || (definition.isNostalgia() && definition.getRoute() == null))
 		{
 			return StandableGround.verdict(worldView, definition.getWorldLocation())
 				== StandableGround.Verdict.STANDABLE;

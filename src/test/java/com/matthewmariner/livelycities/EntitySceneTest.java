@@ -38,11 +38,11 @@ public class EntitySceneTest
 	private static final int GRAND_EXCHANGE = 12598;
 
 	/**
-	 * Region 12851: directly south of {@link #VARROCK_SOUTH}, in no {@link City}'s list,
+	 * Region 13108: directly east of {@link #VARROCK_SOUTH}, in no {@link City}'s list,
 	 * and shipping no file. The fixture for "an unclaimed region fails open" — see
 	 * {@code City}'s class javadoc for why that grace period exists.
 	 */
-	private static final int UNCLAIMED = 12851;
+	private static final int UNCLAIMED = 13108;
 
 	/** In 12852, comfortably inside the cull radius of the crowds below. */
 	private static final WorldPoint PLAYER = new WorldPoint(3225, 3360, 0);
@@ -911,7 +911,9 @@ public class EntitySceneTest
 		// 63 until the Grand Exchange's re-staging (2026-10-15) put Deverell on a route; his
 		// box was inside region 12598 and crossed nothing, so the three below are unchanged.
 		// 62 until the town strays (NOTICE item 20) added 40 wanderers.
-		assertEquals("the shipped wander boxes", 102, wanderers);
+		// 102 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 111 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("the shipped wander boxes", 119, wanderers);
 		assertEquals("wanderers pacing across a region border", 3, crossing.size());
 		assertTrue("and they are the three the comments name: " + crossing,
 			crossing.contains("Ava") && crossing.contains("Dark wizard")
@@ -1393,7 +1395,7 @@ public class EntitySceneTest
 	 * is the fixture-too-uniform trap this suite has been caught by before. Two cities do
 	 * not fit in one 104x104 scene, because cities are a hundred tiles apart by
 	 * construction, so the second population here is one in a region <b>no city
-	 * claims</b>: region 12851, which is directly below Varrock's southern square and is
+	 * claims</b>: region 13108, which is directly east of Varrock's southern square and is
 	 * in no {@link City}'s list.
 	 *
 	 * <p>That is also the behaviour worth pinning in its own right. An unclaimed region
@@ -1405,12 +1407,12 @@ public class EntitySceneTest
 	@Test
 	public void theCensusFilesFiguresUnderTheirOwnCityAndLeavesUnclaimedOnesOut()
 	{
-		WorldPoint player = new WorldPoint(3225, 3332, 0);
+		WorldPoint player = new WorldPoint(3260, 3345, 0);
 
-		regions.file(VARROCK_SOUTH, regions.crowd(VARROCK_SOUTH, 3222, 3335, 4));
-		regions.file(UNCLAIMED, regions.crowd(UNCLAIMED, 3222, 3320, 2));
+		regions.file(VARROCK_SOUTH, regions.crowd(VARROCK_SOUTH, 3255, 3342, 4));
+		regions.file(UNCLAIMED, regions.crowd(UNCLAIMED, 3266, 3342, 2));
 
-		assertNull("the fixture is pointless if some city has since claimed 12851",
+		assertNull("the fixture is pointless if some city has since claimed 13108",
 			City.of(UNCLAIMED));
 		assertEquals(City.VARROCK, City.of(VARROCK_SOUTH));
 

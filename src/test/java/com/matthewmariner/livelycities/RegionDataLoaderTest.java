@@ -267,11 +267,16 @@ public class RegionDataLoaderTest
 		}
 
 		// 27 until Ardougne's market square, 10547.json (issue #8, 2026-12-05).
-		assertEquals("region file count", 28, files);
+		// 28 until the park side of Falador's market, 12084.json (NOTICE item 21).
+		// 29 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("region file count", 33, files);
 		// 308 until Draynor's set pieces, 320 until the four other water queues (2026-10-15)
 		// added 24 more, 344 until Ardougne's market square added 20 more.
 		// 364 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("citizen count", 414, citizens);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 503 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("citizen count", 705, citizens);
 		assertEquals("scenery count", 44, scenery);
 		assertEquals("nothing in the shipped data should be skipped", 0, skipped);
 	}
@@ -325,25 +330,38 @@ public class RegionDataLoaderTest
 		}
 
 		// 62 until the town strays (NOTICE item 20) added 40 wanderers.
-		assertEquals("wandering citizens", 102, (int) byType.get(EntityType.WanderingCitizen));
-		assertEquals("strolling citizens", 22, (int) byType.get(EntityType.StrollingCitizen));
+		// 22 and 285 below until the nostalgia markets (NOTICE item 21): 4 buyers, 85 sellers.
+		// 102 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 111 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("wandering citizens", 119, (int) byType.get(EntityType.WanderingCitizen));
+		// 26 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("strolling citizens", 31, (int) byType.get(EntityType.StrollingCitizen));
 		// 275 until the town strays (NOTICE item 20) added ten animals that stay put.
-		assertEquals("stationary citizens", 285, (int) byType.get(EntityType.StationaryCitizen));
+		// 370 until the townsfolk and nostalgia scenes of 2026-12-30.
+		// 553 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("stationary citizens", 550, (int) byType.get(EntityType.StationaryCitizen));
 		assertEquals("scripted citizens, which behave exactly like stationary ones because "
 			+ "nothing runs their script", 5, (int) byType.get(EntityType.ScriptedCitizen));
 		assertEquals("scenery", 44, (int) byType.get(EntityType.Scenery));
 
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("the five flavours have to be the whole dataset", 458,
+		// 547 until the townsfolk and nostalgia scenes of 2026-12-30.
+		assertEquals("the five flavours have to be the whole dataset", 749,
 			byType.values().stream().mapToInt(Integer::intValue).sum());
 		// 280 until the town strays (NOTICE item 20) added ten animals that stay put.
-		assertEquals("and the README's \"290 stand still\" is the two motionless flavours "
-				+ "added together", 290,
+		// 558 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("and the details page's \"555 stand still\" is the two motionless flavours "
+				+ "added together", 555,
 			byType.get(EntityType.StationaryCitizen) + byType.get(EntityType.ScriptedCitizen));
 	}
 
 	/**
-	 * <b>The test count the README and the submission checklist quote is the number of
+	 * <b>"The README" in this class means {@code docs/DETAILS.md} since 2026-12-30.</b> That
+	 * day the README became a short page for players and everything measured moved there
+	 * whole, so these tests followed the text. What the README itself still has to do is name
+	 * every city, which {@link #theReadmesPlaceTableIsTheDatasetItDescribes()} checks.
+	 *
+	 * <p><b>The test count the README and the submission checklist quote is the number of
 	 * tests there are.</b>
 	 *
 	 * <p>It sits here, in a class about the dataset, for one reason: the README is
@@ -386,17 +404,15 @@ public class RegionDataLoaderTest
 			}
 		}
 
-		String readme = new String(
-			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
+		String details = new String(
+			Files.readAllBytes(new File("docs/DETAILS.md").toPath()), StandardCharsets.UTF_8);
 		String submission = new String(
 			Files.readAllBytes(new File("docs/SUBMISSION.md").toPath()), StandardCharsets.UTF_8);
 
-		assertEquals("the README's badge", 1, count(readme,
-			"[![Tests](https://img.shields.io/badge/tests-" + tests + "-brightgreen)]"));
-		assertEquals("the README's \"every guard has been broken on purpose\" bullet",
-			1, count(readme, "- **" + tests + " tests**, and every guard"));
-		assertEquals("the README's build command comment",
-			1, count(readme, "# compile and run the " + tests + " tests"));
+		assertEquals("the details page's \"every guard has been broken on purpose\" bullet",
+			1, count(details, "- **" + tests + " tests**, and every guard"));
+		assertEquals("the details page's build command comment",
+			1, count(details, "# compile and run the " + tests + " tests"));
 		assertEquals("the submission checklist's Tests row",
 			1, count(submission, "| all green (" + tests + ") |"));
 	}
@@ -425,14 +441,14 @@ public class RegionDataLoaderTest
 	 * <p>The phrase for each is a distinctive fragment of the README's own prose rather
 	 * than the RuneLite label: several are described in sentences rather than by their
 	 * control names, and rewording the sentence out from under the setting should not
-	 * quietly pass. The nine city checkboxes share one — the README documents them as a
+	 * quietly pass. The ten city checkboxes share one — the README documents them as a
 	 * group, and {@link #theReadmesPlaceTableIsTheDatasetItDescribes()} is what checks
 	 * them one at a time. Each phrase must appear exactly once.
 	 */
 	@Test
 	public void everySettingAUserCanSeeIsDescribedInTheReadme() throws IOException
 	{
-		final String cityCheckboxes = "**9 city checkboxes** — turn any place off";
+		final String cityCheckboxes = "**10 city checkboxes** — turn any place off";
 
 		Map<String, String> documented = new TreeMap<>();
 		documented.put("cullRadius", "**Render distance** — 5 to 30 tiles, default 25");
@@ -440,6 +456,10 @@ public class RegionDataLoaderTest
 		documented.put(LivelyCitiesConfig.KEY_SHOW_SIDEBAR_BUTTON,
 			"**Show sidebar button** — on by default");
 		documented.put("cameos", "**Friend cameos** — off by default");
+		documented.put(LivelyCitiesConfig.KEY_NOSTALGIA_SCENES,
+			"**Nostalgia scenes** — on by default");
+		documented.put("marketColours", "**Flashing nostalgia text** — on by default");
+		documented.put(LivelyCitiesConfig.KEY_MINIMAP_DOTS, "**Minimap dots** — off by default");
 		documented.put("overheadText", "**Overhead text** — a hard off switch");
 		documented.put("chatterColour", "**Chatter colour** — `Magenta`");
 		documented.put("remarkIntervalTicks", "how often anyone speaks");
@@ -451,21 +471,21 @@ public class RegionDataLoaderTest
 			"**Unmute all citizens** gives everybody their voice back");
 		for (String key : new String[]{
 			"cityAlKharid", "cityArdougne", "cityCatherby", "cityDraynor", "cityEdgeville",
-			"cityFalador", "cityGrandExchange", "cityLumbridge", "cityVarrock"})
+			"cityFalador", "cityGrandExchange", "cityLumbridge", "citySeers", "cityVarrock"})
 		{
 			documented.put(key, cityCheckboxes);
 		}
 
 		assertEquals("the settings this test knows about have to be the settings there are — "
-				+ "a new @ConfigItem belongs in the README first and in the map above second",
+				+ "a new @ConfigItem belongs in the details page first and in the map above second",
 			visibleConfigKeys(), documented.keySet());
 
-		String readme = new String(
-			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
+		String details = new String(
+			Files.readAllBytes(new File("docs/DETAILS.md").toPath()), StandardCharsets.UTF_8);
 		for (Map.Entry<String, String> entry : documented.entrySet())
 		{
-			assertEquals("the README's line about " + entry.getKey(),
-				1, count(readme, entry.getValue()));
+			assertEquals("the details page's line about " + entry.getKey(),
+				1, count(details, entry.getValue()));
 		}
 	}
 
@@ -503,6 +523,9 @@ public class RegionDataLoaderTest
 		// them either.
 		constants.put("KEY_CROWD_DENSITY", LivelyCitiesConfig.KEY_CROWD_DENSITY);
 		// Named once for the plugin's onConfigChanged to match on, not by the panel.
+		constants.put("KEY_NOSTALGIA_SCENES", LivelyCitiesConfig.KEY_NOSTALGIA_SCENES);
+		constants.put("KEY_MINIMAP_DOTS", LivelyCitiesConfig.KEY_MINIMAP_DOTS);
+		constants.put("KEY_LAST_ANNOUNCEMENT", LivelyCitiesConfig.KEY_LAST_ANNOUNCEMENT);
 		constants.put("KEY_SHOW_SIDEBAR_BUTTON", LivelyCitiesConfig.KEY_SHOW_SIDEBAR_BUTTON);
 		for (City city : City.values())
 		{
@@ -560,8 +583,10 @@ public class RegionDataLoaderTest
 			}
 		}
 
+		// 25 until the townsfolk and nostalgia scenes of 2026-12-30, 26 until the update line.
+		// 27 until "Minimap dots".
 		assertEquals("the scan has to find every @ConfigItem in the file, or this test is "
-			+ "checking a subset it picked for itself", 23, declarations);
+			+ "checking a subset it picked for itself", 28, declarations);
 		return keys;
 	}
 
@@ -600,8 +625,8 @@ public class RegionDataLoaderTest
 	 *
 	 * <p><b>These are not the numbers the test below pins.</b> That one counts
 	 * <i>citizens</i> per city; this row counts <i>entities</i>, scenery included, which
-	 * is what a reader of the table is being told. They are nine different numbers about
-	 * the same nine cities, and the two sets have disagreed before: the Grand Exchange
+	 * is what a reader of the table is being told. They are different numbers about
+	 * the same ten cities, and the two sets have disagreed before: the Grand Exchange
 	 * has nine citizens and ten entities, and the README said ten while the test said
 	 * nine, both correctly.
 	 *
@@ -612,11 +637,11 @@ public class RegionDataLoaderTest
 	@Test
 	public void theReadmesPlaceTableIsTheDatasetItDescribes() throws IOException
 	{
-		String readme = new String(
-			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
+		String details = new String(
+			Files.readAllBytes(new File("docs/DETAILS.md").toPath()), StandardCharsets.UTF_8);
 
-		Matcher row = Pattern.compile("\\| \\*\\*9 places\\*\\* \\| ([^|]+) \\|").matcher(readme);
-		assertTrue("the README has no nine-places row, and it is the headline table",
+		Matcher row = Pattern.compile("\\| \\*\\*10 places\\*\\* \\| ([^|]+) \\|").matcher(details);
+		assertTrue("the details page has no ten-places row, and it is the headline table",
 			row.find());
 
 		Map<String, Integer> declared = new TreeMap<>();
@@ -626,8 +651,16 @@ public class RegionDataLoaderTest
 			// "the Grand Exchange" in prose is "Grand Exchange" in City.getLabel(); the
 			// article is the README's grammar and not part of the name.
 			String label = place.group(1).trim().replaceFirst("^the ", "");
-			assertEquals("the README lists " + label + " twice", null,
+			assertEquals("the details page lists " + label + " twice", null,
 				declared.put(label, Integer.parseInt(place.group(2))));
+		}
+
+		String readme = new String(
+			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
+		for (City city : City.values())
+		{
+			assertEquals("rows for " + city.getLabel() + " in the README's own list of cities",
+				1, count(readme, "\n| **" + city.getLabel() + "** | "));
 		}
 
 		RegionDataLoader shipped = new RegionDataLoader(TestGson.injected());
@@ -644,15 +677,15 @@ public class RegionDataLoaderTest
 			total += entities;
 		}
 
-		assertEquals("the README has to name every city, or one could grow unnoticed",
+		assertEquals("the details page has to name every city, or one could grow unnoticed",
 			actual.keySet(), declared.keySet());
-		assertEquals("the README's per-city entity counts", actual, declared);
+		assertEquals("the details page's per-city entity counts", actual, declared);
 		// 311 until the Falador set pieces (NOTICE item 14) added 25 citizens and 2 props;
 		// 338 until Varrock's added 14 more citizens; 352 until Draynor's added 12 more;
 		// 364 until the four other water queues added 24 more; 388 until Ardougne's market
 		// square added 20 more (issue #8).
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("and they have to be the whole dataset", 458, total);
+		assertEquals("and they have to be the whole dataset", 749, total);
 	}
 
 	/**
@@ -668,7 +701,7 @@ public class RegionDataLoaderTest
 	 * checking. {@code docs/CITY-TOP-UP-CHECK.md} told a reader this class held it,
 	 * and it did not; this is the assertion that makes the sentence true.
 	 *
-	 * <p>All nine cities are pinned rather than the ones that moved, because a target
+	 * <p>All ten cities are pinned rather than the ones that moved, because a target
 	 * only means anything alongside the ones that are deliberately not it: after the
 	 * 2026-09-01 livery pass Varrock is 71 and Edgeville is 22, and the two numbers are
 	 * arrived at from opposite directions — Varrock is capped by
@@ -693,23 +726,31 @@ public class RegionDataLoaderTest
 		// Edgeville 28, Falador 51, Grand Exchange 24, Lumbridge 36 and Varrock 85.
 		// 24 and 24 until the four other water queues (2026-10-15) added six citizens each
 		// to Al Kharid, Ardougne, Edgeville and Lumbridge.
-		expected.put(City.AL_KHARID, 35);
+		// And 2026-12-30 (NOTICE items 21 and 22) added, townsfolk then nostalgia: Al Kharid
+		// 24 and 14, Ardougne 42 and none, Catherby 21 and 14, Draynor 12, Edgeville 14,
+		// Falador 14 and Lumbridge 12 of nostalgia alone, and the whole of Seers' Village.
+		// Then item 23, the same day: Catherby 65, Draynor 54 and Edgeville 48 before it.
+		expected.put(City.AL_KHARID, 73);
 		// And Ardougne 30 until its market square, 10547.json (issue #8, 2026-12-05), added
 		// twenty: shoppers at the stalls, two groups talking and four walkers.
-		expected.put(City.ARDOUGNE, 56);
-		expected.put(City.CATHERBY, 30);
+		expected.put(City.ARDOUGNE, 98);
+		expected.put(City.CATHERBY, 66);
 		// 24 until Draynor's set pieces (same day) added twelve figures beside the quests:
 		// eight in the village (12338.json) and four at the manor gate (12340.json).
-		expected.put(City.DRAYNOR, 42);
-		expected.put(City.EDGEVILLE, 34);
+		expected.put(City.DRAYNOR, 52);
+		expected.put(City.EDGEVILLE, 54);
 		// 26 until the Falador set pieces (NOTICE item 14) added a water queue of eight, a
-		// protest of eleven and three couples on two loops.
-		expected.put(City.FALADOR, 57);
+		// protest of eleven and three couples on two loops. 57 until its market (NOTICE item
+		// 21): 58 sellers and 2 buyers, who only show with the markets on.
+		expected.put(City.FALADOR, 131);
 		expected.put(City.GRAND_EXCHANGE, 29);
-		expected.put(City.LUMBRIDGE, 42);
+		expected.put(City.LUMBRIDGE, 54);
+		// New on 2026-12-30: 14 townsfolk and 16 of nostalgia.
+		expected.put(City.SEERS_VILLAGE, 30);
 		// 71 until Varrock's set pieces (same day) added the fountain queue's eight and three
-		// couples; all fourteen ship in 12853.json.
-		expected.put(City.VARROCK, 89);
+		// couples; all fourteen ship in 12853.json. 89 until its market, 27 sellers and 2
+		// buyers in 12597.json.
+		expected.put(City.VARROCK, 118);
 
 		assertEquals("every city has to be listed, or one could empty out unnoticed",
 			City.values().length, expected.size());
@@ -735,10 +776,12 @@ public class RegionDataLoaderTest
 		// Both halves, because either alone can be satisfied by an accident: the
 		// per-city rows would still pass if a tenth region file went unclaimed by any
 		// city, and the totals would still pass if a figure moved between two cities.
-		assertEquals("the nine cities between them claim every shipped region file",
-			28, regions);
+		assertEquals("the ten cities between them claim every shipped region file",
+			33, regions);
 		// 364 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("and hold every shipped citizen", 414, total);
+		// 414 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		// 700 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("and hold every shipped citizen", 705, total);
 	}
 
 	private static void assertArrayEqualsInt(int[] expected, int[] actual)
@@ -778,10 +821,10 @@ public class RegionDataLoaderTest
 			}
 		}
 
-		String readme = new String(
-			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
+		String details = new String(
+			Files.readAllBytes(new File("docs/DETAILS.md").toPath()), StandardCharsets.UTF_8);
 		assertEquals("the Known limitations aside about the five ScriptedCitizens", 1,
-			count(readme, "indistinguishable in behaviour from the " + stationary
+			count(details, "indistinguishable in behaviour from the " + stationary
 				+ " `StationaryCitizen`s"));
 	}
 
@@ -813,10 +856,10 @@ public class RegionDataLoaderTest
 		assertEquals("NOTICE's closing \"BSD-2 permits all N modifications\" sentence",
 			1, count(notice, "BSD-2 permits all " + word + " modifications"));
 
-		String readme = new String(
-			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
-		assertEquals("the README's own count, in its Credits section",
-			1, count(readme, word + " modifications we have made to their data"));
+		String details = new String(
+			Files.readAllBytes(new File("docs/DETAILS.md").toPath()), StandardCharsets.UTF_8);
+		assertEquals("the details page's own count, in its Credits section",
+			1, count(details, word + " modifications we have made to their data"));
 	}
 
 	/**
@@ -875,8 +918,9 @@ public class RegionDataLoaderTest
 		// arms folded; his lean read in game as bending over. 16 until Marchant and Pettigrew
 		// at the Grand Exchange pillars went upright for the same reason. 13 now that Sten, by
 		// the Edgeville canoe station, stands with his arms folded (issue #12): nothing behind
-		// him either, so the lean read as a man falling over.
-		assertEquals("leaning citizens (HumanLeanReady, DwarfLean)", 13, leaning);
+		// him either, so the lean read as a man falling over. 12 since Orrick in Draynor yawns
+		// instead (NOTICE item 23).
+		assertEquals("leaning citizens (HumanLeanReady, DwarfLean)", 12, leaning);
 
 		String seated_word = spellOut(seated);
 		String leaning_word = spellOut(leaning);
@@ -889,12 +933,12 @@ public class RegionDataLoaderTest
 		assertEquals("the seating walk's Ground Markers paragraph",
 			1, count(seatingCheck, total_word + " entries and not " + seated_word));
 
-		String readme = new String(
-			Files.readAllBytes(new File("README.md").toPath()), StandardCharsets.UTF_8);
-		assertEquals("the README's own leaning-figure count in Known limitations",
-			1, count(readme, leaning_word + " more who *lean*"));
-		assertEquals("the README's own combined seating-walk total",
-			1, count(readme, total_word + " figures on"));
+		String details = new String(
+			Files.readAllBytes(new File("docs/DETAILS.md").toPath()), StandardCharsets.UTF_8);
+		assertEquals("the details page's own leaning-figure count in Known limitations",
+			1, count(details, leaning_word + " more who *lean*"));
+		assertEquals("the details page's own combined seating-walk total",
+			1, count(details, total_word + " figures on"));
 	}
 
 	private static final String[] ONES = {

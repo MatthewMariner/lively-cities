@@ -102,8 +102,10 @@ public class AnimationSkeletonTest
 	 * <p>320 of 364 until the town strays (NOTICE item 20, 2026-12-06) added 50 more,
 	 * every one of them an animal carrying a stand and a walk (the sleeping cats walk
 	 * on {@code KittenWalk} when anything asks them to move).
+	 *
+	 * <p>374 until the townsfolk and nostalgia scenes of 2026-12-30.
 	 */
-	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 370;
+	private static final int CITIZENS_WITH_BOTH_ANIMATIONS = 479;
 
 	/**
 	 * The one that would have caught all thirteen.
@@ -192,8 +194,9 @@ public class AnimationSkeletonTest
 	 *
 	 * <p>368 until the town strays (NOTICE item 20, 2026-12-06) added 50, all on animal
 	 * bodies an NPC in the cache is built from, so all 50 landed here too.
+	 * 507 until the townsfolk and nostalgia scenes of 2026-12-30.
 	 */
-	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 418;
+	private static final int RECORDS_WITH_A_TRACEABLE_RIG = 709;
 
 	/**
 	 * The other side of that split, pinned so it cannot quietly grow.
@@ -417,14 +420,19 @@ public class AnimationSkeletonTest
 
 		// 28 until the town strays (NOTICE item 20) brought bodies on the lizard (814), 2018
 		// dog (1491), crow (1534) and duck (1539) rigs.
-		assertEquals("distinct framemaps across the model table", 32, framemaps.size());
+		// 32 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("distinct framemaps across the model table", 36, framemaps.size());
 		// 341 until the town strays (NOTICE item 20) brought thirteen animal bodies.
-		assertEquals("shipped model ids with a rig recorded", 354, ModelSkeletons.all().size());
+		// 354 until the nostalgia markets (NOTICE item 21) brought eleven human models.
+		// 365 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("shipped model ids with a rig recorded", 372, ModelSkeletons.all().size());
 		// 36 and 7 until the Falador set pieces (NOTICE item 14): four model ids on no NPC
 		// (the two buckets, the multicannon and the flagpole) and nine Protester bodies.
+		// 40 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("shipped model ids no NPC is built out of, so no rig can be inferred",
-			40, ModelSkeletons.NO_NPC_EVIDENCE.size());
-		assertEquals("npcAppearanceId bodies", 16, ModelSkeletons.bodies().size());
+			42, ModelSkeletons.NO_NPC_EVIDENCE.size());
+		// 16 until the nostalgia markets (NOTICE item 21) wore 33 more.
+		assertEquals("npcAppearanceId bodies", 49, ModelSkeletons.bodies().size());
 
 		// One per record that was actually found wrong by this table, so a flattening
 		// fails with the name of the thing it would have stopped catching.
@@ -505,8 +513,11 @@ public class AnimationSkeletonTest
 		// with the women's chin 437 (GitHub issue #9), which is on the human rig.
 		// 291 until the town strays (NOTICE item 20) brought 13 new model ids, each
 		// rigged.
-		assertEquals("shipped model ids with a rig recorded", 304, rigged);
-		assertEquals("shipped model ids no NPC is built out of", 38, unriggable);
+		// 304 until the markets' eleven (NOTICE item 21), all human.
+		// 315 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("shipped model ids with a rig recorded", 322, rigged);
+		// 38 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		assertEquals("shipped model ids no NPC is built out of", 40, unriggable);
 		assertEquals("and the two buckets have to account for the whole dataset",
 			ShippedModelIds.distinct().size(), rigged + unriggable);
 	}
@@ -583,8 +594,9 @@ public class AnimationSkeletonTest
 		// framemap 759 into the table; they share it, so the count moved by one. 34 until
 		// the town strays (NOTICE item 20) brought the lizard's (814), the 2018 dog's
 		// (1491) and the duck and seagull's (1539).
+		// 37 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("distinct framemaps across the animation table",
-			37, new TreeSet<>(AnimationSkeletons.all().values()).size());
+			41, new TreeSet<>(AnimationSkeletons.all().values()).size());
 	}
 
 	/**

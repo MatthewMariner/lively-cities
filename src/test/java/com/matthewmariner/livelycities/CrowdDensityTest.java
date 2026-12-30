@@ -224,7 +224,8 @@ public class CrowdDensityTest
 		// 364 until the four other water queues added 24 more; 388 until Ardougne's
 		// market square added 20 more (issue #8).
 		// 408 until the town strays (NOTICE item 20) added 50 citizens.
-		assertEquals("the whole shipped roster", 458, uuids.size());
+		// 458 until the nostalgia markets (NOTICE item 21) added 85 sellers and 4 buyers.
+		assertEquals("the whole shipped roster", 749, uuids.size());
 
 		for (CrowdDensity density : CrowdDensity.values())
 		{
