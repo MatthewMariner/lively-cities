@@ -28,8 +28,7 @@ toolkit, which says whether a tile can be stood on and nothing about whether a f
 looks right there. Two of the 27 have moved since: Aldous out of a yew and Tarik out of a
 rockslide, both on ground the map calls blocked. Their entries say so. Seven of the
 eleven wander boxes, Peri's, Wynn's, Ilsa's, Marta's, Nadir's, Fahd's and Reza's,
-still hold blocked tiles around a standable start and were not re-drawn, so walking
-the rectangle still matters. The walk itself is still needed: the map cannot see a
+held blocked tiles until 2026-12-30, when they were drawn smaller (issue #14). The walk itself is still needed: the map cannot see a
 figure facing a wall, crowding a doorway, or reading wrong.
 
 **Nothing offline can tell you whether a tile is walkable.** The dataset stores a
@@ -154,7 +153,7 @@ desert east of the city.*
       `3309..3310, 3142..3143`. Now one tile north, clear of it. Checked offline with
       the collision map: `ct walk 3310,3144,0` STANDABLE open=NE-W walls=----.
 
-- [ ] **Nadir** — `3309, 3139, 0`, **wanders** `3306,3137 .. 3311,3142`, facing east
+- [ ] **Nadir** — `3309, 3139, 0`, **wanders** `3306,3139 .. 3311,3141`, facing east
       Examine: "He walks the road to the pass and back."
       Kit: "Ali the goat herder" (13105), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Ali the goat herder, 4 tiles
@@ -171,6 +170,7 @@ desert east of the city.*
       **Face repainted 2026-10-14.** The skin slot was `10353`, a near-white grey,
       so the face and hands rendered that colour. Now `4525`, a brown. **What to
       look for:** a face and hands that are not white.
+      **Box re-drawn 2026-12-30.** Was `3306,3137 .. 3311,3142`, with a wall or a blocked tile inside (issue #14).
 
 - [ ] **Halima** — `3316, 3143, 0`, stationary, facing west
       Examine: "Waiting for the shade."
@@ -185,18 +185,20 @@ desert east of the city.*
 Both of these sit inside "Ali the wanderer"'s own 14x9 box, which is the largest
 piece of vouched-for ground in Al Kharid.
 
-- [ ] **Fahd** — `3284, 3244, 0`, **wanders** `3281,3242 .. 3287,3246`, facing north
+- [ ] **Fahd** — `3284, 3244, 0`, **wanders** `3281,3242 .. 3286,3246`, facing north
       Examine: "On this road since dawn."
       Kit: "Ali the spy" (13361), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Ali the wanderer, 8 tiles
       **Face repainted 2026-10-14.** The skin slot was `10351`, a near-white grey,
       so the face and hands rendered that colour. Now `4645`, a dark brown. **What
       to look for:** a face and hands that are not white.
+      **Box re-drawn 2026-12-30.** Was `3281,3242 .. 3287,3246`, with a wall or a blocked tile inside (issue #14).
 
-- [ ] **Reza** — `3287, 3241, 0`, **wanders** `3283,3240 .. 3290,3245`, facing south
+- [ ] **Reza** — `3287, 3241, 0`, **wanders** `3283,3240 .. 3290,3241`, facing south
       Examine: "Heading north, if the gate is open."
       Kit: "Toren" (12853), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Ali the wanderer, 7 tiles
+      **Box re-drawn 2026-12-30.** Was `3283,3240 .. 3290,3245`, with a wall or a blocked tile inside (issue #14).
 
 ### Region 13361 — the desert east of the city
 
@@ -237,7 +239,7 @@ the town-centre ground the predecessor vouched for.
       face and hands rendered that colour. Now `5555`, a weathered tan. **What to
       look for:** a face and hands that are not olive.
 
-- [ ] **Wynn** — `2829, 3442, 0`, **wanders** `2826,3441 .. 2829,3446`, facing north
+- [ ] **Wynn** — `2829, 3442, 0`, **wanders** `2827,3441 .. 2829,3446`, facing north
       Examine: "She is looking for someone who was here a moment ago."
       Kit: "Mary" (12852), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Charlie, 5 tiles — her whole box is inside his
@@ -245,8 +247,9 @@ the town-centre ground the predecessor vouched for.
       client puts on a face, so her trousers rendered as bare skin — the worst
       instance of that fault in this pass. Now `37394`, a dark blue. **What to look
       for:** dark trousers under the red-brown top, and no bare leg.
+      **Box re-drawn 2026-12-30.** Was `2826,3441 .. 2829,3446`, with a wall or a blocked tile inside (issue #14).
 
-- [ ] **Ilsa** — `2851, 3435, 0`, **wanders** `2849,3433 .. 2853,3437`, facing east
+- [ ] **Ilsa** — `2851, 3435, 0`, **wanders** `2849,3433 .. 2852,3437`, facing east
       Examine: "Out for the view, she says."
       Kit: "Grace" (12850), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Joanne, 3 tiles
@@ -256,6 +259,7 @@ the town-centre ground the predecessor vouched for.
       **Face repainted 2026-10-14.** The skin slot was `916`, a dark crimson, so the
       face and hands rendered that colour. Now `4562`, a fair complexion. **What to
       look for:** arms and face the same believable colour.
+      **Box re-drawn 2026-12-30.** Was `2849,3433 .. 2853,3437`, with a wall or a blocked tile inside (issue #14).
 
 ### Region 11061 — the woods west of the town
 
@@ -279,11 +283,12 @@ the town-centre ground the predecessor vouched for.
       Checked offline with the collision map: `ct walk 2760,3434,0` STANDABLE
       open=NE-- walls=----.
 
-- [ ] **Peri** — `2757, 3443, 0`, **wanders** `2755,3441 .. 2758,3445`, facing south
+- [ ] **Peri** — `2757, 3443, 0`, **wanders** `2756,3441 .. 2758,3445`, facing south
       Examine: "Well clear of the bees, and staying that way."
       Kit: "Elara" (12853), palette re-dealt · `SuzieIdle` / `HumanWalk`
       Placed near: Bees, 3 tiles — her box overlaps the swarm's
       Says: "They only sting if you flap."
+      **Box re-drawn 2026-12-30.** Was `2755,3441 .. 2758,3445`, with a wall or a blocked tile inside (issue #14).
 
 ---
 
@@ -358,13 +363,14 @@ the city thin.
 
 ### Region 11829 — north of the wall
 
-- [ ] **Marta** — `2960, 3433, 0`, **wanders** `2958,3432 .. 2962,3435`, facing south
+- [ ] **Marta** — `2960, 3433, 0`, **wanders** `2958,3433 .. 2962,3434`, facing south
       Examine: "Walks this way whatever the weather."
       Kit: "Nicholson" (12342), palette re-dealt · `HumanIdle` / `HumanWalk`
       Placed near: Squirrel, 3 tiles — her box is inside the squirrel's
       **Repaletted 2026-08-30.** Her hair slot was painted `4550`, so her hair was
       the same colour as her face and she read as bald. Now `39`, a dark grey.
       **What to look for:** hair that is visibly hair.
+      **Box re-drawn 2026-12-30.** Was `2958,3432 .. 2962,3435`, with a wall or a blocked tile inside (issue #14).
 
 ---
 
@@ -558,7 +564,7 @@ in yellow, and the south-west and north-east corners of the eleven new wander
 boxes in cyan.
 
 ```json
-[{"regionId":13105,"regionX":46,"regionY":8,"z":0,"color":"#FFFFFF00","label":"Tarik"},{"regionId":13105,"regionX":45,"regionY":3,"z":0,"color":"#FFFFFF00","label":"Nadir"},{"regionId":13105,"regionX":52,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Halima"},{"regionId":13106,"regionX":20,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Fahd"},{"regionId":13106,"regionX":23,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Reza"},{"regionId":13361,"regionX":11,"regionY":15,"z":0,"color":"#FFFFFF00","label":"Yusra"},{"regionId":11317,"regionX":11,"regionY":52,"z":0,"color":"#FFFFFF00","label":"Merryn"},{"regionId":11317,"regionX":10,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Osric"},{"regionId":11317,"regionX":13,"regionY":50,"z":0,"color":"#FFFFFF00","label":"Wynn"},{"regionId":11317,"regionX":35,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Ilsa"},{"regionId":11061,"regionX":8,"regionY":42,"z":0,"color":"#FFFFFF00","label":"Aldous"},{"regionId":11061,"regionX":5,"regionY":51,"z":0,"color":"#FFFFFF00","label":"Peri"},{"regionId":11828,"regionX":21,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Alwin"},{"regionId":11828,"regionX":18,"regionY":55,"z":0,"color":"#FFFFFF00","label":"Berta"},{"regionId":11828,"regionX":23,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Dunstan"},{"regionId":11828,"regionX":24,"regionY":60,"z":0,"color":"#FFFFFF00","label":"Nessa"},{"regionId":12083,"regionX":51,"regionY":28,"z":0,"color":"#FFFFFF00","label":"Tobias"},{"regionId":11829,"regionX":16,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Marta"},{"regionId":10290,"regionX":34,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Anselm"},{"regionId":10290,"regionX":37,"regionY":13,"z":0,"color":"#FFFFFF00","label":"Brother Edwy"},{"regionId":10548,"regionX":38,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Hesper"},{"regionId":10804,"regionX":40,"regionY":34,"z":0,"color":"#FFFFFF00","label":"Coren"},{"regionId":10804,"regionX":41,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Idris"},{"regionId":10804,"regionX":40,"regionY":26,"z":0,"color":"#FFFFFF00","label":"Wilhelm"},{"regionId":10804,"regionX":41,"regionY":24,"z":0,"color":"#FFFFFF00","label":"Sela"},{"regionId":12340,"regionX":44,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Marlow"},{"regionId":12340,"regionX":46,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Cuthbert"},{"regionId":13105,"regionX":42,"regionY":1,"z":0,"color":"#FF00FFFF","label":"Nadir box SW"},{"regionId":13105,"regionX":47,"regionY":6,"z":0,"color":"#FF00FFFF","label":"Nadir box NE"},{"regionId":13106,"regionX":17,"regionY":42,"z":0,"color":"#FF00FFFF","label":"Fahd box SW"},{"regionId":13106,"regionX":23,"regionY":46,"z":0,"color":"#FF00FFFF","label":"Fahd box NE"},{"regionId":13106,"regionX":19,"regionY":40,"z":0,"color":"#FF00FFFF","label":"Reza box SW"},{"regionId":13106,"regionX":26,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Reza box NE"},{"regionId":11317,"regionX":10,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Wynn box SW"},{"regionId":11317,"regionX":13,"regionY":54,"z":0,"color":"#FF00FFFF","label":"Wynn box NE"},{"regionId":11317,"regionX":33,"regionY":41,"z":0,"color":"#FF00FFFF","label":"Ilsa box SW"},{"regionId":11317,"regionX":37,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Ilsa box NE"},{"regionId":11061,"regionX":3,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Peri box SW"},{"regionId":11061,"regionX":6,"regionY":53,"z":0,"color":"#FF00FFFF","label":"Peri box NE"},{"regionId":11828,"regionX":19,"regionY":56,"z":0,"color":"#FF00FFFF","label":"Dunstan box SW"},{"regionId":11828,"regionX":26,"regionY":59,"z":0,"color":"#FF00FFFF","label":"Dunstan box NE"},{"regionId":11829,"regionX":14,"regionY":40,"z":0,"color":"#FF00FFFF","label":"Marta box SW"},{"regionId":11829,"regionX":18,"regionY":43,"z":0,"color":"#FF00FFFF","label":"Marta box NE"},{"regionId":10548,"regionX":38,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Hesper box SW"},{"regionId":10548,"regionX":41,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Hesper box NE"},{"regionId":10804,"regionX":40,"regionY":23,"z":0,"color":"#FF00FFFF","label":"Sela box SW"},{"regionId":10804,"regionX":41,"regionY":28,"z":0,"color":"#FF00FFFF","label":"Sela box NE"},{"regionId":12340,"regionX":44,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Marlow box SW"},{"regionId":12340,"regionX":47,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Marlow box NE"}]
+[{"regionId":13105,"regionX":46,"regionY":8,"z":0,"color":"#FFFFFF00","label":"Tarik"},{"regionId":13105,"regionX":45,"regionY":3,"z":0,"color":"#FFFFFF00","label":"Nadir"},{"regionId":13105,"regionX":52,"regionY":7,"z":0,"color":"#FFFFFF00","label":"Halima"},{"regionId":13106,"regionX":20,"regionY":44,"z":0,"color":"#FFFFFF00","label":"Fahd"},{"regionId":13106,"regionX":23,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Reza"},{"regionId":13361,"regionX":11,"regionY":15,"z":0,"color":"#FFFFFF00","label":"Yusra"},{"regionId":11317,"regionX":11,"regionY":52,"z":0,"color":"#FFFFFF00","label":"Merryn"},{"regionId":11317,"regionX":10,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Osric"},{"regionId":11317,"regionX":13,"regionY":50,"z":0,"color":"#FFFFFF00","label":"Wynn"},{"regionId":11317,"regionX":35,"regionY":43,"z":0,"color":"#FFFFFF00","label":"Ilsa"},{"regionId":11061,"regionX":8,"regionY":42,"z":0,"color":"#FFFFFF00","label":"Aldous"},{"regionId":11061,"regionX":5,"regionY":51,"z":0,"color":"#FFFFFF00","label":"Peri"},{"regionId":11828,"regionX":21,"regionY":58,"z":0,"color":"#FFFFFF00","label":"Alwin"},{"regionId":11828,"regionX":18,"regionY":55,"z":0,"color":"#FFFFFF00","label":"Berta"},{"regionId":11828,"regionX":23,"regionY":56,"z":0,"color":"#FFFFFF00","label":"Dunstan"},{"regionId":11828,"regionX":24,"regionY":60,"z":0,"color":"#FFFFFF00","label":"Nessa"},{"regionId":12083,"regionX":51,"regionY":28,"z":0,"color":"#FFFFFF00","label":"Tobias"},{"regionId":11829,"regionX":16,"regionY":41,"z":0,"color":"#FFFFFF00","label":"Marta"},{"regionId":10290,"regionX":34,"regionY":16,"z":0,"color":"#FFFFFF00","label":"Anselm"},{"regionId":10290,"regionX":37,"regionY":13,"z":0,"color":"#FFFFFF00","label":"Brother Edwy"},{"regionId":10548,"regionX":38,"regionY":45,"z":0,"color":"#FFFFFF00","label":"Hesper"},{"regionId":10804,"regionX":40,"regionY":34,"z":0,"color":"#FFFFFF00","label":"Coren"},{"regionId":10804,"regionX":41,"regionY":30,"z":0,"color":"#FFFFFF00","label":"Idris"},{"regionId":10804,"regionX":40,"regionY":26,"z":0,"color":"#FFFFFF00","label":"Wilhelm"},{"regionId":10804,"regionX":41,"regionY":24,"z":0,"color":"#FFFFFF00","label":"Sela"},{"regionId":12340,"regionX":44,"regionY":49,"z":0,"color":"#FFFFFF00","label":"Marlow"},{"regionId":12340,"regionX":46,"regionY":48,"z":0,"color":"#FFFFFF00","label":"Cuthbert"},{"regionId":13105,"regionX":42,"regionY":3,"z":0,"color":"#FF00FFFF","label":"Nadir box SW"},{"regionId":13105,"regionX":47,"regionY":5,"z":0,"color":"#FF00FFFF","label":"Nadir box NE"},{"regionId":13106,"regionX":17,"regionY":42,"z":0,"color":"#FF00FFFF","label":"Fahd box SW"},{"regionId":13106,"regionX":22,"regionY":46,"z":0,"color":"#FF00FFFF","label":"Fahd box NE"},{"regionId":13106,"regionX":19,"regionY":40,"z":0,"color":"#FF00FFFF","label":"Reza box SW"},{"regionId":13106,"regionX":26,"regionY":41,"z":0,"color":"#FF00FFFF","label":"Reza box NE"},{"regionId":11317,"regionX":11,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Wynn box SW"},{"regionId":11317,"regionX":13,"regionY":54,"z":0,"color":"#FF00FFFF","label":"Wynn box NE"},{"regionId":11317,"regionX":33,"regionY":41,"z":0,"color":"#FF00FFFF","label":"Ilsa box SW"},{"regionId":11317,"regionX":36,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Ilsa box NE"},{"regionId":11061,"regionX":4,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Peri box SW"},{"regionId":11061,"regionX":6,"regionY":53,"z":0,"color":"#FF00FFFF","label":"Peri box NE"},{"regionId":11828,"regionX":19,"regionY":56,"z":0,"color":"#FF00FFFF","label":"Dunstan box SW"},{"regionId":11828,"regionX":26,"regionY":59,"z":0,"color":"#FF00FFFF","label":"Dunstan box NE"},{"regionId":11829,"regionX":14,"regionY":41,"z":0,"color":"#FF00FFFF","label":"Marta box SW"},{"regionId":11829,"regionX":18,"regionY":42,"z":0,"color":"#FF00FFFF","label":"Marta box NE"},{"regionId":10548,"regionX":38,"regionY":45,"z":0,"color":"#FF00FFFF","label":"Hesper box SW"},{"regionId":10548,"regionX":41,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Hesper box NE"},{"regionId":10804,"regionX":40,"regionY":23,"z":0,"color":"#FF00FFFF","label":"Sela box SW"},{"regionId":10804,"regionX":41,"regionY":28,"z":0,"color":"#FF00FFFF","label":"Sela box NE"},{"regionId":12340,"regionX":44,"regionY":48,"z":0,"color":"#FF00FFFF","label":"Marlow box SW"},{"regionId":12340,"regionX":47,"regionY":49,"z":0,"color":"#FF00FFFF","label":"Marlow box NE"}]
 ```
 
 ## Suggested route

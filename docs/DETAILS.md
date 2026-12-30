@@ -18,7 +18,7 @@ limitation, and how to build it.
 | **749 entities** | 520 citizens + 185 nostalgia figures + 44 pieces of scenery |
 | **119 wander**, 31 stroll, 555 stand still | the thirty-one walk fifteen fixed loops, most of them in couples; 5 of the 555 are `ScriptedCitizen` records whose script nothing runs — [see below](#known-limitations) |
 | **10 places** | Varrock (152), Lumbridge (59), Falador (133), Al Kharid (73), Ardougne (98), Catherby (66), Draynor (53), the Grand Exchange (30), Edgeville (55), Seers' Village (30). Every one but Ardougne and the Grand Exchange includes nostalgia figures, who are on by default |
-| **A colour per city** | Varrock's gold, Falador's white, Lumbridge's blue, Ardougne's red — measured off the game's own banners and armour. The other three liveried cities have no heraldry of their own, so their colours are named choices instead, and Edgeville and Draynor have no livery at all |
+| **A colour per city** | Varrock's gold, Falador's white, Lumbridge's blue, Ardougne's red — measured off the game's own banners and armour. The other three liveried cities have no heraldry of their own, so their colours are named choices instead, and Edgeville and Draynor have no livery at all. In Ardougne, Catherby, Lumbridge and the Grand Exchange about one in three wears it, and the rest wear plain clothes |
 | **564 at Crowded** | the 520 citizens at an optional density that adds 44 derived extras on top |
 
 ## The side panel
@@ -197,7 +197,7 @@ revived. The demand outlived the maintenance by well over a year.
 retained — that data is hundreds of hours of walking around Gielinor deciding where a person
 should stand, and throwing it away would have been vandalism. See [NOTICE](../NOTICE) for exactly
 what is derived: the dataset, the animation-name table, the model lighting constants, and the
-twenty-three modifications we have made to their data.
+twenty-four modifications we have made to their data.
 
 What is new is everything that stops it dying the same way:
 
@@ -222,7 +222,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **806 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **807 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ## Known limitations
@@ -401,7 +401,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 806 tests
+./gradlew build            # compile and run the 807 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)

@@ -128,7 +128,7 @@
             ],
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
-                "x": 2755,
+                "x": 2756,
                 "y": 3441,
                 "plane": 0
             },
@@ -276,11 +276,11 @@
                 25238
             ],
             "modelRecolorReplace": [
-                34480,
+                33,
                 5565,
                 4541,
                 65313,
-                34462
+                43420
             ],
             "idleAnimation": "NervousIdle"
         },
@@ -291,12 +291,12 @@
             "moveAnimation": "HumanWalk",
             "wanderBoxBL": {
                 "x": 2754,
-                "y": 3436,
+                "y": 3437,
                 "plane": 0
             },
             "wanderBoxTR": {
                 "x": 2757,
-                "y": 3440,
+                "y": 3439,
                 "plane": 0
             },
             "uuid": "add20065-9d03-4869-9a7b-b2edf1c0ec28",
@@ -326,10 +326,10 @@
                 8741
             ],
             "modelRecolorReplace": [
-                34472,
+                3980,
                 10508,
                 4645,
-                34490
+                61
             ],
             "idleAnimation": "HumanIdle"
         },
@@ -655,10 +655,10 @@
                 8741
             ],
             "modelRecolorReplace": [
-                34472,
+                24,
                 10508,
                 4562,
-                34490
+                8481
             ],
             "idleAnimation": "SuzieIdle"
         },
@@ -739,8 +739,8 @@
                 5400
             ],
             "modelRecolorReplace": [
-                12845,
-                34490,
+                45,
+                8493,
                 6817,
                 10308,
                 10308,

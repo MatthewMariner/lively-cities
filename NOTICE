@@ -14,7 +14,7 @@ The files under src/main/resources/RegionData/ are derived from that project's
 region data (format version 0.8). Redistribution of those files retains the
 copyright notice above as the BSD 2-Clause License requires.
 
-They are no longer byte-identical to upstream, in twenty-three ways.
+They are no longer byte-identical to upstream, in twenty-four ways.
 
   1. Only a subset ships. This plugin carried 45 of their region files; as of
      2026-08-24 it carries 27, covering nine places. The other eighteen files —
@@ -1400,7 +1400,48 @@ They are no longer byte-identical to upstream, in twenty-three ways.
      are ours. The tiles and boxes were checked offline as item 21's were; none has been
      walked in game. docs/DRAYNOR-CHECK.md is the list for doing that.
 
-BSD-2 permits all twenty-three modifications, the subsetting at item 1 included — this
+ 24. Seventy-four of the citizens at items 12, 14 and 22 changed clothes on 2026-12-30,
+     and twenty-one wander boxes were made smaller, after two reports from players.
+
+     Clothes (GitHub issue #13). Ardougne, Catherby, the Grand Exchange and Lumbridge read
+     in game as one colour. 41 figures in Ardougne, 15 in Catherby, 10 at the Grand Exchange
+     and 8 in Lumbridge now wear a muted top (find 8741) and plain trousers (find 25238)
+     that ordinary NPCs in the cache wear; the rest keep the city's colours of item 12. The
+     tops are 33, 61, 8481, 8493, 9529, 10405, 10543, 12583, 14641, 16540, 43171, 43313.
+     The trousers are item 12's five. Only those two recolour values moved, on records
+     whose uuid begins "add2", "add3" or "add6". No record of theirs was touched. They are:
+
+       10290   Gisele, Rennard, Blaise, Thibault
+       10291   Aldith, Ambrose, Sander, Wilfreda, Piet, Dirk, Cornelia, Elsbeth, Rikard, Mildred
+       10292   Willem, Anneke, Bastian, Dorothea, Heloise
+       10547   Philippa, Lambrecht, Sibyl, Gunnora, Eustace, Bartram, Roswitha, Tancred, Amabel, Walkelin, Serlo, Griselda, Clarice, Jowan, Yvette, Nicolette, Lorcan, Drogo
+       10548   Cerise
+       10804   Isabeau, Gaultier, Sancie
+       11061   Netta, Halvor, Tessa, Marian
+       11317   Philomena, Barnaby, Brenna, Tarrant, Annabel, Corwin, Dunmore, Gorden, Lorna, Rowena, Edrick
+       12594   Symon
+       12595   Doggett
+       12598   Bosley, Winnifred, Crispin, Rowe, Thackeray, Merribold, Marchant, Prudence, Pettigrew, Quill
+       12850   Fenna, Tam, Bramwell, Nell, Roderick, Ordric
+
+     Wander boxes (GitHub issue #14). A walker picks any tile in its box, so a box with a
+     wall or a blocked tile inside sent people through walls. Fifteen of ours were re-drawn
+     clear of both: Thibault, Netta, Maren, Sefa, Halla, Wat, Peri, Wynn, Ilsa, Marta,
+     Nadir, Fahd, Reza, Gravy and Haddock, the dog, who was also moved from the sea at
+     2831,3430 to the beach at 2851,3430. Six of theirs were trimmed the same way, and
+     nothing else on them changed:
+
+       Charlie           11317   2826,3441 .. 2829,3447  ->  2827,3441 .. 2829,3447
+       Squirrel          11829   2957,3431 .. 2963,3436  ->  2961,3433 .. 2963,3436
+       Ambatu            12853   3209,3432 .. 3213,3438  ->  3209,3432 .. 3213,3437
+       Ak-Haranu         12853   3219,3446 .. 3224,3455  ->  3219,3446 .. 3224,3454
+       Dark wizard       12853   3258,3382 .. 3261,3395  ->  3258,3382 .. 3261,3390
+       Ali the wanderer  13106   3279,3240 .. 3292,3248  ->  3279,3244 .. 3292,3248
+
+     The boxes were checked offline against item 14's collision map and, since that map
+     calls Catherby's sea standable, against the game's own water tiles too.
+
+BSD-2 permits all twenty-four modifications, the subsetting at item 1 included — this
 note exists so nobody assumes the vendored data still matches the source it came
 from, or that what ships here is all of what they published.
 

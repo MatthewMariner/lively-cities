@@ -1495,10 +1495,10 @@ public class CitizenEchoTest
 		// stood on that anchor; the box now stops at the wall, which leaves room for one
 		// echo, so the other goes to the ring. "Corliss"'s second echo is off-box too.
 		// 28 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
-		assertEquals("of which this many stand inside an authored wander box", 27, fromBoxes);
+		assertEquals("of which this many stand inside an authored wander box", 25, fromBoxes);
 		// 23 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("the rest stand on a derived offset the collision map has to vouch for",
-			17, echoes - fromBoxes);
+			19, echoes - fromBoxes);
 
 		// The floor, stated as the two rosters rather than as `echoes >= 0`, which is
 		// what this line used to say: `echoes` is a counter that is only ever
@@ -1852,8 +1852,9 @@ public class CitizenEchoTest
 		// gardener's dealt none: his box is two rows of four inside the manor grounds,
 		// beside Cuthbert, Bryn and the Ghost, and holds neither of his.
 		// 4 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
+		// 3 until "Squirrel"'s and "Marta"'s boxes were cut clear of blocked tiles (issue #14).
 		assertEquals("wanderers whose own box could not supply every echo they asked for: "
-				+ where, 3, toppedUpFromTheRing);
+				+ where, 5, toppedUpFromTheRing);
 
 		// The same fact counted in echoes rather than in sources, because CitizenEcho's
 		// "What that costs" paragraph quotes it in echoes and said "four" for as long as
@@ -1864,7 +1865,7 @@ public class CitizenEchoTest
 		// 6 until Draynor was reworked on 2026-12-30 (NOTICE item 23).
 		assertEquals("echoes whose source carries a box but which stand on a ring offset "
 				+ "instead, because no box tile was far enough from everything else",
-			5, echoesPushedOffABox);
+			7, echoesPushedOffABox);
 	}
 
 	/**

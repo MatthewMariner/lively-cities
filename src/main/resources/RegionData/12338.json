@@ -864,7 +864,7 @@
             ],
             "moveAnimation": "DogWalk",
             "wanderBoxBL": {
-                "x": 3106,
+                "x": 3107,
                 "y": 3241,
                 "plane": 0
             },

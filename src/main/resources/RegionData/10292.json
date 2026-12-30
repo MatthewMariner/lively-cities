@@ -36,8 +36,8 @@
                 5400
             ],
             "modelRecolorReplace": [
-                1962,
-                1977,
+                24,
+                8493,
                 6817,
                 10308,
                 10279,
@@ -75,9 +75,9 @@
                 8741
             ],
             "modelRecolorReplace": [
-                1950,
+                3980,
                 7236,
-                1955
+                16540
             ],
             "idleAnimation": "HumanIdle"
         },
@@ -116,9 +116,9 @@
                 6798
             ],
             "modelRecolorReplace": [
-                1962,
+                43420,
                 9439,
-                1977,
+                12583,
                 2524,
                 22
             ],
@@ -241,9 +241,9 @@
                 8741
             ],
             "modelRecolorReplace": [
-                1962,
+                45,
                 7236,
-                1955
+                8481
             ],
             "idleAnimation": "HumanSmugIdle"
         },
@@ -289,10 +289,10 @@
                 8741
             ],
             "modelRecolorReplace": [
-                1962,
+                45,
                 13894,
                 4565,
-                1977
+                14641
             ],
             "idleAnimation": "SuzieIdle"
         },
