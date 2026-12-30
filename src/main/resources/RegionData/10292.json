@@ -177,8 +177,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2610,
-                "y": 3336,
+                "x": 2612,
+                "y": 3337,
                 "plane": 0
             },
             "modelIds": [
@@ -192,7 +192,7 @@
                 7366,
                 437
             ],
-            "baseOrientation": 1536,
+            "baseOrientation": 1024,
             "modelRecolorFind": [
                 6798,
                 4550,
@@ -221,8 +221,8 @@
             "entityType": "StationaryCitizen",
             "noEcho": true,
             "worldLocation": {
-                "x": 2612,
-                "y": 3337,
+                "x": 2611,
+                "y": 3336,
                 "plane": 0
             },
             "modelIds": [

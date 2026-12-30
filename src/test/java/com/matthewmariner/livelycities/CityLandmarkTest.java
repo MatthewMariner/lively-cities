@@ -263,7 +263,9 @@ public class CityLandmarkTest
 			City city = City.of(region);
 			for (EntityDefinition entity : loader.loadRegion(region).getEntities())
 			{
-				if (city != null && entity.getType().isCitizen())
+				// Somebody a default install shows, so neither opt-in counts.
+				if (city != null && entity.getType().isCitizen() && !entity.isNostalgia()
+					&& !entity.isCameo())
 				{
 					figures.add(new Figure(city, entity.getWorldLocation()));
 				}

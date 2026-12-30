@@ -823,7 +823,7 @@ class EntityScene
 				// a log.
 				String summary = "Lively Cities: player at {} (region {}) — regions {}, "
 					+ "{} definitions in scope ({} of them echoes), {} active ({} echoes), {} walking, "
-					+ "{} switched off by the city/density/cameo/market settings, "
+					+ "{} switched off by the city/density/cameo/nostalgia settings, "
 					+ "{} entity(ies) skipped because the collision map would not vouch for their tile, "
 					+ "{} beyond the {}-tile cull or off-plane, {} deferred by the {}-object cap, "
 					+ "{} model build(s) held over by the {}-per-pass build budget, {} unbuildable";
@@ -1290,7 +1290,7 @@ class EntityScene
 			return false;
 		}
 
-		// The third opt-in, gated apart from the city for the same reason: a market
+		// The third opt-in, gated apart from the city for the same reason: a nostalgia
 		// figure is player-shaped too.
 		if (definition.isNostalgia() && !nostalgiaAllowed)
 		{

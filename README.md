@@ -61,7 +61,7 @@ Tick **Nostalgia scenes** and the old days come back.
 It is off until you ask for it, because a crowd in rune armour and party hats could pass for
 real players. They aren't, you can't trade with them, and Examine says so on every one.
 
-For the full effect, turn on **Flashing market colours** as well.
+For the full effect, turn on **Flashing nostalgia text** as well.
 
 ## Make it yours
 

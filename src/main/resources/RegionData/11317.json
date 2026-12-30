@@ -999,7 +999,7 @@
         },
         {
             "name": "Annabel",
-            "examineText": "She likes the shop for the fish in the glass.",
+            "examineText": "She came for one herring and stayed for the view.",
             "remarks": [],
             "moveAnimation": "HumanWalk",
             "uuid": "add60079-68ca-4e75-818f-659526cd3b00",
@@ -1091,7 +1091,7 @@
             "entityType": "WanderingCitizen",
             "wanderBoxBL": {
                 "x": 2844,
-                "y": 3433,
+                "y": 3432,
                 "plane": 0
             },
             "wanderBoxTR": {
@@ -1355,7 +1355,7 @@
             "noEcho": true,
             "worldLocation": {
                 "x": 2844,
-                "y": 3432,
+                "y": 3430,
                 "plane": 0
             },
             "baseOrientation": 0,
@@ -1421,8 +1421,8 @@
             "nostalgiaDensity": "Sparse",
             "noEcho": true,
             "worldLocation": {
-                "x": 2850,
-                "y": 3432,
+                "x": 2848,
+                "y": 3429,
                 "plane": 0
             },
             "baseOrientation": 0,
@@ -1552,8 +1552,8 @@
             "nostalgiaDensity": "Full",
             "noEcho": true,
             "worldLocation": {
-                "x": 2847,
-                "y": 3432,
+                "x": 2846,
+                "y": 3430,
                 "plane": 0
             },
             "baseOrientation": 0,
@@ -1609,10 +1609,10 @@
             "idleAnimation": "HumanIdle"
         },
         {
-            "name": "Harpoon carrier",
-            "examineText": "Carries the harpoon like a sword. Not a real player.",
+            "name": "Food stocker",
+            "examineText": "Here for sharks, and off to fight something. Not a real player.",
             "remarks": [],
-            "uuid": "add50165-eb15-4483-88d6-15d8bf18fed2",
+            "uuid": "add50165-f167-492a-8db6-5f5ec86a8534",
             "regionId": 11317,
             "entityType": "StationaryCitizen",
             "nostalgiaDensity": "Full",

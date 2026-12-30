@@ -61,7 +61,7 @@
         },
         {
             "name": "Beginner archer",
-            "examineText": "Practising on cows from across a fence. Not a real player.",
+            "examineText": "Practising on cows from very close up. Not a real player.",
             "remarks": [
                 "atk lvl?"
             ],

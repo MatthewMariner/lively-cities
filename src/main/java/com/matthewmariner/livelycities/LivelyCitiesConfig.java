@@ -395,7 +395,7 @@ public interface LivelyCitiesConfig extends Config
 
 	@ConfigItem(
 		keyName = "marketColours",
-		name = "Flashing market colours",
+		name = "Flashing nostalgia text",
 		description = "Lets nostalgia figures use the old red, cyan, flashing and glowing "
 			+ "overhead text, whichever chatter colour you picked. Some of it flashes. A small magenta "
 			+ "marker stays in front of every line so they can still be told apart from real "

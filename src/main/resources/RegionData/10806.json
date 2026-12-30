@@ -559,7 +559,7 @@
                 4226,
                 4218
             ],
-            "baseOrientation": 512,
+            "baseOrientation": 0,
             "modelRecolorFind": [
                 6798,
                 43072,
@@ -724,7 +724,7 @@
         },
         {
             "name": "Second cutter",
-            "examineText": "Shares a tree and not a word. Not a real player.",
+            "examineText": "Cuts alone and says not a word. Not a real player.",
             "remarks": [],
             "uuid": "add50175-f4b0-4bb4-8640-c40b731a6792",
             "regionId": 10806,
@@ -788,7 +788,9 @@
         {
             "name": "Dragon trader",
             "examineText": "Still trades here out of habit. Not a real player.",
-            "remarks": [],
+            "remarks": [
+                "Buying dragon med"
+            ],
             "uuid": "add50177-96e3-42ab-8d72-663f47fbcdc5",
             "regionId": 10806,
             "entityType": "StationaryCitizen",
@@ -865,7 +867,7 @@
                 "y": 3488,
                 "plane": 0
             },
-            "baseOrientation": 512,
+            "baseOrientation": 0,
             "npcAppearanceId": 16618,
             "idleAnimation": "HumanIdle"
         },
@@ -944,7 +946,7 @@
                 "y": 3489,
                 "plane": 0
             },
-            "baseOrientation": 0,
+            "baseOrientation": 1536,
             "modelIds": [
                 219,
                 239,

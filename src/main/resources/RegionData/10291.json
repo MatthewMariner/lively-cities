@@ -26,7 +26,7 @@
                 19950,
                 437
             ],
-            "baseOrientation": 1536,
+            "baseOrientation": 1024,
             "modelRecolorFind": [
                 25238,
                 8741,
@@ -67,7 +67,7 @@
                 176,
                 256
             ],
-            "baseOrientation": 1536,
+            "baseOrientation": 0,
             "modelRecolorFind": [
                 25238,
                 8741,
@@ -189,7 +189,7 @@
                 26630,
                 185
             ],
-            "baseOrientation": 512,
+            "baseOrientation": 1536,
             "modelRecolorFind": [
                 8741,
                 25238,
@@ -457,13 +457,13 @@
             "idleAnimation": "HumanIdle"
         },
         {
-            "name": "Winifred",
+            "name": "Wilfreda",
             "examineText": "Up from the market with a full basket and sore feet.",
             "remarks": [
                 "Off to see the zoo."
             ],
             "moveAnimation": "HumanWalk",
-            "uuid": "add60012-7173-4960-8218-1397f84171a9",
+            "uuid": "add60012-4d64-41ba-887d-32c187794bcc",
             "regionId": 10291,
             "entityType": "StationaryCitizen",
             "noEcho": true,

@@ -1224,7 +1224,7 @@
                 "y": 3262,
                 "plane": 0
             },
-            "baseOrientation": 1536,
+            "baseOrientation": 512,
             "npcAppearanceId": 5832,
             "idleAnimation": "HumanIdle"
         },

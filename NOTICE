@@ -1305,12 +1305,12 @@ They are no longer byte-identical to upstream, in twenty-two ways.
      13105.json and cath-fish-run in 11317.json). They are, by region file:
 
        10806   16   Seers' Village scene    Flax seller, Bowstring buyer, Maple cutter, Bow seller, Flax picker, Second cutter, Spinner, Dragon trader, Santa hat trader, Yew seeker, Third cutter, Courthouse visitor, Camelot tourist, Rune carrier, Bow stringer, Log carrier
-       11317   14   Catherby beach          Lobster fisher, Shark fisher, Raw fish seller, Swordfish fisher, Shore fisher, Fish runner, Range hopeful, Net caster, Certificate hunter, Harpoon carrier, Beach idler, Quiet fisher, Bait collector, Beginner fisher
+       11317   14   Catherby beach          Lobster fisher, Shark fisher, Raw fish seller, Swordfish fisher, Shore fisher, Fish runner, Range hopeful, Net caster, Certificate hunter, Food stocker, Beach idler, Quiet fisher, Bait collector, Beginner fisher
        11828   34   Falador, north side     Dharok seller, Green hide seller, Nature rune seller, Whip seller, Rune armour seller, Odd armour seller, Third age seller, Bandos seller, Enchanted robe seller, Dark bow seller, Blessed hide seller, Dragon full helm seller, Dragonfire shield seller, Vestment seller, Black mask seller, Dragon axe seller, Berserker ring seller, Gnome scarf seller, Beret seller, Obsidian seller, Fury seller, Infinity seller, Verac buyer, Cannonball seller, Law rune seller, Whip buyer, Godsword buyer, Elegant clothes swapper, Dark bow buyer, Ahrim seller, Black hide seller, Essence buyer, Bulk buyer, Window shopper
        11829   3   Falador, north gate     Dragon chain seller, Blue party hat seller, Red party hat buyer
        12084   37   Falador, park side      Shark seller, Ranarr seed seller, Mystic seller, Dragon legs seller, Dragon bones seller, Jewellery seller, Glory seller, Santa hat seller, Dragon scimitar seller, Key half seller, Rock-shell seller, Robin hood hat seller, Saradomin armour seller, Rune boots seller, Cavalier seller, Gilded armour seller, God page buyer, Price checker, Lobster seller, Ranarr seller, Mystic buyer, Dragon boots seller, Halloween mask seller, Party host, Santa hat wearer, Guest in robes, Guest in a mask, Whip wearer, Dancer, Red hat hopeful, Early guest, Gilded guest, Guest with a full bag, Late guest, Robed guest, Second dancer, Guest by the door
        12338   12   Draynor willows         Willow cutter, Axe collector, Fire lighter, Woodcutter, Bank runner, Log buyer, Patient cutter, Second fire lighter, Beginner with an axe, Idle cutter, Night cutter, Axe admirer
-       12342   14   Edgeville, PK crowd     Pker in dharok, Whip pker, Team captain, Hybrid pker, Archer pker, Food buyer, Axe pker, Pker with a dark bow, Rune pker, Loot carrier, Mage pker, Pure, Trimmed pker, Watcher
+       12342   14   Edgeville, PK crowd     Barrows pker, Whip pker, Team captain, Hybrid pker, Archer pker, Food buyer, Axe pker, Pker with a dark bow, Rune pker, Loot carrier, Mage pker, Pure, Trimmed pker, Watcher
        12597   29   Varrock, west bank      Death rune seller, Rune platebody seller, Lobby seller, Hide body seller, Trimmed rune seller, Clean herb seller, Coal seller, Yew log seller, Big bones seller, Two-handed sword buyer, Chaos rune seller, Rune scimitar seller, Swordfish seller, Mithril arrow seller, Gold-trimmed rune seller, Vial buyer, Iron ore buyer, Yew log buyer, Big bones buyer, Odds and ends swapper, Rune essence buyer, Plateskirt seller, Lobby buyer, Feather seller, Dragon med helm seller, Newt seller, Runite ore seller, Bargain hunter, Browser
        12850   8   Lumbridge cow field     Hide buyer, Beggar, First day fighter, Bone burier, Generous stranger, Beef collector, Learning mage, Field regular
        12851   4   Cow field, north half   Hide collector, Cow fighter, Beginner archer, Tan runner
@@ -1327,8 +1327,9 @@ They are no longer byte-identical to upstream, in twenty-two ways.
      43 are dressed from model ids. The markets' eleven, in dragon and in trimmed rune,
      brought eleven ids new to the dataset (156, 218, 239, 486, 565, 3330, 3379, 3820, 4954,
      5024 and 5409), which makes 353 distinct model ids; the 96 of 2026-12-30 wear only
-     model and NPC ids that already shipped, some of them whole kits of items 12 and 14 in
-     other colours, and some the kits of their own woodcutter and fisherman. All 185 carry
+     model and NPC ids that already shipped: compositions the markets use (three with the
+     same hat or mask), whole kits of items 12 and 14 or of the markets, some unchanged, and
+     the kits of their own woodcutter and fisherman. All 185 carry
      "noEcho": true.
 
      Nine conversations are between two of them. The names, lines and examine text are
@@ -1349,7 +1350,7 @@ They are no longer byte-identical to upstream, in twenty-two ways.
      shared with item 21. 90 stand, 9 wander a small box and 2 walk one new route together
      (ard-castle-road in 10291.json). They are, by region file:
 
-       10291   25   Ardougne castle, zoo    Aldith, Baldwin, Marjory, Sander, Hob the cooper, Lucia, Ferris, Tilda, Oswald, Gerda, Rollo, Winifred, Piet, Klara, Dirk, Elsbeth, Father Aubrey, Rikard, Agatha, Mildred, Tobiah, Cornelia, Lubbert, Ambrose, Leonora
+       10291   25   Ardougne castle, zoo    Aldith, Baldwin, Marjory, Sander, Hob the cooper, Lucia, Ferris, Tilda, Oswald, Gerda, Rollo, Wilfreda, Piet, Klara, Dirk, Elsbeth, Father Aubrey, Rikard, Agatha, Mildred, Tobiah, Cornelia, Lubbert, Ambrose, Leonora
        10292   8   Ardougne north bank     Anneke, Bastian, Dorothea, Godfried, Rosina, Willem, Heloise, Casper
        10547   9   Ardougne south bank     Marieke, Joost, Annis, Hendrik, Philippa, Lambrecht, Beatrice, Emeric, Sibyl
        10806   14   Seers' Village          Prudie, Alberic, Seraphina, Linus, Hester, Gawen, Odelia, Tristram, Muriel, Osgood, Brunhild, Percival, Edwina, Humphrey

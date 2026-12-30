@@ -272,7 +272,7 @@ public class CitizenEchoTest
 		// 69 until the nostalgia markets (NOTICE item 21): seven stand with a staff or rod and four
 		// // wear a merged hat or mask.
 		// 80 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("citizens whose body is doing something", 106, refusedCount);
+		assertEquals("citizens whose body is doing something", 105, refusedCount);
 	}
 
 	// --- The flesh rule -------------------------------------------------------
@@ -647,7 +647,7 @@ public class CitizenEchoTest
 		// 493 until the nostalgia markets (NOTICE item 21). Their palettes are asked here though none
 		// // of them seeds an echo.
 		// 501 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("legs slots across every surviving deal", 701, legsSlotsChecked);
+		assertEquals("legs slots across every surviving deal", 702, legsSlotsChecked);
 		// 50 until Draynor's set pieces (2026-10-14): "Corliss" was re-based off the female
 		// head kit onto Craftsman Jim's, whose palette has two distinct re-deals where
 		// Sefton's had one, so he asks for and gets a second echo. The re-bases of
@@ -1432,7 +1432,11 @@ public class CitizenEchoTest
 			if (entity.getType().isCitizen())
 			{
 				citizens++;
-				authoredPerCity.merge(City.of(entity.getCityRegionId()), 1, Integer::sum);
+				// Not the nostalgia figures, whom a default install never shows.
+				if (!entity.isNostalgia())
+				{
+					authoredPerCity.merge(City.of(entity.getCityRegionId()), 1, Integer::sum);
+				}
 			}
 		}
 
@@ -1544,8 +1548,7 @@ public class CitizenEchoTest
 		// authored figures and "Corliss"'s new palette gave him a second echo: 10 against 36.
 		// It read 0.2174 until the town strays (NOTICE item 20) added six more authored
 		// figures there and none derived: 10 against 42.
-		// 0.1923 until 2026-12-30 gave the village twelve willow cutters: 10 against 54.
-		assertEquals("the worst city's derived share", 0.15625, worstShare, 0.0001);
+		assertEquals("the worst city's derived share", 0.1923, worstShare, 0.0001);
 
 		// There used to be a `total/authored` assertion here pinning the ratio to four
 		// decimal places. It could not fail: `citizens` and `echoes` are both pinned

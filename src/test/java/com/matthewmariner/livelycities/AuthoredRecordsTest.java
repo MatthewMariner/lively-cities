@@ -646,10 +646,7 @@ public class AuthoredRecordsTest
 
 			for (Record donor : all)
 			{
-				// Nor is a figure of 2026-12-30 a donor: those wear these same kits, and one of
-				// them landing on a rotation is a coincidence that came four months later.
-				if (donor.isOurs() || donor.uuid.startsWith(MARKET_MARKER)
-					|| donor.uuid.startsWith(TOWNSFOLK_MARKER)
+				if (donor.isOurs()
 					|| !Arrays.equals(donor.modelIds, ours.modelIds)
 					|| !Arrays.equals(donor.recolorFind, ours.recolorFind))
 				{

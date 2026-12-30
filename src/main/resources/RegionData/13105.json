@@ -1530,7 +1530,7 @@
                 194,
                 185
             ],
-            "baseOrientation": 0,
+            "baseOrientation": 512,
             "modelRecolorFind": [
                 25238,
                 8741,
@@ -2068,7 +2068,7 @@
             "entityType": "StrollingCitizen",
             "nostalgiaDensity": "Normal",
             "route": "alk-hide-run",
-            "routePhaseTicks": 14,
+            "routePhaseTicks": 32,
             "routeLane": 0,
             "noEcho": true,
             "worldLocation": {
@@ -2199,7 +2199,9 @@
         {
             "name": "Rune trader",
             "examineText": "Swapping runes for bars. Not a real player.",
-            "remarks": [],
+            "remarks": [
+                "Swapping runes 4 bars"
+            ],
             "uuid": "add50153-1b50-449a-8dab-c2fcb9fc5fe4",
             "regionId": 13105,
             "entityType": "StationaryCitizen",

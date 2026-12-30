@@ -606,8 +606,8 @@
             "name": "Party host",
             "examineText": "Says there will be a drop, and soon. Not a real player.",
             "remarks": [
-                "drop party w2!",
-                "drop in 5 mins"
+                "party soon!",
+                "every1 inside pls"
             ],
             "uuid": "add50104-8a87-41ac-8682-5a5abc84a29c",
             "regionId": 12084,
@@ -735,7 +735,8 @@
                 26632,
                 176,
                 5024,
-                185
+                185,
+                5409
             ],
             "modelRecolorFind": [
                 61,
@@ -746,8 +747,8 @@
             "modelRecolorReplace": [
                 926,
                 4,
-                5010,
-                6
+                43968,
+                10
             ],
             "idleAnimation": "HumanIdle"
         },
@@ -773,7 +774,7 @@
             "name": "Red hat hopeful",
             "examineText": "Hoping for a party hat. Not a real player.",
             "remarks": [
-                "hope its a phat"
+                "hope its a blue one"
             ],
             "uuid": "add50110-a6b7-4ae4-88f3-9a2da4ffa0e8",
             "regionId": 12084,

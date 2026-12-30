@@ -227,7 +227,7 @@ public class BodySlotLintTest
 		// one coat slot is asked about too. He paints it 6312, not the skin base.
 		// 744 until the nostalgia markets (NOTICE item 21): their eleven kits aim 17 more.
 		// 761 until the townsfolk and nostalgia scenes of 2026-12-30.
-		assertEquals("kit-base recolour slots the rule was asked about", 1113, slotsAsked);
+		assertEquals("kit-base recolour slots the rule was asked about", 1114, slotsAsked);
 	}
 
 	/**

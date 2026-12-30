@@ -158,7 +158,7 @@ final class LivelyEntity
 	private final CitizenStroll stroll;
 
 	/**
-	 * What this citizen can say and what it is saying; {@code null} for the 511 of
+	 * What this citizen can say and what it is saying; {@code null} for the 509 of
 	 * 744 shipped entities with nothing authored.
 	 *
 	 * <p>Owned here, on the wrapper, rather than in the overlay — see

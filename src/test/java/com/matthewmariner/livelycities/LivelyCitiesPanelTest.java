@@ -113,7 +113,7 @@ public class LivelyCitiesPanelTest
 	 * A card follows its city's checkbox, and only its own.
 	 *
 	 * <p>The panel repaints ten cards from a ten-row list in a loop, which is the shape
-	 * that makes an off-by-one plausible. Nine different labels is what would notice.
+	 * that makes an off-by-one plausible. Ten different labels is what would notice.
 	 */
 	@Test
 	public void eachCardShowsItsOwnCitysState()

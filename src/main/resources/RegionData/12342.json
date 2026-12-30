@@ -1443,13 +1443,13 @@
             "idleAnimation": "CrowPerch"
         },
         {
-            "name": "Pker in dharok",
+            "name": "Barrows pker",
             "examineText": "Looking for somebody to go into the Wilderness with. Not a real player.",
             "remarks": [
                 "ne1 pking?",
                 "Any1 wildy?"
             ],
-            "uuid": "add50090-4fe8-436b-8c23-eec97d1bedba",
+            "uuid": "add50090-bdcb-4864-8b66-a5812824a73d",
             "regionId": 12342,
             "entityType": "StationaryCitizen",
             "nostalgiaDensity": "Sparse",
@@ -1481,24 +1481,26 @@
             },
             "baseOrientation": 512,
             "modelIds": [
-                219,
-                239,
+                217,
                 246,
                 3820,
                 156,
                 176,
                 28285,
-                185
+                185,
+                5409
             ],
             "modelRecolorFind": [
                 61,
                 4626,
-                25238
+                25238,
+                6798
             ],
             "modelRecolorReplace": [
                 926,
                 4,
-                8
+                22420,
+                6
             ],
             "idleAnimation": "HumanIdle"
         },
@@ -1699,10 +1701,10 @@
             "noEcho": true,
             "worldLocation": {
                 "x": 3092,
-                "y": 3507,
+                "y": 3505,
                 "plane": 0
             },
-            "baseOrientation": 1536,
+            "baseOrientation": 0,
             "npcAppearanceId": 1578,
             "idleAnimation": "HumanWithStickIdle"
         },
@@ -1893,7 +1895,7 @@
                     "text": "ne1 got spare food?"
                 },
                 {
-                    "speaker": "add50090-4fe8-436b-8c23-eec97d1bedba",
+                    "speaker": "add50090-bdcb-4864-8b66-a5812824a73d",
                     "text": "2 sharks, thats it"
                 },
                 {
@@ -1901,7 +1903,7 @@
                     "text": "what lvl wildy?"
                 },
                 {
-                    "speaker": "add50090-4fe8-436b-8c23-eec97d1bedba",
+                    "speaker": "add50090-bdcb-4864-8b66-a5812824a73d",
                     "text": "20ish"
                 },
                 {
@@ -1909,7 +1911,7 @@
                     "text": "last time u said that we died"
                 },
                 {
-                    "speaker": "add50090-4fe8-436b-8c23-eec97d1bedba",
+                    "speaker": "add50090-bdcb-4864-8b66-a5812824a73d",
                     "text": "last time u ran"
                 },
                 {

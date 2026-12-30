@@ -454,7 +454,7 @@ public class RegionDataLoaderTest
 		documented.put("cameos", "**Friend cameos** — off by default");
 		documented.put(LivelyCitiesConfig.KEY_NOSTALGIA_SCENES,
 			"**Nostalgia scenes** — off by default");
-		documented.put("marketColours", "**Flashing market colours** — off by default");
+		documented.put("marketColours", "**Flashing nostalgia text** — off by default");
 		documented.put("overheadText", "**Overhead text** — a hard off switch");
 		documented.put("chatterColour", "**Chatter colour** — `Magenta`");
 		documented.put("remarkIntervalTicks", "how often anyone speaks");

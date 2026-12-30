@@ -78,9 +78,10 @@ walking each from `Normal` and a second from `Full`. They stand in dragon, trimm
 or a santa hat, and call out goods at the prices of October and November 2007, haggling with each other
 now and then. How many turn up follows **Crowd density**: 12, 24, 42 or 58 sellers in Falador and 6,
 10, 20 or 27 in Varrock, and the goods each market was famous for are the last to go. They are off
-by default because a crowd in player gear could be taken for one. Their names are their trade
-("Whip seller"), Examine says what the item went for and that it is not a real player, and
-none of them can be traded with. Every side panel card with a scene has the same switch.
+by default because a crowd in player gear could be taken for one. Nobody in any scene has a player's
+name: each is called after what they are there for ("Whip seller", "Willow cutter"). Examine
+says that it is not a real player, and what the goods went for where a price is known, and none
+of them can be traded with. Every side panel card with a scene has the same switch.
 
 **Show sidebar button** — on by default. Untick it and the button leaves RuneLite's sidebar
 straight away; tick it and it comes back. Nothing else changes. With it off, the one thing you
@@ -115,7 +116,7 @@ overhead lines in the game's overhead yellow so the street blends in, and keeps 
 `*` in front of every line so a citizen can still be told from a real player. It applies on the
 next frame, with no restart. The right-click menu stays magenta in both.
 
-**Flashing market colours** — off by default. Lets some market sellers call out in the old red,
+**Flashing nostalgia text** — off by default. Lets some of the nostalgia figures call out in the old red,
 green, cyan, flashing and glowing text. The magenta `*` stays in front of every coloured line.
 The old wave, shake, scroll and slide are there with this off or on. The market has its own
 limit of five random calls at once, apart from **At most on screen** (the haggles are on top of both), and **Chance every**
@@ -215,7 +216,7 @@ What is new is everything that stops it dying the same way:
 - **A placement lint** checks each figure's theme against the region it stands in. It caught
   six citizens impersonating the Barrows Brothers above their own crypts; they were renamed
   to anonymous barrow wights, and the Barrows has since left the dataset entirely.
-- **796 tests**, and every guard has been broken on purpose and watched fail. A test nobody
+- **797 tests**, and every guard has been broken on purpose and watched fail. A test nobody
   has seen fail is a hypothesis.
 
 ## Known limitations
@@ -402,7 +403,7 @@ builds; bump it deliberately after an OSRS update, alongside the [cache id
 audit](MAINTENANCE.md).
 
 ```bash
-./gradlew build            # compile and run the 796 tests
+./gradlew build            # compile and run the 797 tests
 ./gradlew run              # a dev client with the plugin loaded
 ./gradlew auditCacheIds    # dev client + walk every cache id (see below)
 ./gradlew runWithTimings   # dev client + measure our own frame cost (see below)

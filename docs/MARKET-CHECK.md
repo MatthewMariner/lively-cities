@@ -13,11 +13,11 @@ Set up: **Nostalgia scenes** on, **Crowd density** `Crowded`, **Render distance*
 5. **Weapons and staffs** are in the hand and not in the floor.
 6. **Lines** can be read, move as listed and are never all one seller's. A full scene keeps
    five calls up, plus haggles: is that too loud?
-7. **Colours.** Tick **Flashing market colours**: the magenta `*` stays beside every coloured line.
+7. **Colours.** Tick **Flashing nostalgia text**: the magenta `*` stays beside every coloured line.
 8. **Haggles.** Both halves are there together and answer each other, in plain text. With
    **Stay for** at 30 or **Chance every** at 30 or less they only haggle, so check the hagglers'
    own effects at the defaults.
-9. **Examine** gives the goods, the price and "Not a real player."
+9. **Examine** ends "Not a real player." for everybody, and gives the price for priced goods.
 10. **Frame rate** in Varrock at `Crowded`: `./run-windows.sh --timings`.
 
 ## Falador, north side (11828.json)
@@ -135,7 +135,7 @@ A team getting ready at the ditch. `edge-team-talk` runs from `Sparse`. Nobody h
 
 | | Who | Tile | From | Wears | Text |
 |---|---|---|---|---|---|
-| [ ] | Pker in dharok | 3086, 3519 | Sparse | NPC 16606 | wave red |
+| [ ] | Barrows pker | 3086, 3519 | Sparse | NPC 16606 | wave red |
 | [ ] | Whip pker | 3088, 3519 | Sparse | dragon or trimmed rune kit | silent |
 | [ ] | Team captain | 3093, 3519 | Sparse | dragon or trimmed rune kit | plain |
 | [ ] | Hybrid pker | 3099, 3519 | Sparse | NPC 3249 | cyan |
@@ -145,7 +145,7 @@ A team getting ready at the ditch. `edge-team-talk` runs from `Sparse`. Nobody h
 | [ ] | Pker with a dark bow | 3101, 3518 | Full | NPC 1576 | silent |
 | [ ] | Rune pker | 3096, 3517 | Full | NPC 6019 | plain |
 | [ ] | Loot carrier | 3095, 3505 | Full | NPC 2659 | plain |
-| [ ] | Mage pker | 3092, 3507 | Full | NPC 1578 | silent |
+| [ ] | Mage pker | 3092, 3505 | Full | NPC 1578 | silent |
 | [ ] | Pure | 3085, 3516 | Crowded | NPC 1157 | silent |
 | [ ] | Trimmed pker | 3097, 3506 | Crowded | dragon or trimmed rune kit | silent |
 | [ ] | Watcher | 3099, 3505 | Crowded | NPC 2661 | silent |
@@ -160,7 +160,7 @@ Guests waiting for balloons round the room. Dancers dance and cheer on the spot.
 | [ ] | Santa hat wearer | 3046, 3381 | Sparse | NPC 2873 + model 189 | silent |
 | [ ] | Guest in robes | 3051, 3379 | Sparse | NPC 3470 | plain |
 | [ ] | Guest in a mask | 3043, 3373 | Sparse | NPC 2813 + model 3188 | glow2 |
-| [ ] | Whip wearer | 3043, 3379 | Normal | townsfolk kit | silent |
+| [ ] | Whip wearer | 3043, 3379 | Normal | dragon or trimmed rune kit | silent |
 | [ ] | Dancer | 3041, 3376 | Normal | NPC 15605 | silent |
 | [ ] | Red hat hopeful | 3044, 3375 | Normal | NPC 2662 | plain |
 | [ ] | Early guest | 3046, 3376 | Full | NPC 500 | silent |
@@ -233,7 +233,7 @@ Two runners loop `alk-hide-run` between the bank and the tanner, half a lap apar
 | [ ] | Toll complainer | 3277, 3178 | Full | townsfolk kit | plain |
 | [ ] | Hide counter | 3271, 3164 | Full | NPC 5832 | silent |
 | [ ] | Desert tourist | 3268, 3176 | Full | NPC 500 | silent |
-| [ ] | Rune trader | 3276, 3162 | Crowded | NPC 3246 | silent |
+| [ ] | Rune trader | 3276, 3162 | Crowded | NPC 3246 | plain |
 | [ ] | Smith in training | 3270, 3176 | Crowded | NPC 8532 | silent |
 | [ ] | Bank stander | 3274, 3162 | Crowded | NPC 2661 | silent |
 
@@ -244,15 +244,15 @@ Fishers face the water. One runner loops `cath-fish-run` to the bank.
 | | Who | Tile | From | Wears | Text |
 |---|---|---|---|---|---|
 | [ ] | Lobster fisher | 2835, 3432 | Sparse | townsfolk kit | plain |
-| [ ] | Shark fisher | 2844, 3432 | Sparse | townsfolk kit | plain |
+| [ ] | Shark fisher | 2844, 3430 | Sparse | townsfolk kit | plain |
 | [ ] | Raw fish seller | 2835, 3436 | Sparse | NPC 1790 | plain |
-| [ ] | Swordfish fisher | 2850, 3432 | Sparse | townsfolk kit | silent |
+| [ ] | Swordfish fisher | 2848, 3429 | Sparse | townsfolk kit | silent |
 | [ ] | Shore fisher | 2839, 3433 | Normal | townsfolk kit | silent |
 | [ ] | Fish runner | 2839, 3432, walks `cath-fish-run` | Normal | NPC 16618 | silent |
 | [ ] | Range hopeful | 2820, 3440 | Normal | NPC 2690 | plain |
-| [ ] | Net caster | 2847, 3432 | Full | townsfolk kit | silent |
+| [ ] | Net caster | 2846, 3430 | Full | townsfolk kit | silent |
 | [ ] | Certificate hunter | 2838, 3435 | Full | NPC 3688 | plain |
-| [ ] | Harpoon carrier | 2853, 3432 | Full | NPC 4420 | silent |
+| [ ] | Food stocker | 2853, 3432 | Full | NPC 4420 | silent |
 | [ ] | Beach idler | 2848, 3433 | Full | NPC 2813 | silent |
 | [ ] | Quiet fisher | 2840, 3432 | Crowded | townsfolk kit | silent |
 | [ ] | Bait collector | 2842, 3436 | Crowded | NPC 3208 | silent |
@@ -271,7 +271,7 @@ Fishers face the water. One runner loops `cath-fish-run` to the bank.
 | [ ] | Flax picker | 2719, 3486 | Normal | townsfolk kit | silent |
 | [ ] | Second cutter | 2727, 3500 | Normal | townsfolk kit | silent |
 | [ ] | Spinner | 2730, 3486 | Normal | NPC 3249 | plain |
-| [ ] | Dragon trader | 2728, 3484 | Normal | dragon or trimmed rune kit | silent |
+| [ ] | Dragon trader | 2728, 3484 | Normal | dragon or trimmed rune kit | plain |
 | [ ] | Santa hat trader | 2725, 3484 | Full | NPC 2873 + model 189 | wave |
 | [ ] | Yew seeker | 2733, 3488 | Full | NPC 16618 | silent |
 | [ ] | Third cutter | 2731, 3500 | Full | townsfolk kit | silent |

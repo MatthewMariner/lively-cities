@@ -760,7 +760,7 @@ public class NostalgiaMarketTest
 				if (figure.getRemarks().length < 1)
 				{
 					silent++;
-					if (figure.getName().matches(".*(seller|buyer|swapper)"))
+					if (figure.getName().matches(".*(seller|buyer|swapper|trader)"))
 					{
 						problems.add(label + ": a seller has something to say");
 					}
@@ -802,7 +802,7 @@ public class NostalgiaMarketTest
 		assertEquals(tiers.toString(), sellers.toString());
 		assertEquals("who walks where", "{Al Kharid=2, Catherby=1, Falador=2, Varrock=2}",
 			buyers.toString());
-		assertEquals("figures who stand in a scene and say nothing", 56, silent);
+		assertEquals("figures who stand in a scene and say nothing", 54, silent);
 		assertTrue("some lines move and most do not: " + moving, moving >= 20 && moving <= 38);
 		assertTrue("some have a colour: " + coloured, coloured >= 20 && coloured <= 44);
 	}

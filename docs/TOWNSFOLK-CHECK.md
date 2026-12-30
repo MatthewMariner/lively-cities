@@ -14,18 +14,18 @@ Ambrose and Leonora walk `ard-castle-road` together and talk (`ard-castle-couple
 
 | | Who | Tile | Does | Says anything |
 |---|---|---|---|---|
-| [ ] | Aldith | 2582, 3296 | faces east | no |
-| [ ] | Baldwin | 2582, 3299 | faces east | no |
+| [ ] | Aldith | 2582, 3296 | faces north | no |
+| [ ] | Baldwin | 2582, 3299 | faces south | no |
 | [ ] | Marjory | 2591, 3298 | faces east | no |
 | [ ] | Sander | 2588, 3298 | faces west | in a conversation |
-| [ ] | Hob the cooper | 2585, 3296 | faces west | in a conversation |
+| [ ] | Hob the cooper | 2585, 3296 | faces east | in a conversation |
 | [ ] | Lucia | 2584, 3297 | faces south | no |
 | [ ] | Ferris | 2578, 3296 | faces east | no |
 | [ ] | Tilda | 2579, 3289 | wanders 2578, 3287 to 2579, 3289 | no |
 | [ ] | Oswald | 2581, 3288 | faces north | no |
 | [ ] | Gerda | 2595, 3298 | faces east | no |
 | [ ] | Rollo | 2596, 3295 | faces west | no |
-| [ ] | Winifred | 2601, 3298 | faces west | yes |
+| [ ] | Wilfreda | 2601, 3298 | faces west | yes |
 | [ ] | Piet | 2603, 3295 | faces north | no |
 | [ ] | Klara | 2607, 3302 | wanders 2606, 3299 to 2609, 3302 | no |
 | [ ] | Dirk | 2606, 3296 | faces east | no |
@@ -48,8 +48,8 @@ Ambrose and Leonora walk `ard-castle-road` together and talk (`ard-castle-couple
 | [ ] | Bastian | 2616, 3332 | faces south | no |
 | [ ] | Dorothea | 2618, 3332 | faces south | yes |
 | [ ] | Godfried | 2617, 3334 | faces south | no |
-| [ ] | Rosina | 2610, 3336 | faces east | no |
-| [ ] | Willem | 2612, 3337 | faces west | no |
+| [ ] | Rosina | 2612, 3337 | faces north | no |
+| [ ] | Willem | 2611, 3336 | faces west | no |
 | [ ] | Heloise | 2619, 3337 | wanders 2615, 3337 to 2619, 3338 | no |
 | [ ] | Casper | 2607, 3331 | faces north | no |
 
@@ -85,7 +85,7 @@ Ambrose and Leonora walk `ard-castle-road` together and talk (`ard-castle-couple
 | [ ] | Yusuf | 3274, 3186 | faces west | in a conversation |
 | [ ] | Tariq | 3276, 3186 | faces west | in a conversation |
 | [ ] | Mariam | 3278, 3186 | faces west | in a conversation |
-| [ ] | Rafiq | 3276, 3189 | faces south | no |
+| [ ] | Rafiq | 3276, 3189 | faces west | no |
 | [ ] | Dalila | 3280, 3185 | faces west | no |
 | [ ] | Sayid | 3280, 3183 | faces north | no |
 | [ ] | Hanan | 3277, 3180 | faces north | yes |
@@ -121,7 +121,7 @@ Ambrose and Leonora walk `ard-castle-road` together and talk (`ard-castle-couple
 | [ ] | Ellery | 2826, 3440 | faces east | no |
 | [ ] | Annabel | 2831, 3438 | faces south | no |
 | [ ] | Dunmore | 2833, 3437 | faces west | no |
-| [ ] | Verity | 2847, 3434 | wanders 2844, 3433 to 2847, 3435 | no |
+| [ ] | Verity | 2847, 3434 | wanders 2844, 3432 to 2847, 3435 | no |
 | [ ] | Eamon | 2847, 3436 | faces south | in a conversation |
 | [ ] | Lorna | 2848, 3436 | faces west | in a conversation |
 | [ ] | Fergus | 2855, 3434 | faces south | no |
@@ -146,4 +146,4 @@ Untick **Seers' Village** and all of them go at once.
 | [ ] | Brunhild | 2700, 3485 | faces south | no |
 | [ ] | Percival | 2693, 3493 | faces east | in a conversation |
 | [ ] | Edwina | 2696, 3493 | faces west | in a conversation |
-| [ ] | Humphrey | 2697, 3491 | faces west | in a conversation |
+| [ ] | Humphrey | 2697, 3491 | faces south | in a conversation |

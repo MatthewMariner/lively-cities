@@ -511,6 +511,26 @@ public class CityTest
 		}
 	}
 
+	/**
+	 * Every city is on for a fresh install, and none has taken over a retired key.
+	 *
+	 * <p>Mutations (2026-12-30), each red here: {@code citySeers()} defaulting to false, and
+	 * {@code KEY_SEERS_VILLAGE} set to the retired {@code citySeersVillage}.
+	 */
+	@Test
+	public void everyCityIsOnByDefaultUnderAKeyOfItsOwn()
+	{
+		LivelyCitiesConfig fresh = new LivelyCitiesConfig()
+		{
+		};
+		for (City city : City.values())
+		{
+			assertTrue(city.getLabel() + " has to be on for a fresh install", city.enabledIn(fresh));
+			assertFalse(city.getLabel() + " reuses the key of the old Camelot checkbox",
+				"citySeersVillage".equals(city.getConfigKey()));
+		}
+	}
+
 	@Test
 	public void theRegionIdsCannotBeEditedThroughTheGetter()
 	{
